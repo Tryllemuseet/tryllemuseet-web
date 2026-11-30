@@ -4,6 +4,12 @@ import {visionTool} from '@sanity/vision'
 import {schemaTypes, privateSchemaTypes} from './schemaTypes'
 import {structure, privateStructure} from './structure'
 import {PRIVATE_DOC_TYPES} from './schemaTypes/privateDoc'
+import {
+  ApproveSubmissionAction,
+  NeedsSourceSubmissionAction,
+  RejectSubmissionAction,
+  ProposeChangeAction,
+} from './schemaTypes/components/biographySubmissionActions'
 
 const projectId = 'n2ynpgty'
 
@@ -25,6 +31,30 @@ export default defineConfig([
 
     schema: {
       types: schemaTypes,
+    },
+
+    // Kuratorbord (docs/kuratorbord-concept.md). Endringsforslag must keep a
+    // private "forslag." ID, so they're created only from the Kuratorbord
+    // list or the «Foreslå endring» action, never from "+ Create" or
+    // "Duplicate". Editors decide them with the three actions below; the
+    // default publish is removed so a decision always goes through them.
+    document: {
+      newDocumentOptions: (prev, { creationContext }) =>
+        creationContext.type === 'global'
+          ? prev.filter(t => t.templateId !== 'biographySubmission')
+          : prev,
+      actions: (prev, { schemaType }) => {
+        if (schemaType === 'biographySubmission') {
+          return [
+            ApproveSubmissionAction,
+            NeedsSourceSubmissionAction,
+            RejectSubmissionAction,
+            ...prev.filter(a => a.action !== 'duplicate' && a.action !== 'publish'),
+          ]
+        }
+        if (schemaType === 'biography') return [...prev, ProposeChangeAction]
+        return prev
+      },
     },
   },
   {
