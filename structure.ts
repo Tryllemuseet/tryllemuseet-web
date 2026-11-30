@@ -16,6 +16,7 @@ import type { StructureBuilder, StructureResolver } from 'sanity/structure'
 import { PRIVATE_ID_PREFIX } from './schemaTypes/privateDoc'
 import { GAME_PREVIEW_ID } from './schemaTypes/gamePreview'
 import { BAK_TEPPET_PAGE_ID } from './schemaTypes/bakTeppetPage'
+import { SUBMISSION_ID_PREFIX } from './schemaTypes/biographySubmission'
 
 // Tryllesett and tryllebeskrivelser must get an ID under the private
 // "lukket." path (see schemaTypes/privateDoc.ts), which the Studio's normal
@@ -44,6 +45,63 @@ const privateListItem = (S: StructureBuilder, schemaType: string, title: string,
             .showAsAction(true),
         ])
         .initialValueTemplates([]),
+    )
+
+// Kuratorbord (docs/kuratorbord-concept.md): the queue of Endringsforslag for
+// Hvem er hvem, plus worklists of biographies with known gaps. Submissions
+// need an ID under the private "forslag." path, so the create button carries
+// one (same trick as privateListItem above; .initialValueTemplates([]) last).
+const submissionList = (S: StructureBuilder, title: string, filter: string) =>
+  S.documentList()
+    .title(title)
+    .schemaType('biographySubmission')
+    .apiVersion('2024-01-01')
+    .filter(`_type == "biographySubmission" && (${filter})`)
+    .defaultOrdering([{ field: 'submittedAt', direction: 'asc' }])
+    .menuItems([
+      S.menuItem()
+        .title('Nytt endringsforslag')
+        .intent({
+          type: 'create',
+          params: { type: 'biographySubmission', id: `${SUBMISSION_ID_PREFIX}${crypto.randomUUID()}` },
+        })
+        .showAsAction(true),
+    ])
+    .initialValueTemplates([])
+
+const biographyWorklist = (S: StructureBuilder, title: string, filter: string) =>
+  S.listItem()
+    .title(title)
+    .child(
+      S.documentList()
+        .title(title)
+        .schemaType('biography')
+        .apiVersion('2024-01-01')
+        .filter(`_type == "biography" && (${filter})`)
+        .defaultOrdering([{ field: 'name', direction: 'asc' }]),
+    )
+
+const kuratorbord = (S: StructureBuilder) =>
+  S.listItem()
+    .title('Kuratorbord')
+    .icon(() => '📝')
+    .child(
+      S.list()
+        .title('Kuratorbord')
+        .items([
+          S.listItem().title('Til vurdering').child(() => submissionList(S, 'Til vurdering', 'status == "til-vurdering"')),
+          S.listItem().title('Trenger bedre kilde').child(() => submissionList(S, 'Trenger bedre kilde', 'status == "trenger-kilde"')),
+          S.listItem().title('Fra forskningsprosjektet').child(() => submissionList(S, 'Fra forskningsprosjektet', 'origin == "forskning" && status in ["til-vurdering", "trenger-kilde"]')),
+          S.listItem().title('Følsomme forslag').child(() => submissionList(S, 'Følsomme forslag', 'sensitive == true')),
+          S.listItem().title('Godkjent').child(() => submissionList(S, 'Godkjent', 'status == "godkjent"')),
+          S.listItem().title('Avvist').child(() => submissionList(S, 'Avvist', 'status == "avvist"')),
+          S.listItem().title('Alle forslag').child(() => submissionList(S, 'Alle forslag', 'true')),
+          S.divider(),
+          biographyWorklist(S, 'Personer: trenger oppdatering', 'needsUpdate == true'),
+          biographyWorklist(S, 'Personer: uten kilder', '!defined(sources) || count(sources) == 0'),
+          biographyWorklist(S, 'Personer: uten fødselsår', '!defined(birthDate.year)'),
+          biographyWorklist(S, 'Personer: aldri verifisert', '!defined(lastVerified)'),
+        ]),
     )
 
 // Studio workspace "Bak teppet" (private "lukket" dataset, see
@@ -77,6 +135,10 @@ export const structure: StructureResolver = (S) =>
   S.list()
     .title('Innhold')
     .items([
+
+      kuratorbord(S),
+
+      S.divider(),
 
       S.listItem()
         .title('Sideinnhold')

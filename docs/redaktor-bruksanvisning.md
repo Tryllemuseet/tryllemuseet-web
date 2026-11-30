@@ -17,6 +17,7 @@ Denne bruksanvisningen dekker de oppgavene en redaktør utfører til daglig.
 5. [Utstillingen — Gullalderen og dybdeutstillinger](#5-utstillingen--gullalderen-og-dybdeutstillinger)
    - [5b. Tema — samle flere opplevelser om samme sak](#5b-tema--samle-flere-opplevelser-om-samme-sak)
 6. [Hvem er hvem — biografiregisteret](#6-hvem-er-hvem--biografiregisteret)
+   - [6a. Kuratorbord — endringsforslag med kilde](#6a-kuratorbord--endringsforslag-med-kilde)
    - [6b. Visste du at](#6b-visste-du-at)
    - [6c. Liten historie](#6c-liten-historie)
 7. [Fordypninger](#7-fordypninger)
@@ -477,6 +478,42 @@ Registeret over norske tryllekunstnere (over 170 registrerte). Disse vises på `
 Sett **Trenger oppdatering** til på. Dokumentet vises da med ⚠️ i lista. Bruk sorteringsvalget «Trenger oppdatering» i listemenyen for å finne alle merkede.
 
 Husk å slå av «Trenger oppdatering» og fylle inn **Sist verifisert** etter at du har oppdatert.
+
+---
+
+## 6a. Kuratorbord — endringsforslag med kilde
+
+Kuratorer (inviterte frivillige fra DMR, MCN og museet) retter ikke personsidene direkte. De sender **endringsforslag**, og hvert forslag må ha minst én kilde. En redaktør godkjenner eller avviser. Ingenting når nettstedet før en redaktør har publisert endringen på personsiden.
+
+**Roller i Sanity** (sanity.io/manage → prosjektet → Members):
+- **Kurator** = rollen *Contributor*. Kan lese alt og lage forslag, men ikke endre eller publisere personsider.
+- **Redaktør** = rollen *Editor* eller *Administrator*. Kan godkjenne, avvise og publisere.
+
+### For kuratorer: foreslå en endring
+
+1. Åpne personen under **Arkivet → Magiker — Hvem er hvem** (eller søk øverst).
+2. Klikk **«Foreslå endring»** i menyen nederst. Et nytt forslag åpnes, koblet til personen.
+3. Velg **Hva slags forslag**, legg til én linje per felt under **Endringer**, og skriv en kort **Begrunnelse**.
+4. Legg til **Kilder**: velg fra kilderegisteret, eller skriv henvisningen. Avis: «Avis, dato, side» og URN-lenke (https://urn.nb.no/...). Bok: «forfatter, tittel, år, side».
+5. Velg **Belegg**: *dokumentert*, *omstridt* (kildene er uenige) eller *legende* (artistens egen fortelling). Tryllekunstnere har alltid pyntet på egne biografier, og det skal vises, ikke skjules.
+6. Forslaget lagres av seg selv. Det dukker opp i **Kuratorbord → Til vurdering**.
+
+Ny person: **Kuratorbord → Til vurdering → «Nytt endringsforslag»**, og velg *Ny person i registeret*.
+
+Regler: For levende personer bare fødselsår og bare offentlig scenevirksomhet. Følsomme opplysninger (dommer, sykdom, krigstiden) merkes **Følsom opplysning**. Ikke beskriv hvordan triks utføres. Ikke last opp bilder i forslag.
+
+### For redaktører: vurdere forslag
+
+Åpne et forslag i **Kuratorbord → Til vurdering**. Knappene nederst:
+
+- **Godkjenn** skriver endringen inn i et **utkast** av personsiden, legger kildene til (nye kilder opprettes i kilderegisteret), setter «Sist verifisert» og skriver en linje i «Redaksjonell merknad». Åpne så personen, se over utkastet og **publiser** det der.
+- **Trenger bedre kilde** og **Avvis** krever at du først skriver et svar i **Redaktørens svar**.
+
+Linjer av typen *Annet*, forslag av typen *Må kontrolleres* og *Mulig dublett* gjøres for hånd: godkjenning merker personen «Trenger oppdatering» og skriver hva som skal gjøres i merknaden.
+
+Arbeidslister under Kuratorbord: personer som trenger oppdatering, uten kilder, uten fødselsår eller som aldri er verifisert.
+
+Forslag fra forskningsprosjektet (origin «forskning») ligger under **Fra forskningsprosjektet**. De bygger på maskinlest avistekst: sjekk avissiden via URN-lenken før du godkjenner.
 
 ---
 

@@ -1,11 +1,15 @@
 import { defineType, defineField } from 'sanity'
 import { richBlockContent } from './richBlockContent'
+import { isEditorUser } from './roles'
 
 export const biography = defineType({
   name: 'biography',
   title: 'Magiker — Hvem er hvem',
   type: 'document',
   icon: () => '🪄',
+  // Curators (role contributor) propose changes via «Foreslå endring»
+  // instead of editing directly. See docs/kuratorbord-concept.md.
+  readOnly: ({ currentUser }) => !isEditorUser(currentUser),
   fields: [
 
     // ── SYNLIGHET ─────────────────────────────────────────────────
