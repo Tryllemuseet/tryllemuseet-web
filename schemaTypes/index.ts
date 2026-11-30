@@ -8,6 +8,7 @@ import { event }          from './event'
 import { siteConfig }     from './siteConfig'
 import { siteNavigation } from './siteNavigation'
 import { biography }      from './biography'
+import { biographySubmission } from './biographySubmission'
 import { legend }         from './legend'
 import { magicClubEdition } from './magicClubEdition'
 import { qrCode }         from './qrCode'
@@ -103,6 +104,7 @@ export const schemaTypes = [
 
   // Dokumenttyper — Arkivet
   biography,
+  biographySubmission,
   whoKnew,
   story,
   historiskeKlippNb,
