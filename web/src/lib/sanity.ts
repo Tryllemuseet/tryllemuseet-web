@@ -3715,6 +3715,14 @@ export interface FarmGameConfig {
   boyName?:         string
   comingSoonTitle?: string
   comingSoonText?:  string
+  teaserLabel?:     string
+  teaserTitle?:     string
+  teaserText?:      string
+  teaserButton?:    string
+  voiceEnabled?:    boolean
+  voiceOffScreens?: string[]
+  /** Microsoft Forms link for feedback; may hold {sted}, {niva} … placeholders. */
+  feedbackUrl?:     string
 }
 
 export async function getFarmGameConfig(): Promise<FarmGameConfig | null> {
@@ -3724,7 +3732,7 @@ export async function getFarmGameConfig(): Promise<FarmGameConfig | null> {
       farmName, girlName, boyName,
       comingSoonTitle, comingSoonText,
       teaserLabel, teaserTitle, teaserText, teaserButton,
-      voiceEnabled, voiceOffScreens
+      voiceEnabled, voiceOffScreens, feedbackUrl
     }
   `)
 }

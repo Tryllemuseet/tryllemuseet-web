@@ -121,6 +121,15 @@ export const farmGameConfig = defineType({
     }),
 
     defineField({
+      name: 'feedbackUrl',
+      title: 'Skjema for tilbakemeldinger (lenke)',
+      type: 'url',
+      validation: (r) => r.uri({ scheme: ['https'] }),
+      description:
+        'Lenke til et Microsoft Forms-skjema der voksne kan melde fra om feil og gi tilbakemelding. Tomt felt: knappen «Meld fra om feil» vises ikke. Bruk gjerne en forhåndsutfylt lenke der svarene er plassholdere: {sted}, {niva}, {fremgang}, {enhet}, {nettleser} og {versjon}. Spillet bytter dem ut med det barnet holdt på med. Se docs/tryllegarden-tilbakemelding.md.',
+    }),
+
+    defineField({
       name: 'comingSoonTitle',
       title: '«Kommer snart»-tittel',
       type: 'string',

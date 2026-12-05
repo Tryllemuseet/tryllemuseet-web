@@ -103,6 +103,8 @@ const comingSoonTitle = config?.comingSoonTitle?.trim() || 'Hysj … nissen gjø
 const comingSoonText = config?.comingSoonText?.trim() ||
   fill('Snart kan du bli med {jente} og {gutt} til {gard} (på Årvoll?) og finne ut hvem som tryller i fjøset. Kom tilbake om litt!')
 
+const feedbackUrl = /^https:\/\//.test(config?.feedbackUrl?.trim() ?? '') ? config!.feedbackUrl!.trim() : ''
+
 // What the browser gets: the season without the slugs into the closed area.
 const payload = playable
   ? {
@@ -117,6 +119,8 @@ const payload = playable
       voice: { enabled: config?.voiceEnabled !== false, offScreens: config?.voiceOffScreens ?? [] },
       // Without the private token there are no secrets to hand out.
       secrets: !!priv && !!season!.kitSlug,
+      // Link to the adults' feedback form (Microsoft Forms); hidden when not set in Studio.
+      feedback: feedbackUrl ? { url: feedbackUrl, version: (process.env.VERCEL_GIT_COMMIT_SHA ?? '').slice(0, 7) || 'lokal' } : null,
     }
   : null
 const payloadJson = payload ? JSON.stringify(payload).replace(/</g, '\\u003c') : ''
@@ -211,6 +215,7 @@ const paletteStyle = `--tg-sky:${pal.sky};--tg-ground:${pal.ground};--tg-accent:
     englishEnabled: boolean
     voice?: { enabled: boolean; offScreens: string[] }
     secrets: boolean
+    feedback?: { url: string; version: string } | null
   }
   interface SeasonSave { done: Record<string, { smor: boolean }>; hats: string[]; finale: boolean }
   interface Store { level: Level | null; read: boolean | null; lang?: 'nb' | 'en'; seasons: Record<string, SeasonSave> }
@@ -293,6 +298,35 @@ const paletteStyle = `--tg-sky:${pal.sky};--tg-ground:${pal.ground};--tg-accent:
     // (farmGameConfig.voiceEnabled / voiceOffScreens). `screenKey` is the
     // place key, or 'start', 'kart' or 'finale'.
     let screenKey = 'start'
+    // Feedback form link with the placeholders {sted}, {niva}, {fremgang}, {enhet}, {nettleser}, {versjon}
+    // replaced (raw or URL-encoded), so the adult does not have to type where the child was.
+    function feedbackHtml(where: string): string {
+      const fb = data.feedback
+      if (!fb?.url) return ''
+      const ua = navigator.userAgent
+      const w = window.innerWidth, h = window.innerHeight
+      const device = /iPad|Tablet/i.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1) || (/Android/.test(ua) && !/Mobile/.test(ua))
+        ? 'nettbrett' : /Mobi|iPhone|Android/i.test(ua) ? 'mobil' : 'PC'
+      const browser = /Edg\//.test(ua) ? 'Edge' : /SamsungBrowser/.test(ua) ? 'Samsung Internet' : /Firefox|FxiOS/.test(ua) ? 'Firefox'
+        : /CriOS|Chrome/.test(ua) ? 'Chrome' : /Safari/.test(ua) ? 'Safari' : 'Annen'
+      const os = /iPhone|iPad/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1) ? 'iOS' : /Android/.test(ua) ? 'Android'
+        : /Windows/.test(ua) ? 'Windows' : /Mac/.test(ua) ? 'macOS' : /Linux/.test(ua) ? 'Linux' : ''
+      const done = season.places.filter(p => mine.done[p.key]).length
+      const values: Record<string, string> = {
+        sted: where,
+        niva: LEVEL_NAMES[level()].name,
+        fremgang: `${done} av ${season.places.length} steder${mine.finale ? ', finale sett' : ''} (${season.key})`,
+        enhet: `${device} ${w}×${h}`,
+        nettleser: `${browser}${os ? ` på ${os}` : ''}`,
+        versjon: fb.version,
+      }
+      let url = fb.url
+      for (const [k, v] of Object.entries(values)) {
+        const val = encodeURIComponent(v)
+        url = url.split(`{${k}}`).join(val).split(`%7B${k}%7D`).join(val).split(`%7b${k}%7d`).join(val)
+      }
+      return `<p class="tg-center tg-feedback"><a href="${esc(url)}" target="_blank" rel="noopener noreferrer">🛠️ ${esc(t('Meld fra om feil eller gi oss tilbakemelding (for voksne)', 'Report a problem or send feedback (for grown-ups)'))}</a></p>`
+    }
     const voiceOn = () => data.voice?.enabled !== false && !(data.voice?.offScreens ?? []).includes(screenKey)
     // The level can only be changed on the start page and the map, never in the
     // middle of a place: there the nisse's hints help instead.
@@ -711,6 +745,7 @@ const paletteStyle = `--tg-sky:${pal.sky};--tg-ground:${pal.ground};--tg-accent:
         <p class="tg-center"><button type="button" class="tg-btn tg-btn--ghost" id="tg-savecode" aria-expanded="false" aria-controls="tg-codebox">💾 ${t('Lagre fremgang', 'Save progress')}</button></p>
         <div class="tg-fact" id="tg-codebox" hidden></div>
         ${allDone() ? `<p class="tg-center"><button type="button" class="tg-btn tg-btn--glow" data-act="finale">${topOf('tg-btn-icon')} ${esc(mine.finale ? L(season, 'loftName') : L(season, 'finaleTitle'))}</button></p>` : ''}
+        ${feedbackHtml('Kartet')}
       </div>`)
       root.querySelectorAll<HTMLButtonElement>('[data-place]').forEach(btn =>
         btn.addEventListener('click', () => {
@@ -1718,9 +1753,10 @@ const paletteStyle = `--tg-sky:${pal.sky};--tg-ground:${pal.ground};--tg-accent:
       const loft = L(season, 'loftName')
       const canReveal = data.secrets && place.hasTrick
       // Advice for the grown-up next to the child (Norwegian only: the texts are not translated).
+      const feedback = feedbackHtml(`${L(place, 'title')} – triks`)
       const adultsHtml = lang !== 'en' && data.adults?.items.length
-        ? `<details class="tg-adults"><summary>🧑‍🤝‍🧑 ${esc(data.adults.heading)}</summary><ul>${data.adults.items.map(i => `<li>${esc(i)}</li>`).join('')}</ul></details>`
-        : ''
+        ? `<details class="tg-adults"><summary>🧑‍🤝‍🧑 ${esc(data.adults.heading)}</summary><ul>${data.adults.items.map(i => `<li>${esc(i)}</li>`).join('')}</ul>${feedback}</details>`
+        : feedback
       show(`<div class="tg-card">
         <p class="tg-kicker">${t('Nissens triks', 'The nisse’s trick')}</p>
         <div class="tg-head"><h1 class="tg-h1" tabindex="-1" data-focus>${esc(title)}</h1>${sayBtn([title, effect])}</div>
@@ -2131,6 +2167,9 @@ const paletteStyle = `--tg-sky:${pal.sky};--tg-ground:${pal.ground};--tg-accent:
   .tg-craft li p::before { content: counter(craft) '. '; font-weight: 700; color: var(--tg-accent2); }
   .tg-adults { background: #fff; border-radius: 14px; padding: var(--space-3) var(--space-4); font-size: 1.05rem; line-height: 1.5; border-left: 6px solid var(--tg-accent2); }
   .tg-adults summary { cursor: pointer; font-weight: 700; color: var(--tg-accent2); padding: var(--space-1) 0; }
+  .tg-feedback { font-size: .95rem; margin-top: var(--space-3); }
+  .tg-feedback a { color: inherit; opacity: .8; text-decoration: underline; text-underline-offset: 3px; }
+  .tg-feedback a:hover, .tg-feedback a:focus-visible { opacity: 1; }
   .tg-adults ul { margin: var(--space-2) 0 0; padding-left: 1.2rem; display: grid; gap: var(--space-2); }
   .tg-loftpic { width: 100%; height: auto; display: block; border-radius: 16px; margin: var(--space-3) 0; box-shadow: var(--shadow-sm); }
   .tg-countitem { position: absolute; transform: translate(-50%, -50%); height: auto; pointer-events: none; filter: drop-shadow(0 3px 3px rgba(0, 0, 0, .35)); }
