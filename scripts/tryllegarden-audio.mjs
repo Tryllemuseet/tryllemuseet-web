@@ -13,10 +13,17 @@
 //       manifest.json, and reports lines without a clip and clips whose line
 //       no longer exists.
 //
+// Both import and build check each clip's length against its text (needs
+// ffprobe; skipped with a warning without it). A clip far too short for its
+// words is a failed recording (the voice service has delivered ~0.3 s blips):
+// import then takes another variant that passes, and build leaves it out of
+// the manifest so the game falls back to speech synthesis.
+//
 // Reads the built-in season pack only. Lines edited in Studio get a new id and
 // therefore fall back to speech synthesis until they are recorded again.
 // See docs/tryllegarden-lyd/README.md.
 import { readdirSync, readFileSync, writeFileSync, mkdirSync, existsSync, copyFileSync } from 'node:fs'
+import { execFileSync } from 'node:child_process'
 import { fileURLToPath } from 'node:url'
 import { dirname, join, extname } from 'node:path'
 import { BUILT_IN_SEASONS } from '../web/src/lib/tryllegardenSeason.ts'
@@ -33,6 +40,32 @@ const [cmd = 'list', ...rest] = process.argv.slice(2)
 const opt = Object.fromEntries(rest.filter(a => a.startsWith('--')).map(a => a.slice(2).split('=')))
 const lang = opt.lang === 'en' ? 'en' : 'nb'
 const seasonKey = opt.season ?? 'jul'
+
+// Normal speech in the recordings is 7–17 characters per second; anything
+// above this is cut off or empty.
+const MAX_CHARS_PER_SECOND = 22
+// Above this, a short line may be fine (fast) or clipped: listen to it.
+const FAST_CHARS_PER_SECOND = 17
+let probeWarned = false
+/** Duration in seconds, or null when ffprobe is missing or cannot read it. */
+function duration(file) {
+  try {
+    const out = execFileSync('ffprobe', ['-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', file], { encoding: 'utf8' })
+    const d = Number(out.trim())
+    return Number.isFinite(d) ? d : null
+  } catch {
+    if (!probeWarned) { console.warn('ffprobe not found: clip lengths are not checked.'); probeWarned = true }
+    return null
+  }
+}
+/** Why a clip cannot be used for this text, or '' when it looks fine. */
+function clipProblem(file, text) {
+  const d = duration(file)
+  if (d == null) return ''
+  if (d < 0.2) return `empty (${d.toFixed(2)} s)`
+  if (text.length / d > MAX_CHARS_PER_SECOND) return `too short: ${d.toFixed(1)} s for ${text.length} characters`
+  return ''
+}
 
 const fill = s => String(s ?? '').replace(/\{jente\}/g, NAMES.jente).replace(/\{gutt\}/g, NAMES.gutt).replace(/\{gard\}/g, NAMES.gard)
 
@@ -143,6 +176,7 @@ if (cmd === 'list') {
   const variant = opt.variant ?? 'v1'
   const picks = Object.fromEntries((opt.pick ?? '').split(',').filter(Boolean).map(x => x.split(':')))
   const known = new Set(lines.map(l => l.id))
+  const textOf = Object.fromEntries(lines.map(l => [l.id, l.text]))
   const out = join(AUDIO_DIR, lang)
   mkdirSync(out, { recursive: true })
   const files = new Set(readdirSync(dir))
@@ -151,8 +185,16 @@ if (cmd === 'list') {
   for (const id of ids) {
     if (!known.has(id)) { console.log(`Skipped ${id}: no such line in the game (the text has changed?)`); continue }
     const v = picks[id] ?? variant
-    const f = [...files].find(x => x.startsWith(`${id}_${v}.`))
+    let f = [...files].find(x => x.startsWith(`${id}_${v}.`))
     if (!f) { console.log(`Skipped ${id}: no ${v} file`); continue }
+    const problem = clipProblem(join(dir, f), textOf[id])
+    if (problem) {
+      // The chosen take is broken: use another take of the same line that passes.
+      const other = [...files].filter(x => x.startsWith(`${id}_v`) && x !== f).sort().find(x => !clipProblem(join(dir, x), textOf[id]))
+      if (!other) { console.log(`Skipped ${id}: ${f} is ${problem}, and no other take passes`); continue }
+      console.log(`${id}: ${f} is ${problem}; using ${other}`)
+      f = other
+    }
     copyFileSync(join(dir, f), join(out, `${id}${extname(f)}`))
     n++
   }
@@ -162,15 +204,21 @@ if (cmd === 'list') {
 } else if (cmd === 'build') {
   const manifest = { version: 1, lines: {} }
   const stale = []
+  const broken = []
+  const fast = []
   for (const l of ['nb', 'en']) {
     const dir = join(AUDIO_DIR, l)
     if (!existsSync(dir)) continue
-    const ids = new Set(collectLines(season, l).map(x => x.id))
+    const textOf = Object.fromEntries(collectLines(season, l).map(x => [x.id, x.text]))
     for (const f of readdirSync(dir)) {
       if (!AUDIO_EXT.has(extname(f).toLowerCase())) continue
       const id = f.slice(0, f.length - extname(f).length)
-      if (ids.has(id)) manifest.lines[id] = `${l}/${f}`
-      else stale.push(`${l}/${f}`)
+      if (!(id in textOf)) { stale.push(`${l}/${f}`); continue }
+      const problem = clipProblem(join(dir, f), textOf[id])
+      if (problem) { broken.push(`${l}/${f} (${problem})`); continue }
+      manifest.lines[id] = `${l}/${f}`
+      const d = duration(join(dir, f))
+      if (d && textOf[id].length / d > FAST_CHARS_PER_SECOND) fast.push(`${l}/${f} «${textOf[id]}» (${d.toFixed(1)} s)`)
     }
   }
   writeFileSync(join(AUDIO_DIR, 'manifest.json'), JSON.stringify(manifest, null, 2) + '\n')
@@ -179,6 +227,8 @@ if (cmd === 'list') {
   const missing = collectLines(season, 'nb').filter(l => !manifest.lines[l.id])
   if (missing.length) console.log(`Missing (${missing.length}): ` + missing.slice(0, 8).map(l => `${l.id} «${l.text.slice(0, 30)}…»`).join('; ') + (missing.length > 8 ? ' …' : ''))
   if (stale.length) console.log(`Not used (the text has changed or the file is misnamed): ${stale.join(', ')}`)
+  if (fast.length) console.log(`Fast for their text, listen that nothing is cut off:\n  ${fast.join('\n  ')}`)
+  if (broken.length) console.log(`Left out, the recording is broken (record again, then delete the file):\n  ${broken.join('\n  ')}`)
 } else {
   console.error('Usage: tryllegarden-audio.mjs list|build [--lang=nb|en] [--season=jul]')
   process.exit(1)

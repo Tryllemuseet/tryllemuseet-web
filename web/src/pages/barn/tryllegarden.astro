@@ -103,6 +103,8 @@ const comingSoonTitle = config?.comingSoonTitle?.trim() || 'Hysj … nissen gjø
 const comingSoonText = config?.comingSoonText?.trim() ||
   fill('Snart kan du bli med {jente} og {gutt} til {gard} (på Årvoll?) og finne ut hvem som tryller i fjøset. Kom tilbake om litt!')
 
+const feedbackUrl = /^https:\/\//.test(config?.feedbackUrl?.trim() ?? '') ? config!.feedbackUrl!.trim() : ''
+
 // What the browser gets: the season without the slugs into the closed area.
 const payload = playable
   ? {
@@ -117,6 +119,8 @@ const payload = playable
       voice: { enabled: config?.voiceEnabled !== false, offScreens: config?.voiceOffScreens ?? [] },
       // Without the private token there are no secrets to hand out.
       secrets: !!priv && !!season!.kitSlug,
+      // Link to the adults' feedback form (Microsoft Forms); hidden when not set in Studio.
+      feedback: feedbackUrl ? { url: feedbackUrl, version: (process.env.VERCEL_GIT_COMMIT_SHA ?? '').slice(0, 7) || 'lokal' } : null,
     }
   : null
 const payloadJson = payload ? JSON.stringify(payload).replace(/</g, '\\u003c') : ''
@@ -211,6 +215,7 @@ const paletteStyle = `--tg-sky:${pal.sky};--tg-ground:${pal.ground};--tg-accent:
     englishEnabled: boolean
     voice?: { enabled: boolean; offScreens: string[] }
     secrets: boolean
+    feedback?: { url: string; version: string } | null
   }
   interface SeasonSave { done: Record<string, { smor: boolean }>; hats: string[]; finale: boolean }
   interface Store { level: Level | null; read: boolean | null; lang?: 'nb' | 'en'; seasons: Record<string, SeasonSave> }
@@ -293,6 +298,35 @@ const paletteStyle = `--tg-sky:${pal.sky};--tg-ground:${pal.ground};--tg-accent:
     // (farmGameConfig.voiceEnabled / voiceOffScreens). `screenKey` is the
     // place key, or 'start', 'kart' or 'finale'.
     let screenKey = 'start'
+    // Feedback form link with the placeholders {sted}, {niva}, {fremgang}, {enhet}, {nettleser}, {versjon}
+    // replaced (raw or URL-encoded), so the adult does not have to type where the child was.
+    function feedbackHtml(where: string): string {
+      const fb = data.feedback
+      if (!fb?.url) return ''
+      const ua = navigator.userAgent
+      const w = window.innerWidth, h = window.innerHeight
+      const device = /iPad|Tablet/i.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1) || (/Android/.test(ua) && !/Mobile/.test(ua))
+        ? 'nettbrett' : /Mobi|iPhone|Android/i.test(ua) ? 'mobil' : 'PC'
+      const browser = /Edg\//.test(ua) ? 'Edge' : /SamsungBrowser/.test(ua) ? 'Samsung Internet' : /Firefox|FxiOS/.test(ua) ? 'Firefox'
+        : /CriOS|Chrome/.test(ua) ? 'Chrome' : /Safari/.test(ua) ? 'Safari' : 'Annen'
+      const os = /iPhone|iPad/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1) ? 'iOS' : /Android/.test(ua) ? 'Android'
+        : /Windows/.test(ua) ? 'Windows' : /Mac/.test(ua) ? 'macOS' : /Linux/.test(ua) ? 'Linux' : ''
+      const done = season.places.filter(p => mine.done[p.key]).length
+      const values: Record<string, string> = {
+        sted: where,
+        niva: LEVEL_NAMES[level()].name,
+        fremgang: `${done} av ${season.places.length} steder${mine.finale ? ', finale sett' : ''} (${season.key})`,
+        enhet: `${device} ${w}×${h}`,
+        nettleser: `${browser}${os ? ` på ${os}` : ''}`,
+        versjon: fb.version,
+      }
+      let url = fb.url
+      for (const [k, v] of Object.entries(values)) {
+        const val = encodeURIComponent(v)
+        url = url.split(`{${k}}`).join(val).split(`%7B${k}%7D`).join(val).split(`%7b${k}%7d`).join(val)
+      }
+      return `<p class="tg-center tg-feedback"><a href="${esc(url)}" target="_blank" rel="noopener noreferrer">🛠️ ${esc(t('Meld fra om feil eller gi oss tilbakemelding (for voksne)', 'Report a problem or send feedback (for grown-ups)'))}</a></p>`
+    }
     const voiceOn = () => data.voice?.enabled !== false && !(data.voice?.offScreens ?? []).includes(screenKey)
     // The level can only be changed on the start page and the map, never in the
     // middle of a place: there the nisse's hints help instead.
@@ -326,14 +360,35 @@ const paletteStyle = `--tg-sky:${pal.sky};--tg-ground:${pal.ground};--tg-accent:
       const rel = clips[audioKey(lang, text)]
       return rel ? `/audio/tryllegarden/${rel}` : null
     }
-    function hush() {
+    // The game never moves on by itself while something is being read: every
+    // automatic step waits for whenQuiet() (see settle()), and buttons that lead on
+    // wait too (afterSpeech()). A line in progress is only cut when the child
+    // does something (an answer, a hint, 🔊) or leaves the screen.
+    let busySpeaking = false
+    let pending: { list: string[]; el?: Element | null }[] = []
+    let quietWaiters: (() => void)[] = []
+    function becameQuiet() {
+      busySpeaking = false
+      const w = quietWaiters
+      quietWaiters = []
+      w.forEach(f => f())
+    }
+    /** Resolves when nothing is being read and nothing is queued. Checked a tick
+     *  later, so a line started in the same moment counts. */
+    const whenQuiet = (): Promise<void> =>
+      wait(0).then(() => (busySpeaking ? new Promise<void>(r => quietWaiters.push(r)) : undefined))
+    /** Stop the current line (and the queue). `release` lets waiting steps go on. */
+    function stopSpeech(release: boolean) {
       speakToken++
+      pending = []
       synth?.cancel()
       audioEl?.pause()
       audioEl = null
       speakingEl?.classList.remove('is-speaking')
       speakingEl = null
+      if (release) becameQuiet()
     }
+    const hush = () => stopSpeech(true)
     function speakSynth(text: string, done: () => void) {
       if (!synth || !voice || !text) { done(); return }
       const u = new SpeechSynthesisUtterance(text)
@@ -344,14 +399,10 @@ const paletteStyle = `--tg-sky:${pal.sky};--tg-ground:${pal.ground};--tg-accent:
       u.onerror = done
       synth.speak(u)
     }
-    /** Say one line or several in a row: a clip where there is one, else synthesis. */
-    function speak(parts: string | string[], el?: Element | null) {
-      if (!voiceOn()) return
-      const list = (Array.isArray(parts) ? parts : [parts]).filter(Boolean)
-      if (!list.length) return
-      if (!list.some(clipFor) && (!synth || !voice)) return
-      hush()
+    const canSay = (list: string[]) => voiceOn() && list.length > 0 && (list.some(clipFor) || (!!synth && !!voice))
+    function speakNow(list: string[], el?: Element | null) {
       const token = speakToken
+      busySpeaking = true
       speakingEl = el ?? null
       el?.classList.add('is-speaking')
       let i = 0
@@ -360,24 +411,88 @@ const paletteStyle = `--tg-sky:${pal.sky};--tg-ground:${pal.ground};--tg-accent:
         if (i >= list.length) {
           el?.classList.remove('is-speaking')
           if (speakingEl === el) speakingEl = null
+          const queued = pending.shift()
+          if (queued) speakNow(queued.list, queued.el)
+          else becameQuiet()
           return
         }
         const text = list[i++]
+        // Each part ends exactly once: on end, on error, or when the guard runs
+        // out (a clip that never reports its end, or speech synthesis that
+        // goes silent without an end event), so the game can never get stuck.
+        let ended = false
+        let guard = 0
+        const end = () => {
+          if (ended) return
+          ended = true
+          clearTimeout(guard)
+          next()
+        }
         const clip = clipFor(text)
-        if (!clip) { speakSynth(text, next); return }
+        if (!clip) {
+          guard = window.setTimeout(end, 4000 + text.length * 110)
+          speakSynth(text, end)
+          return
+        }
         const a = new Audio(clip)
         audioEl = a
         let fell = false
-        const fallBack = () => { if (!fell) { fell = true; speakSynth(text, next) } }
-        a.onended = next
+        const fallBack = () => {
+          if (fell || ended || token !== speakToken) return
+          fell = true
+          clearTimeout(guard)
+          guard = window.setTimeout(end, 4000 + text.length * 110)
+          speakSynth(text, end)
+        }
+        guard = window.setTimeout(end, 15000)
+        a.onloadedmetadata = () => {
+          if (Number.isFinite(a.duration) && !fell) {
+            clearTimeout(guard)
+            guard = window.setTimeout(end, a.duration * 1000 + 2500)
+          }
+        }
+        a.onended = end
         a.onerror = fallBack
         a.play().catch(fallBack)
       }
       next()
     }
+    /** Say one line or several in a row: a clip where there is one, else synthesis.
+     *  `queue`: wait for the line being read now instead of cutting it. */
+    function speak(parts: string | string[], el?: Element | null, queue = false) {
+      const list = (Array.isArray(parts) ? parts : [parts]).filter(Boolean)
+      if (!canSay(list)) return
+      if (queue && busySpeaking) { pending.push({ list, el }); return }
+      // A new line replaces the old one; steps waiting for quiet keep waiting for it.
+      stopSpeech(false)
+      speakNow(list, el)
+    }
     /** Read automatically, if "Les for meg" is on. */
-    const auto = (parts: string | string[], el?: Element | null) => { if (store.read) speak(parts, el) }
-    window.addEventListener('pagehide', () => { synth?.cancel(); audioEl?.pause() })
+    const auto = (parts: string | string[], el?: Element | null, queue = false) => { if (store.read) speak(parts, el, queue) }
+    /** A pause of at least `ms` that also lasts until the reading is done, plus a
+     *  breath. Checked again after the breath: a line started meanwhile (a hint
+     *  the child asked for) is also heard to the end. */
+    async function settle(ms: number) {
+      await wait(ms)
+      while (busySpeaking) {
+        await whenQuiet()
+        await wait(250)
+      }
+    }
+    /** A button that leads on: if a line is being read, the step waits for it to
+     *  end (the button shows it is waiting); 🔊 on the line stops it at once. */
+    function afterSpeech(btn: HTMLElement, go: () => void) {
+      if (!busySpeaking) { go(); return }
+      if (btn.classList.contains('is-waiting')) return
+      btn.classList.add('is-waiting')
+      btn.setAttribute('aria-busy', 'true')
+      void whenQuiet().then(() => {
+        btn.classList.remove('is-waiting')
+        btn.removeAttribute('aria-busy')
+        if (btn.isConnected) go()
+      })
+    }
+    window.addEventListener('pagehide', () => hush())
 
     section.addEventListener('click', e => {
       const btn = (e.target as HTMLElement).closest?.('[data-say]') as HTMLElement | null
@@ -397,7 +512,9 @@ const paletteStyle = `--tg-sky:${pal.sky};--tg-ground:${pal.ground};--tg-accent:
       clearTimeout(toastTimer)
       toastTimer = window.setTimeout(() => toastEl.classList.remove('is-on'), 3200)
     }
+    let screenSeq = 0
     function show(html: string) {
+      screenSeq++
       hush()
       root.innerHTML = html
       const focus = root.querySelector<HTMLElement>('[data-focus]')
@@ -711,14 +828,15 @@ const paletteStyle = `--tg-sky:${pal.sky};--tg-ground:${pal.ground};--tg-accent:
         <p class="tg-center"><button type="button" class="tg-btn tg-btn--ghost" id="tg-savecode" aria-expanded="false" aria-controls="tg-codebox">💾 ${t('Lagre fremgang', 'Save progress')}</button></p>
         <div class="tg-fact" id="tg-codebox" hidden></div>
         ${allDone() ? `<p class="tg-center"><button type="button" class="tg-btn tg-btn--glow" data-act="finale">${topOf('tg-btn-icon')} ${esc(mine.finale ? L(season, 'loftName') : L(season, 'finaleTitle'))}</button></p>` : ''}
+        ${feedbackHtml('Kartet')}
       </div>`)
       root.querySelectorAll<HTMLButtonElement>('[data-place]').forEach(btn =>
         btn.addEventListener('click', () => {
           const place = season.places.find(p => p.key === btn.dataset.place)
-          if (place) runPlace(place)
+          if (place) afterSpeech(btn, () => runPlace(place))
         }),
       )
-      root.querySelector('[data-act="finale"]')?.addEventListener('click', () => runFinale())
+      root.querySelector<HTMLElement>('[data-act="finale"]')?.addEventListener('click', e => afterSpeech(e.currentTarget as HTMLElement, () => runFinale()))
       root.querySelector<HTMLButtonElement>('#tg-savecode')!.addEventListener('click', e => {
         const btn = e.currentTarget as HTMLButtonElement
         const box = root.querySelector<HTMLElement>('#tg-codebox')!
@@ -769,7 +887,7 @@ const paletteStyle = `--tg-sky:${pal.sky};--tg-ground:${pal.ground};--tg-accent:
         next.textContent = i >= lines.length ? nextLabel : t('Videre ▶', 'Next ▶')
         el.scrollIntoView({ block: 'nearest', behavior: 'smooth' })
       }
-      next.addEventListener('click', step)
+      next.addEventListener('click', () => afterSpeech(next, step))
       if (lines.length === 0) onEnd()
       else step()
     }
@@ -811,18 +929,23 @@ const paletteStyle = `--tg-sky:${pal.sky};--tg-ground:${pal.ground};--tg-accent:
       const msgEl = root.querySelector<HTMLElement>('#tg-msg')!
       const hintBtn = root.querySelector<HTMLButtonElement>('#tg-hint')!
 
+      // While the game is being set up, its first message waits for the task to be read.
+      let opening = true
+      const seq = screenSeq
       const api: GameApi = {
         msg(text, speakIt = true) {
           msgEl.textContent = text
-          if (speakIt) auto(text, msgEl)
+          if (speakIt) auto(text, msgEl, opening)
         },
         done() {
           if (finished) return
           finished = true
           hintBtn.disabled = true
-          window.setTimeout(() => afterGame(place, hintStep === 0), 900)
+          void api.wait(900).then(() => afterGame(place, hintStep === 0))
         },
-        wait,
+        // Waits at least `ms` and until the reading is done. If the child has left
+        // the place meanwhile, the game's next step never runs.
+        wait: ms => settle(ms).then(() => (seq === screenSeq ? undefined : new Promise<void>(() => {}))),
       }
 
       root.querySelector('#tg-hat')?.addEventListener('click', e => {
@@ -835,6 +958,7 @@ const paletteStyle = `--tg-sky:${pal.sky};--tg-ground:${pal.ground};--tg-accent:
         toast(t('Hihi! Du fant nissen. Han gjemmer seg på alle stedene.', 'Hee hee! You found the nisse. He hides in every place.'))
       })
 
+      auto(task)
       const game: Game =
         place.mechanic === 'rekkefolge' ? gameOrder(place, board, api)
         : place.mechanic === 'husk' ? gameRemember(place, scene, board, api)
@@ -860,7 +984,7 @@ const paletteStyle = `--tg-sky:${pal.sky};--tg-ground:${pal.ground};--tg-accent:
         }
         hintBtn.textContent = `🤫 ${t('Nissen hvisker', 'The nisse whispers')} (${hintStep}/3)`
       })
-      auto(task)
+      opening = false
     }
 
     // Minispill 1: finn tingene i bildet.
@@ -971,7 +1095,7 @@ const paletteStyle = `--tg-sky:${pal.sky};--tg-ground:${pal.ground};--tg-accent:
         pos = 0
         clearHints()
         api.msg(ph('seNoyeEtter'))
-        await wait(900)
+        await api.wait(900)
         for (const b of seq) {
           if (!here()) return
           el(b.key).classList.add('is-on')
@@ -1002,7 +1126,7 @@ const paletteStyle = `--tg-sky:${pal.sky};--tg-ground:${pal.ground};--tg-accent:
           if (btn.dataset.k !== expected().key) {
             busy = true
             api.msg(ph('oiDetBleIkkeHelt'))
-            await wait(1400)
+            await api.wait(1400)
             if (here()) void play()
             return
           }
@@ -1019,7 +1143,7 @@ const paletteStyle = `--tg-sky:${pal.sky};--tg-ground:${pal.ground};--tg-accent:
             return
           }
           api.msg(ph('flottEnRundeTilLitt'))
-          await wait(1600)
+          await api.wait(1600)
           if (here()) newRound()
         }),
       )
@@ -1493,6 +1617,7 @@ const paletteStyle = `--tg-sky:${pal.sky};--tg-ground:${pal.ground};--tg-accent:
       let kind: 'egg' | 'hone' = 'egg'
       let locked = false
       let timer = 0
+      let shownId = 0
 
       const clear = () => scene.querySelectorAll('.tg-countitem').forEach(e => e.remove())
       // A friend in the scene (Loco the cockatoo) who dances at every right answer.
@@ -1543,7 +1668,10 @@ const paletteStyle = `--tg-sky:${pal.sky};--tg-ground:${pal.ground};--tg-accent:
           const wide = it.key.startsWith('hone') ? 17 : 7
           return `<img class="tg-countitem" src="${esc(it.imageUrl ?? '')}" alt="" style="left:${x + (Math.random() * 4 - 2)}%;top:${y + (Math.random() * 4 - 2)}%;width:${wide}%">`
         }).join(''))
-        if (hideAfter) timer = window.setTimeout(clear, hideAfter)
+        if (hideAfter) {
+          const id = ++shownId
+          void whenQuiet().then(() => { if (id === shownId && scene.isConnected) timer = window.setTimeout(clear, hideAfter) })
+        }
       }
       let eggCount = 0
       let henCount = 0
@@ -1707,7 +1835,7 @@ const paletteStyle = `--tg-sky:${pal.sky};--tg-ground:${pal.ground};--tg-accent:
         ${noHints ? `<p class="tg-note">${pic('smor', 'tg-tally-icon')} ${t('Du klarte det uten hint. Nissen la et smørøye i grøten din!', 'You did it without hints. The nisse put a butter-eye in your porridge!')}</p>` : ''}
         <p class="tg-center"><button type="button" class="tg-btn" id="tg-next">${t('Hva har nissen lagt igjen? ▶', 'What did the nisse leave? ▶')}</button></p>
       </div>`)
-      root.querySelector('#tg-next')!.addEventListener('click', () => showTrick(place, noHints))
+      root.querySelector<HTMLElement>('#tg-next')!.addEventListener('click', e => afterSpeech(e.currentTarget as HTMLElement, () => showTrick(place, noHints)))
       auto([done, ...factParts])
     }
 
@@ -1718,9 +1846,10 @@ const paletteStyle = `--tg-sky:${pal.sky};--tg-ground:${pal.ground};--tg-accent:
       const loft = L(season, 'loftName')
       const canReveal = data.secrets && place.hasTrick
       // Advice for the grown-up next to the child (Norwegian only: the texts are not translated).
+      const feedback = feedbackHtml(`${L(place, 'title')} – triks`)
       const adultsHtml = lang !== 'en' && data.adults?.items.length
-        ? `<details class="tg-adults"><summary>🧑‍🤝‍🧑 ${esc(data.adults.heading)}</summary><ul>${data.adults.items.map(i => `<li>${esc(i)}</li>`).join('')}</ul></details>`
-        : ''
+        ? `<details class="tg-adults"><summary>🧑‍🤝‍🧑 ${esc(data.adults.heading)}</summary><ul>${data.adults.items.map(i => `<li>${esc(i)}</li>`).join('')}</ul>${feedback}</details>`
+        : feedback
       show(`<div class="tg-card">
         <p class="tg-kicker">${t('Nissens triks', 'The nisse’s trick')}</p>
         <div class="tg-head"><h1 class="tg-h1" tabindex="-1" data-focus>${esc(title)}</h1>${sayBtn([title, effect])}</div>
@@ -1753,13 +1882,13 @@ const paletteStyle = `--tg-sky:${pal.sky};--tg-ground:${pal.ground};--tg-accent:
         secret.innerHTML = `<div class="tg-secret-body"><div class="tg-head"><p class="tg-note">🤫 ${t('En tryllekunstner forteller aldri hvordan det gjøres!', 'A magician never tells how it is done!')}</p>${res.text ? sayBtn(res.text) : ''}</div>${videos}${res.html}</div>`
         secret.querySelector<HTMLElement>('.tg-secret-body')!.scrollIntoView({ block: 'nearest', behavior: 'smooth' })
       })
-      root.querySelector('#tg-hang')!.addEventListener('click', () => {
+      root.querySelector<HTMLElement>('#tg-hang')!.addEventListener('click', e => afterSpeech(e.currentTarget as HTMLElement, () => {
         // A golden butter-eye, once earned, is kept on replays.
         mine.done[place.key] = { smor: noHints || !!mine.done[place.key]?.smor }
         save()
         if (Object.keys(mine.done).length === 1) askPersist()
         renderMap(place.key)
-      })
+      }))
       auto([title, effect])
     }
 
@@ -2131,6 +2260,9 @@ const paletteStyle = `--tg-sky:${pal.sky};--tg-ground:${pal.ground};--tg-accent:
   .tg-craft li p::before { content: counter(craft) '. '; font-weight: 700; color: var(--tg-accent2); }
   .tg-adults { background: #fff; border-radius: 14px; padding: var(--space-3) var(--space-4); font-size: 1.05rem; line-height: 1.5; border-left: 6px solid var(--tg-accent2); }
   .tg-adults summary { cursor: pointer; font-weight: 700; color: var(--tg-accent2); padding: var(--space-1) 0; }
+  .tg-feedback { font-size: .95rem; margin-top: var(--space-3); }
+  .tg-feedback a { color: inherit; opacity: .8; text-decoration: underline; text-underline-offset: 3px; }
+  .tg-feedback a:hover, .tg-feedback a:focus-visible { opacity: 1; }
   .tg-adults ul { margin: var(--space-2) 0 0; padding-left: 1.2rem; display: grid; gap: var(--space-2); }
   .tg-loftpic { width: 100%; height: auto; display: block; border-radius: 16px; margin: var(--space-3) 0; box-shadow: var(--shadow-sm); }
   .tg-countitem { position: absolute; transform: translate(-50%, -50%); height: auto; pointer-events: none; filter: drop-shadow(0 3px 3px rgba(0, 0, 0, .35)); }
@@ -2223,6 +2355,10 @@ const paletteStyle = `--tg-sky:${pal.sky};--tg-ground:${pal.ground};--tg-accent:
   }
   .tg-toast.is-on { transform: translate(-50%, 0); }
 
+  /* A button that waits for the line being read aloud before it leads on. */
+  .tg-btn.is-waiting, .tg-spot.is-waiting { animation: tg-wait 1s ease-in-out infinite alternate; cursor: progress; }
+  @keyframes tg-wait { from { opacity: 1; } to { opacity: .55; } }
+  @media (prefers-reduced-motion: reduce) { .tg-btn.is-waiting, .tg-spot.is-waiting { animation: none; opacity: .65; } }
   @keyframes tg-pop { from { transform: scale(.94); opacity: 0; } to { transform: none; opacity: 1; } }
   @keyframes tg-shake { 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
   @keyframes tg-glow { 0%, 100% { box-shadow: 0 0 0 3px var(--tg-glow), 0 0 10px var(--tg-glow); } 50% { box-shadow: 0 0 0 7px var(--tg-glow), 0 0 26px var(--tg-glow); } }
