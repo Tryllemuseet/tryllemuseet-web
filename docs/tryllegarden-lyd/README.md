@@ -26,11 +26,18 @@ Skriver `docs/tryllegarden-lyd/replikker-<språk>.md` og `.json`, og `replikker-
 1. Lytt til `v1`, `v2` og `v3` for hver replikk.
 2. Kopier de valgte filene til `web/public/audio/tryllegarden/nb/` og gi dem navnet `<id>.mp3` (uten `_v1`).
 3. `node scripts/tryllegarden-audio.mjs build`: skriver `manifest.json` og melder hvilke replikker som mangler eller hvilke filer som ikke brukes.
+   - `import` og `build` sjekker også lengden på hvert klipp mot teksten (krever `ffprobe`). Et klipp som er altfor kort for ordene (mer enn 22 tegn i sekundet) er en mislykket innspilling. Stemmetjenesten har levert slike «blipp» på 0,3 sekunder. `import` tar da en annen versjon (v2/v3) som er i orden, og `build` holder klippet utenfor manifestet. Spillet bruker da nettleserens stemme til replikken er spilt inn på nytt.
+   - `build` lister også klipp som er raske for teksten sin (mer enn 17 tegn i sekundet). Lytt på dem og sjekk at ingenting er kuttet.
+   - I desember 2026 var 85 av 247 klipp slike blipp, i alle tre versjonene. De er fjernet, og listen over replikker som må spilles inn på nytt ligger i `replikker-nb-mangler.md`. Lytt gjennom eller sjekk lengden på nye leveranser før de sendes inn.
 4. Test i spillet med «Les for meg» på, og commit filene og manifestet. Filene ligger i repoet. Hele norske settet er rundt 10 000 tegn, omtrent 10 minutter og 5–7 MB som MP3 ved 64 kbps.
 
 ## Etter tekstendringer
 
 Kjør `list` og `build` igjen. `build` skriver «Missing» for replikker uten klipp og «Not used» for klipp som ikke lenger passer en replikk. Slett de ubrukte filene.
+
+## Spillet venter på stemmen
+
+Spillet går aldri videre av seg selv mens noe leses opp. Pausene mellom rundene i minispillene, overgangen til «Visste du at …» og tidtakeren som skjuler eggene og hønene i Hønsehuset varer til replikken er ferdig. Knapper som fører videre («Videre ▶», «Hva har nissen lagt igjen?», «Heng pynten på treet», steder på kartet) venter også. De blinker svakt til replikken er ferdig, og går så videre av seg selv. En replikk kuttes bare når barnet gjør noe (svarer, ber om hint, trykker 🔊) eller forlater skjermen. 🔊 på en replikk som leses, stopper den med en gang. Hvert klipp har en sikkerhetsgrense (lengden pluss 2,5 sekunder; for nettleserstemmen beregnet fra teksten), så spillet kan ikke henge seg opp på et klipp som aldri melder at det er ferdig.
 
 ## Slå lyd av og på (Studio)
 
