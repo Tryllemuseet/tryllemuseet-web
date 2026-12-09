@@ -6,7 +6,8 @@ the museum. All Norwegian texts below are working drafts.
 ## Goal
 
 A second season pack, `vinter`, on the same farm: **same 14 places** (same
-`key`s and `slot`s), **new pictures, new tasks, new tricks**. Christmas ends
+`key`s and `slot`s) **plus two winter-only places, Akebakken and Isdammen**
+(slots 14 and 15), **new pictures, new tasks, new tricks**. Christmas ends
 13 January 2027 and does not switch off by itself, so the winter pack is the
 natural next step (see "Switching" below).
 
@@ -31,7 +32,7 @@ Christmas progress in winter; that is by design (one save per season).
   painting the frost flowers and leaving mittens in the snow?* Working
   subtitle: **«Vinternissens hemmelighet»**. The nisse is still the host.
 - **Collection.** Christmas: ornaments on a tree, crowned by a star.
-  Proposed winter: **a snowman built from 14 pieces, crowned by the
+  Proposed winter: **a snowman built from 16 pieces, crowned by the
   magician's top hat** (ties to the museum). Alternative: frost flowers on a
   window, crowned by a snowflake.
 - **Closed-area bundle.** A new `kitCollection`, working name
@@ -66,10 +67,43 @@ tricks are listed so we do not repeat them; whether a trick already exists in
 | 11 | Sykkelverkstedet | `sorter` | Sort sleds and kicksleds by size (spark/kjelke, see `tryllegarden-neste-steder.md`) | Pendelen som lystrer | A pendulum / balance effect |
 | 12 | Fuglehuset | `tell` | Count eggs and hens with Loco, winter feed instead of eggs only | (see Christmas pack) | A counting effect with Loco |
 | 13 | Tryllemuseet | `forandret` | Jan swaps cards; add the winter-day card workshop | `trickNote` only | Keep `trickNote`; point to Barnas vinterdag |
+| 14 | **Akebakken** (new) | `tell` | Count the sledders on each run, then which sled came last | none in Christmas | A trick with a «sled» object, e.g. an object that slides or comes back |
+| 15 | **Isdammen** (new) | `monster` | Repeat the pattern the skaters draw on the ice (circles, eights, stars) | none in Christmas | An ice/«frozen» effect, e.g. something that is stuck and then released |
 
 Open question for the order of work **(decide)**: do we keep every mechanic
 as it is (fastest, lowest risk) or let two or three places change mechanic
-for variety? Recommendation: keep all 14 as they are for the first version.
+for variety? Recommendation: keep all 14 existing places as they are for the first version.
+
+**Slot limit.** The save code holds 16 slots (0–15). Christmas uses 0–13, so
+Akebakken and Isdammen fill the last two. Winter cannot get more places
+without a new save-code version. Because the season tag differs, winter may
+reuse slots 14–15 independently of Christmas.
+
+**Isdammen** is on the other side of the farm, behind the buildings in the
+museum's picture of the area (hiking route: ut.no/turforslag/116815). On the
+map it belongs at the back, top, away from the barn; exact percentages are
+decided when the map is drawn. Akebakken (the sledding hill) is the winter
+counterpart of the tunet and should sit on a slope at the edge of the map.
+**(decide)** whether to keep Akebakken as a real hill on the farm or a generic one.
+
+## Trick suggestions (decide)
+
+Effects only, kid-friendly (age 6+), cheap props, and a winter theme. Pick
+about ten for the kit; about five can be shared with other kits.
+
+1. **Snøfnugget som blir hel** (paper snowflake cut and restored)
+2. **Vottene bytter farge** (colour change with scarf or mitten)
+3. **Snøballen som forsvinner** (ball vanishing)
+4. **Tankeleser-votten** (prediction with mittens/cards)
+5. **Tauet i skiløypa** (cut and restored rope)
+6. **Kortet som hopper til toppen** (card trick, links to Tryllemuseet)
+7. **Mynten i snøen** (coin vanishing)
+8. **Snømannens alder** (number trick with a guaranteed answer)
+9. **Kakaokoppen som ikke tømmes** (cup effect)
+10. **Isbiten som holder** (an object that stays stuck, for Isdammen)
+
+Check Studio → Bak teppet (lukket) → Tryllebeskrivelser for which of these
+(or close variants) already exist as `kitTrick` before writing new ones.
 
 ## Pictures
 
@@ -79,12 +113,12 @@ it arrives, so nothing blocks release technically.
 - **Map:** `kart-vinter.webp` (same building positions as `kart-jul.webp`,
   see `tryllegarden-bildebestilling.md` for the percentages), plus the
   collection image (snowman and hat) replacing `juletre.webp`.
-- **Scenes:** 14 scenes, 16:9, ≥ 1600 × 900, no text, nisse drawn in. Same
+- **Scenes:** 16 scenes, 16:9, ≥ 1600 × 900, no text, nisse drawn in. Same
   composition as Christmas works; change light and props (clearer winter
   daylight option, thaw and sun in late February).
 - **Loose items:** about 8 to 10 per place as transparent webp, same sizes as
   the Christmas items.
-- **Ornament images:** 14 snowman pieces (or equivalent) replacing the tree
+- **Ornament images:** 16 snowman pieces (or equivalent) replacing the tree
   ornaments, plus the top hat as the crown.
 - **Hero, `loftImage`, Loco poses:** new winter hero; Loco and the nisse can
   be reused with a scarf/hat variant.
