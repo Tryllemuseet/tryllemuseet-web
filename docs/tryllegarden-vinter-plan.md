@@ -57,17 +57,17 @@ tricks are listed so we do not repeat them; whether a trick already exists in
 | 1 | Fjøset | `rekkefolge` | Put the steps of making hot chocolate / warming the animals in order, with decoys | Kanelstanga av gummi | A rubber-or-rope effect with a «frozen» twist |
 | 2 | Låven | `husk` | Remember which winter birds come to the feeder (siskin, nuthatch, great spotted woodpecker…) | Fuglen på neket | A paper snowflake / paper-cut effect |
 | 3 | Stallen | `folg-traden` | Follow the thread to find whose mitten, boot or hat it is | Den umulige knuten | A rope effect (cut-and-restored) |
-| 4 | Bakstehuset | `monster` | Repeat the pattern of waffles, buns and cocoa cups | Pepperkaka som vet svaret | A prediction effect with food-themed cards |
+| 4 | Bakstehuset | `monster` | Repeat the pattern of **non-Christmas baking**: fastelavnsboller, vafler, lapper, skolebrød, lefser | Pepperkaka som vet svaret | A prediction effect with food-themed cards |
 | 5 | Stua | `flett` | Knit/weave a winter pattern in blue and white | Gå gjennom et julekort | A paper-folding effect (hole in a card) |
 | 6 | Stabburet | `forandret` | What changed on the shelves: jars of preserves, frozen berries | Klementinen som teller | A counting or number effect with fruit |
 | 7 | Lyktestien | `tenn` | Light the lanterns in order, then repeat in winter-sky order | Tankeleser-lysene | A mind-reading effect with candles/lights |
 | 8 | Klokketårnet | `husk` | Remember the order of the ringing bells (sleigh bells) | Bjella som lystrer | A «bell obeys» effect |
 | 9 | Skogen | `gjett` | Guess the animal from tracks in the snow (clues) | Binders som kobler seg | A linking-objects effect |
 | 10 | Porten | `gjett` | Guess who is behind each winter costume (Kjerringa, snowman, ski jumper…) | Mynten bak øret | A coin effect |
-| 11 | Sykkelverkstedet | `sorter` | Sort sleds and kicksleds by size (spark/kjelke, see `tryllegarden-neste-steder.md`) | Pendelen som lystrer | A pendulum / balance effect |
+| 11 | Sykkelverkstedet | `sorter` | Repair a sled (kjelke): sort the wrenches by size to fix it (see `tryllegarden-neste-steder.md`) | Pendelen som lystrer | A pendulum / balance effect |
 | 12 | Fuglehuset | `tell` | Count eggs and hens with Loco, winter feed instead of eggs only | (see Christmas pack) | A counting effect with Loco |
 | 13 | Tryllemuseet | `forandret` | Jan swaps cards; add the winter-day card workshop | `trickNote` only | Keep `trickNote`; point to Barnas vinterdag |
-| 14 | **Akebakken** (new) | `tell` | Count the sledders on each run, then which sled came last | none in Christmas | A trick with a «sled» object, e.g. an object that slides or comes back |
+| 14 | **Akebakken = Årvollia** (new) | `tell` | Count the sledders on each run, then which sled came last | none in Christmas | A trick with a «sled» object, e.g. an object that slides or comes back |
 | 15 | **Isdammen** (new) | `monster` | Repeat the pattern the skaters draw on the ice (circles, eights, stars) | none in Christmas | An ice/«frozen» effect, e.g. something that is stuck and then released |
 
 Open question for the order of work **(decide)**: do we keep every mechanic
@@ -79,31 +79,60 @@ Akebakken and Isdammen fill the last two. Winter cannot get more places
 without a new save-code version. Because the season tag differs, winter may
 reuse slots 14–15 independently of Christmas.
 
+**Akebakken is Årvollia** (museum, December 2026): the former 20 m ski
+jump by «Fagerdalen» east of Årvoll skole, run by Årvoll IL. The jump is
+demolished; the hill is used for sledding in winter and paragliding practice
+in summer. Draw it as the sledding hill with the remains of the jump
+(the winter day also has a mini ski jump, «Ta sjansen»). Name on the map:
+**Årvollia**; scene title stays **Akebakken**. A summer pack can reuse it
+for paragliders.
+
 **Isdammen** is on the other side of the farm, behind the buildings in the
-museum's picture of the area (hiking route: ut.no/turforslag/116815). On the
-map it belongs at the back, top, away from the barn; exact percentages are
-decided when the map is drawn. Akebakken (the sledding hill) is the winter
-counterpart of the tunet and should sit on a slope at the edge of the map.
-**(decide)** whether to keep Akebakken as a real hill on the farm or a generic one.
+museum's picture of the area (hiking route: ut.no/turforslag/116815; link not
+opened by the assistant). On the map it belongs at the back, away from the
+barn; exact percentages are decided when the map is drawn.
 
-## Trick suggestions (decide)
+## Tricks: check against the closed area (9 December 2026)
 
-Effects only, kid-friendly (age 6+), cheap props, and a winter theme. Pick
-about ten for the kit; about five can be shared with other kits.
+Checked against the 46 `kitTrick` docs in `lukket`. Slugs in italics exist.
 
-1. **Snøfnugget som blir hel** (paper snowflake cut and restored)
-2. **Vottene bytter farge** (colour change with scarf or mitten)
-3. **Snøballen som forsvinner** (ball vanishing)
-4. **Tankeleser-votten** (prediction with mittens/cards)
-5. **Tauet i skiløypa** (cut and restored rope)
-6. **Kortet som hopper til toppen** (card trick, links to Tryllemuseet)
-7. **Mynten i snøen** (coin vanishing)
-8. **Snømannens alder** (number trick with a guaranteed answer)
-9. **Kakaokoppen som ikke tømmes** (cup effect)
-10. **Isbiten som holder** (an object that stays stuck, for Isdammen)
+| # | Winter trick | Already in `lukket`? | Proposal |
+|---|---|---|---|
+| 1 | Snøfnugget som blir hel | No (nearest: *ga-gjennom-et-julekort*, a different paper effect) | Write new |
+| 2 | Vottene bytter farge | Close: *fargeskiftende-torkler*, *pelle-kanin* (colour change) | Reuse *fargeskiftende-torkler* or write a mitten version |
+| 3 | Snøballen som forsvinner | Close: *ball-og-vase*, *myntforsvinning* | Reuse *ball-og-vase*, or write new |
+| 4 | Tankeleser-votten | Close: *tankeleser-lysene*, *mentalboksen* | Write new only if the method differs |
+| 5 | Tauet i skiløypa | Related: *professorens-mareritt*, *tauringene*, *fargetauene* (no cut-and-restored rope) | Write new |
+| 6 | Kortet som hopper til toppen | Card tricks exist (*svengali*, *stripper-deck*, *kortesken*), all adult/kit-level | Write a simple new one |
+| 7 | Mynten i snøen | Yes: *mynten-bak-oret* (already in Nissens tryllesekk), *myntforsvinning*, *fantom-mynten*, *fakirmynten* | Reuse *mynten-bak-oret* or *myntforsvinning* |
+| 8 | Snømannens alder | Same family as *pepperkaka-som-vet-svaret* (secret number) | Replace with another effect |
+| 9 | Kakaokoppen som ikke tømmes | Close: *melkeforsvinning*, *begerspillet* | Reuse *melkeforsvinning* or write new |
+| 10 | Isbiten som holder | No | Write new |
 
-Check Studio → Bak teppet (lukket) → Tryllebeskrivelser for which of these
-(or close variants) already exist as `kitTrick` before writing new ones.
+Reused tricks stay shared (a trick is written once and referenced by many
+kits). Cleanly new: 1, 5, 6, 10. Needs a decision: 2, 3, 4, 7, 8, 9.
+
+## Concrete things to draw (first list, decide)
+
+Per place, the loose items the child finds, sorts or repeats. Counts match
+the Christmas pack (6 to 10).
+
+- **Tunet:** sled, skis, ski poles, snowball, scarf, mitten, snow shovel, footprints.
+- **Fjøset (hot drink in order):** pour milk, heat the pot, stir, add cocoa, pour into cup, marshmallow; decoys: sock, snowball.
+- **Låven (winter birds):** siskin, great tit, nuthatch, bullfinch, magpie, great spotted woodpecker.
+- **Stallen:** hat, boot, mitten, scarf, horse blanket, sled rope.
+- **Bakstehuset:** fastelavnsbolle, vaffel, skolebrød, lapper, lefse, vaniljebolle.
+- **Stua:** blue, white, grey and red yarn for a winter pattern (snowflakes, stripes).
+- **Stabburet:** preserves, lingonberry jam, frozen berries, dried apples, apple juice, jars of honey, candle, basket, cheese, bread.
+- **Lyktestien:** lanterns (4 to 6) along the path, moon, stars.
+- **Klokketårnet:** sleigh bells in 5 colours/metals.
+- **Skogen (tracks in snow):** hare, fox, deer, squirrel, grouse, elk; shown as footprints only.
+- **Porten (costumes):** snowman, skier, ski jumper, sledder, ice dancer, Gamle Marit.
+- **Sykkelverkstedet:** six wrenches of increasing size, a kjelke with a broken runner, a spark.
+- **Fuglehuset:** hens, eggs, winter feed, Loco in a scarf.
+- **Tryllemuseet:** same card table as Christmas; keep.
+- **Akebakken (Årvollia):** 6 sleds in different colours, children in hats, the former jump tower.
+- **Isdammen:** skates, ice hole with a fishing rod, ducks (if any), a skating pattern of circles, eights and stars.
 
 ## Pictures
 
