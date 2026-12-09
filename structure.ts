@@ -47,6 +47,39 @@ const privateListItem = (S: StructureBuilder, schemaType: string, title: string,
         .initialValueTemplates([]),
     )
 
+// Arrangement: split into upcoming and past by date, so the list editors
+// work in doesn't fill up with old events. Nothing is stored or changed on
+// the documents (no "archived" field); an event moves to the archive by
+// itself once its end (or start, if no end) has passed. The website is
+// unaffected: /aktiviteter already has its own Kommende/Tidligere tabs.
+const EVENT_ENDS = 'coalesce(endDate, date)'
+const eventList = (S: StructureBuilder, title: string, filter: string, direction: 'asc' | 'desc') =>
+  S.documentList()
+    .title(title)
+    .schemaType('event')
+    .apiVersion('2024-01-01')
+    .filter(`_type == "event" && (${filter})`)
+    .defaultOrdering([{ field: 'date', direction }])
+
+const eventListItem = (S: StructureBuilder) =>
+  S.listItem()
+    .title('Arrangement')
+    .schemaType('event')
+    .child(
+      S.list()
+        .title('Arrangement')
+        .items([
+          S.listItem()
+            .title('Kommende arrangementer')
+            .child(() => eventList(S, 'Kommende arrangementer', `${EVENT_ENDS} >= now() || !defined(date)`, 'asc')),
+          S.listItem()
+            .title('Tidligere arrangementer (arkiv)')
+            .child(() => eventList(S, 'Tidligere arrangementer (arkiv)', `${EVENT_ENDS} < now()`, 'desc')),
+          S.divider(),
+          S.documentTypeListItem('event').title('Alle arrangementer'),
+        ]),
+    )
+
 // Kuratorbord (docs/kuratorbord-concept.md): the queue of Endringsforslag for
 // Hvem er hvem, plus worklists of biographies with known gaps. Submissions
 // need an ID under the private "forslag." path, so the create button carries
@@ -198,7 +231,7 @@ export const structure: StructureResolver = (S) =>
             .items([
               S.documentTypeListItem('trick').title('Triks (Lær et triks)'),
               S.documentTypeListItem('comicStory').title('Interaktiv historie (tegneserie)'),
-              S.documentTypeListItem('event').title('Arrangement'),
+              eventListItem(S),
               S.divider(),
               S.documentTypeListItem('quizConfig').title('Quiz: Innstillinger'),
               S.documentTypeListItem('quizTheme').title('Quiz: Tema'),
