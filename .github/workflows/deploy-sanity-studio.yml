@@ -8,6 +8,7 @@ on:
       - 'schemaTypes/**'
       - 'sanity.config.ts'
       - 'sanity.cli.ts'
+      - 'structure.ts'
       - 'package.json'
   workflow_dispatch:
 
