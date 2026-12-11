@@ -17,6 +17,7 @@ scenene for Tunet (uten krans), Skogen, Fuglehuset og Tryllemuseet.
 
 ## 2. Valgfritt
 
+- Nissen beholdes (besluttet 11.12.2026). Utseende etter folketroen: liten, gammel mann på størrelse med en guttunge, grå vadmelsklær, langt grått eller hvitt skjegg og rød topplue. Ingen julenisse-drakt.
 - Nisse og barn i vinterantrekk (`figur/nisse-*.webp`, tre poser): blått
   hattebånd og stripete skjerf. Gjelder alle poser; avgjør om det er verdt det.
 - Kartknapper (sykkelverksted, Tryllemuseet) og snømannens hatt-plassering

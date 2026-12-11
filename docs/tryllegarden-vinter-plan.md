@@ -30,7 +30,10 @@ Christmas progress in winter; that is by design (one save per season).
 
 - **Mystery.** Christmas: who eats the porridge. Winter: *who has been
   painting the frost flowers and leaving mittens in the snow?* Working
-  subtitle: **«Vinternissens hemmelighet»**. The nisse is still the host.
+  subtitle: **«Vinternissens hemmelighet»**. The nisse is still the host (decided 11 Dec 2026: keep him).
+  Look, from Norwegian folklore: a small old man, child-sized, in grey
+  homespun (vadmel) farm clothes, long grey or white beard and a red
+  pointed cap. A barn nisse, not a Santa figure.
 - **Collection.** Christmas: ornaments on a tree, crowned by a star.
   Proposed winter: **a snowman built from 16 pieces, crowned by the
   magician's top hat** (ties to the museum). Alternative: frost flowers on a
