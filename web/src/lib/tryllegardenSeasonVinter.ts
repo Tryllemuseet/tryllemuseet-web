@@ -134,6 +134,7 @@ export function buildVinter(jul: FarmSeason): FarmSeason {
       intro: [
         { who: 'jente', text: 'Hysj! Det kommer fugler til fuglebrettet.' },
         { who: 'gutt',  text: 'De trenger mat om vinteren, når alt er dekket av snø. De lander én og én.' },
+        { who: 'nisse', text: 'Jeg strør frø hver morgen. Fuglene kjenner meg og tør å komme helt nær.' },
         { who: 'jente', text: 'Klarer du å huske rekkefølgen?' },
       ],
       task: 'Se hvem som lander først. Trykk på fuglene i samme rekkefølge.',
@@ -558,6 +559,7 @@ export function buildVinter(jul: FarmSeason): FarmSeason {
       intro: [
         { who: 'jente', text: 'Bak låven, over låvebrua, ligger Tryllemuseet! Der bor tryllekunsten hele året, også om vinteren.' },
         { who: 'jan',   text: 'Hei, jeg heter Jan, og jeg er tryllekunstner her. Se på kortene på bordet. Når du ikke ser etter, bytter jeg ett av dem.' },
+        { who: 'nisse', text: 'Jan har øvd i årevis. Jeg har sett alle triksene hans, men jeg røper ingenting.' },
         { who: 'gutt',  text: 'Klarer du å se hvilket kort som er byttet?' },
       ],
       trickNote: 'Kom innom Tryllemuseet søndager kl. 12–15, så viser Jan deg hvordan. Barnas vinterdag er en søndag i februar.',
@@ -580,6 +582,7 @@ export function buildVinter(jul: FarmSeason): FarmSeason {
       intro: [
         { who: 'jente', text: 'Her ligger Årvollia! Før var det en hoppbakke her.' },
         { who: 'gutt',  text: 'Nå er det akebakke, og alle på gården kommer hit for å ake.' },
+        { who: 'nisse', text: 'Jeg bodde her lenge før hoppbakken kom. Den gang gikk det bare sauer i bakken.' },
         { who: 'jente', text: 'Skal vi ake? Da må vi gjøre alt i riktig rekkefølge. Kan du hjelpe oss?' },
       ],
       task: 'Trykk på det som skal skje først. Så det neste, helt til du har akt ned bakken.',
