@@ -188,3 +188,9 @@ og pynt, (6) resten av scenene, (7) trinnbilder.
 Delivered and wired into `tryllegardenSeasonVinter.ts`: `kart-vinter`, `snomann`, `snomann-hatt`, `scene/vinterloftet`, and scenes for Tunet, Låven, Stua, Fjøset, Stallen, Bakstehuset, Stabburet, Klokketårnet, Skogen, Årvollia and Isdammen.
 
 Still missing: opening picture (`vinter-laven`), scenes for Porten, Sykkelverkstedet (with kjelke) and Fuglehuset, the Tryllemuseet scene, and all loose items (emoji for now). The Tunet picture has a wreath on the door, and the ornament and item positions are still tuned for the Christmas pictures: check them in the browser.
+
+### Second delivery (11 December 2026)
+
+Wired in: scenes for Porten, Sykkelverkstedet and the new Skogen (with animal tracks); loose items for Tunet, Stallen, Bakstehuset, Stabburet (kjeks), Porten and Isdammen; step cards for Fjøset and Årvollia; all 11 new ornament pieces (`pynt/`).
+
+Notes: the Stallen scarf (`ting/skjerf-stallen.webp`) is red and green, which reads as Christmas. Still missing: opening picture and the Fuglehuset scene. The six trick step pictures (section 5) were received but are deliberately **not** in the repo, since they show the methods; they belong in the private `lukket` dataset.
