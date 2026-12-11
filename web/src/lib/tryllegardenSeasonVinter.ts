@@ -51,9 +51,10 @@ export function buildVinter(jul: FarmSeason): FarmSeason {
       intro: [
         { who: 'jente', text: 'Se, {gutt}! Det har kommet masse snø i natt.' },
         { who: 'gutt',  text: 'Og noen har gått over tunet. Små fotspor, og tingene ligger igjen i snøen!' },
-        { who: 'jente', text: 'Jeg tror det er vinternissen. Hjelper du oss å finne det han har mistet?' },
+        { who: 'jente', text: 'Jeg tror det er nissen. Hjelper du oss å finne det han har mistet?' },
+        { who: 'nisse', text: 'Votten min og skjerfet ligger vel et sted i snøen. Snøen sluker alt, den.' },
       ],
-      task: 'Finn alle tingene vinternissen har mistet i snøen.',
+      task: 'Finn alle tingene nissen har mistet i snøen.',
       items: [
         { key: 'fotspor', label: 'Fotsporene',  emoji: '👣', imageUrl: '/images/tryllegarden/ting/fotspor.webp', x: 30, y: 84 },
         { key: 'vott',    label: 'Votten',      emoji: '🧤', imageUrl: '/images/tryllegarden/ting/vott.webp', x: 72, y: 77 },
@@ -88,7 +89,8 @@ export function buildVinter(jul: FarmSeason): FarmSeason {
       sceneAlt: 'Inne i fjøset: en tent lykt, høyballer, en kjele på bordet og en nysgjerrig ku. Nissen titter fram bak høyet.',
       intro: [
         { who: 'gutt',  text: 'Brrr, så kaldt det er ute! Alle dyra trenger noe varmt.' },
-        { who: 'jente', text: 'Vinternissen vil ha varm kakao etter morgenstellet. Skal vi lage den til ham?' },
+        { who: 'jente', text: 'Nissen vil ha varm kakao etter morgenstellet. Skal vi lage den til ham?' },
+        { who: 'nisse', text: 'Kakao, sier du? Det sier jeg ikke nei til. Jeg har passet dyra her siden før bestefar ble født.' },
         { who: 'gutt',  text: 'Da må vi gjøre alt i riktig rekkefølge. Kan du hjelpe oss?' },
       ],
       task: 'Trykk på det som skal skje først. Så det neste, helt til kakaoen er ferdig.',
@@ -171,6 +173,7 @@ export function buildVinter(jul: FarmSeason): FarmSeason {
       intro: [
         { who: 'gutt',  text: 'Blakken fryser så på beina! Noen har hengt klær til tørk i stallen.' },
         { who: 'jente', text: 'Det er nissen. Han har knyttet en tråd til hver ting, så han finner dem igjen.' },
+        { who: 'nisse', text: 'Jeg knytter tråd på tingene mine, ellers glemmer jeg hvor jeg la dem. Det er alderen, det.' },
         { who: 'gutt',  text: 'Men trådene går i kryss og krok. Kan du følge dem med øynene?' },
       ],
       task: 'Følg tråden fra sløyfa og helt ned. Trykk på riktig sløyfe.',
@@ -209,6 +212,7 @@ export function buildVinter(jul: FarmSeason): FarmSeason {
       intro: [
         { who: 'jente', text: 'Mmm, det lukter nystekt! Her bakes det i dag.' },
         { who: 'gutt',  text: 'Vafler, lapper og boller skal ligge i mønster i kurven. Men nissen har smakt på noen!' },
+        { who: 'nisse', text: 'Jeg smakte bare på én. Eller to. Skjegget mitt luktet så godt av lefse.' },
         { who: 'jente', text: 'Ser du hva som mangler?' },
       ],
       task: 'Se på mønsteret. Trykk på det som skal ligge i den tomme plassen.',
@@ -247,6 +251,7 @@ export function buildVinter(jul: FarmSeason): FarmSeason {
       intro: [
         { who: 'gutt',  text: 'I stua sitter de og strikker varme luer og votter. Se, et mønster med ruter!' },
         { who: 'jente', text: 'Nissen har begynt på en lue, men den ble ikke ferdig.' },
+        { who: 'nisse', text: 'Strikking er ikke min sterkeste side. Skjegget kommer stadig i veien.' },
         { who: 'gutt',  text: 'Annenhver rute skal være blå og hvit. Rutene står på skrå, som ruter i en kortstokk. Kan du strikke ferdig mønsteret?' },
       ],
       task: 'Trykk på rutene til mønsteret ditt er likt forbildet.',
@@ -281,6 +286,7 @@ export function buildVinter(jul: FarmSeason): FarmSeason {
       intro: [
         { who: 'jente', text: 'Her på stabburet står maten som skal vare hele vinteren.' },
         { who: 'gutt',  text: 'Nissen pleier å stikke innom og bytte om på ting. Bare på moro!' },
+        { who: 'nisse', text: 'Hi hi! Det er bare for å holde dere våkne.' },
         { who: 'jente', text: 'Se godt på hyllene først. Så ser vi om du merker hva han gjør.' },
       ],
       task: 'Se nøye på hyllene. Finn det nissen har byttet ut.',
@@ -324,6 +330,7 @@ export function buildVinter(jul: FarmSeason): FarmSeason {
       intro: [
         { who: 'gutt',  text: 'Om vinteren blir det mørkt tidlig. Da tenner vi lyktene langs stien.' },
         { who: 'jente', text: 'Men nissen har tullet med dem. Noen lykter henger sammen!' },
+        { who: 'nisse', text: 'Det var ikke meg. Vel, kanskje litt meg.' },
         { who: 'gutt',  text: 'Klarer du å få alle til å lyse samtidig?' },
       ],
       task: 'Trykk på lyktene til alle lyser.',
@@ -356,6 +363,7 @@ export function buildVinter(jul: FarmSeason): FarmSeason {
       intro: [
         { who: 'jente', text: 'Hører du det? Noen har ringt med bjellene i klokketårnet!' },
         { who: 'gutt',  text: 'Det er sledebjellene, de fra slede-turene. Nissen øver i hemmelighet.' },
+        { who: 'nisse', text: 'Ikke si det til noen! Jeg øver til neste sledetur.' },
         { who: 'jente', text: 'Klarer du å huske hvilken bjelle som ringte først, og hvilken som kom etterpå?' },
       ],
       task: 'Se hvilken bjelle som ringer først. Trykk på bjellene i samme rekkefølge.',
@@ -480,6 +488,7 @@ export function buildVinter(jul: FarmSeason): FarmSeason {
       intro: [
         { who: 'gutt',  text: 'Denne kjelken har fått en bøyd meie! Her på verkstedet fikser de både sykler og kjelker.' },
         { who: 'jente', text: 'Men se på verktøytavla. Nissen har lånt fastnøklene og hengt dem hulter til bulter.' },
+        { who: 'nisse', text: 'Jeg skulle bare skru litt. Nå vet jeg ikke hvor noe av det hører hjemme.' },
         { who: 'gutt',  text: 'Kan du henge dem på rekke, fra den korteste til den lengste? Da får vi fikset kjelken.' },
       ],
       task: 'Trykk på fastnøklene i rekkefølge: først den korteste, så den neste, helt til den lengste.',
@@ -515,6 +524,7 @@ export function buildVinter(jul: FarmSeason): FarmSeason {
         { who: 'gutt',  text: 'Dette er fuglehuset! Her bor hønene, og en kanin. Det er varmt og godt her inne.' },
         { who: 'jente', text: 'Og der sitter kakaduen Loco! Han liker ikke kulda, så han bor inne om vinteren. Loco danser når han blir glad.' },
         { who: 'gutt',  text: 'Nissen har prøvd å telle hønene og eggene, men han mister alltid tellingen.' },
+        { who: 'nisse', text: 'En, to, tre ... og så glemmer jeg det igjen. Det er mange høner, vet du.' },
         { who: 'jente', text: 'Kan du hjelpe ham? Tell riktig, så danser Loco for deg.' },
       ],
       task: 'Se godt etter. Tell, og trykk på riktig tall.',
@@ -617,6 +627,7 @@ export function buildVinter(jul: FarmSeason): FarmSeason {
       intro: [
         { who: 'gutt',  text: 'Bak gården ligger Isdammen. Når det er kaldt nok, fryser den til is.' },
         { who: 'jente', text: 'Se, noen har kjørt skøyter og tegnet mønster på isen! Men nissen har visket ut noe.' },
+        { who: 'nisse', text: 'Jeg ville ikke viske ut noe. Skjegget mitt dro gjennom mønsteret.' },
         { who: 'gutt',  text: 'Kan du se hva som mangler i mønsteret?' },
       ],
       task: 'Se på mønsteret. Trykk på det som skal være i den tomme plassen.',
@@ -651,7 +662,7 @@ export function buildVinter(jul: FarmSeason): FarmSeason {
     title: 'Vinter på Tryllegården',
     subtitle: 'Vinternissens hemmelighet',
     intro:
-      'På {gard} (Årvoll gård?) er det vinter. Det ligger snø på tunet, dammen har frosset, og noen har lagt igjen votter og spor overalt. {jente} og {gutt} tror det bor en nisse her, og at han kan trylle!',
+      'På {gard} (Årvoll gård?) er det vinter. Det ligger snø på tunet, dammen har frosset, og noen har lagt igjen votter og spor overalt. {jente} og {gutt} tror det bor en nisse her: en liten, gammel mann i grå vadmelsklær, med langt skjegg og rød topplue. Og de tror at han kan trylle!',
     heroImageUrl: '/images/tryllegarden/vinter-laven.webp',
     heroAlt: 'To tryllebarn i vinterklær står på tunet foran den røde låven. Den ene holder en flosshatt med en hvit kanin i, den andre tryller med en stav.',
     mapImageUrl: '/images/tryllegarden/kart-vinter.webp',
@@ -669,6 +680,7 @@ export function buildVinter(jul: FarmSeason): FarmSeason {
     finaleTitle: 'Hatten på snømannen',
     finale: [
       { who: 'forteller', text: 'Alle bitene er på plass. Snømannen står ferdig på tunet, og nissen smiler fra et vindu.' },
+      { who: 'nisse', text: 'Pent gjort, alle sammen. En gammel nisse kjenner god trolldom når han ser den.' },
       { who: 'jente',     text: 'I kveld holder vi vinterforestilling – for alle som bor på {gard}!' },
       { who: 'gutt',      text: 'Og du bestemmer hva vi skal vise.' },
     ],
