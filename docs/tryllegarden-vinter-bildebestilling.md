@@ -181,3 +181,10 @@ Melkeforsvinning, Pepperkaka som vet svaret) beholder bildene de har.
 **Foreslått rekkefølge:** (1) figurplansje med vinterantrekk, (2) kart og
 snømann, (3) de tre nye scenene, (4) Lyktestien, Tunet og Stua, (5) løse ting
 og pynt, (6) resten av scenene, (7) trinnbilder.
+
+
+## Status: delivered 11 December 2026
+
+Delivered and wired into `tryllegardenSeasonVinter.ts`: `kart-vinter`, `snomann`, `snomann-hatt`, `scene/vinterloftet`, and scenes for Tunet, Låven, Stua, Fjøset, Stallen, Bakstehuset, Stabburet, Klokketårnet, Skogen, Årvollia and Isdammen.
+
+Still missing: opening picture (`vinter-laven`), scenes for Porten, Sykkelverkstedet (with kjelke) and Fuglehuset, the Tryllemuseet scene, and all loose items (emoji for now). The Tunet picture has a wreath on the door, and the ornament and item positions are still tuned for the Christmas pictures: check them in the browser.

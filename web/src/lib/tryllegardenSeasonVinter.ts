@@ -44,8 +44,7 @@ export function buildVinter(jul: FarmSeason): FarmSeason {
       title: 'Tunet',
       ornament: '❄️',
       backdrop: 'tun',
-      // TODO(art): winter scene. The Christmas yard is snowy and neutral, so it is reused for now.
-      sceneImageUrl: '/images/tryllegarden/scene/tunet.webp',
+      sceneImageUrl: '/images/tryllegarden/scene/tunet-vinter.webp',
       sceneAlt: 'Tunet en vinterdag: den røde bygningen, vedstabel, grantrær, gjerde og mye snø. Nissen titter fram over mønet.',
       intro: [
         { who: 'jente', text: 'Se, {gutt}! Det har kommet masse snø i natt.' },
@@ -82,7 +81,7 @@ export function buildVinter(jul: FarmSeason): FarmSeason {
       ...inherit(jul, 'fjoset'),
       title: 'Fjøset',
       ornament: '☕',
-      sceneImageUrl: '/images/tryllegarden/scene/fjoset.webp', // TODO(art): winter scene
+      sceneImageUrl: '/images/tryllegarden/scene/fjoset-vinter.webp',
       sceneAlt: 'Inne i fjøset: en tent lykt, høyballer, en kjele på bordet og en nysgjerrig ku. Nissen titter fram bak høyet.',
       intro: [
         { who: 'gutt',  text: 'Brrr, så kaldt det er ute! Alle dyra trenger noe varmt.' },
@@ -123,6 +122,7 @@ export function buildVinter(jul: FarmSeason): FarmSeason {
       title: 'Låven',
       ornament: '🐦',
       backdrop: 'lave',
+      sceneImageUrl: '/images/tryllegarden/scene/laven-vinter.webp',
       nisseInScene: false,
       sceneAlt: 'Fuglebrettet foran den røde låven en vinterdag. Nissen titter fram bak en snøfonn.',
       intro: [
@@ -161,7 +161,7 @@ export function buildVinter(jul: FarmSeason): FarmSeason {
       title: 'Stallen',
       ornament: '🧣',
       backdrop: 'stall',
-      sceneImageUrl: '/images/tryllegarden/scene/stallen.webp', // TODO(art): winter scene
+      sceneImageUrl: '/images/tryllegarden/scene/stallen-vinter.webp',
       sceneAlt: 'Inne i stallen. Fjordhesten Blakken står i boksen sin med lang, lys man. Seletøy og lykt henger på veggen, og nissen titter fram bak en høyball.',
       intro: [
         { who: 'gutt',  text: 'Blakken fryser så på beina! Noen har hengt klær til tørk i stallen.' },
@@ -198,7 +198,7 @@ export function buildVinter(jul: FarmSeason): FarmSeason {
       title: 'Bakstehuset',
       ornament: '🧇',
       backdrop: 'bakst',
-      sceneImageUrl: '/images/tryllegarden/scene/bakstehuset.webp', // TODO(art): winter scene
+      sceneImageUrl: '/images/tryllegarden/scene/bakstehuset-vinter.webp',
       sceneAlt: 'Bakstehuset: bakerovn med glør, et stort bord med mel og kjevle og noe godt som kjøler seg ned. Nissen titter fram bak ovnen.',
       intro: [
         { who: 'jente', text: 'Mmm, det lukter nystekt! Her bakes det i dag.' },
@@ -235,7 +235,7 @@ export function buildVinter(jul: FarmSeason): FarmSeason {
       title: 'Stua',
       ornament: '🧶',
       backdrop: 'stue',
-      sceneImageUrl: '/images/tryllegarden/scene/stua.webp', // TODO(art): winter scene (this one has a Christmas tree)
+      sceneImageUrl: '/images/tryllegarden/scene/stua-vinter.webp',
       sceneAlt: 'Stua: peis med varme, et bord med garn og strikkepinner og en lenestol. Nissen titter fram bak en kurv.',
       intro: [
         { who: 'gutt',  text: 'I stua sitter de og strikker varme luer og votter. Se, et mønster med ruter!' },
@@ -268,7 +268,7 @@ export function buildVinter(jul: FarmSeason): FarmSeason {
       title: 'Stabburet',
       ornament: '🍯',
       backdrop: 'stabbur',
-      sceneImageUrl: '/images/tryllegarden/scene/stabburet.webp', // TODO(art): check that no Christmas food is visible
+      sceneImageUrl: '/images/tryllegarden/scene/stabburet-vinter.webp',
       sceneAlt: 'Inne i stabburet: to hyller på tømmerveggen og en tent lykt. Nissen titter fram bak ei tønne.',
       intro: [
         { who: 'jente', text: 'Her på stabburet står maten som skal vare hele vinteren.' },
@@ -341,7 +341,7 @@ export function buildVinter(jul: FarmSeason): FarmSeason {
       ...inherit(jul, 'klokketarnet'),
       title: 'Klokketårnet',
       ornament: '🔔',
-      sceneImageUrl: '/images/tryllegarden/scene/klokketarnet.webp', // TODO(art): winter scene
+      sceneImageUrl: '/images/tryllegarden/scene/klokketarnet-vinter.webp',
       sceneAlt: 'Inne i det lille klokketårnet: bjeller på en bjelke, et tykt bjelletau, et vindu og en tent lykt. Nissen titter over en bjelke.',
       intro: [
         { who: 'jente', text: 'Hører du det? Noen har ringt med bjellene i klokketårnet!' },
@@ -372,7 +372,7 @@ export function buildVinter(jul: FarmSeason): FarmSeason {
       ...inherit(jul, 'skogen'),
       title: 'Skogen',
       ornament: '🌲',
-      sceneImageUrl: '/images/tryllegarden/scene/skogen.webp', // TODO(art): winter scene with animal tracks
+      sceneImageUrl: '/images/tryllegarden/scene/skogen-vinter.webp',
       sceneAlt: 'Skogen en stjerneklar vinternatt. Fotspor i snøen fører til et stort tre, og nissen titter fram bak stammen.',
       intro: [
         { who: 'gutt',  text: 'Haren vil gjemme seg for reven, men han har glemt hvilket tre som er best!' },
@@ -542,7 +542,8 @@ export function buildVinter(jul: FarmSeason): FarmSeason {
       icon: '🛷',
       mapX: 7, mapY: 53,
       ornament: '🛷',
-      backdrop: 'tun', // TODO(art): scene of Årvollia, with the remains of the old jump tower
+      backdrop: 'tun',
+      sceneImageUrl: '/images/tryllegarden/scene/akebakken.webp',
       sceneAlt: 'Akebakken Årvollia en vinterdag: en bratt, snødekt bakke der barn aker, og nissen titter fram bak en snøfonn.',
       intro: [
         { who: 'jente', text: 'Her ligger Årvollia! Før var det en hoppbakke her.' },
@@ -589,7 +590,8 @@ export function buildVinter(jul: FarmSeason): FarmSeason {
       icon: '⛸️',
       mapX: 64, mapY: 12,
       ornament: '⛸️',
-      backdrop: 'sti', // TODO(art): scene of Isdammen behind the farm
+      backdrop: 'sti',
+      sceneImageUrl: '/images/tryllegarden/scene/isdammen.webp',
       sceneAlt: 'Isdammen en vinterdag: en frossen dam med blank is, skøytespor og noen trær rundt. Nissen titter fram bak en stein.',
       intro: [
         { who: 'gutt',  text: 'Bak gården ligger Isdammen. Når det er kaldt nok, fryser den til is.' },
@@ -629,11 +631,15 @@ export function buildVinter(jul: FarmSeason): FarmSeason {
     subtitle: 'Vinternissens hemmelighet',
     intro:
       'På {gard} (Årvoll gård?) er det vinter. Det ligger snø på tunet, dammen har frosset, og noen har lagt igjen votter og spor overalt. {jente} og {gutt} tror det bor en nisse her, og at han kan trylle!',
-    // TODO(art): winter map, winter hero, snowman collection picture, Nisseloftet picture.
-    mapAlt: 'Tryllegården sett ovenfra en vinterdag.',
+    // TODO(art): winter hero (opening picture) is still missing; the start page falls back to the built-in one.
+    mapImageUrl: '/images/tryllegarden/kart-vinter.webp',
+    mapAlt: 'Tryllegården sett ovenfra en vinterdag: de røde byggene i snøen, en frossen dam bak låven og spor over tunet.',
+    treeImageUrl: '/images/tryllegarden/snomann.webp',
+    loftImageUrl: '/images/tryllegarden/scene/vinterloftet.webp',
     palette: { sky: '#cfe3f3', ground: '#f4f8fb', accent: '#2a6f97', accent2: '#1f5c3a', glow: '#f6c453' },
     collectionName: 'Snømannen',
     collectionTop: '🎩',
+    collectionTopUrl: '/images/tryllegarden/snomann-hatt.webp',
     loftName: 'Vinterloftet',
     kitSlug: 'vinterens-tryllesekk',
     showWords: ['Hokus pokus', 'Sim sala bim', 'Snipp snapp snute', 'Snø og is og trylleri'],
