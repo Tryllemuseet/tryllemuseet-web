@@ -648,7 +648,8 @@ export function buildVinter(jul: FarmSeason): FarmSeason {
     subtitle: 'Vinternissens hemmelighet',
     intro:
       'På {gard} (Årvoll gård?) er det vinter. Det ligger snø på tunet, dammen har frosset, og noen har lagt igjen votter og spor overalt. {jente} og {gutt} tror det bor en nisse her, og at han kan trylle!',
-    // TODO(art): winter hero (opening picture) is still missing; the start page falls back to the built-in one.
+    heroImageUrl: '/images/tryllegarden/vinter-laven.webp',
+    heroAlt: 'To tryllebarn i vinterklær står på tunet foran den røde låven. Den ene holder en flosshatt med en hvit kanin i, den andre tryller med en stav.',
     mapImageUrl: '/images/tryllegarden/kart-vinter.webp',
     mapAlt: 'Tryllegården sett ovenfra en vinterdag: de røde byggene i snøen, en frossen dam bak låven og spor over tunet.',
     treeImageUrl: '/images/tryllegarden/snomann.webp',
