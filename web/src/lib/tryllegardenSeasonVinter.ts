@@ -398,6 +398,7 @@ export function buildVinter(jul: FarmSeason): FarmSeason {
         { who: 'gutt',  text: 'Haren vil gjemme seg for reven, men han har glemt hvilket tre som er best!' },
         { who: 'jente', text: 'Han har gitt oss små ledetråder. Se godt på trærne og finn det rette.' },
         { who: 'gutt',  text: 'Fotsporene går mellom trærne. Hvem har gått her?' },
+        { who: 'nisse', text: 'Det er mine spor, de der. Haren er smart, men jeg har sett hvilket tre han liker best.' },
       ],
       task: 'Les ledetråden. Trykk på treet haren vil ha.',
       // Same tree pictures and answers as the Christmas pack; only the wording is new.
@@ -442,6 +443,7 @@ export function buildVinter(jul: FarmSeason): FarmSeason {
         { who: 'jente', text: 'Det er vinterdag på gården! Mange har kledd seg ut og kommer gjennom porten.' },
         { who: 'gutt',  text: 'Hvem er hvem? Vi kan gjette!' },
         { who: 'jente', text: 'Jeg gir deg en ledetråd, og du finner utkledningen.' },
+        { who: 'nisse', text: 'Jeg kjente igjen snømannen med én gang. Han har lånt kosten min.' },
       ],
       task: 'Les ledetråden. Trykk på den som passer.',
       items: [
