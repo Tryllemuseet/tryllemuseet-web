@@ -174,9 +174,9 @@ export function buildVinter(jul: FarmSeason): FarmSeason {
       ],
       task: 'Følg tråden fra sløyfa og helt ned. Trykk på riktig sløyfe.',
       items: [
-        { key: 'lue',     label: 'lua',        emoji: '🧢' },
+        { key: 'lue',     label: 'lua',        emoji: '🧢', imageUrl: '/images/tryllegarden/ting/lue.webp' },
         { key: 'vott',    label: 'votten',     emoji: '🧤', imageUrl: '/images/tryllegarden/ting/vott.webp' },
-        { key: 'skjerf',  label: 'skjerfet',   emoji: '🧣' },
+        { key: 'skjerf',  label: 'skjerfet',   emoji: '🧣', imageUrl: '/images/tryllegarden/ting/skjerf-stallen.webp' },
         { key: 'sokk',    label: 'sokken',     emoji: '🧦', imageUrl: '/images/tryllegarden/ting/sokk.webp', from: 'laerling' },
         { key: 'garn',    label: 'garnnøstet', emoji: '🧶', imageUrl: '/images/tryllegarden/ting/garn.webp', from: 'mester' },
         { key: 'stovel',  label: 'støvelen',   emoji: '🥾', imageUrl: '/images/tryllegarden/ting/stovel.webp', from: 'mester' },
@@ -212,9 +212,9 @@ export function buildVinter(jul: FarmSeason): FarmSeason {
       ],
       task: 'Se på mønsteret. Trykk på det som skal ligge i den tomme plassen.',
       items: [
-        { key: 'vaffel',   label: 'Vaffel',         emoji: '🧇' },
-        { key: 'lapper',   label: 'Lapper',         emoji: '🥞' },
-        { key: 'lefse',    label: 'Lefse',          emoji: '🫓' },
+        { key: 'vaffel',   label: 'Vaffel',         emoji: '🧇', imageUrl: '/images/tryllegarden/kaker/vaffel.webp' },
+        { key: 'lapper',   label: 'Lapper',         emoji: '🥞', imageUrl: '/images/tryllegarden/kaker/lapper.webp' },
+        { key: 'lefse',    label: 'Lefse',          emoji: '🫓', imageUrl: '/images/tryllegarden/kaker/lefse.webp' },
         { key: 'fastelavn', label: 'Fastelavnsbolle', emoji: '🥐', imageUrl: '/images/tryllegarden/kaker/fastelavn.webp', from: 'laerling' },
         { key: 'skolebrod', label: 'Skolebrød',      emoji: '🥯', imageUrl: '/images/tryllegarden/kaker/skolebrod.webp', from: 'mester' },
         { key: 'kanelbolle', label: 'Kanelbolle',    emoji: '🍥', imageUrl: '/images/tryllegarden/kaker/kanelbolle.webp', from: 'mester' },
@@ -435,9 +435,9 @@ export function buildVinter(jul: FarmSeason): FarmSeason {
       ],
       task: 'Les ledetråden. Trykk på den som passer.',
       items: [
-        { key: 'snomann', label: 'Snømannen',        emoji: '⛄' },
-        { key: 'ski',     label: 'Skiløperen',       emoji: '⛷️' },
-        { key: 'kjelke',  label: 'Akeren',           emoji: '🛷' },
+        { key: 'snomann', label: 'Snømannen',        emoji: '⛄', imageUrl: '/images/tryllegarden/kostymer/snomann.webp' },
+        { key: 'ski',     label: 'Skiløperen',       emoji: '⛷️', imageUrl: '/images/tryllegarden/kostymer/skiloper.webp' },
+        { key: 'kjelke',  label: 'Akeren',           emoji: '🛷', imageUrl: '/images/tryllegarden/kostymer/aker.webp' },
         { key: 'skoyte',  label: 'Skøyteløperen',    emoji: '⛸️', imageUrl: '/images/tryllegarden/kostymer/skoyteloper.webp', from: 'laerling' },
         { key: 'trylle',  label: 'Tryllekunstneren', emoji: '🎩', imageUrl: '/images/tryllegarden/kostymer/trylle-vinter.webp', from: 'mester' },
         { key: 'brett',   label: 'Brettkjøreren',    emoji: '🏂', imageUrl: '/images/tryllegarden/kostymer/brett.webp', from: 'mester' },
@@ -607,6 +607,7 @@ export function buildVinter(jul: FarmSeason): FarmSeason {
       ornament: '⛸️',
       ornamentImageUrl: '/images/tryllegarden/pynt/skoyte.webp',
       backdrop: 'sti',
+      // The ice figures in public/images/tryllegarden/isdammen/ are not used yet: at this size all six look like the same blue blob.
       sceneImageUrl: '/images/tryllegarden/scene/isdammen.webp',
       sceneAlt: 'Isdammen en vinterdag: en frossen dam med blank is, skøytespor og noen trær rundt. Nissen titter fram bak en stein.',
       intro: [
@@ -619,9 +620,9 @@ export function buildVinter(jul: FarmSeason): FarmSeason {
         { key: 'sirkel', label: 'Sirkel',  emoji: '⭕' },
         { key: 'stjerne', label: 'Stjerne', emoji: '⭐' },
         { key: 'hjerte', label: 'Hjerte',  emoji: '❤️' },
-        { key: 'snofnugg', label: 'Snøfnugg', emoji: '❄️', imageUrl: '/images/tryllegarden/isdammen/snofnugg.webp', from: 'laerling' },
-        { key: 'sol',    label: 'Sol',      emoji: '☀️', imageUrl: '/images/tryllegarden/isdammen/sol.webp', from: 'mester' },
-        { key: 'maane',  label: 'Måne',     emoji: '🌙', imageUrl: '/images/tryllegarden/isdammen/maane.webp', from: 'mester' },
+        { key: 'snofnugg', label: 'Snøfnugg', emoji: '❄️', from: 'laerling' },
+        { key: 'sol',    label: 'Sol',      emoji: '☀️', from: 'mester' },
+        { key: 'maane',  label: 'Måne',     emoji: '🌙', from: 'mester' },
       ],
       hints: [
         'Si navnene høyt, som en regle. Da hører du mønsteret.',
