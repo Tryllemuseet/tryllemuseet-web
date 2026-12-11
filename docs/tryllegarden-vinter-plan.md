@@ -1,6 +1,6 @@
 # Vinter på Tryllegården: plan (draft, December 2026)
 
-Status: **planning only, nothing built.** Decisions marked **(decide)** need
+Status (11 Dec 2026): **first playable pack built** in `web/src/lib/tryllegardenSeasonVinter.ts` (registered as `vinter`; see "Status" at the end). Art, English texts, voice clips and review are still open. Decisions marked **(decide)** need
 the museum. All Norwegian texts below are working drafts.
 
 ## Goal
@@ -67,7 +67,7 @@ tricks are listed so we do not repeat them; whether a trick already exists in
 | 11 | Sykkelverkstedet | `sorter` | Repair a sled (kjelke): sort the wrenches by size to fix it (see `tryllegarden-neste-steder.md`) | Pendelen som lystrer | A pendulum / balance effect |
 | 12 | Fuglehuset | `tell` | Count eggs and hens with Loco, winter feed instead of eggs only | (see Christmas pack) | A counting effect with Loco |
 | 13 | Tryllemuseet | `forandret` | Jan swaps cards; add the winter-day card workshop | `trickNote` only | Keep `trickNote`; point to Barnas vinterdag |
-| 14 | **Akebakken = Årvollia** (new) | `tell` | Count the sledders on each run, then which sled came last | none in Christmas | A trick with a «sled» object, e.g. an object that slides or comes back |
+| 14 | **Akebakken = Årvollia** (new) | `rekkefolge` | Get ready for a sled ride in the right order (changed from `tell`: no art for counting yet) | none in Christmas | A trick with a «sled» object, e.g. an object that slides or comes back |
 | 15 | **Isdammen** (new) | `monster` | Repeat the pattern the skaters draw on the ice (circles, eights, stars) | none in Christmas | An ice/«frozen» effect, e.g. something that is stuck and then released |
 
 Open question for the order of work **(decide)**: do we keep every mechanic
@@ -178,3 +178,14 @@ winter pack is merged and released, change `activeSeason` to `vinter`. Until
 then, on 13 January either switch off the game (`isActive`) or leave Christmas
 up. The automatic date-window switch described in the concept document is
 still unbuilt; with two seasons it may now be worth building.
+
+
+## Status: first version in code (11 December 2026)
+
+- **File:** `web/src/lib/tryllegardenSeasonVinter.ts`, `buildVinter(jul)`, registered in `BUILT_IN_SEASONS`. Place keys, slots, level rules, map positions and nisse positions are inherited from the Christmas pack. `DEFAULT_SEASON_KEY` is still `jul`; set `activeSeason` to `vinter` in Studio to switch.
+- **16 places**, slots 0–15. Akebakken (key `akebakken`, shown as «Årvollia») and Isdammen (`isdammen`) are extras, so the required-place counts per level are unchanged (5 / 8 / 10).
+- **Mechanics changed from the plan:** Akebakken uses `rekkefolge` (not `tell`), Isdammen `monster`. Fuglehuset keeps `tell` with the existing hen/egg/Loco pictures. All other places keep their Christmas mechanic.
+- **Tricks** (all in the kit `vinterens-tryllesekk`): Tunet Fargeskiftende tørkler, Fjøset Melkeforsvinning, Låven Snøfnugget som blir helt, Stallen Tankeleser-votten, Bakstehuset Pepperkaka som vet svaret, Stua Kortet du tenkte på, Stabburet Ball og vase, Lyktestien Kulene i papirkoppene, Porten Mynten bak øret, Akebakken Skiløypa, Isdammen Isbiten i snora. Klokketårnet, Skogen, Sykkelverkstedet and Fuglehuset have no trick yet (`trickNote`); the museum has no trick by design.
+- **Pictures:** none new. Loose items use emoji; season-neutral Christmas scenes and items are reused (marked `TODO(art)` in the file); the map, hero and collection use the engine's drawn placeholders. The collection is named «Snømannen» but is still drawn as the placeholder fir until the snowman art exists.
+- **Not done:** English texts, voice clips (new lines fall back to browser speech), kit cover image and contents list, Sanity-side overrides, automatic switch on a date.
+- **Before launch:** review all texts and the reused scenes for Christmas details, test every trick physically, set `isVisible` on the kit, set `activeSeason`.

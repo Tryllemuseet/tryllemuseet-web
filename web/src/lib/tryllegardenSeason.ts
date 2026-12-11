@@ -17,6 +17,8 @@
 // farm's name come from farmGameConfig, so they can change without touching
 // any text.
 
+import { buildVinter } from './tryllegardenSeasonVinter.ts'
+
 export type FarmLevel = 'smanisse' | 'laerling' | 'mester'
 export const FARM_LEVELS: FarmLevel[] = ['smanisse', 'laerling', 'mester']
 
@@ -940,7 +942,7 @@ const jul: FarmSeason = {
   ],
 }
 
-export const BUILT_IN_SEASONS: Record<string, FarmSeason> = { jul }
+export const BUILT_IN_SEASONS: Record<string, FarmSeason> = { jul, vinter: buildVinter(jul) }
 export const DEFAULT_SEASON_KEY = 'jul'
 
 // ── Sanity overrides ──────────────────────────────────────────────
