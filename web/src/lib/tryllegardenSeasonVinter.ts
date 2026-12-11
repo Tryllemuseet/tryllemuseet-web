@@ -41,6 +41,7 @@ export function buildVinter(jul: FarmSeason): FarmSeason {
     // ── 0 Tunet ────────────────────────────────────────────────
     {
       ...inherit(jul, 'tunet'),
+      nisseX: 45, nisseY: 63, nisseInScene: false, // the winter picture has no painted nisse: the game draws him here
       title: 'Tunet',
       ornament: '❄️',
       ornamentImageUrl: '/images/tryllegarden/pynt/snofnugg.webp',
@@ -379,6 +380,7 @@ export function buildVinter(jul: FarmSeason): FarmSeason {
     // ── 9 Skogen ───────────────────────────────────────────────
     {
       ...inherit(jul, 'skogen'),
+      nisseX: 66, nisseY: 57, nisseInScene: false, // the winter picture has no painted nisse: the game draws him here
       title: 'Skogen',
       ornament: '🌲',
       ornamentImageUrl: '/images/tryllegarden/pynt/gran.webp',
@@ -503,10 +505,11 @@ export function buildVinter(jul: FarmSeason): FarmSeason {
     // ── 12 Fuglehuset ──────────────────────────────────────────
     {
       ...inherit(jul, 'honsehuset'),
+      nisseX: 50, nisseY: 66, nisseInScene: false, // the winter picture has no painted nisse: the game draws him here
       title: 'Fuglehuset',
       ornament: '🥚',
       ornamentImageUrl: '/images/tryllegarden/honsehus/egg-1.webp',
-      sceneImageUrl: '/images/tryllegarden/scene/honsehuset.webp', // TODO(art): winter scene
+      sceneImageUrl: '/images/tryllegarden/scene/honsehuset-vinter.webp',
       sceneAlt: 'Inne i fuglehuset: reirkasser med halm og egg, en tent lykt, et vindu mot vinterhimmelen og et trau. Nissen titter fram fra en reirkasse.',
       intro: [
         { who: 'gutt',  text: 'Dette er fuglehuset! Her bor hønene, og en kanin. Det er varmt og godt her inne.' },
@@ -532,11 +535,13 @@ export function buildVinter(jul: FarmSeason): FarmSeason {
       traditionLong:
         'Høner liker lys og varme. Mange bønder satte på en lampe i hønsehuset om vinteren, så hønene ikke fryser.',
       ...NO_TRICK,
-      dancer: (jul.places.find(p => p.key === 'honsehuset')!).dancer,
+      // No dancer overlay: the winter picture already has Loco painted in (with scarf), and an overlay would show him twice.
+      // TODO(art): Loco-free scene (or a dancing Loco with scarf) to get the dance back.
     },
     // ── 13 Tryllemuseet ────────────────────────────────────────
     {
       ...museum,
+      sceneImageUrl: '/images/tryllegarden/scene/tryllemuseet-vinter.webp',
       ornamentImageUrl: '/images/tryllegarden/pynt/spillkort.webp',
       intro: [
         { who: 'jente', text: 'Bak låven, over låvebrua, ligger Tryllemuseet! Der bor tryllekunsten hele året, også om vinteren.' },
@@ -607,7 +612,6 @@ export function buildVinter(jul: FarmSeason): FarmSeason {
       ornament: '⛸️',
       ornamentImageUrl: '/images/tryllegarden/pynt/skoyte.webp',
       backdrop: 'sti',
-      // The ice figures in public/images/tryllegarden/isdammen/ are not used yet: at this size all six look like the same blue blob.
       sceneImageUrl: '/images/tryllegarden/scene/isdammen.webp',
       sceneAlt: 'Isdammen en vinterdag: en frossen dam med blank is, skøytespor og noen trær rundt. Nissen titter fram bak en stein.',
       intro: [
@@ -617,12 +621,12 @@ export function buildVinter(jul: FarmSeason): FarmSeason {
       ],
       task: 'Se på mønsteret. Trykk på det som skal være i den tomme plassen.',
       items: [
-        { key: 'sirkel', label: 'Sirkel',  emoji: '⭕' },
-        { key: 'stjerne', label: 'Stjerne', emoji: '⭐' },
-        { key: 'hjerte', label: 'Hjerte',  emoji: '❤️' },
-        { key: 'snofnugg', label: 'Snøfnugg', emoji: '❄️', from: 'laerling' },
-        { key: 'sol',    label: 'Sol',      emoji: '☀️', from: 'mester' },
-        { key: 'maane',  label: 'Måne',     emoji: '🌙', from: 'mester' },
+        { key: 'sirkel', label: 'Sirkel',  emoji: '⭕', imageUrl: '/images/tryllegarden/isdammen/sirkel.webp' },
+        { key: 'stjerne', label: 'Stjerne', emoji: '⭐', imageUrl: '/images/tryllegarden/isdammen/stjerne.webp' },
+        { key: 'hjerte', label: 'Hjerte',  emoji: '❤️', imageUrl: '/images/tryllegarden/isdammen/hjerte.webp' },
+        { key: 'snofnugg', label: 'Snøfnugg', emoji: '❄️', imageUrl: '/images/tryllegarden/isdammen/snofnugg.webp', from: 'laerling' },
+        { key: 'sol',    label: 'Sol',      emoji: '☀️', imageUrl: '/images/tryllegarden/isdammen/sol.webp', from: 'mester' },
+        { key: 'maane',  label: 'Måne',     emoji: '🌙', imageUrl: '/images/tryllegarden/isdammen/maane.webp', from: 'mester' },
       ],
       hints: [
         'Si navnene høyt, som en regle. Da hører du mønsteret.',
