@@ -43,8 +43,13 @@ export const TRYLLEGARDEN_PATH = '/barn/tryllegarden'
 type PrivateClient = NonNullable<ReturnType<typeof getPrivateClient>>
 
 /** The season the config points at: built-in pack + Sanity overrides. */
-export async function loadFarmSeason(config: FarmGameConfig | null): Promise<FarmSeason | null> {
-  const key = config?.activeSeason?.trim() || DEFAULT_SEASON_KEY
+export async function loadFarmSeason(
+  config: FarmGameConfig | null,
+  /** Preview browsers only: play this season instead of `activeSeason`. */
+  seasonOverride?: string | null,
+): Promise<FarmSeason | null> {
+  const override = seasonOverride?.trim()
+  const key = (override && BUILT_IN_SEASONS[override] ? override : null) || config?.activeSeason?.trim() || DEFAULT_SEASON_KEY
   let doc: Record<string, unknown> | null = null
   try {
     doc = await getFarmSeasonDoc(key)
@@ -139,6 +144,8 @@ export interface TryllegardenRequest {
   action?: unknown
   place?:  unknown
   lang?:   unknown
+  /** Season key the page is playing; honoured only for preview browsers. */
+  season?: unknown
 }
 
 interface Reply { status: number; body: Record<string, unknown> }
@@ -161,11 +168,14 @@ export async function answer(req: TryllegardenRequest, cookies: AstroCookies): P
     return reply(503, { error: 'unavailable' })
   }
   // Nothing is handed out while the game is off, except to preview browsers.
-  if (config?.isActive !== true && !(await hasFarmPreview(cookies, priv))) {
+  const wanted = typeof req.season === 'string' && req.season !== config?.activeSeason ? req.season : null
+  const previewing = (config?.isActive !== true || !!wanted) ? await hasFarmPreview(cookies, priv) : false
+  if (config?.isActive !== true && !previewing) {
     return reply(403, { error: 'closed' })
   }
 
-  const season = await loadFarmSeason(config)
+  // A season other than the live one is only played in preview browsers.
+  const season = await loadFarmSeason(config, previewing ? wanted : null)
   if (!season?.kitSlug) return reply(404, { error: 'missing' })
 
   try {
