@@ -73,7 +73,11 @@ export function buildVinter(jul: FarmSeason): FarmSeason {
         'Nissen er gårdens vokter hele året, ikke bare til jul. Han passer på dyra, også om vinteren.',
       traditionLong:
         'I gamle dager trodde folk at nissen holdt øye med gården i all slags vær. Var det kaldt og mørkt, tenkte man at han fulgte ekstra godt med.',
-      ...NO_TRICK,
+      trickTitle: 'Se farger med fingrene',
+      trickEffect:
+        'En venn velger en fargestift i hemmelighet. Du kjenner bare på den med fingrene og røper hvilken farge det er!',
+      trickAge: 8,
+      trickSlug: 'se-farger-med-fingrene',
     },
     // ── 1 Fjøset ───────────────────────────────────────────────
     {
