@@ -194,6 +194,8 @@ export interface FarmSeason {
   loftImageUrl?: string
   /** Face of the nisse in the dialogue (round avatar); falls back to the Christmas nisse. */
   nisseFaceUrl?: string
+  /** Two pictures of the nisse peeking out over an edge (the second is the mirror image); falls back to the Christmas pair. */
+  nissePeekUrls?: [string, string]
   /** Folder with the children's faces (`gutt-hei.webp`, `jente-peker.webp`, ...); falls back to the Christmas set. */
   childFaceDir?: string
   /** Colours of the game's frame. Any CSS colour. */

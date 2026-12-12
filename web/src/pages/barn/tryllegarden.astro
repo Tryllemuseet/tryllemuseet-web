@@ -198,7 +198,7 @@ const paletteStyle = `--tg-sky:${pal.sky};--tg-ground:${pal.ground};--tg-accent:
   interface Season {
     key: string; title: string; titleEn?: string; subtitle?: string; subtitleEn?: string
     intro: string; introEn?: string; heroImageUrl?: string; heroAlt?: string
-    mapImageUrl?: string; mapAlt?: string; treeImageUrl?: string; loftImageUrl?: string; nisseFaceUrl?: string; childFaceDir?: string
+    mapImageUrl?: string; mapAlt?: string; treeImageUrl?: string; loftImageUrl?: string; nisseFaceUrl?: string; nissePeekUrls?: [string, string]; childFaceDir?: string
     collectionName: string; collectionNameEn?: string; collectionTop: string; collectionTopUrl?: string
     levelIconUrls?: Partial<Record<Level, string>>
     places: Place[]; finaleTitle: string; finaleTitleEn?: string; finale: Line[]
@@ -558,7 +558,7 @@ const paletteStyle = `--tg-sky:${pal.sky};--tg-ground:${pal.ground};--tg-accent:
     const figures = (names: string[]) =>
       `<div class="tg-figs" aria-hidden="true">${names.map(n => `<img src="/images/tryllegarden/figur/${n}.webp" alt="" loading="lazy">`).join('')}</div>`
     /** The nisse peeking out: one of two pictures, always the same for a place. */
-    const peekFor = (key: string) => `/images/tryllegarden/titt/titt-${(key.length % 2) + 1}.webp`
+    const peekFor = (key: string) => season.nissePeekUrls?.[key.length % 2] ?? `/images/tryllegarden/titt/titt-${(key.length % 2) + 1}.webp`
 
     // ── Linja øverst: kart, nivå, opplesing, språk ───────────────
 

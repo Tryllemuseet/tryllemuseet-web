@@ -82,6 +82,7 @@ export function buildVinter(jul: FarmSeason): FarmSeason {
     // ── 1 Fjøset ───────────────────────────────────────────────
     {
       ...inherit(jul, 'fjoset'),
+      nisseX: 85, nisseY: 64, nisseInScene: false, // the winter picture has no painted nisse: the game draws him peeking over an edge here
       title: 'Fjøset',
       ornament: '☕',
       ornamentImageUrl: '/images/tryllegarden/pynt/kakao.webp',
@@ -165,6 +166,7 @@ export function buildVinter(jul: FarmSeason): FarmSeason {
     // ── 3 Stallen ──────────────────────────────────────────────
     {
       ...inherit(jul, 'stallen'),
+      nisseX: 22, nisseY: 48, nisseInScene: false, // the winter picture has no painted nisse: the game draws him peeking over an edge here
       title: 'Stallen',
       ornament: '🧣',
       ornamentImageUrl: '/images/tryllegarden/pynt/skjerf.webp',
@@ -204,6 +206,7 @@ export function buildVinter(jul: FarmSeason): FarmSeason {
     // ── 4 Bakstehuset ──────────────────────────────────────────
     {
       ...inherit(jul, 'bakstehuset'),
+      nisseX: 60, nisseY: 56, nisseInScene: false, // the winter picture has no painted nisse: the game draws him peeking over an edge here
       title: 'Bakstehuset',
       ornament: '🧇',
       ornamentImageUrl: '/images/tryllegarden/pynt/vaffel.webp',
@@ -243,6 +246,7 @@ export function buildVinter(jul: FarmSeason): FarmSeason {
     // ── 5 Stua ─────────────────────────────────────────────────
     {
       ...inherit(jul, 'stua'),
+      nisseX: 62, nisseY: 39, nisseInScene: false, // the winter picture has no painted nisse: the game draws him peeking over an edge here
       title: 'Stua',
       mechanic: 'speil',
       levels: { smanisse: { rounds: [4] }, laerling: { rounds: [4, 6] }, mester: { rounds: [6, 6] } },
@@ -280,6 +284,7 @@ export function buildVinter(jul: FarmSeason): FarmSeason {
     // ── 6 Stabburet ────────────────────────────────────────────
     {
       ...inherit(jul, 'stabburet'),
+      nisseX: 8, nisseY: 54, nisseInScene: false, // the winter picture has no painted nisse: the game draws him peeking over an edge here
       title: 'Stabburet',
       mechanic: 'utenfor',
       levels: { smanisse: { rounds: [3] }, laerling: { rounds: [4] }, mester: { rounds: [5] } },
@@ -364,6 +369,7 @@ export function buildVinter(jul: FarmSeason): FarmSeason {
     // ── 8 Klokketårnet ─────────────────────────────────────────
     {
       ...inherit(jul, 'klokketarnet'),
+      nisseX: 54, nisseY: 80, nisseInScene: false, // the winter picture has no painted nisse: the game draws him peeking over an edge here
       title: 'Klokketårnet',
       ornament: '🔔',
       ornamentImageUrl: '/images/tryllegarden/pynt/gullbjelle.webp',
@@ -451,6 +457,7 @@ export function buildVinter(jul: FarmSeason): FarmSeason {
     // ── 10 Porten ──────────────────────────────────────────────
     {
       ...inherit(jul, 'porten'),
+      nisseX: 88, nisseY: 72, nisseInScene: false, // the winter picture has no painted nisse: the game draws him peeking over an edge here
       title: 'Porten',
       mechanic: 'skygge',
       levels: { smanisse: { rounds: [3] }, laerling: { rounds: [4] }, mester: { rounds: [5] } },
@@ -493,6 +500,7 @@ export function buildVinter(jul: FarmSeason): FarmSeason {
     // ── 11 Sykkelverkstedet ────────────────────────────────────
     {
       ...inherit(jul, 'sykkelverkstedet'),
+      nisseX: 6, nisseY: 70, nisseInScene: false, // the winter picture has no painted nisse: the game draws him peeking over an edge here
       title: 'Sykkelverkstedet',
       ornament: '🔧',
       ornamentImageUrl: '/images/tryllegarden/pynt/fastnokkel.webp',
@@ -694,6 +702,7 @@ export function buildVinter(jul: FarmSeason): FarmSeason {
     treeImageUrl: '/images/tryllegarden/snomann.webp',
     loftImageUrl: '/images/tryllegarden/scene/vinterloftet.webp',
     childFaceDir: '/images/tryllegarden/ansikt/vinter',
+    nissePeekUrls: ['/images/tryllegarden/titt/titt-vinter-1.webp', '/images/tryllegarden/titt/titt-vinter-2.webp'],
     nisseFaceUrl: '/images/tryllegarden/ansikt/nisse-vinter.webp',
     levelIconUrls: {
       smanisse: '/images/tryllegarden/pynt/nivaa-vinter-smanisse.webp',
