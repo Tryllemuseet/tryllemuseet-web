@@ -28,6 +28,12 @@ function inherit(jul: FarmSeason, key: string): Pick<FarmPlace,
   return { key, slot, requiredFor, bonus, mechanic, icon, iconImageUrl, mapX, mapY, levels, nisseX, nisseY, nisseInScene }
 }
 
+const NO_TRICK = {
+  trickTitle: 'Flere triks venter',
+  trickEffect: 'På noen steder på gården finner du triks. Se etter dem på de andre stedene!',
+  trickNote: 'Her har nissen ikke noe triks i dag. Se etter triks på de andre stedene på gården.',
+}
+
 export function buildVinter(jul: FarmSeason): FarmSeason {
   const museum = jul.places.find(p => p.key === 'tryllemuseet')!
 
@@ -67,11 +73,7 @@ export function buildVinter(jul: FarmSeason): FarmSeason {
         'Nissen er gårdens vokter hele året, ikke bare til jul. Han passer på dyra, også om vinteren.',
       traditionLong:
         'I gamle dager trodde folk at nissen holdt øye med gården i all slags vær. Var det kaldt og mørkt, tenkte man at han fulgte ekstra godt med.',
-      trickTitle: 'Fargeskiftende tørkler',
-      trickEffect:
-        'To tørkler som henger sammen, et rødt og et blått, bytter farge på et øyeblikk!',
-      trickAge: 9,
-      trickSlug: 'fargeskiftende-torkler',
+      ...NO_TRICK,
     },
     // ── 1 Fjøset ───────────────────────────────────────────────
     {
@@ -109,11 +111,7 @@ export function buildVinter(jul: FarmSeason): FarmSeason {
         'Varm drikke etter en lang dag ute i kulda er koselig. Det gjelder både for barn og voksne.',
       traditionLong:
         'På Årvoll gård er det kafé i fjøset, og der er det ofte varm kakao og noe godt å spise på kalde dager.',
-      trickTitle: 'Melken som forsvinner',
-      trickEffect:
-        'Du heller melk i en papirkjegle. Du åpner kjegla, og melken er borte!',
-      trickAge: 8,
-      trickSlug: 'melkeforsvinning',
+      ...NO_TRICK,
     },
     // ── 2 Låven ────────────────────────────────────────────────
     {
@@ -307,11 +305,7 @@ export function buildVinter(jul: FarmSeason): FarmSeason {
         'På stabburet oppbevarte gården maten gjennom vinteren. Huset står på stolper, så musene ikke kommer seg inn.',
       traditionLong:
         'Sylte, saft, tørket frukt og kornvarer ble lagret her. Maten måtte vare til våren, så ingenting fikk gå til spille.',
-      trickTitle: 'Ballen og vasen',
-      trickEffect:
-        'En liten ball reiser usynlig fra lommen din til en vase, og tilbake igjen!',
-      trickAge: 10,
-      trickSlug: 'ball-og-vase',
+      ...NO_TRICK,
     },
     // ── 7 Lyktestien ───────────────────────────────────────────
     {
