@@ -39,10 +39,13 @@ try {
 }
 
 const priv = getPrivateClient()
+// ?sesong=<key> plays another built-in season (e.g. vinter) for preview
+// browsers only; the param stays in the URL so reloads keep it.
+const seasonParam = Astro.url.searchParams.get('sesong')?.trim() || null
+const typed = Astro.url.searchParams.get(PREVIEW_PARAM)
 let preview = false
-if (config?.isActive !== true && priv) {
+if ((config?.isActive !== true || seasonParam) && priv) {
   // Only visitors with the link or the cookie cost a Sanity request.
-  const typed = Astro.url.searchParams.get(PREVIEW_PARAM)
   if (typed !== null || hasPreviewCookie(Astro.cookies)) {
     let code: string | null = null
     try {
@@ -54,7 +57,9 @@ if (config?.isActive !== true && priv) {
       if (codeMatches(typed, code)) {
         grantPreview(Astro.cookies, priv.token, code!, Astro.url.protocol === 'https:')
         // Redirect so the code never stays in the address bar or history.
-        return Astro.redirect(Astro.url.pathname, 303)
+        const next = new URL(Astro.url)
+        next.searchParams.delete(PREVIEW_PARAM)
+        return Astro.redirect(next.pathname + next.search, 303)
       }
       await failedAttemptDelay()
     }
@@ -62,8 +67,9 @@ if (config?.isActive !== true && priv) {
   }
 }
 
+const seasonOverride = preview && seasonParam && BUILT_IN_SEASONS[seasonParam] ? seasonParam : null
 const isActive = config?.isActive === true || preview
-const season = isActive ? await loadFarmSeason(config) : null
+const season = isActive ? await loadFarmSeason(config, seasonOverride) : null
 const playable = isActive && !!season
 
 // The shared «Gode råd» texts (Sanity: godeRadConfig); the adults' part is shown
@@ -79,7 +85,7 @@ if (playable) {
   }
 }
 
-if (!isActive || preview) {
+if (!isActive || preview || seasonParam) {
   // Not cached while the game is off: the CDN ignores cookies, so a cached
   // "coming soon" page would hide the game from a preview browser (and a
   // cached preview page would show it to everyone).
@@ -127,7 +133,7 @@ const paletteStyle = `--tg-sky:${pal.sky};--tg-ground:${pal.ground};--tg-accent:
 <BaseLayout
   title={`${pageTitle} — Tryllemuseet`}
   description="Bli med tryllebarna til Tryllegården og finn ut hvem som tryller i fjøset. Et koselig spill for barn, med nissens egne trylletriks."
-  noindex={config?.isActive !== true}
+  noindex={config?.isActive !== true || !!seasonOverride}
 >
   <section class="tg" id="tg" style={paletteStyle} data-season={season?.key}>
     <div class="tg-wrap">
@@ -435,7 +441,7 @@ const paletteStyle = `--tg-sky:${pal.sky};--tg-ground:${pal.ground};--tg-accent:
         const res = await fetch('/api/tryllegarden', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ ...body, lang }),
+          body: JSON.stringify({ ...body, lang, season: season.key }),
         })
         if (!res.ok) throw new Error(`HTTP ${res.status}`)
         return (await res.json()) as T
