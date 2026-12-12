@@ -37,3 +37,28 @@ The *task* is the mini-game inside the game. The *trick* is what the child does 
 ## Not verified
 
 None of the tricks has been tried with real props or with children, and the texts are not yet reviewed by the museum. The kit is still hidden (`isVisible: false`).
+
+## Tasks (oppgaver) in the game
+
+The task is the mini-game inside the game. Four winter places use the newer mechanics (added 12 December 2026); the others keep the mechanics shared with the Christmas pack. Level sets the difficulty (Smånisse / Tryllelærling / Tryllemester).
+
+| Place | Mechanic | Task |
+|---|---|---|
+| Tunet | finn | Find everything the nisse lost in the snow |
+| Fjøset | rekkefolge | Put the steps of making cocoa in order |
+| Låven | husk | Repeat the order the birds land in |
+| Stallen | folg-traden | Follow the thread from the bow |
+| Bakstehuset | monster | Which biscuit goes in the empty place |
+| Stua | **speil** | Fill in the right half so the pattern mirrors the left half (grid 4×4, then 6×6) |
+| Stabburet | **utenfor** | Tap the thing that does not belong in a pantry (4, 5 or 6 things) |
+| Lyktestien | tenn | Light all the lanterns |
+| Klokketårnet | husk | Repeat the order of the bells |
+| Skogen | gjett | Read the clue, tap the tree the hare wants |
+| Porten | **skygge** | Tap the costume that casts the shadow (3, 4 or 6 choices) |
+| Sykkelverkstedet | sorter | Hang the spanners from shortest to longest |
+| Fuglehuset | tell | Count hens and eggs |
+| Tryllemuseet | forandret | Which card did Jan swap |
+| Årvollia | **memory** | Find the pairs (4, 5 or 6 pairs, using the sledding cards) |
+| Isdammen | monster | Which figure goes in the empty place |
+
+Not built: sound recognition, mental rotation, reaction tests, "balance the scale" and "connect the path" (see the proposal in the session; they need new art, audio or interfaces).

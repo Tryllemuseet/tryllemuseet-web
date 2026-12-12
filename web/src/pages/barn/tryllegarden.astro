@@ -180,7 +180,7 @@ const paletteStyle = `--tg-sky:${pal.sky};--tg-ground:${pal.ground};--tg-accent:
   interface Clue { text: string; textEn?: string; answer: string; levels?: Level[] }
   interface Place {
     key: string; slot?: number; title: string; titleEn?: string
-    mechanic: 'finn' | 'rekkefolge' | 'husk' | 'folg-traden' | 'monster' | 'flett' | 'forandret' | 'tenn' | 'gjett' | 'tell' | 'sorter'
+    mechanic: 'finn' | 'rekkefolge' | 'husk' | 'folg-traden' | 'monster' | 'flett' | 'forandret' | 'tenn' | 'gjett' | 'tell' | 'sorter' | 'skygge' | 'utenfor' | 'memory' | 'speil'
     clues?: Clue[]; bonus?: boolean; requiredFor?: Level[]
     icon: string; iconImageUrl?: string; mapX: number; mapY: number; ornament: string; ornamentImageUrl?: string
     backdrop?: string; sceneImageUrl?: string; sceneAlt?: string
@@ -785,7 +785,7 @@ const paletteStyle = `--tg-sky:${pal.sky};--tg-ground:${pal.ground};--tg-accent:
     }
 
     /** Mechanics played below the picture: the scene is only a strip of decor. */
-    const SHORT_SCENE = ['rekkefolge', 'folg-traden', 'monster', 'flett', 'gjett', 'sorter']
+    const SHORT_SCENE = ['rekkefolge', 'folg-traden', 'monster', 'flett', 'gjett', 'sorter', 'skygge', 'utenfor', 'memory', 'speil']
 
     function playGame(place: Place) {
       enterScreen(place.key)
@@ -846,6 +846,10 @@ const paletteStyle = `--tg-sky:${pal.sky};--tg-ground:${pal.ground};--tg-accent:
         : place.mechanic === 'gjett' ? gameGuess(place, board, api)
         : place.mechanic === 'tell' ? gameCount(place, scene, board, api)
         : place.mechanic === 'sorter' ? gameSort(place, board, api)
+        : place.mechanic === 'skygge' ? gameShadow(place, board, api)
+        : place.mechanic === 'utenfor' ? gameOdd(place, board, api)
+        : place.mechanic === 'memory' ? gameMemory(place, board, api)
+        : place.mechanic === 'speil' ? gameMirror(place, board, api)
         : gameFind(place, scene, board, api)
 
       hintBtn.addEventListener('click', () => {
@@ -1473,6 +1477,229 @@ const paletteStyle = `--tg-sky:${pal.sky};--tg-ground:${pal.ground};--tg-accent:
       )
       show()
       return { reveal() { board.querySelector(`.tg-guess[data-k="${pool[round].answer}"]`)?.classList.add('is-hint') } }
+    }
+
+    // Minispill 11: skyggen. A black silhouette of one thing; tap the thing that
+    // casts it. Every unlocked thing is a choice, so the level sets how many.
+    function gameShadow(place: Place, board: HTMLElement, api: GameApi): Game {
+      const items = forLevel(place.items)
+      const rounds = Math.max(1, Math.min(roundsFor(place, { smanisse: [3], laerling: [4], mester: [5] })[0], items.length))
+      const order = shuffle(items).slice(0, rounds)
+      const choices = shuffle(items)
+      let round = 0
+      let locked = false
+      board.innerHTML = `<div class="tg-shadow" id="tg-shadow" role="img" aria-label="${t('En skygge', 'A shadow')}"></div>
+        <div class="tg-guessrow">${choices.map(i => `<button type="button" class="tg-guess" data-k="${esc(i.key)}" aria-label="${esc(L(i, 'label'))}">${itemArt(i)}<span class="tg-guess-name">${esc(L(i, 'label'))}</span></button>`).join('')}</div>`
+      const shadowEl = board.querySelector<HTMLElement>('#tg-shadow')!
+      function show() {
+        shadowEl.classList.remove('is-lit')
+        shadowEl.innerHTML = itemArt(order[round])
+        board.querySelectorAll('.is-right, .is-hint').forEach(b => b.classList.remove('is-right', 'is-hint'))
+        locked = false
+        api.msg(ph('hvemKasterDenneSkyggen'))
+      }
+      board.querySelectorAll<HTMLButtonElement>('.tg-guess').forEach(btn =>
+        btn.addEventListener('click', async () => {
+          if (locked) return
+          if (btn.dataset.k !== order[round].key) {
+            btn.classList.remove('is-shake')
+            void btn.offsetWidth
+            btn.classList.add('is-shake')
+            api.msg(ph('ikkeDenSeEnGangTil'))
+            return
+          }
+          locked = true
+          board.querySelectorAll('.is-hint').forEach(b => b.classList.remove('is-hint'))
+          btn.classList.add('is-right')
+          shadowEl.classList.add('is-lit')
+          round++
+          if (round === rounds) {
+            api.msg(ph('riktigDuKjenteAlleSkyggene'))
+            api.done()
+            return
+          }
+          api.msg(ph('riktigEnNySkygge'), false)
+          await api.wait(1500)
+          if (board.isConnected) show()
+        }),
+      )
+      show()
+      return { reveal() { board.querySelector(`.tg-guess[data-k="${order[round].key}"]`)?.classList.add('is-hint') } }
+    }
+
+    // Minispill 12: hva hører ikke hjemme her? Items without `decoy` belong, items
+    // with `decoy` do not. Each round shows one that does not belong among the rest.
+    function gameOdd(place: Place, board: HTMLElement, api: GameApi): Game {
+      const all = forLevel(place.items)
+      const belong = all.filter(i => !i.decoy)
+      const odd = all.filter(i => i.decoy)
+      const lvl = level()
+      const shown = lvl === 'smanisse' ? 4 : lvl === 'laerling' ? 5 : 6
+      const rounds = Math.max(1, roundsFor(place, { smanisse: [3], laerling: [4], mester: [5] })[0])
+      if (!belong.length || !odd.length) { api.msg(ph('herManglerDetLedetrader'), false); return { reveal() {} } }
+      let round = 0
+      let locked = false
+      let answer = odd[0]
+      function show() {
+        answer = pick(odd)
+        const tiles = shuffle([...shuffle(belong).slice(0, Math.min(shown - 1, belong.length)), answer])
+        board.innerHTML = `<div class="tg-guessrow">${tiles.map(i => `<button type="button" class="tg-guess" data-k="${esc(i.key)}" aria-label="${esc(L(i, 'label'))}">${itemArt(i)}<span class="tg-guess-name">${esc(L(i, 'label'))}</span></button>`).join('')}</div>`
+        locked = false
+        api.msg(ph('hvaHorerIkkeHjemmeHer'))
+        board.querySelectorAll<HTMLButtonElement>('.tg-guess').forEach(btn =>
+          btn.addEventListener('click', async () => {
+            if (locked) return
+            if (btn.dataset.k !== answer.key) {
+              btn.classList.remove('is-shake')
+              void btn.offsetWidth
+              btn.classList.add('is-shake')
+              api.msg(ph('denHorerIkkeHjemmeHer'))
+              return
+            }
+            locked = true
+            board.querySelectorAll('.is-hint').forEach(b => b.classList.remove('is-hint'))
+            btn.classList.add('is-right')
+            round++
+            if (round === rounds) {
+              api.msg(ph('duFantAlleSomIkkeHorte'))
+              api.done()
+              return
+            }
+            api.msg(ph('riktigDenHorteIkkeHjemme'), false)
+            await api.wait(1500)
+            if (board.isConnected) show()
+          }),
+        )
+      }
+      show()
+      return { reveal() { board.querySelector(`.tg-guess[data-k="${answer.key}"]`)?.classList.add('is-hint') } }
+    }
+
+    // Minispill 13: memory. Two of each thing face down; turn two at a time. The
+    // level sets how many pairs (one for each unlocked picture).
+    function gameMemory(place: Place, board: HTMLElement, api: GameApi): Game {
+      const pool = forLevel(place.items).filter(i => !i.decoy)
+      const wanted = roundsFor(place, { smanisse: [pool.length], laerling: [pool.length], mester: [pool.length] })[0]
+      const items = pool.slice(0, Math.max(1, Math.min(wanted, pool.length)))
+      const deck = shuffle([...items, ...items])
+      const cols = deck.length === 10 ? 5 : deck.length <= 6 ? 3 : 4
+      let open: HTMLButtonElement[] = []
+      let matched = 0
+      let busy = false
+      board.innerHTML = `<div class="tg-memory" style="--cols:${cols}">${deck.map((i, n) => `<button type="button" class="tg-mem" data-k="${esc(i.key)}" data-n="${n}" aria-label="${t(`Kort ${n + 1}, ikke snudd`, `Card ${n + 1}, face down`)}"><span class="tg-mem-back" aria-hidden="true">❄️</span><span class="tg-mem-front">${itemArt(i)}</span></button>`).join('')}</div>`
+      api.msg(ph('snuToKortOmGangen'))
+      const labelOf = (btn: HTMLElement) => L(items.find(i => i.key === btn.dataset.k)!, 'label')
+      const close = (btn: HTMLButtonElement) => {
+        btn.classList.remove('is-open', 'is-hint')
+        btn.setAttribute('aria-label', t(`Kort ${Number(btn.dataset.n) + 1}, ikke snudd`, `Card ${Number(btn.dataset.n) + 1}, face down`))
+      }
+      board.querySelectorAll<HTMLButtonElement>('.tg-mem').forEach(btn =>
+        btn.addEventListener('click', async () => {
+          if (busy || btn.classList.contains('is-open') || btn.classList.contains('is-matched')) return
+          btn.classList.remove('is-hint')
+          btn.classList.add('is-open')
+          btn.setAttribute('aria-label', labelOf(btn))
+          open.push(btn)
+          if (open.length < 2) return
+          busy = true
+          const [a, b] = open
+          open = []
+          if (a.dataset.k === b.dataset.k) {
+            a.classList.add('is-matched')
+            b.classList.add('is-matched')
+            matched++
+            if (matched === items.length) {
+              api.msg(ph('duFantAlleParene'))
+              api.done()
+              return
+            }
+            api.msg(ph('etPar'), false)
+            busy = false
+            return
+          }
+          api.msg(ph('ikkeLikeProvIgjen'), false)
+          await api.wait(1100)
+          if (!board.isConnected) return
+          close(a)
+          close(b)
+          busy = false
+        }),
+      )
+      return {
+        reveal() {
+          const first = Array.from(board.querySelectorAll<HTMLButtonElement>('.tg-mem:not(.is-matched):not(.is-open)'))[0]
+          if (!first) return
+          board.querySelectorAll<HTMLButtonElement>(`.tg-mem[data-k="${first.dataset.k}"]:not(.is-matched)`).forEach(b => b.classList.add('is-hint'))
+        },
+      }
+    }
+
+    // Minispill 14: speilvend. The left half of a pattern is drawn; fill in the
+    // right half so both sides match. The level sets the size of the grid.
+    function gameMirror(place: Place, board: HTMLElement, api: GameApi): Game {
+      const rounds = roundsFor(place, { smanisse: [4], laerling: [4, 6], mester: [6, 6] })
+      const [on, off] = [place.items[0], place.items[1] ?? place.items[0]]
+      const onColour = on?.colors?.[0] ?? '#2a6f97'
+      const offColour = off?.colors?.[0] ?? '#ffffff'
+      let round = 0
+      let size = 4
+      let target: boolean[] = []
+      let state: boolean[] = []
+      let locked = false
+
+      function newRound() {
+        size = rounds[round]
+        const half = size / 2
+        let left: boolean[] = []
+        const total = size * half
+        do {
+          left = Array.from({ length: total }, () => Math.random() < 0.5)
+        } while (left.filter(Boolean).length < Math.ceil(total * 0.3) || left.filter(Boolean).length > Math.ceil(total * 0.7))
+        target = Array.from({ length: size * size }, (_, i) => {
+          const r = Math.floor(i / size)
+          const c = i % size
+          return c < half ? left[r * half + c] : left[r * half + (size - 1 - c)]
+        })
+        state = target.map((v, i) => (i % size < half ? v : false))
+        board.innerHTML = `<div class="tg-weave-wrap"><div class="tg-weave tg-mirror" style="--n:${size}">${state.map((v, i) => {
+          const c = i % size
+          const mid = c === half - 1 ? ' tg-sq--mid' : ''
+          return c < half
+            ? `<span class="tg-sq${mid}" style="background:${v ? onColour : offColour}"></span>`
+            : `<button type="button" class="tg-sq" data-i="${i}" aria-pressed="false" aria-label="${t(`Rad ${Math.floor(i / size) + 1}, rute ${c + 1}`, `Row ${Math.floor(i / size) + 1}, square ${c + 1}`)}: ${esc(L(off, 'label'))}" style="background:${offColour}"></button>`
+        }).join('')}</div></div>`
+        api.msg(ph('tegnDenAndreHalvdelen'))
+        locked = false
+        board.querySelectorAll<HTMLButtonElement>('button.tg-sq').forEach(btn =>
+          btn.addEventListener('click', async () => {
+            if (locked) return
+            const i = Number(btn.dataset.i)
+            state[i] = !state[i]
+            btn.classList.remove('is-hint')
+            btn.style.background = state[i] ? onColour : offColour
+            btn.setAttribute('aria-pressed', String(state[i]))
+            btn.setAttribute('aria-label', btn.getAttribute('aria-label')!.replace(/: .*$/, `: ${L(state[i] ? on : off, 'label')}`))
+            if (state.some((v, n) => v !== target[n])) return
+            locked = true
+            round++
+            if (round === rounds.length) {
+              api.msg(ph('likPaBeggeSider'))
+              api.done()
+              return
+            }
+            api.msg(ph('likPaBeggeSiderNaStorre'))
+            await api.wait(1500)
+            if (board.isConnected) newRound()
+          }),
+        )
+      }
+      newRound()
+      return {
+        reveal() {
+          const i = state.findIndex((v, n) => v !== target[n])
+          if (i >= 0) board.querySelector(`button.tg-sq[data-i="${i}"]`)?.classList.add('is-hint')
+        },
+      }
     }
 
     // Minispill 10: tell. Hens and eggs are on the floor; how many? Younger
@@ -2114,6 +2341,20 @@ const paletteStyle = `--tg-sky:${pal.sky};--tg-ground:${pal.ground};--tg-accent:
   .tg-guess-num { min-width: 1.8rem; height: 1.8rem; border-radius: 50%; background: var(--tg-accent2); color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 700; }
   .tg-guess.is-right { border-color: var(--tg-accent2); background: color-mix(in srgb, var(--tg-glow) 35%, #fff); }
   .tg-guess.is-shake { animation: tg-shake .35s; }
+  .tg-shadow { display: flex; justify-content: center; align-items: center; min-height: clamp(7rem, 30vw, 11rem); margin: var(--space-3) auto 0; padding: .6rem; background: #dbe8f2; border-radius: 16px; max-width: 18rem; box-shadow: inset 0 0 0 3px #fff; }
+  .tg-shadow img { height: clamp(5.5rem, 24vw, 9rem); width: auto; display: block; filter: brightness(0) opacity(.85); transition: filter .5s; }
+  .tg-shadow > span { font-size: 5rem; line-height: 1; filter: brightness(0) opacity(.85); transition: filter .5s; }
+  .tg-shadow.is-lit img, .tg-shadow.is-lit > span { filter: none; }
+  .tg-memory { display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); gap: var(--space-2); max-width: 30rem; margin: var(--space-3) auto 0; }
+  .tg-mem { position: relative; aspect-ratio: 4 / 5; padding: 0; border: 3px solid var(--tg-accent); border-radius: 14px; background: var(--tg-accent); color: #fff; cursor: pointer; overflow: hidden; }
+  .tg-mem-back { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 2.2rem; }
+  .tg-mem-front { position: absolute; inset: 0; display: none; align-items: center; justify-content: center; background: #fff; padding: 4px; }
+  .tg-mem-front img { max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; }
+  .tg-mem-front > span { font-size: 2.6rem; line-height: 1; }
+  .tg-mem.is-open .tg-mem-front, .tg-mem.is-matched .tg-mem-front { display: flex; }
+  .tg-mem.is-matched { border-color: var(--tg-accent2); opacity: .85; cursor: default; }
+  .tg-mirror { background: #9cc3dc; }
+  .tg-mirror .tg-sq--mid { margin-right: 8px; }
   .tg-dancer { position: absolute; transform: translate(-50%, -50%); height: auto; pointer-events: none; transform-origin: 50% 90%; filter: drop-shadow(0 3px 3px rgba(0, 0, 0, .4)); }
   .tg-dancer.is-dancing { animation: tg-dance .9s ease-in-out infinite; }
   @keyframes tg-dance {
