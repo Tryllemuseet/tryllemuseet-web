@@ -192,6 +192,8 @@ export interface FarmSeason {
   treeImageUrl?: string
   /** Picture on the Nisseloftet screen at the end (the key and the box). */
   loftImageUrl?: string
+  /** Face of the nisse in the dialogue (round avatar); falls back to the Christmas nisse. */
+  nisseFaceUrl?: string
   /** Colours of the game's frame. Any CSS colour. */
   palette: { sky: string; ground: string; accent: string; accent2: string; glow: string }
   /** Optional pictures for the three level buttons (built-in packs only), by level key. Falls back to the shared ornament-sheet icons. */

@@ -34,3 +34,7 @@ Valgfritt, hvis det er tid: **titter fram** (bare hode og hender, halvt skjult b
 ## Hva jeg gjør når bildene kommer
 
 Siden julespillet bruker de gamle nissebildene, lager jeg egne filnavn for vinter (`-vinter`) i stedet for å overskrive. Jeg legger inn en vinteroverstyring for nissens ansikt og poser i vintersesongen, slik at julespillet beholder sin nisse.
+
+## Status 12. desember 2026
+
+Levert og lagt inn: ansikt (`ansikt/nisse-vinter.webp`, brukt i replikkene via `nisseFaceUrl` på vintersesongen) og de tre posene (`figur/nisse-vinter-grubler|klapper|vinker.webp`). Posene i full figur er lagret, men vises ikke i spillet ennå: vinterspillet bruker egne scener der julespillet bruker figurene. Gjenstår valgfritt: «titter fram» og «hvisker».
