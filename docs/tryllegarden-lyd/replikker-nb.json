@@ -2110,17 +2110,143 @@
       "before": "Riktig! Du fant dem alle."
     },
     {
-      "id": "015j6iz",
+      "id": "1s9vgl4",
       "n": 233,
       "who": "forteller",
-      "text": "Ikke helt. Se en gang til og tell sakte!",
+      "text": "Hvem kaster denne skyggen?",
       "where": "Minispill",
       "kind": "tilbakemelding",
       "before": "Riktig! Her kommer en ny ledetråd."
     },
     {
-      "id": "0h6z4m8",
+      "id": "1pa2nv9",
       "n": 234,
+      "who": "forteller",
+      "text": "Riktig! Du kjente alle skyggene.",
+      "where": "Minispill",
+      "kind": "tilbakemelding",
+      "before": "Hvem kaster denne skyggen?"
+    },
+    {
+      "id": "1vxbaca",
+      "n": 235,
+      "who": "forteller",
+      "text": "Riktig! Her er en ny skygge.",
+      "where": "Minispill",
+      "kind": "tilbakemelding",
+      "before": "Riktig! Du kjente alle skyggene."
+    },
+    {
+      "id": "1otuk0w",
+      "n": 236,
+      "who": "forteller",
+      "text": "Ikke den. Se en gang til!",
+      "where": "Minispill",
+      "kind": "tilbakemelding",
+      "before": "Riktig! Her er en ny skygge."
+    },
+    {
+      "id": "0g2b5kp",
+      "n": 237,
+      "who": "forteller",
+      "text": "Hva hører ikke hjemme her?",
+      "where": "Minispill",
+      "kind": "tilbakemelding",
+      "before": "Ikke den. Se en gang til!"
+    },
+    {
+      "id": "11dnmjr",
+      "n": 238,
+      "who": "forteller",
+      "text": "Riktig! Den hørte ikke hjemme her.",
+      "where": "Minispill",
+      "kind": "tilbakemelding",
+      "before": "Hva hører ikke hjemme her?"
+    },
+    {
+      "id": "1tvwk72",
+      "n": 239,
+      "who": "forteller",
+      "text": "Du fant alle som ikke hørte hjemme!",
+      "where": "Minispill",
+      "kind": "tilbakemelding",
+      "before": "Riktig! Den hørte ikke hjemme her."
+    },
+    {
+      "id": "1sjksnb",
+      "n": 240,
+      "who": "forteller",
+      "text": "Snu to kort om gangen. Finn de som er like.",
+      "where": "Minispill",
+      "kind": "tilbakemelding",
+      "before": "Du fant alle som ikke hørte hjemme!"
+    },
+    {
+      "id": "0w1q2hw",
+      "n": 241,
+      "who": "forteller",
+      "text": "Et par!",
+      "where": "Minispill",
+      "kind": "tilbakemelding",
+      "before": "Snu to kort om gangen. Finn de som er like."
+    },
+    {
+      "id": "0rryr9o",
+      "n": 242,
+      "who": "forteller",
+      "text": "Ikke like. Prøv igjen!",
+      "where": "Minispill",
+      "kind": "tilbakemelding",
+      "before": "Et par!"
+    },
+    {
+      "id": "1wgs3v1",
+      "n": 243,
+      "who": "forteller",
+      "text": "Du fant alle parene!",
+      "where": "Minispill",
+      "kind": "tilbakemelding",
+      "before": "Ikke like. Prøv igjen!"
+    },
+    {
+      "id": "0festdh",
+      "n": 244,
+      "who": "forteller",
+      "text": "Tegn den andre halvdelen, så den blir lik på begge sider.",
+      "where": "Minispill",
+      "kind": "tilbakemelding",
+      "before": "Du fant alle parene!"
+    },
+    {
+      "id": "1vryzfa",
+      "n": 245,
+      "who": "forteller",
+      "text": "Likt på begge sider!",
+      "where": "Minispill",
+      "kind": "tilbakemelding",
+      "before": "Tegn den andre halvdelen, så den blir lik på begge sider."
+    },
+    {
+      "id": "0aa7wm3",
+      "n": 246,
+      "who": "forteller",
+      "text": "Likt på begge sider! Nå en litt større.",
+      "where": "Minispill",
+      "kind": "tilbakemelding",
+      "before": "Likt på begge sider!"
+    },
+    {
+      "id": "015j6iz",
+      "n": 247,
+      "who": "forteller",
+      "text": "Ikke helt. Se en gang til og tell sakte!",
+      "where": "Minispill",
+      "kind": "tilbakemelding",
+      "before": "Likt på begge sider! Nå en litt større."
+    },
+    {
+      "id": "0h6z4m8",
+      "n": 248,
       "who": "forteller",
       "text": "Riktig! Du telte alt.",
       "where": "Minispill",
@@ -2129,7 +2255,7 @@
     },
     {
       "id": "17f9vx8",
-      "n": 235,
+      "n": 249,
       "who": "forteller",
       "text": "Riktig! Her kommer nye.",
       "where": "Minispill",
@@ -2138,7 +2264,7 @@
     },
     {
       "id": "1cl9qo0",
-      "n": 236,
+      "n": 250,
       "who": "forteller",
       "text": "Finnes det en som er lengre?",
       "where": "Minispill",
@@ -2147,7 +2273,7 @@
     },
     {
       "id": "0kjy2gd",
-      "n": 237,
+      "n": 251,
       "who": "forteller",
       "text": "Finnes det en som er kortere?",
       "where": "Minispill",
@@ -2156,7 +2282,7 @@
     },
     {
       "id": "1ue3alu",
-      "n": 238,
+      "n": 252,
       "who": "forteller",
       "text": "Finnes det et lengre lys?",
       "where": "Minispill",
@@ -2165,7 +2291,7 @@
     },
     {
       "id": "04f0od7",
-      "n": 239,
+      "n": 253,
       "who": "forteller",
       "text": "Finnes det et kortere lys?",
       "where": "Minispill",
@@ -2174,7 +2300,7 @@
     },
     {
       "id": "1qny6et",
-      "n": 240,
+      "n": 254,
       "who": "forteller",
       "text": "Alt henger på rekke!",
       "where": "Minispill",
@@ -2183,7 +2309,7 @@
     },
     {
       "id": "0w2d0bj",
-      "n": 241,
+      "n": 255,
       "who": "forteller",
       "text": "Alle lysene står på rekke!",
       "where": "Minispill",
@@ -2192,7 +2318,7 @@
     },
     {
       "id": "04dyirv",
-      "n": 242,
+      "n": 256,
       "who": "forteller",
       "text": "Riktig! En gang til.",
       "where": "Minispill",
@@ -2201,7 +2327,7 @@
     },
     {
       "id": "0dzbyy2",
-      "n": 243,
+      "n": 257,
       "who": "forteller",
       "text": "Riktig! Nye lys.",
       "where": "Minispill",
@@ -2210,7 +2336,7 @@
     },
     {
       "id": "0arpg3b",
-      "n": 244,
+      "n": 258,
       "who": "forteller",
       "text": "Hvor vil du gå?",
       "where": "Kartet",
@@ -2219,7 +2345,7 @@
     },
     {
       "id": "0hrc7a3",
-      "n": 245,
+      "n": 259,
       "who": "forteller",
       "text": "Stjerna lyser på toppen!",
       "where": "Kartet",
@@ -2227,17 +2353,44 @@
       "before": "Hvor vil du gå?"
     },
     {
-      "id": "116k585",
-      "n": 246,
+      "id": "07qs6iw",
+      "n": 260,
       "who": "forteller",
-      "text": "Nok pynt henger på treet! Nå mangler bare stjerna.",
-      "where": "Kartet",
+      "text": "Snømannen er ferdig, med hatt og det hele!",
+      "where": "Minispill",
       "kind": "tilbakemelding",
       "before": "Stjerna lyser på toppen!"
     },
     {
+      "id": "1e686h4",
+      "n": 261,
+      "who": "forteller",
+      "text": "Nok biter er på plass! Nå mangler bare hatten.",
+      "where": "Minispill",
+      "kind": "tilbakemelding",
+      "before": "Snømannen er ferdig, med hatt og det hele!"
+    },
+    {
+      "id": "12r0we7",
+      "n": 262,
+      "who": "forteller",
+      "text": "Alle bitene er på plass! Nå mangler bare hatten.",
+      "where": "Minispill",
+      "kind": "tilbakemelding",
+      "before": "Nok biter er på plass! Nå mangler bare hatten."
+    },
+    {
+      "id": "116k585",
+      "n": 263,
+      "who": "forteller",
+      "text": "Nok pynt henger på treet! Nå mangler bare stjerna.",
+      "where": "Kartet",
+      "kind": "tilbakemelding",
+      "before": "Alle bitene er på plass! Nå mangler bare hatten."
+    },
+    {
       "id": "070j6o2",
-      "n": 247,
+      "n": 264,
       "who": "forteller",
       "text": "All pynten henger! Nå mangler bare stjerna.",
       "where": "Kartet",

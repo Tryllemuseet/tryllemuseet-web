@@ -1,0 +1,717 @@
+// Built-in season pack: Vinter på Tryllegården (first version, December 2026).
+//
+// Same farm, same place keys and slots as the Christmas pack (so the map,
+// levels and save-code layout carry over), new texts, tasks and tricks, plus
+// two winter-only places: Akebakken (Årvollia, slot 14) and Isdammen (slot 15).
+//
+// Plan, open decisions and art needs: docs/tryllegarden-vinter-plan.md
+//
+// Pictures are NOT drawn yet. Until they are, the pack uses:
+//   - emoji for loose items (the engine falls back to `emoji`),
+//   - the drawn backdrops / default map and fir,
+//   - a few Christmas-pack scenes and items that are season-neutral
+//     (snowy yard, stable, shelves, birds, bells, hens, wrenches, trees).
+// Look for «TODO(art)» for what to replace. Texts are drafts until reviewed.
+//
+// All tricks named here are in the kitCollection `vinterens-tryllesekk`
+// (private `lukket` dataset); the methods are never in code.
+
+import type { FarmPlace, FarmSeason } from './tryllegardenSeason'
+
+/** Structural fields (slot, level rules, map position, nisse) are inherited from the Christmas place with the same key. */
+function inherit(jul: FarmSeason, key: string): Pick<FarmPlace,
+  'key' | 'slot' | 'requiredFor' | 'bonus' | 'mechanic' | 'icon' | 'iconImageUrl' | 'mapX' | 'mapY' | 'levels' | 'nisseX' | 'nisseY' | 'nisseInScene'
+> {
+  const p = jul.places.find(x => x.key === key)
+  if (!p) throw new Error(`vinter: no Christmas place "${key}" to inherit from`)
+  const { slot, requiredFor, bonus, mechanic, icon, iconImageUrl, mapX, mapY, levels, nisseX, nisseY, nisseInScene } = p
+  return { key, slot, requiredFor, bonus, mechanic, icon, iconImageUrl, mapX, mapY, levels, nisseX, nisseY, nisseInScene }
+}
+
+const NO_TRICK = {
+  trickTitle: 'Flere triks venter',
+  trickEffect: 'På noen steder på gården finner du triks. Se etter dem på de andre stedene!',
+  trickNote: 'Her har nissen ikke noe triks i dag. Se etter triks på de andre stedene på gården.',
+}
+
+export function buildVinter(jul: FarmSeason): FarmSeason {
+  const museum = jul.places.find(p => p.key === 'tryllemuseet')!
+
+  const places: FarmPlace[] = [
+    // ── 0 Tunet ────────────────────────────────────────────────
+    {
+      ...inherit(jul, 'tunet'),
+      nisseX: 45, nisseY: 63, nisseInScene: false, // the winter picture has no painted nisse: the game draws him here
+      title: 'Tunet',
+      ornament: '❄️',
+      ornamentImageUrl: '/images/tryllegarden/pynt/snofnugg.webp',
+      backdrop: 'tun',
+      sceneImageUrl: '/images/tryllegarden/scene/tunet-vinter.webp',
+      sceneAlt: 'Tunet en vinterdag: den røde bygningen, vedstabel, grantrær, gjerde og mye snø. Nissen titter fram over mønet.',
+      intro: [
+        { who: 'jente', text: 'Se, {gutt}! Det har kommet masse snø i natt.' },
+        { who: 'gutt',  text: 'Og noen har gått over tunet. Små fotspor, og tingene ligger igjen i snøen!' },
+        { who: 'jente', text: 'Jeg tror det er nissen. Hjelper du oss å finne det han har mistet?' },
+        { who: 'nisse', text: 'Votten min og skjerfet ligger vel et sted i snøen. Snøen sluker alt, den.' },
+      ],
+      task: 'Finn alle tingene nissen har mistet i snøen.',
+      items: [
+        { key: 'fotspor', label: 'Fotsporene',  emoji: '👣', imageUrl: '/images/tryllegarden/ting/fotspor.webp', x: 30, y: 84 },
+        { key: 'vott',    label: 'Votten',      emoji: '🧤', imageUrl: '/images/tryllegarden/ting/vott.webp', x: 72, y: 77 },
+        { key: 'kjelke',  label: 'Kjelken',     emoji: '🛷', imageUrl: '/images/tryllegarden/ting/kjelke.webp', x: 40, y: 70 },
+        { key: 'skjerf',  label: 'Skjerfet',    emoji: '🧣', imageUrl: '/images/tryllegarden/ting/skjerf.webp', x: 14, y: 68, from: 'laerling' },
+        { key: 'lykt',    label: 'Lykta',       emoji: '🏮', imageUrl: '/images/tryllegarden/ting/lykt.webp', x: 87, y: 72, from: 'laerling' },
+        { key: 'ski',     label: 'Skiene',      emoji: '🎿', imageUrl: '/images/tryllegarden/ting/ski.webp', x: 55, y: 91, from: 'mester' },
+        { key: 'gulrot',  label: 'Gulrota',     emoji: '🥕', imageUrl: '/images/tryllegarden/ting/gulrot.webp', x: 8, y: 90, from: 'mester' },
+      ],
+      hints: [
+        'Se nøye i snøen, helt nederst.',
+        'Noe ligger ved den røde veggen, og noe ligger ved gjerdet.',
+      ],
+      done: 'Bra sett! En tryllekunstner må se det ingen andre ser.',
+      traditionShort:
+        'Nissen er gårdens vokter hele året, ikke bare til jul. Han passer på dyra, også om vinteren.',
+      traditionLong:
+        'I gamle dager trodde folk at nissen holdt øye med gården i all slags vær. Var det kaldt og mørkt, tenkte man at han fulgte ekstra godt med.',
+      trickTitle: 'Se farger med fingrene',
+      trickEffect:
+        'En venn velger en fargestift i hemmelighet. Du kjenner bare på den med fingrene og røper hvilken farge det er!',
+      trickAge: 8,
+      trickSlug: 'se-farger-med-fingrene',
+    },
+    // ── 1 Fjøset ───────────────────────────────────────────────
+    {
+      ...inherit(jul, 'fjoset'),
+      title: 'Fjøset',
+      ornament: '☕',
+      ornamentImageUrl: '/images/tryllegarden/pynt/kakao.webp',
+      sceneImageUrl: '/images/tryllegarden/scene/fjoset-vinter.webp',
+      sceneAlt: 'Inne i fjøset: en tent lykt, høyballer, en kjele på bordet og en nysgjerrig ku. Nissen titter fram bak høyet.',
+      intro: [
+        { who: 'gutt',  text: 'Brrr, så kaldt det er ute! Alle dyra trenger noe varmt.' },
+        { who: 'jente', text: 'Nissen vil ha varm kakao etter morgenstellet. Skal vi lage den til ham?' },
+        { who: 'nisse', text: 'Kakao, sier du? Det sier jeg ikke nei til. Jeg har passet dyra her siden før bestefar ble født.' },
+        { who: 'gutt',  text: 'Da må vi gjøre alt i riktig rekkefølge. Kan du hjelpe oss?' },
+      ],
+      task: 'Trykk på det som skal skje først. Så det neste, helt til kakaoen er ferdig.',
+      items: [
+        { key: 'melk',   label: 'Hell melk i kjelen',         emoji: '🥛', imageUrl: '/images/tryllegarden/kort/melk.webp', order: 1 },
+        { key: 'varm',   label: 'Varm melken sakte',          emoji: '🔥', imageUrl: '/images/tryllegarden/kort/varme.webp', order: 2, from: 'laerling' },
+        { key: 'kakao',  label: 'Rør inn kakaopulver',        emoji: '🥄', imageUrl: '/images/tryllegarden/kort/kakao.webp', order: 3, from: 'laerling' },
+        { key: 'kopp',   label: 'Hell kakaoen i koppen',      emoji: '☕', imageUrl: '/images/tryllegarden/kort/kopp.webp', order: 4 },
+        { key: 'krem',   label: 'Legg en skje krem på toppen', emoji: '🍦', imageUrl: '/images/tryllegarden/kort/krem.webp', order: 5, from: 'mester' },
+        { key: 'ut',     label: 'Bær koppen ut til nissen',   emoji: '🏮', imageUrl: '/images/tryllegarden/kort/ut.webp', order: 6 },
+        { key: 'snoball', label: 'Legg en snøball oppi',      emoji: '⚪', imageUrl: '/images/tryllegarden/kort/snoball.webp', decoy: true, from: 'mester',
+          wrong: 'En snøball i kakaoen? Nei, da blir den jo kald! Den hører ikke hjemme her.' },
+        { key: 'salt',   label: 'Hell i en neve salt',        emoji: '🧂', imageUrl: '/images/tryllegarden/kort/salt.webp', decoy: true, from: 'mester',
+          wrong: 'Salt i kakaoen? Fy da! Den hører ikke hjemme her.' },
+      ],
+      hints: [
+        'Melken må varmes før noen kan drikke den.',
+        'Kremen kommer til slutt, og helt sist bæres koppen ut.',
+      ],
+      done: 'Nydelig kakao! En tryllekunstner gjør alltid klart i riktig rekkefølge.',
+      traditionShort:
+        'Varm drikke etter en lang dag ute i kulda er koselig. Det gjelder både for barn og voksne.',
+      traditionLong:
+        'På Årvoll gård er det kafé i fjøset, og der er det ofte varm kakao og noe godt å spise på kalde dager.',
+      trickTitle: 'Den svevende pappkoppen',
+      trickEffect:
+        'Du holder en pappkopp mellom hendene, og den svever fritt i luften!',
+      trickAge: 6,
+      trickSlug: 'den-svevende-pappkoppen',
+    },
+    // ── 2 Låven ────────────────────────────────────────────────
+    {
+      ...inherit(jul, 'laven'),
+      title: 'Låven',
+      ornament: '🐦',
+      ornamentImageUrl: '/images/tryllegarden/pynt/fugl-bla.webp',
+      backdrop: 'lave',
+      sceneImageUrl: '/images/tryllegarden/scene/laven-vinter.webp',
+      nisseInScene: false,
+      sceneAlt: 'Fuglebrettet foran den røde låven en vinterdag. Nissen titter fram bak en snøfonn.',
+      intro: [
+        { who: 'jente', text: 'Hysj! Det kommer fugler til fuglebrettet.' },
+        { who: 'gutt',  text: 'De trenger mat om vinteren, når alt er dekket av snø. De lander én og én.' },
+        { who: 'nisse', text: 'Jeg strør frø hver morgen. Fuglene kjenner meg og tør å komme helt nær.' },
+        { who: 'jente', text: 'Klarer du å huske rekkefølgen?' },
+      ],
+      task: 'Se hvem som lander først. Trykk på fuglene i samme rekkefølge.',
+      // Season-neutral birds, same pictures and positions as in the Christmas pack.
+      items: [
+        { key: 'dompap',    label: 'Dompap',    imageUrl: '/images/tryllegarden/fugler/dompap.webp', x: 34, y: 24, size: 13, colors: ['#5b6470', '#d9423a', '#1b1b1f'] },
+        { key: 'kjottmeis', label: 'Kjøttmeis', imageUrl: '/images/tryllegarden/fugler/kjottmeis.webp', x: 66, y: 23, size: 13, colors: ['#6f8f3a', '#f2d13d', '#1b1b1f'] },
+        { key: 'graspurv',  label: 'Gråspurv',  imageUrl: '/images/tryllegarden/fugler/graspurv.webp', x: 50, y: 12, size: 13, colors: ['#8a6a4a', '#d8cbb8', '#6b4a2e'] },
+        { key: 'blameis',   label: 'Blåmeis',   imageUrl: '/images/tryllegarden/fugler/blameis.webp', x: 31, y: 45, size: 13, colors: ['#5f86b8', '#f2d86a', '#2f6fc0'], from: 'laerling' },
+        { key: 'gulspurv',  label: 'Gulspurv',  imageUrl: '/images/tryllegarden/fugler/gulspurv.webp', x: 68, y: 46, size: 13, colors: ['#a07a3c', '#f0cf3a', '#f0cf3a'], from: 'mester' },
+        { key: 'skjaere',   label: 'Skjære',    imageUrl: '/images/tryllegarden/fugler/skjaere.webp', x: 45, y: 70, size: 13, colors: ['#1b1b1f', '#ffffff', '#1b1b1f'], from: 'mester' },
+      ],
+      hints: [
+        'Si navnene høyt mens fuglene lander. Da er det lettere å huske.',
+        'Trykk på «Vis en gang til» og følg med på den første fuglen.',
+      ],
+      done: 'For en hukommelse! En tryllekunstner må huske alt – uten å se på lappen.',
+      traditionShort:
+        'Mange setter ut frø og talg til småfuglene om vinteren. Da klarer de seg bedre i kulda.',
+      traditionLong:
+        'Fuglene som blir igjen i Norge om vinteren, finner lite mat under snøen. Et fuglebrett med solsikkefrø og meiseboller gjør stor forskjell.',
+      trickTitle: 'Snøfnugget som blir helt',
+      trickEffect:
+        'Du river et papirsnøfnugg i småbiter. Du blåser på bitene, og snøfnugget er helt igjen!',
+      trickAge: 9,
+      trickSlug: 'snofnugget-som-blir-helt',
+    },
+    // ── 3 Stallen ──────────────────────────────────────────────
+    {
+      ...inherit(jul, 'stallen'),
+      title: 'Stallen',
+      ornament: '🧣',
+      ornamentImageUrl: '/images/tryllegarden/pynt/skjerf.webp',
+      backdrop: 'stall',
+      sceneImageUrl: '/images/tryllegarden/scene/stallen-vinter.webp',
+      sceneAlt: 'Inne i stallen. Fjordhesten Blakken står i boksen sin med lang, lys man. Seletøy og lykt henger på veggen, og nissen titter fram bak en høyball.',
+      intro: [
+        { who: 'gutt',  text: 'Blakken fryser så på beina! Noen har hengt klær til tørk i stallen.' },
+        { who: 'jente', text: 'Det er nissen. Han har knyttet en tråd til hver ting, så han finner dem igjen.' },
+        { who: 'nisse', text: 'Jeg knytter tråd på tingene mine, ellers glemmer jeg hvor jeg la dem. Det er alderen, det.' },
+        { who: 'gutt',  text: 'Men trådene går i kryss og krok. Kan du følge dem med øynene?' },
+      ],
+      task: 'Følg tråden fra sløyfa og helt ned. Trykk på riktig sløyfe.',
+      items: [
+        { key: 'lue',     label: 'lua',        emoji: '🧢', imageUrl: '/images/tryllegarden/ting/lue.webp' },
+        { key: 'vott',    label: 'votten',     emoji: '🧤', imageUrl: '/images/tryllegarden/ting/vott.webp' },
+        { key: 'skjerf',  label: 'skjerfet',   emoji: '🧣', imageUrl: '/images/tryllegarden/ting/skjerf-stallen.webp' },
+        { key: 'sokk',    label: 'sokken',     emoji: '🧦', imageUrl: '/images/tryllegarden/ting/sokk.webp', from: 'laerling' },
+        { key: 'garn',    label: 'garnnøstet', emoji: '🧶', imageUrl: '/images/tryllegarden/ting/garn.webp', from: 'mester' },
+        { key: 'stovel',  label: 'støvelen',   emoji: '🥾', imageUrl: '/images/tryllegarden/ting/stovel.webp', from: 'mester' },
+      ],
+      hints: [
+        'Start nederst ved tingen, og følg tråden oppover i stedet.',
+        'Følg med fingeren på skjermen, sakte, gjennom alle kryssene.',
+      ],
+      done: 'Du mistet ikke tråden! En tryllekunstner følger med på én ting, selv når mye skjer.',
+      traditionShort:
+        'Hester må ha varme, tørre stall og masse hø om vinteren. Før i tida trakk de også sleder over snøen.',
+      traditionLong:
+        'Før bilene kom, var hesten viktig hele vinteren. Den trakk ved og varer på slede, og folk passet godt på den.',
+      trickTitle: 'Tankeleser-votten',
+      trickEffect:
+        'Fem votter ligger på rekke. En venn peker på noen av dem, og til slutt er det bare én vott igjen. Du sier at du har lest tankene hennes!',
+      trickAge: 8,
+      trickSlug: 'tankeleser-votten',
+    },
+    // ── 4 Bakstehuset ──────────────────────────────────────────
+    {
+      ...inherit(jul, 'bakstehuset'),
+      title: 'Bakstehuset',
+      ornament: '🧇',
+      ornamentImageUrl: '/images/tryllegarden/pynt/vaffel.webp',
+      backdrop: 'bakst',
+      sceneImageUrl: '/images/tryllegarden/scene/bakstehuset-vinter.webp',
+      sceneAlt: 'Bakstehuset: bakerovn med glør, et stort bord med mel og kjevle og noe godt som kjøler seg ned. Nissen titter fram bak ovnen.',
+      intro: [
+        { who: 'jente', text: 'Mmm, det lukter nystekt! Her bakes det i dag.' },
+        { who: 'gutt',  text: 'Vafler, lapper og boller skal ligge i mønster i kurven. Men nissen har smakt på noen!' },
+        { who: 'nisse', text: 'Jeg smakte bare på én. Eller to. Skjegget mitt luktet så godt av lefse.' },
+        { who: 'jente', text: 'Ser du hva som mangler?' },
+      ],
+      task: 'Se på mønsteret. Trykk på det som skal ligge i den tomme plassen.',
+      items: [
+        { key: 'vaffel',   label: 'Vaffel',         emoji: '🧇', imageUrl: '/images/tryllegarden/kaker/vaffel.webp' },
+        { key: 'lapper',   label: 'Lapper',         emoji: '🥞', imageUrl: '/images/tryllegarden/kaker/lapper.webp' },
+        { key: 'lefse',    label: 'Lefse',          emoji: '🫓', imageUrl: '/images/tryllegarden/kaker/lefse.webp' },
+        { key: 'fastelavn', label: 'Fastelavnsbolle', emoji: '🥐', imageUrl: '/images/tryllegarden/kaker/fastelavn.webp', from: 'laerling' },
+        { key: 'skolebrod', label: 'Skolebrød',      emoji: '🥯', imageUrl: '/images/tryllegarden/kaker/skolebrod.webp', from: 'mester' },
+        { key: 'kanelbolle', label: 'Kanelbolle',    emoji: '🍥', imageUrl: '/images/tryllegarden/kaker/kanelbolle.webp', from: 'mester' },
+      ],
+      hints: [
+        'Si navnene høyt, som en regle. Da hører du mønsteret.',
+        'Se på de første i raden. Mønsteret begynner på nytt etter dem.',
+      ],
+      done: 'Alt er på plass! En tryllekunstner ser mønsteret før alle andre.',
+      traditionShort:
+        'I februar spiser mange fastelavnsboller med krem. Barna kler seg ut og slår katta ut av tønna.',
+      traditionLong:
+        'Vafler og lapper er hverdagsmat som alle liker. Lefse er flatbrød av potet som mange koser seg med, og skolebrød er en bolle med vaniljekrem og kokos.',
+      trickTitle: 'Kjeksen som vet svaret',
+      trickEffect:
+        'En venn tenker på et hemmelig tall og regner litt i hodet. Så løfter du på en kjeks. Under den ligger en lapp – med svaret!',
+      trickAge: 8,
+      trickSlug: 'pepperkaka-som-vet-svaret',
+    },
+    // ── 5 Stua ─────────────────────────────────────────────────
+    {
+      ...inherit(jul, 'stua'),
+      title: 'Stua',
+      mechanic: 'speil',
+      levels: { smanisse: { rounds: [4] }, laerling: { rounds: [4, 6] }, mester: { rounds: [6, 6] } },
+      ornament: '🧶',
+      ornamentImageUrl: '/images/tryllegarden/pynt/garn.webp',
+      backdrop: 'stue',
+      sceneImageUrl: '/images/tryllegarden/scene/stua-vinter.webp',
+      sceneAlt: 'Stua: peis med varme, et bord med garn og strikkepinner og en lenestol. Nissen titter fram bak en kurv.',
+      intro: [
+        { who: 'gutt',  text: 'I stua sitter de og strikker varme luer og votter. Se, et mønster med ruter!' },
+        { who: 'jente', text: 'Nissen har begynt på en lue, men han rakk bare halve mønsteret.' },
+        { who: 'nisse', text: 'Strikking er ikke min sterkeste side. Skjegget kommer stadig i veien.' },
+        { who: 'gutt',  text: 'Mønsteret skal være likt på begge sider, som i et speil. Kan du strikke den andre halvdelen?' },
+      ],
+      task: 'Halve mønsteret er strikket. Trykk på rutene til høyre så det blir likt på begge sider.',
+      items: [
+        { key: 'blaa', label: 'blå',  colors: ['#2f5da8'] },
+        { key: 'hvit', label: 'hvit', colors: ['#ffffff'] },
+      ],
+      hints: [
+        'Se på rutene ved midten. Den første til høyre er lik den første til venstre.',
+        'Ta én rad om gangen, og speil den: ytterst til høyre er som ytterst til venstre.',
+      ],
+      done: 'For et fint mønster! En tryllekunstner har tålmodige fingre.',
+      traditionShort:
+        'Å strikke er en gammel måte å lage varme klær på. Norske strikkemønstre er kjent over hele verden.',
+      traditionLong:
+        'Før i tida strikket folk det meste av klærne selv. Luer, votter og gensere holdt dem varme om vinteren. På Årvoll gård kan du finne Strikkeloftet.',
+      trickTitle: 'Kortet du tenkte på',
+      trickEffect:
+        'En venn tenker på ett av 21 kort, uten å si hvilket. Du spør bare hvilken bunke det ligger i, tre ganger, og så finner du kortet!',
+      trickAge: 9,
+      trickSlug: 'kortet-du-tenkte-pa',
+    },
+    // ── 6 Stabburet ────────────────────────────────────────────
+    {
+      ...inherit(jul, 'stabburet'),
+      title: 'Stabburet',
+      mechanic: 'utenfor',
+      levels: { smanisse: { rounds: [3] }, laerling: { rounds: [4] }, mester: { rounds: [5] } },
+      ornament: '🍯',
+      ornamentImageUrl: '/images/tryllegarden/pynt/honning.webp',
+      backdrop: 'stabbur',
+      sceneImageUrl: '/images/tryllegarden/scene/stabburet-vinter.webp',
+      sceneAlt: 'Inne i stabburet: to hyller på tømmerveggen og en tent lykt. Nissen titter fram bak ei tønne.',
+      intro: [
+        { who: 'jente', text: 'Her på stabburet står maten som skal vare hele vinteren.' },
+        { who: 'gutt',  text: 'Men noen har satt noe på feil sted! Nissen pleier å stikke innom og rote med ting.' },
+        { who: 'nisse', text: 'Hi hi! Det er bare for å holde dere våkne.' },
+        { who: 'jente', text: 'Se på tingene, og finn den som ikke hører hjemme i stabburet.' },
+      ],
+      task: 'Én av tingene hører ikke hjemme i stabburet. Trykk på den.',
+      items: [
+        { key: 'ost',      label: 'Osten',      emoji: '🧀', imageUrl: '/images/tryllegarden/stabbur/ost.webp' },
+        { key: 'syltetoy', label: 'Syltetøyet', emoji: '🫙', imageUrl: '/images/tryllegarden/stabbur/syltetoy.webp' },
+        { key: 'epler',    label: 'Eplet',      emoji: '🍎', imageUrl: '/images/tryllegarden/stabbur/eple.webp' },
+        { key: 'kjeks',    label: 'Kjeksen',    emoji: '🍪', imageUrl: '/images/tryllegarden/stabbur/kjeks.webp' },
+        { key: 'brod',     label: 'Brødet',     emoji: '🍞', imageUrl: '/images/tryllegarden/stabbur/brod.webp' },
+        { key: 'smor',     label: 'Smøret',     emoji: '🧈', imageUrl: '/images/tryllegarden/stabbur/smor.webp' },
+        { key: 'notter',   label: 'Nøttene',    emoji: '🌰', imageUrl: '/images/tryllegarden/stabbur/notter.webp' },
+        { key: 'honning',  label: 'Honningen',  emoji: '🍯', imageUrl: '/images/tryllegarden/stabbur/honning.webp' },
+        // Things that do not belong in a pantry. Easy ones first, finer ones for the masters.
+        { key: 'kjelke',   label: 'Kjelken',    emoji: '🛷', imageUrl: '/images/tryllegarden/ting/kjelke.webp', decoy: true },
+        { key: 'ski',      label: 'Skiene',     emoji: '⛷️', imageUrl: '/images/tryllegarden/ting/ski.webp', decoy: true },
+        { key: 'lue',      label: 'Lua',        emoji: '🧢', imageUrl: '/images/tryllegarden/ting/lue.webp', decoy: true, from: 'laerling' },
+        { key: 'skjerf',   label: 'Skjerfet',   emoji: '🧣', imageUrl: '/images/tryllegarden/ting/skjerf.webp', decoy: true, from: 'laerling' },
+        { key: 'lys',      label: 'Lyset',      emoji: '🕯️', imageUrl: '/images/tryllegarden/stabbur/lys.webp', decoy: true, from: 'mester' },
+        { key: 'kurv',     label: 'Kurven',     emoji: '🧺', imageUrl: '/images/tryllegarden/stabbur/kurv.webp', decoy: true, from: 'mester' },
+      ],
+      hints: [
+        'Si høyt hva hver ting er. Hva bruker vi det til?',
+        'Maten står i stabburet. Hva er ikke mat?',
+      ],
+      done: 'Godt sett! En tryllekunstner legger merke til det som ikke passer inn.',
+      traditionShort:
+        'På stabburet oppbevarte gården maten gjennom vinteren. Huset står på stolper, så musene ikke kommer seg inn.',
+      traditionLong:
+        'Sylte, saft, tørket frukt og kornvarer ble lagret her. Maten måtte vare til våren, så ingenting fikk gå til spille.',
+      trickTitle: 'Bananen som skjærer seg selv',
+      trickEffect:
+        'En venn skreller en banan, og den faller ut av skallet i ferdige, jevne skiver. Du har bare skåret den i luften med en usynlig kniv!',
+      trickAge: 7,
+      trickSlug: 'bananen-som-skjaerer-seg-selv',
+    },
+    // ── 7 Lyktestien ───────────────────────────────────────────
+    {
+      ...inherit(jul, 'lyktestien'),
+      title: 'Lyktestien',
+      ornament: '🏮',
+      ornamentImageUrl: '/images/tryllegarden/pynt/lykt.webp',
+      sceneImageUrl: '/images/tryllegarden/scene/lyktestien-vinter.webp',
+      nisseInScene: false,
+      sceneAlt: 'En snødekt sti mellom snøtunge graner og bjørker, med et gjerde langs stien.',
+      intro: [
+        { who: 'gutt',  text: 'Om vinteren blir det mørkt tidlig. Da tenner vi lyktene langs stien.' },
+        { who: 'jente', text: 'Men nissen har tullet med dem. Noen lykter henger sammen!' },
+        { who: 'nisse', text: 'Det var ikke meg. Vel, kanskje litt meg.' },
+        { who: 'gutt',  text: 'Klarer du å få alle til å lyse samtidig?' },
+      ],
+      task: 'Trykk på lyktene til alle lyser.',
+      items: [
+        { key: 'lykt', label: 'Lykt', emoji: '🏮', imageUrl: '/images/tryllegarden/ting/lykt.webp' },
+      ],
+      hints: [
+        'Trykk på én lykt og se nøye etter hvilke som forandrer seg.',
+        'Noen ganger må du slukke en lykt for å få tent en annen.',
+      ],
+      done: 'Nå lyser hele stien! En tryllekunstner tenker ett steg fram.',
+      traditionShort:
+        'Om vinteren er det mørkt i mange timer. Lykter og lys gjør det trygt og hyggelig å gå ute.',
+      traditionLong:
+        'I Norge er det lite dagslys i desember og januar. Derfor setter mange ut lykter og lyskjeder, så mørketida blir koseligere.',
+      trickTitle: 'Kulene i papirkoppene',
+      trickEffect:
+        'Du legger en liten kule på en kopp og setter to kopper oppå. Du banker på toppen, og kula ligger på bordet, rett gjennom bunnen!',
+      trickAge: 8,
+      trickSlug: 'kulene-i-papirkoppene',
+    },
+    // ── 8 Klokketårnet ─────────────────────────────────────────
+    {
+      ...inherit(jul, 'klokketarnet'),
+      title: 'Klokketårnet',
+      ornament: '🔔',
+      ornamentImageUrl: '/images/tryllegarden/pynt/gullbjelle.webp',
+      sceneImageUrl: '/images/tryllegarden/scene/klokketarnet-vinter.webp',
+      sceneAlt: 'Inne i det lille klokketårnet: bjeller på en bjelke, et tykt bjelletau, et vindu og en tent lykt. Nissen titter over en bjelke.',
+      intro: [
+        { who: 'jente', text: 'Hører du det? Noen har ringt med bjellene i klokketårnet!' },
+        { who: 'gutt',  text: 'Det er sledebjellene, de fra slede-turene. Nissen øver i hemmelighet.' },
+        { who: 'nisse', text: 'Ikke si det til noen! Jeg øver til neste sledetur.' },
+        { who: 'jente', text: 'Klarer du å huske hvilken bjelle som ringte først, og hvilken som kom etterpå?' },
+      ],
+      task: 'Se hvilken bjelle som ringer først. Trykk på bjellene i samme rekkefølge.',
+      items: [
+        { key: 'gull',   label: 'Gullbjella',   imageUrl: '/images/tryllegarden/klokker/gull.webp',   x: 14, y: 72, size: 14 },
+        { key: 'grønn',  label: 'Grønn bjelle', imageUrl: '/images/tryllegarden/klokker/gronn.webp',  x: 30, y: 72, size: 14 },
+        { key: 'rød',    label: 'Rød bjelle',   imageUrl: '/images/tryllegarden/klokker/rod.webp',    x: 64, y: 72, size: 14 },
+        { key: 'sølv',   label: 'Sølvbjella',   imageUrl: '/images/tryllegarden/klokker/solv.webp',   x: 80, y: 72, size: 14, from: 'laerling' },
+        { key: 'kobber', label: 'Kobberbjella', imageUrl: '/images/tryllegarden/klokker/kobber.webp', x: 44, y: 72, size: 14, from: 'mester' },
+      ],
+      hints: [
+        'Si fargene høyt mens bjellene ringer: gull, grønn, rød …',
+        'Trykk på «Vis en gang til» og følg med på den første bjella.',
+      ],
+      done: 'For en hukommelse! En tryllekunstner husker rekkefølgen, selv når mye skjer.',
+      traditionShort:
+        'Før i tida hadde hester bjeller på selen når de trakk sleden. Da hørte alle at du kom, selv i snøfokk.',
+      traditionLong:
+        'Bjellene lød over snøen og varslet at noen var på vei. Slede-turer var en hyggelig måte å komme seg fram om vinteren.',
+      trickTitle: 'Tommelen som faller av',
+      trickEffect:
+        'Du drar av deg tommelen og setter den på plass igjen!',
+      trickAge: 6,
+      trickSlug: 'tommelen-som-faller-av',
+    },
+    // ── 9 Skogen ───────────────────────────────────────────────
+    {
+      ...inherit(jul, 'skogen'),
+      nisseX: 66, nisseY: 57, nisseInScene: false, // the winter picture has no painted nisse: the game draws him here
+      title: 'Skogen',
+      ornament: '🌲',
+      ornamentImageUrl: '/images/tryllegarden/pynt/gran.webp',
+      sceneImageUrl: '/images/tryllegarden/scene/skogen-vinter.webp',
+      sceneAlt: 'Skogen en stjerneklar vinternatt. Fotspor i snøen fører til et stort tre, og nissen titter fram bak stammen.',
+      intro: [
+        { who: 'gutt',  text: 'Haren vil gjemme seg for reven, men han har glemt hvilket tre som er best!' },
+        { who: 'jente', text: 'Han har gitt oss små ledetråder. Se godt på trærne og finn det rette.' },
+        { who: 'gutt',  text: 'Fotsporene går mellom trærne. Hvem har gått her?' },
+        { who: 'nisse', text: 'Det er mine spor, de der. Haren er smart, men jeg har sett hvilket tre han liker best.' },
+      ],
+      task: 'Les ledetråden. Trykk på treet haren vil ha.',
+      // Same tree pictures and answers as the Christmas pack; only the wording is new.
+      items: [
+        { key: 'tre1', label: 'Tre 1', imageUrl: '/images/tryllegarden/traer/tre-1.webp', anon: true },
+        { key: 'tre2', label: 'Tre 2', imageUrl: '/images/tryllegarden/traer/tre-2.webp', anon: true },
+        { key: 'tre3', label: 'Tre 3', imageUrl: '/images/tryllegarden/traer/tre-3.webp', anon: true, from: 'laerling' },
+        { key: 'tre4', label: 'Tre 4', imageUrl: '/images/tryllegarden/traer/tre-4.webp', anon: true },
+        { key: 'tre5', label: 'Tre 5', imageUrl: '/images/tryllegarden/traer/tre-5.webp', anon: true, from: 'mester' },
+        { key: 'tre6', label: 'Tre 6', imageUrl: '/images/tryllegarden/traer/tre-6.webp', anon: true, from: 'mester' },
+      ],
+      clues: [
+        { text: 'Haren vil gjemme seg under det høyeste treet.', answer: 'tre1', levels: ['smanisse', 'mester'] },
+        { text: 'Haren vil gjemme seg under det laveste treet.', answer: 'tre2' },
+        { text: 'Haren vil ha treet med færrest greiner.', answer: 'tre4' },
+        { text: 'Haren vil ha et tre som er høyt og tett.', answer: 'tre1', levels: ['laerling'] },
+        { text: 'Haren vil ha et lavt og tett tre.', answer: 'tre2', levels: ['laerling'] },
+        { text: 'Haren vil ha treet som er midt imellom i høyde, og tett.', answer: 'tre3', levels: ['laerling'] },
+        { text: 'Haren vil ha det nest høyeste treet.', answer: 'tre6', levels: ['mester'] },
+        { text: 'Haren vil ha det tredje høyeste treet.', answer: 'tre5', levels: ['mester'] },
+      ],
+      hints: [
+        'Se på alle trærne før du velger. Sammenlikn toppene.',
+        'Se hvor mange greiner hvert tre har, og hvor høyt det rekker.',
+      ],
+      done: 'Det var det rette treet! En tryllekunstner ser forskjeller andre overser.',
+      traditionShort:
+        'Dyra i skogen setter spor i snøen. Er du god til å se, kan du lese hvem som har gått forbi.',
+      traditionLong:
+        'Harer, rev og rådyr går gjerne samme vei hver natt. Spor i nysnø forteller hvem som har vært på tur.',
+      trickTitle: 'Den magnetiske blyanten',
+      trickEffect:
+        'Du legger en blyant i hånden og retter ut fingrene. Blyanten blir hengende fast, som om hånden din er en magnet!',
+      trickAge: 5,
+      trickSlug: 'den-magnetiske-blyanten',
+    },
+    // ── 10 Porten ──────────────────────────────────────────────
+    {
+      ...inherit(jul, 'porten'),
+      title: 'Porten',
+      mechanic: 'skygge',
+      levels: { smanisse: { rounds: [3] }, laerling: { rounds: [4] }, mester: { rounds: [5] } },
+      ornament: '⛄',
+      ornamentImageUrl: '/images/tryllegarden/pynt/snomann.webp',
+      sceneImageUrl: '/images/tryllegarden/scene/porten-vinter.webp',
+      sceneAlt: 'Gårdsporten en snøfull dag, med røde hus og lys i vinduene. Nissen titter fram bak en grindstolpe.',
+      intro: [
+        { who: 'jente', text: 'Det er vinterdag på gården! Mange har kledd seg ut og står i porten.' },
+        { who: 'gutt',  text: 'Men solen står lavt, så vi ser bare skyggene deres på snøen.' },
+        { who: 'nisse', text: 'Jeg kjente igjen snømannen med én gang. Han har lånt kosten min.' },
+        { who: 'jente', text: 'Hvem er hvem? Se på skyggen og finn den som kaster den.' },
+      ],
+      task: 'Se på skyggen. Trykk på den som kaster den.',
+      items: [
+        { key: 'snomann', label: 'Snømannen',        emoji: '⛄', imageUrl: '/images/tryllegarden/kostymer/snomann.webp' },
+        { key: 'ski',     label: 'Skiløperen',       emoji: '⛷️', imageUrl: '/images/tryllegarden/kostymer/skiloper.webp' },
+        { key: 'kjelke',  label: 'Akeren',           emoji: '🛷', imageUrl: '/images/tryllegarden/kostymer/aker.webp' },
+        { key: 'skoyte',  label: 'Skøyteløperen',    emoji: '⛸️', imageUrl: '/images/tryllegarden/kostymer/skoyteloper.webp', from: 'laerling' },
+        { key: 'trylle',  label: 'Tryllekunstneren', emoji: '🎩', imageUrl: '/images/tryllegarden/kostymer/trylle-vinter.webp', from: 'mester' },
+        { key: 'brett',   label: 'Brettkjøreren',    emoji: '🏂', imageUrl: '/images/tryllegarden/kostymer/brett.webp', from: 'mester' },
+      ],
+      hints: [
+        'Se på formen. Har de noe på hodet, i hånda eller på beina?',
+        'Prøv å se for deg hvem som har lange ski, flosshatt eller en gulrot som nese.',
+      ],
+      done: 'Du kjente skyggene! En tryllekunstner skjønner hvem som gjemmer seg.',
+      traditionShort:
+        'Barnas vinterdag på Årvoll gård er en søndag i februar. Da er det trylleshow, sjakkturnering og pølser på bålet.',
+      traditionLong:
+        'Det kan være rebusløp, kortverksted og en liten hoppbakke der du kan teste «Ta sjansen». Tryllemuseet er åpent hele dagen.',
+      traditionLinkUrl: '/aktiviteter',
+      traditionLinkLabel: 'Se når vinterdagen er',
+      trickTitle: 'Mynten bak øret',
+      trickEffect:
+        'Du får en mynt til å forsvinne fra hånda – og finner den igjen bak øret til en venn!',
+      trickAge: 9,
+      trickSlug: 'mynten-bak-oret',
+    },
+    // ── 11 Sykkelverkstedet ────────────────────────────────────
+    {
+      ...inherit(jul, 'sykkelverkstedet'),
+      title: 'Sykkelverkstedet',
+      ornament: '🔧',
+      ornamentImageUrl: '/images/tryllegarden/pynt/fastnokkel.webp',
+      sceneImageUrl: '/images/tryllegarden/scene/sykkelverkstedet-vinter.webp',
+      sceneAlt: 'Inne i sykkelverkstedet: en sykkel i reparasjonsstativ, en spark, hjul på veggen og en verktøytavle. Nissen titter fram bak et sykkelhjul.',
+      intro: [
+        { who: 'gutt',  text: 'Denne kjelken har fått en bøyd meie! Her på verkstedet fikser de både sykler og kjelker.' },
+        { who: 'jente', text: 'Men se på verktøytavla. Nissen har lånt fastnøklene og hengt dem hulter til bulter.' },
+        { who: 'nisse', text: 'Jeg skulle bare skru litt. Nå vet jeg ikke hvor noe av det hører hjemme.' },
+        { who: 'gutt',  text: 'Kan du henge dem på rekke, fra den korteste til den lengste? Da får vi fikset kjelken.' },
+      ],
+      task: 'Trykk på fastnøklene i rekkefølge: først den korteste, så den neste, helt til den lengste.',
+      items: [
+        { key: 'nokkel1', label: 'Fastnøkkel', imageUrl: '/images/tryllegarden/verktoy/nokkel-1.webp', size: 124 },
+        { key: 'nokkel2', label: 'Fastnøkkel', imageUrl: '/images/tryllegarden/verktoy/nokkel-2.webp', size: 156 },
+        { key: 'nokkel3', label: 'Fastnøkkel', imageUrl: '/images/tryllegarden/verktoy/nokkel-3.webp', size: 184 },
+        { key: 'nokkel4', label: 'Fastnøkkel', imageUrl: '/images/tryllegarden/verktoy/nokkel-4.webp', size: 203 },
+        { key: 'nokkel5', label: 'Fastnøkkel', imageUrl: '/images/tryllegarden/verktoy/nokkel-5.webp', size: 222 },
+        { key: 'nokkel6', label: 'Fastnøkkel', imageUrl: '/images/tryllegarden/verktoy/nokkel-6.webp', size: 250 },
+      ],
+      hints: [
+        'Se først hvilken fastnøkkel som er aller kortest.',
+        'Sammenlign to og to som henger ved siden av hverandre.',
+      ],
+      done: 'Kjelken er som ny! En tryllekunstner har orden på tingene sine.',
+      traditionShort:
+        'Før i tida reparerte folk tingene sine i stedet for å kjøpe nytt. Om vinteren ble kjelker og sparker satt i stand.',
+      traditionLong:
+        'Med en kjelke eller en spark kunne barna ake i bakkene hele vinteren. Den som tok godt vare på kjelken sin, kunne bruke den i mange år.',
+      trickTitle: 'Perlen som klatrer',
+      trickEffect:
+        'En perle sitter på en strikk. Du slipper strikken sakte, og perlen klatrer oppover helt av seg selv!',
+      trickAge: 5,
+      trickSlug: 'perlen-som-klatrer',
+    },
+    // ── 12 Fuglehuset ──────────────────────────────────────────
+    {
+      ...inherit(jul, 'honsehuset'),
+      nisseX: 50, nisseY: 66, nisseInScene: false, // the winter picture has no painted nisse: the game draws him here
+      title: 'Fuglehuset',
+      ornament: '🥚',
+      ornamentImageUrl: '/images/tryllegarden/honsehus/egg-1.webp',
+      sceneImageUrl: '/images/tryllegarden/scene/honsehuset-vinter.webp',
+      sceneAlt: 'Inne i fuglehuset: reirkasser med halm og egg, en tent lykt, et vindu mot vinterhimmelen og et trau. Nissen titter fram fra en reirkasse.',
+      intro: [
+        { who: 'gutt',  text: 'Dette er fuglehuset! Her bor hønene, og en kanin. Det er varmt og godt her inne.' },
+        { who: 'jente', text: 'Og der sitter kakaduen Loco! Han liker ikke kulda, så han bor inne om vinteren. Loco danser når han blir glad.' },
+        { who: 'gutt',  text: 'Nissen har prøvd å telle hønene og eggene, men han mister alltid tellingen.' },
+        { who: 'nisse', text: 'En, to, tre ... og så glemmer jeg det igjen. Det er mange høner, vet du.' },
+        { who: 'jente', text: 'Kan du hjelpe ham? Tell riktig, så danser Loco for deg.' },
+      ],
+      task: 'Se godt etter. Tell, og trykk på riktig tall.',
+      items: [
+        { key: 'egg1',  label: 'Egg',        imageUrl: '/images/tryllegarden/honsehus/egg-1.webp' },
+        { key: 'egg2',  label: 'Egg',        imageUrl: '/images/tryllegarden/honsehus/egg-2.webp', from: 'laerling' },
+        { key: 'hone1', label: 'Hvit høne',  imageUrl: '/images/tryllegarden/honsehus/hone-1.webp', from: 'laerling' },
+        { key: 'hone2', label: 'Brun høne',  imageUrl: '/images/tryllegarden/honsehus/hone-2.webp', from: 'laerling' },
+        { key: 'hone3', label: 'Rød høne',   imageUrl: '/images/tryllegarden/honsehus/hone-3.webp', from: 'laerling' },
+      ],
+      hints: [
+        'Tell høyt, én og én. Pek med fingeren på skjermen.',
+        'Trykk på «Vis en gang til» og tell enda en gang, litt saktere.',
+      ],
+      done: 'Du teller som en ekte regnemester! En tryllekunstner har god oversikt.',
+      traditionShort:
+        'Om vinteren trenger fuglene og dyra ekstra varme og ekstra mat. Hønene legger færre egg når det er mørkt.',
+      traditionLong:
+        'Høner liker lys og varme. Mange bønder satte på en lampe i hønsehuset om vinteren, så hønene ikke fryser.',
+      trickTitle: 'Pepperet som rømmer',
+      trickEffect:
+        'Pepper flyter på vannet i en tallerken. Du stikker fingeren i, og alt pepperet flykter mot kanten!',
+      trickAge: 4,
+      trickSlug: 'pepperet-som-rommer',
+      // The winter scene has no painted Loco, so the game draws him on the perch (and he dances at right answers).
+      dancer: { name: 'Loco', imageUrl: '/images/tryllegarden/honsehus/loco.webp', danceImageUrl: '/images/tryllegarden/honsehus/loco-danser.webp', idleImageUrls: ['/images/tryllegarden/honsehus/loco-skra-1.webp', '/images/tryllegarden/honsehus/loco-skra-2.webp'], x: 38, y: 38, size: 18 },
+    },
+    // ── 13 Tryllemuseet ────────────────────────────────────────
+    {
+      ...museum,
+      sceneImageUrl: '/images/tryllegarden/scene/tryllemuseet-vinter.webp',
+      ornamentImageUrl: '/images/tryllegarden/pynt/spillkort.webp',
+      intro: [
+        { who: 'jente', text: 'Bak låven, over låvebrua, ligger Tryllemuseet! Der bor tryllekunsten hele året, også om vinteren.' },
+        { who: 'jan',   text: 'Hei, jeg heter Jan, og jeg er tryllekunstner her. Se på kortene på bordet. Når du ikke ser etter, bytter jeg ett av dem.' },
+        { who: 'nisse', text: 'Jan har øvd i årevis. Jeg har sett alle triksene hans, men jeg røper ingenting.' },
+        { who: 'gutt',  text: 'Klarer du å se hvilket kort som er byttet?' },
+      ],
+      trickNote: 'Kom innom Tryllemuseet søndager kl. 12–15, så viser Jan deg hvordan. Barnas vinterdag er en søndag i februar.',
+      trickTitle: 'Nøkkelkortet',
+      trickEffect:
+        'En venn velger et kort og legger det tilbake i bunken. Vennen kutter bunken så mange ganger hen vil. Likevel finner du akkurat det kortet!',
+      trickAge: 9,
+      trickSlug: 'nokkelkortet',
+    },
+    // ── 14 Akebakken (Årvollia) ────────────────────────────────
+    {
+      key: 'akebakken',
+      requiredFor: [],
+      bonus: true,
+      slot: 14,
+      title: 'Årvollia',
+      mechanic: 'memory',
+      icon: '🛷',
+      mapX: 7, mapY: 53,
+      ornament: '🛷',
+      ornamentImageUrl: '/images/tryllegarden/pynt/kjelke.webp',
+      backdrop: 'tun',
+      sceneImageUrl: '/images/tryllegarden/scene/akebakken.webp',
+      sceneAlt: 'Akebakken Årvollia en vinterdag: en bratt, snødekt bakke der barn aker, og nissen titter fram bak en snøfonn.',
+      intro: [
+        { who: 'jente', text: 'Her ligger Årvollia! Før var det en hoppbakke her.' },
+        { who: 'gutt',  text: 'Nå er det akebakke, og alle på gården kommer hit for å ake.' },
+        { who: 'nisse', text: 'Jeg bodde her lenge før hoppbakken kom. Den gang gikk det bare sauer i bakken.' },
+        { who: 'jente', text: 'Se, noen har lagt ut kort fra aketuren med bildesiden ned. Kan du finne parene?' },
+      ],
+      task: 'Snu to kort om gangen. Finn alle parene som er like.',
+      items: [
+        { key: 'lue',    label: 'Ta på lue og votter',     emoji: '🧤', imageUrl: '/images/tryllegarden/kort/ake-lue.webp' },
+        { key: 'kjelke', label: 'Finn kjelken din',        emoji: '🛷', imageUrl: '/images/tryllegarden/kort/ake-kjelke.webp' },
+        { key: 'opp',    label: 'Dra kjelken opp bakken',  emoji: '⛰️', imageUrl: '/images/tryllegarden/kort/ake-opp.webp' },
+        { key: 'skyv',   label: 'Skyv fra og ake nedover', emoji: '💨', imageUrl: '/images/tryllegarden/kort/ake-skyv.webp' },
+        { key: 'sett',   label: 'Sett deg godt til rette', emoji: '🪑', imageUrl: '/images/tryllegarden/kort/ake-sett.webp', from: 'laerling' },
+        { key: 'brems',  label: 'Brems med føttene nederst', emoji: '🦶', imageUrl: '/images/tryllegarden/kort/ake-brems.webp', from: 'mester' },
+      ],
+      hints: [
+        'Husk hvor du så kortet første gang.',
+        'Start øverst i hjørnet og snu ett kort om gangen. Si høyt hva du ser.',
+      ],
+      done: 'For et minne! En tryllekunstner husker hvor alt ligger.',
+      traditionShort:
+        'Årvollia var en liten hoppbakke på 20 meter ved Fagerdalen, øst for Årvoll skole. Årvoll IL drev den.',
+      traditionLong:
+        'Hoppbakken er revet, men bakken er der fortsatt. Om vinteren brukes den til aking, og om sommeren øver paraglidere der.',
+      trickTitle: 'Skiløypa',
+      trickEffect:
+        'Du viser tre skiløyper av papir og klipper langs midten av hver. Én blir til to, én blir lenger, og én blir til to som henger sammen!',
+      trickAge: 8,
+      trickSlug: 'skiloypa',
+      nisseX: 70, nisseY: 45,
+    },
+    // ── 15 Isdammen ────────────────────────────────────────────
+    {
+      key: 'isdammen',
+      requiredFor: [],
+      bonus: true,
+      slot: 15,
+      title: 'Isdammen',
+      mechanic: 'monster',
+      icon: '⛸️',
+      mapX: 64, mapY: 12,
+      ornament: '⛸️',
+      ornamentImageUrl: '/images/tryllegarden/pynt/skoyte.webp',
+      backdrop: 'sti',
+      sceneImageUrl: '/images/tryllegarden/scene/isdammen.webp',
+      sceneAlt: 'Isdammen en vinterdag: en frossen dam med blank is, skøytespor og noen trær rundt. Nissen titter fram bak en stein.',
+      intro: [
+        { who: 'gutt',  text: 'Bak gården ligger Isdammen. Når det er kaldt nok, fryser den til is.' },
+        { who: 'jente', text: 'Se, noen har kjørt skøyter og tegnet mønster på isen! Men nissen har visket ut noe.' },
+        { who: 'nisse', text: 'Jeg ville ikke viske ut noe. Skjegget mitt dro gjennom mønsteret.' },
+        { who: 'gutt',  text: 'Kan du se hva som mangler i mønsteret?' },
+      ],
+      task: 'Se på mønsteret. Trykk på det som skal være i den tomme plassen.',
+      items: [
+        { key: 'sirkel', label: 'Sirkel',  emoji: '⭕', imageUrl: '/images/tryllegarden/isdammen/sirkel.webp' },
+        { key: 'stjerne', label: 'Stjerne', emoji: '⭐', imageUrl: '/images/tryllegarden/isdammen/stjerne.webp' },
+        { key: 'hjerte', label: 'Hjerte',  emoji: '❤️', imageUrl: '/images/tryllegarden/isdammen/hjerte.webp' },
+        { key: 'snofnugg', label: 'Snøfnugg', emoji: '❄️', imageUrl: '/images/tryllegarden/isdammen/snofnugg.webp', from: 'laerling' },
+        { key: 'sol',    label: 'Sol',      emoji: '☀️', imageUrl: '/images/tryllegarden/isdammen/sol.webp', from: 'mester' },
+        { key: 'maane',  label: 'Måne',     emoji: '🌙', imageUrl: '/images/tryllegarden/isdammen/maane.webp', from: 'mester' },
+      ],
+      hints: [
+        'Si navnene høyt, som en regle. Da hører du mønsteret.',
+        'Se på de første i raden. Mønsteret begynner på nytt etter dem.',
+      ],
+      done: 'Mønsteret er helt! En tryllekunstner ser mønsteret før alle andre.',
+      traditionShort:
+        'Isen på dammen må være tykk nok før noen går ut på den. En voksen må alltid sjekke først.',
+      traditionLong:
+        'Skøyter og ishockey er gamle vintersporter i Norge. Før kunne mange skøyte på islagte vann og fjorder hele vinteren.',
+      trickTitle: 'Isbiten i snora',
+      trickEffect:
+        'En isbit flyter i et glass vann. Du legger en snor over den, venter litt, og så løfter du isbiten opp i snora!',
+      trickAge: 8,
+      trickSlug: 'isbiten-i-snora',
+      nisseX: 85, nisseY: 40,
+    },
+  ]
+
+  return {
+    key: 'vinter',
+    title: 'Vinter på Tryllegården',
+    subtitle: 'Vinternissens hemmelighet',
+    intro:
+      'På {gard} (Årvoll gård?) er det vinter. Det ligger snø på tunet, dammen har frosset, og noen har lagt igjen votter og spor overalt. {jente} og {gutt} tror det bor en nisse her: en liten, gammel mann i grå vadmelsklær, med langt skjegg og rød topplue. Og de tror at han kan trylle!',
+    heroImageUrl: '/images/tryllegarden/vinter-laven.webp',
+    heroAlt: 'To tryllebarn i vinterklær står på tunet foran den røde låven. Den ene holder en flosshatt med en hvit kanin i, den andre tryller med en stav.',
+    mapImageUrl: '/images/tryllegarden/kart-vinter.webp',
+    mapAlt: 'Tryllegården sett ovenfra en vinterdag: de røde byggene i snøen, en frossen dam bak låven og spor over tunet.',
+    treeImageUrl: '/images/tryllegarden/snomann.webp',
+    loftImageUrl: '/images/tryllegarden/scene/vinterloftet.webp',
+    levelIconUrls: {
+      smanisse: '/images/tryllegarden/pynt/nivaa-vinter-smanisse.webp',
+      laerling: '/images/tryllegarden/pynt/nivaa-vinter-laerling.webp',
+      mester: '/images/tryllegarden/pynt/nivaa-vinter-mester.webp',
+    },
+    palette: { sky: '#cfe3f3', ground: '#f4f8fb', accent: '#2a6f97', accent2: '#1f5c3a', glow: '#f6c453' },
+    collectionName: 'Snømannen',
+    collectionTop: '🎩',
+    collectionTopUrl: '/images/tryllegarden/snomann-hatt.webp',
+    loftName: 'Vinterloftet',
+    kitSlug: 'vinterens-tryllesekk',
+    showWords: ['Hokus pokus', 'Sim sala bim', 'Snipp snapp snute', 'Snø og is og trylleri'],
+    places,
+    finaleTitle: 'Hatten på snømannen',
+    finale: [
+      { who: 'forteller', text: 'Alle bitene er på plass. Snømannen står ferdig på tunet, og nissen smiler fra et vindu.' },
+      { who: 'nisse', text: 'Pent gjort, alle sammen. En gammel nisse kjenner god trolldom når han ser den.' },
+      { who: 'jente',     text: 'I kveld holder vi vinterforestilling – for alle som bor på {gard}!' },
+      { who: 'gutt',      text: 'Og du bestemmer hva vi skal vise.' },
+    ],
+  }
+}

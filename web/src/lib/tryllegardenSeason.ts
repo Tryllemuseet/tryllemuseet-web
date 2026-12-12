@@ -17,12 +17,14 @@
 // farm's name come from farmGameConfig, so they can change without touching
 // any text.
 
+import { buildVinter } from './tryllegardenSeasonVinter.ts'
+
 export type FarmLevel = 'smanisse' | 'laerling' | 'mester'
 export const FARM_LEVELS: FarmLevel[] = ['smanisse', 'laerling', 'mester']
 
 /** Mini-game mechanics the engine can play. A new one needs code. */
-export type FarmMechanic = 'finn' | 'rekkefolge' | 'husk' | 'folg-traden' | 'monster' | 'flett' | 'forandret' | 'tenn' | 'gjett' | 'tell' | 'sorter'
-export const FARM_MECHANICS: FarmMechanic[] = ['finn', 'rekkefolge', 'husk', 'folg-traden', 'monster', 'flett', 'forandret', 'tenn', 'gjett', 'tell', 'sorter']
+export type FarmMechanic = 'finn' | 'rekkefolge' | 'husk' | 'folg-traden' | 'monster' | 'flett' | 'forandret' | 'tenn' | 'gjett' | 'tell' | 'sorter' | 'skygge' | 'utenfor' | 'memory' | 'speil'
+export const FARM_MECHANICS: FarmMechanic[] = ['finn', 'rekkefolge', 'husk', 'folg-traden', 'monster', 'flett', 'forandret', 'tenn', 'gjett', 'tell', 'sorter', 'skygge', 'utenfor', 'memory', 'speil']
 
 export type FarmSpeaker = 'jente' | 'gutt' | 'nisse' | 'forteller' | 'jan'
 
@@ -192,6 +194,8 @@ export interface FarmSeason {
   loftImageUrl?: string
   /** Colours of the game's frame. Any CSS colour. */
   palette: { sky: string; ground: string; accent: string; accent2: string; glow: string }
+  /** Optional pictures for the three level buttons (built-in packs only), by level key. Falls back to the shared ornament-sheet icons. */
+  levelIconUrls?: Partial<Record<FarmLevel, string>>
   /** The thing being filled: "Juletreet", "Påskekurven" … */
   collectionName:    string
   collectionNameEn?: string
@@ -940,7 +944,7 @@ const jul: FarmSeason = {
   ],
 }
 
-export const BUILT_IN_SEASONS: Record<string, FarmSeason> = { jul }
+export const BUILT_IN_SEASONS: Record<string, FarmSeason> = { jul, vinter: buildVinter(jul) }
 export const DEFAULT_SEASON_KEY = 'jul'
 
 // ── Sanity overrides ──────────────────────────────────────────────
