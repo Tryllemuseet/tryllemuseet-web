@@ -180,7 +180,7 @@ const paletteStyle = `--tg-sky:${pal.sky};--tg-ground:${pal.ground};--tg-accent:
   interface Clue { text: string; textEn?: string; answer: string; levels?: Level[] }
   interface Place {
     key: string; slot?: number; title: string; titleEn?: string
-    mechanic: 'finn' | 'rekkefolge' | 'husk' | 'folg-traden' | 'monster' | 'flett' | 'forandret' | 'tenn' | 'gjett' | 'tell' | 'sorter' | 'skygge' | 'utenfor' | 'memory' | 'speil'
+    mechanic: 'finn' | 'rekkefolge' | 'husk' | 'folg-traden' | 'monster' | 'flett' | 'forandret' | 'tenn' | 'gjett' | 'tell' | 'sorter' | 'skygge' | 'utenfor' | 'memory' | 'speil' | 'tankeleser'
     clues?: Clue[]; bonus?: boolean; requiredFor?: Level[]
     icon: string; iconImageUrl?: string; mapX: number; mapY: number; ornament: string; ornamentImageUrl?: string
     backdrop?: string; sceneImageUrl?: string; sceneAlt?: string
@@ -815,7 +815,7 @@ const paletteStyle = `--tg-sky:${pal.sky};--tg-ground:${pal.ground};--tg-accent:
     }
 
     /** Mechanics played below the picture: the scene is only a strip of decor. */
-    const SHORT_SCENE = ['rekkefolge', 'folg-traden', 'monster', 'flett', 'gjett', 'sorter', 'skygge', 'utenfor', 'memory', 'speil']
+    const SHORT_SCENE = ['rekkefolge', 'folg-traden', 'monster', 'flett', 'gjett', 'sorter', 'skygge', 'utenfor', 'memory', 'speil', 'tankeleser']
 
     function playGame(place: Place) {
       enterScreen(place.key)
@@ -881,6 +881,7 @@ const paletteStyle = `--tg-sky:${pal.sky};--tg-ground:${pal.ground};--tg-accent:
         : place.mechanic === 'utenfor' ? gameOdd(place, board, api)
         : place.mechanic === 'memory' ? gameMemory(place, board, api)
         : place.mechanic === 'speil' ? gameMirror(place, board, api)
+        : place.mechanic === 'tankeleser' ? gameMindReader(place, board, api)
         : gameFind(place, scene, board, api)
 
       hintBtn.addEventListener('click', () => {
@@ -1556,6 +1557,122 @@ const paletteStyle = `--tg-sky:${pal.sky};--tg-ground:${pal.ground};--tg-accent:
       )
       show()
       return { reveal() { board.querySelector(`.tg-guess[data-k="${order[round].key}"]`)?.classList.add('is-hint') } }
+    }
+
+    // Minispill 15: bli tankeleser. Jan thinks of one playing card; the child asks a
+    // limited number of yes/no questions and then points out the card. The deck is a
+    // full grid of independent properties (colour, suit pair, high/low, even/odd), so
+    // good questions halve what is left. Cards are drawn here, not taken from `items`.
+    function gameMindReader(place: Place, board: HTMLElement, api: GameApi): Game {
+      type Suit = 's' | 'h' | 'd' | 'c'
+      interface Card { suit: Suit; rank: number }
+      interface Ask { id: string; nb: string; en: string; test: (c: Card) => boolean }
+      const SUIT_SYMBOL: Record<Suit, string> = { s: '♠', h: '♥', d: '♦', c: '♣' }
+      const SUIT_NAME: Record<Suit, [string, string]> = { s: ['spar', 'spades'], h: ['hjerter', 'hearts'], d: ['ruter', 'diamonds'], c: ['kløver', 'clubs'] }
+      const RANK_NAME: Record<number, [string, string]> = { 3: ['tre', 'three'], 4: ['fire', 'four'], 7: ['sju', 'seven'], 8: ['åtte', 'eight'], 9: ['ni', 'nine'] }
+      const isRed = (c: Card) => c.suit === 'h' || c.suit === 'd'
+      const cardName = (c: Card) => `${t(SUIT_NAME[c.suit][0], SUIT_NAME[c.suit][1])} ${t(RANK_NAME[c.rank][0], RANK_NAME[c.rank][1])}`
+      const cardSvg = (c: Card) => `<svg viewBox="0 0 100 100" aria-hidden="true"><rect x="15" y="2" width="70" height="96" rx="7" fill="#fffdf8" stroke="#3a2a1a" stroke-width="2.2"/><text x="22" y="26" font-family="Georgia, serif" font-size="28" font-weight="700" fill="${isRed(c) ? '#b3202a' : '#1b1b2f'}">${c.rank}</text><text x="50" y="72" text-anchor="middle" font-family="'Segoe UI Symbol','DejaVu Sans',Arial,sans-serif" font-size="42" fill="${isRed(c) ? '#b3202a' : '#1b1b2f'}">${SUIT_SYMBOL[c.suit]}</text></svg>`
+      const lvl = level()
+      // Deck, questions allowed and the question menu for this level.
+      const suits: Suit[] = lvl === 'smanisse' ? ['h', 's'] : ['h', 's', 'd', 'c']
+      const ranks = lvl === 'mester' ? [3, 4, 7, 8] : [4, 9]
+      const budget = lvl === 'smanisse' ? 3 : lvl === 'laerling' ? 4 : 5
+      const deck: Card[] = suits.flatMap(suit => ranks.map(rank => ({ suit, rank })))
+      const asks: Ask[] = [
+        { id: 'rod', nb: 'Er det et rødt kort?', en: 'Is it a red card?', test: isRed },
+        ...(suits.length === 4 ? [{ id: 'hjsp', nb: 'Er det hjerter eller spar?', en: 'Is it hearts or spades?', test: (c: Card) => c.suit === 'h' || c.suit === 's' }] : []),
+        { id: 'over5', nb: 'Er tallet over fem?', en: 'Is the number above five?', test: (c: Card) => c.rank > 5 },
+        ...(lvl === 'mester' ? [{ id: 'par', nb: 'Er tallet et partall?', en: 'Is the number even?', test: (c: Card) => c.rank % 2 === 0 }] : []),
+        // Weak questions: they only rule out a few cards.
+        ...suits.filter(s => s === 'h' || s === 'c').map(s => ({ id: `suit-${s}`, nb: `Er det ${SUIT_NAME[s][0]}?`, en: `Is it ${SUIT_NAME[s][1]}?`, test: (c: Card) => c.suit === s })),
+        { id: `rank-${ranks[ranks.length - 1]}`, nb: `Er det en ${RANK_NAME[ranks[ranks.length - 1]][0]}er?`, en: `Is it a ${RANK_NAME[ranks[ranks.length - 1]][1]}?`, test: (c: Card) => c.rank === ranks[ranks.length - 1] },
+      ]
+      const rounds = Math.max(1, roundsFor(place, { smanisse: [2], laerling: [2], mester: [2] })[0])
+      let won = 0
+      let secret = deck[0]
+      let alive = new Set<number>()
+      let left = budget
+      let selected = -1
+      let over = false
+      let asked = new Set<string>()
+      let starts = 0
+      function render() {
+        board.innerHTML = `<div class="tg-mind">
+          <p class="tg-mind-jan" aria-live="polite"><span class="tg-mind-back" aria-hidden="true">🂠</span> ${t('Jan tenker på ett kort', 'Jan is thinking of a card')}</p>
+          <div class="tg-mind-cards" role="group" aria-label="${t('Kortene', 'The cards')}">${deck.map((c, n) => `<button type="button" class="tg-mind-card" data-n="${n}" aria-label="${esc(cardName(c))}">${cardSvg(c)}</button>`).join('')}</div>
+          <p class="tg-mind-left" id="tg-mind-left"></p>
+          <div class="tg-mind-asks">${asks.map(a => `<button type="button" class="tg-btn tg-btn--ghost tg-mind-ask" data-id="${a.id}">${esc(t(a.nb, a.en))}</button>`).join('')}</div>
+          <ul class="tg-mind-log" id="tg-mind-log"></ul>
+          <p class="tg-center"><button type="button" class="tg-btn" id="tg-mind-guess" disabled>${t('Dette er kortet!', 'This is the card!')}</button></p>
+        </div>`
+        board.querySelectorAll<HTMLButtonElement>('.tg-mind-card').forEach(b => b.addEventListener('click', () => pickCard(Number(b.dataset.n))))
+        board.querySelectorAll<HTMLButtonElement>('.tg-mind-ask').forEach(b => b.addEventListener('click', () => ask(b.dataset.id!)))
+        board.querySelector<HTMLButtonElement>('#tg-mind-guess')!.addEventListener('click', guess)
+      }
+      function refresh() {
+        board.querySelectorAll<HTMLButtonElement>('.tg-mind-card').forEach(b => {
+          const n = Number(b.dataset.n)
+          b.classList.toggle('is-out', !alive.has(n))
+          b.classList.toggle('is-picked', n === selected)
+          b.disabled = over || !alive.has(n)
+        })
+        board.querySelectorAll<HTMLButtonElement>('.tg-mind-ask').forEach(b => { b.disabled = over || left <= 0 || asked.has(b.dataset.id!) })
+        board.querySelector('#tg-mind-left')!.textContent = `${t('Spørsmål igjen', 'Questions left')}: ${left}`
+        board.querySelector<HTMLButtonElement>('#tg-mind-guess')!.disabled = over || selected < 0
+      }
+      function start() {
+        secret = pick(deck)
+        alive = new Set(deck.map((_, n) => n))
+        left = budget
+        selected = -1
+        over = false
+        asked = new Set()
+        render()
+        refresh()
+        api.msg(ph(starts++ === 0 ? 'janTenkerPaEttKort' : 'janTenkerPaEtNyttKort'))
+      }
+      function pickCard(n: number) {
+        if (over || !alive.has(n)) return
+        selected = n
+        refresh()
+        api.msg(ph('trykkPaEtKortOgGjett'), false)
+      }
+      function ask(id: string) {
+        const a = asks.find(x => x.id === id)
+        if (!a || over || left <= 0 || asked.has(id)) return
+        asked.add(id)
+        left--
+        const yes = a.test(secret)
+        deck.forEach((c, n) => { if (a.test(c) !== yes) alive.delete(n) })
+        if (selected >= 0 && !alive.has(selected)) selected = -1
+        board.querySelector('#tg-mind-log')!.insertAdjacentHTML('beforeend', `<li class="${yes ? 'is-yes' : 'is-no'}">${esc(t(a.nb, a.en))} <strong>${yes ? t('Ja', 'Yes') : t('Nei', 'No')}</strong></li>`)
+        refresh()
+        if (alive.size === 1) { selected = [...alive][0]; refresh(); api.msg(ph(yes ? 'janSierJa' : 'janSierNei'), false); return }
+        if (left <= 0) { api.msg(ph('ingenSporsmalIgjen')); return }
+        api.msg(ph(yes ? 'janSierJa' : 'janSierNei'), false)
+      }
+      async function guess() {
+        if (over || selected < 0) return
+        over = true
+        const right = deck[selected] === secret
+        board.querySelectorAll('.tg-mind-card').forEach((b, n) => {
+          if (deck[n] === secret) b.classList.add('is-secret')
+          b.classList.remove('is-out')
+        })
+        refresh()
+        if (right) {
+          won++
+          if (won >= rounds) { api.msg(ph('duLesteJansTanker')); api.done(); return }
+          api.msg(ph('duLesteJansTanker'), false)
+        } else {
+          api.msg(t(`Nesten! Jan tenkte på ${cardName(secret)}. Prøv igjen!`, `Almost! Jan was thinking of ${cardName(secret)}. Try again!`), false)
+        }
+        await api.wait(2400)
+        if (board.isConnected) start()
+      }
+      start()
+      return { reveal() { const n = deck.indexOf(secret); board.querySelectorAll('.tg-mind-card')[n]?.classList.add('is-hint') } }
     }
 
     // Minispill 12: hva hører ikke hjemme her? Items without `decoy` belong, items
@@ -2424,6 +2541,23 @@ const paletteStyle = `--tg-sky:${pal.sky};--tg-ground:${pal.ground};--tg-accent:
   .tg-shadow img { height: clamp(5.5rem, 24vw, 9rem); width: auto; display: block; filter: brightness(0) opacity(.85); transition: filter .5s; }
   .tg-shadow > span { font-size: 5rem; line-height: 1; filter: brightness(0) opacity(.85); transition: filter .5s; }
   .tg-shadow.is-lit img, .tg-shadow.is-lit > span { filter: none; }
+  .tg-mind { max-width: 34rem; margin: var(--space-3) auto 0; display: grid; gap: var(--space-3); }
+  .tg-mind-jan { margin: 0; text-align: center; font-weight: 700; }
+  .tg-mind-back { display: inline-block; font-size: 1.6rem; vertical-align: middle; }
+  .tg-mind-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(3.4rem, 1fr)); gap: var(--space-2); }
+  .tg-mind-card { padding: 0; border: 3px solid transparent; border-radius: 12px; background: transparent; cursor: pointer; transition: opacity .25s, transform .2s, border-color .2s; }
+  .tg-mind-card svg { width: 100%; height: auto; display: block; }
+  .tg-mind-card.is-out { opacity: .22; transform: scale(.92); filter: grayscale(.6); }
+  .tg-mind-card.is-picked { border-color: var(--tg-accent); transform: translateY(-4px); }
+  .tg-mind-card.is-secret { border-color: #d6a21e; box-shadow: 0 0 14px #d6a21e; opacity: 1; }
+  .tg-mind-card.is-hint { box-shadow: 0 0 0 4px var(--tg-glow), 0 0 16px var(--tg-glow); }
+  .tg-mind-left { margin: 0; text-align: center; font-weight: 700; color: var(--tg-accent); }
+  .tg-mind-asks { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-2); }
+  .tg-mind-ask:disabled { opacity: .4; }
+  .tg-mind-log { list-style: none; margin: 0; padding: 0; display: grid; gap: .25rem; font-size: .95rem; }
+  .tg-mind-log li { padding: .3rem .6rem; border-radius: 10px; background: rgba(255, 255, 255, .7); }
+  .tg-mind-log li.is-yes strong { color: #1f7a3a; }
+  .tg-mind-log li.is-no strong { color: #a33; }
   .tg-memory { display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); gap: var(--space-2); max-width: 30rem; margin: var(--space-3) auto 0; }
   .tg-mem { position: relative; aspect-ratio: 4 / 5; padding: 0; border: 3px solid var(--tg-accent); border-radius: 14px; background: var(--tg-accent); color: #fff; cursor: pointer; overflow: hidden; }
   .tg-mem-back { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 2.2rem; }

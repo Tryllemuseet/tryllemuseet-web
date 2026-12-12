@@ -2396,6 +2396,69 @@
       "where": "Kartet",
       "kind": "tilbakemelding",
       "before": "Nok pynt henger på treet! Nå mangler bare stjerna."
+    },
+    {
+      "id": "17qre4q",
+      "n": 265,
+      "who": "forteller",
+      "text": "Jan tenker på ett kort. Still spørsmål, så finner du det!",
+      "where": "Minispill",
+      "kind": "tilbakemelding",
+      "before": "All pynten henger! Nå mangler bare stjerna."
+    },
+    {
+      "id": "1ucxs7n",
+      "n": 266,
+      "who": "forteller",
+      "text": "Jan sier: ja!",
+      "where": "Minispill",
+      "kind": "tilbakemelding",
+      "before": "Jan tenker på ett kort. Still spørsmål, så finner du det!"
+    },
+    {
+      "id": "1pb6l1z",
+      "n": 267,
+      "who": "forteller",
+      "text": "Jan sier: nei.",
+      "where": "Minispill",
+      "kind": "tilbakemelding",
+      "before": "Jan sier: ja!"
+    },
+    {
+      "id": "0lpuakr",
+      "n": 268,
+      "who": "forteller",
+      "text": "Du har brukt opp spørsmålene. Gjett på ett av kortene som er igjen!",
+      "where": "Minispill",
+      "kind": "tilbakemelding",
+      "before": "Jan sier: nei."
+    },
+    {
+      "id": "0e3y6h0",
+      "n": 269,
+      "who": "forteller",
+      "text": "Trykk på et kort, og så på «Dette er kortet!»",
+      "where": "Minispill",
+      "kind": "tilbakemelding",
+      "before": "Du har brukt opp spørsmålene. Gjett på ett av kortene som er igjen!"
+    },
+    {
+      "id": "0dov4e0",
+      "n": 270,
+      "who": "forteller",
+      "text": "Riktig! Du leste Jans tanker!",
+      "where": "Minispill",
+      "kind": "tilbakemelding",
+      "before": "Trykk på et kort, og så på «Dette er kortet!»"
+    },
+    {
+      "id": "08z3qnm",
+      "n": 271,
+      "who": "forteller",
+      "text": "Jan tenker på et nytt kort.",
+      "where": "Minispill",
+      "kind": "tilbakemelding",
+      "before": "Riktig! Du leste Jans tanker!"
     }
   ]
 }
