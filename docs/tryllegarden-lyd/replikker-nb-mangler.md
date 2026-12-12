@@ -1,6 +1,6 @@
 # Replikker uten innspilling: jul (nb)
 
-Laget av `scripts/tryllegarden-audio.mjs list`. 14 replikker, 414 tegn. Samme brief og samme stemmer som før (se brief.md).
+Laget av `scripts/tryllegarden-audio.mjs list`. 17 replikker, 550 tegn. Samme brief og samme stemmer som før (se brief.md).
 Les teksten ordrett. `id` er filnavnet.
 
 | # | id | Hvem | Hvor | Type | Tekst |
@@ -19,3 +19,6 @@ Les teksten ordrett. `id` er filnavnet.
 | 12 | `0festdh` | forteller | Minispill | tilbakemelding | Tegn den andre halvdelen, så den blir lik på begge sider. |
 | 13 | `1vryzfa` | forteller | Minispill | tilbakemelding | Likt på begge sider! |
 | 14 | `0aa7wm3` | forteller | Minispill | tilbakemelding | Likt på begge sider! Nå en litt større. |
+| 15 | `07qs6iw` | forteller | Minispill | tilbakemelding | Snømannen er ferdig, med hatt og det hele! |
+| 16 | `1e686h4` | forteller | Minispill | tilbakemelding | Nok biter er på plass! Nå mangler bare hatten. |
+| 17 | `12r0we7` | forteller | Minispill | tilbakemelding | Alle bitene er på plass! Nå mangler bare hatten. |

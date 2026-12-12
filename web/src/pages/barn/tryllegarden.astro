@@ -129,7 +129,7 @@ const paletteStyle = `--tg-sky:${pal.sky};--tg-ground:${pal.ground};--tg-accent:
   description="Bli med tryllebarna til Tryllegården og finn ut hvem som tryller i fjøset. Et koselig spill for barn, med nissens egne trylletriks."
   noindex={config?.isActive !== true}
 >
-  <section class="tg" id="tg" style={paletteStyle}>
+  <section class="tg" id="tg" style={paletteStyle} data-season={season?.key}>
     <div class="tg-wrap">
       {playable ? (
         <>
@@ -200,6 +200,7 @@ const paletteStyle = `--tg-sky:${pal.sky};--tg-ground:${pal.ground};--tg-accent:
     intro: string; introEn?: string; heroImageUrl?: string; heroAlt?: string
     mapImageUrl?: string; mapAlt?: string; treeImageUrl?: string; loftImageUrl?: string
     collectionName: string; collectionNameEn?: string; collectionTop: string; collectionTopUrl?: string
+    levelIconUrls?: Partial<Record<Level, string>>
     places: Place[]; finaleTitle: string; finaleTitleEn?: string; finale: Line[]
     loftName: string; loftNameEn?: string
     showWords?: string[]; showWordsEn?: string[]
@@ -219,6 +220,9 @@ const paletteStyle = `--tg-sky:${pal.sky};--tg-ground:${pal.ground};--tg-accent:
   if (dataEl) {
     const data: Data = JSON.parse(dataEl.textContent ?? '{}')
     const season = data.season
+    // Winter pack extras: falling snow, a snowman that grows, frost on the cards, a snow wipe between map and places.
+    const winter = season.key === 'vinter'
+    const calm = matchMedia('(prefers-reduced-motion: reduce)').matches
     const section = document.getElementById('tg')!
     const root = document.getElementById('tg-root')!
     const bar = document.getElementById('tg-bar')!
@@ -268,10 +272,11 @@ const paletteStyle = `--tg-sky:${pal.sky};--tg-ground:${pal.ground};--tg-accent:
     const pic = (name: string, cls: string) => `<img class="${cls}" src="/images/tryllegarden/pynt/${name}.webp" alt="" aria-hidden="true">`
     const ornamentOf = (p: Place) => p.ornamentImageUrl ? `<img class="tg-orn-img" src="${esc(p.ornamentImageUrl)}" alt="">` : esc(p.ornament)
     const topOf = (cls: string) => season.collectionTopUrl ? `<img class="${cls}" src="${esc(season.collectionTopUrl)}" alt="">` : esc(season.collectionTop)
+    const levelPic = (l: Level, fallback: string) => season.levelIconUrls?.[l] ? `<img class="tg-lvlicon" src="${esc(season.levelIconUrls[l]!)}" alt="" aria-hidden="true">` : pic(fallback, 'tg-lvlicon')
     const LEVEL_NAMES: Record<Level, { name: string; age: string; icon: string }> = {
-      smanisse: { name: t('Smånisse', 'Little Nisse'),            age: t('4–6 år', 'Ages 4–6'),         icon: pic('sokk', 'tg-lvlicon') },
-      laerling: { name: t('Tryllelærling', 'Apprentice'),         age: t('7–9 år', 'Ages 7–9'),         icon: pic('hatt', 'tg-lvlicon') },
-      mester:   { name: t('Tryllemester', 'Master Magician'),     age: t('10 år og oppover', 'Ages 10+'), icon: pic('stjerne8', 'tg-lvlicon') },
+      smanisse: { name: t('Smånisse', 'Little Nisse'),            age: t('4–6 år', 'Ages 4–6'),         icon: levelPic('smanisse', 'sokk') },
+      laerling: { name: t('Tryllelærling', 'Apprentice'),         age: t('7–9 år', 'Ages 7–9'),         icon: levelPic('laerling', 'hatt') },
+      mester:   { name: t('Tryllemester', 'Master Magician'),     age: t('10 år og oppover', 'Ages 10+'), icon: levelPic('mester', 'stjerne8') },
     }
     const level = (): Level => store.level ?? 'smanisse'
     const levelIndex = (l: Level | undefined) => Math.max(0, LEVELS.indexOf(l ?? 'smanisse'))
@@ -299,10 +304,22 @@ const paletteStyle = `--tg-sky:${pal.sky};--tg-ground:${pal.ground};--tg-accent:
     const levelLocked = () => screenKey !== 'start' && screenKey !== 'kart'
     const enterScreen = (key: string) => {
       const wasLocked = levelLocked()
+      const prev = screenKey
       screenKey = key
+      if (winter && !calm && prev !== 'start' && key !== 'start' && (prev === 'kart') !== (key === 'kart')) snowWipe()
       section.classList.toggle('tg-voice-off', !voiceOn())
       section.classList.toggle('tg-voice-all-off', data.voice?.enabled === false)
       if (wasLocked !== levelLocked()) renderBar()
+    }
+    // A short blizzard that sweeps across the screen and uncovers the new screen (map <-> place).
+    function snowWipe() {
+      const el = document.createElement('div')
+      el.className = 'tg-wipe'
+      el.setAttribute('aria-hidden', 'true')
+      document.body.appendChild(el)
+      const gone = () => el.remove()
+      el.addEventListener('animationend', gone, { once: true })
+      window.setTimeout(gone, 1500)
     }
     const updateCanSpeak = () => section.classList.toggle('tg-can-speak', data.voice?.enabled !== false && (!!voice || Object.keys(clips).length > 0))
     function findVoice() {
@@ -657,6 +674,9 @@ const paletteStyle = `--tg-sky:${pal.sky};--tg-ground:${pal.ground};--tg-accent:
     // ── Kartet og treet ──────────────────────────────────────────
     // With the big tree picture the slots are in % of the tree box (about 3:8), wide at the bottom, narrow at the top.
     const IMG_TREE_SLOTS = [[50, 20], [44, 32], [56, 32], [38, 45], [50, 45], [62, 45], [32, 58], [44, 58], [56, 58], [68, 58], [26, 72], [38, 72], [50, 72], [62, 72]]
+    // Winter: the pieces gather around the snowman (in % of the snowman's box; some are outside it, on the snow).
+    const WINTER_SLOTS = [[-14, 92], [114, 92], [-6, 106], [106, 106], [22, 112], [78, 112], [50, 114], [-22, 72], [122, 72], [-16, 50], [116, 50], [-8, 28], [108, 28], [2, 8], [98, 8], [50, -6]]
+    let lastGrowth = 0
     const TREE_SLOTS = [[50, 40], [36, 60], [64, 60], [50, 72], [28, 82], [72, 82], [44, 88], [58, 52], [60, 90], [46, 50], [54, 80], [34, 72], [42, 66], [66, 74]]
     // Which places a level must play: the youngest get fewer (`requiredFor` per
     // place; without it every place but the `bonus` ones). The rest are extras.
@@ -674,23 +694,29 @@ const paletteStyle = `--tg-sky:${pal.sky};--tg-ground:${pal.ground};--tg-accent:
       const smor = season.places.filter(p => mine.done[p.key]?.smor).length
       const collection = L(season, 'collectionName')
       const ornaments = season.places
-        .map((p, i) => ({ p, slot: (season.treeImageUrl ? IMG_TREE_SLOTS : TREE_SLOTS)[i % TREE_SLOTS.length] }))
+        .map((p, i) => ({ p, slot: (winter ? WINTER_SLOTS : season.treeImageUrl ? IMG_TREE_SLOTS : TREE_SLOTS)[i % (winter ? WINTER_SLOTS : TREE_SLOTS).length] }))
         .filter(o => mine.done[o.p.key])
         .map(o => `<span class="tg-ornament${o.p.key === celebrate ? ' is-new' : ''}" style="left:${o.slot[0]}%;top:${o.slot[1]}%" aria-hidden="true">${ornamentOf(o.p)}</span>`)
         .join('')
       const status = allDone()
-        ? (mine.finale ? ph('stjernaLyserPaToppen')
-          : doneCount < season.places.length ? ph('nokPyntHengerPaTreet')
-          : ph('allPyntenHengerNaMangler'))
-        : t(`${doneRequired} av ${required.length} pynt henger på treet.`, `${doneRequired} of ${required.length} ornaments are on the tree.`)
+        ? (mine.finale ? ph(winter ? 'snomannenErFerdig' : 'stjernaLyserPaToppen')
+          : doneCount < season.places.length ? ph(winter ? 'nokBiterPaPlass' : 'nokPyntHengerPaTreet')
+          : ph(winter ? 'alleBiterPaPlass' : 'allPyntenHengerNaMangler'))
+        : winter
+          ? t(`${doneRequired} av ${required.length} biter er på plass rundt snømannen.`, `${doneRequired} of ${required.length} pieces are in place around the snowman.`)
+          : t(`${doneRequired} av ${required.length} pynt henger på treet.`, `${doneRequired} of ${required.length} ornaments are on the tree.`)
+      const growth = winter ? (mine.finale ? 1 : required.length ? doneRequired / required.length : 0) : 0
+      const growFrom = lastGrowth
+      lastGrowth = growth
       const where = ph('hvorVilDuGa')
 
       show(`<div class="tg-card">
         <div class="tg-head"><h1 class="tg-h1" tabindex="-1" data-focus>${esc(fill('{gard}'))}</h1>${sayBtn([where, status])}</div>
         <p class="tg-lead tg-lead--tight">${esc(where)}</p>
         <div class="tg-scene tg-map tg-map--${level()}">
+          ${winter ? '<div class="tg-snow" aria-hidden="true"></div>' : ''}
           ${season.mapImageUrl ? `<img class="tg-backdrop" src="${esc(season.mapImageUrl)}" alt="${esc(season.mapAlt ?? '')}">` : backdropSvg('map')}
-          <div class="tg-tree${season.treeImageUrl ? ' tg-tree--img' : ''}" role="img" aria-label="${esc(`${collection}. ${status}`)}">
+          <div class="tg-tree${season.treeImageUrl ? ' tg-tree--img' : ''}${winter && season.treeImageUrl ? ' tg-tree--grow' : ''}" style="--p:${growFrom}" role="img" aria-label="${esc(`${collection}. ${status}`)}">
             ${season.treeImageUrl ? `<img class="tg-tree-pic" src="${esc(season.treeImageUrl)}" alt="">` : `<svg viewBox="0 0 60 80" aria-hidden="true"><rect x="26" y="68" width="8" height="12" fill="#6b4226"/><path d="M30 6 L10 34 H20 L6 54 H18 L4 72 H56 L42 54 H54 L40 34 H50Z" fill="#1f5c3a"/><path d="M30 6 L22 18 Q30 22 38 18Z" fill="#f4f8fc"/></svg>`}
             ${ornaments}
             ${mine.finale ? `<span class="tg-treetop" aria-hidden="true">${topOf('tg-top-img')}</span>` : ''}
@@ -712,6 +738,10 @@ const paletteStyle = `--tg-sky:${pal.sky};--tg-ground:${pal.ground};--tg-accent:
         <div class="tg-fact" id="tg-codebox" hidden></div>
         ${allDone() ? `<p class="tg-center"><button type="button" class="tg-btn tg-btn--glow" data-act="finale">${topOf('tg-btn-icon')} ${esc(mine.finale ? L(season, 'loftName') : L(season, 'finaleTitle'))}</button></p>` : ''}
       </div>`)
+      if (winter) {
+        const grow = root.querySelector<HTMLElement>('.tg-tree--grow')
+        if (grow) requestAnimationFrame(() => requestAnimationFrame(() => grow.style.setProperty('--p', String(growth))))
+      }
       root.querySelectorAll<HTMLButtonElement>('[data-place]').forEach(btn =>
         btn.addEventListener('click', () => {
           const place = season.places.find(p => p.key === btn.dataset.place)
@@ -799,6 +829,7 @@ const paletteStyle = `--tg-sky:${pal.sky};--tg-ground:${pal.ground};--tg-accent:
         <div class="tg-head"><h1 class="tg-h1" tabindex="-1" data-focus>${esc(title)}</h1>${sayBtn(task)}</div>
         <p class="tg-task">${esc(task)}</p>
         <div class="tg-scene${SHORT_SCENE.includes(place.mechanic) ? (place.sceneImageUrl ? ' tg-scene--mid' : ' tg-scene--short') : ''}" id="tg-scene">
+          ${winter ? '<div class="tg-snow" aria-hidden="true"></div>' : ''}
           ${sceneArt(place)}
           ${place.nisseX != null && place.nisseY != null ? `<button type="button" class="tg-hat${place.nisseInScene ? ' tg-hat--ghost' : ''}${mine.hats.includes(place.key) ? ' is-found' : ''}" id="tg-hat" style="left:${place.nisseX}%;top:${place.nisseY}%" aria-label="${t('Noe rødt som stikker fram', 'Something red peeking out')}">${place.nisseInScene ? '' : `<img src="${peekFor(place.key)}" alt="">`}</button>` : ''}
         </div>
@@ -2341,6 +2372,54 @@ const paletteStyle = `--tg-sky:${pal.sky};--tg-ground:${pal.ground};--tg-accent:
   .tg-guess-num { min-width: 1.8rem; height: 1.8rem; border-radius: 50%; background: var(--tg-accent2); color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 700; }
   .tg-guess.is-right { border-color: var(--tg-accent2); background: color-mix(in srgb, var(--tg-glow) 35%, #fff); }
   .tg-guess.is-shake { animation: tg-shake .35s; }
+  /* ── Winter pack: snow, frost, a growing snowman, a snow wipe ── */
+  .tg-snow { position: absolute; inset: 0; z-index: 4; pointer-events: none; overflow: hidden; }
+  .tg-snow::before, .tg-snow::after { content: ''; position: absolute; inset: 0; }
+  .tg-snow::before {
+    background-image:
+      radial-gradient(circle at 12% 18%, #fff 0 2.2px, transparent 3.2px), radial-gradient(circle at 58% 8%, #fff 0 1.8px, transparent 2.8px),
+      radial-gradient(circle at 86% 52%, #fff 0 2.4px, transparent 3.4px), radial-gradient(circle at 33% 74%, #fff 0 1.8px, transparent 2.8px),
+      radial-gradient(circle at 71% 91%, #fff 0 2.2px, transparent 3.2px);
+    background-size: 170px 170px; opacity: .9; animation: tg-snowfall-a 9s linear infinite;
+  }
+  .tg-snow::after {
+    background-image:
+      radial-gradient(circle at 24% 40%, #fff 0 1.4px, transparent 2.2px), radial-gradient(circle at 80% 22%, #fff 0 1.2px, transparent 2px),
+      radial-gradient(circle at 47% 88%, #fff 0 1.4px, transparent 2.2px), radial-gradient(circle at 8% 70%, #fff 0 1.2px, transparent 2px);
+    background-size: 110px 110px; opacity: .65; animation: tg-snowfall-b 6s linear infinite;
+  }
+  @keyframes tg-snowfall-a { from { background-position: 0 0; } to { background-position: 24px 170px; } }
+  @keyframes tg-snowfall-b { from { background-position: 0 0; } to { background-position: -16px 110px; } }
+  #tg[data-season="vinter"] .tg-card {
+    position: relative; border: 2px solid #bcd9ee;
+    box-shadow: 0 10px 40px rgba(20, 60, 90, .3), inset 0 0 0 3px rgba(255, 255, 255, .9), inset 0 0 26px rgba(160, 205, 235, .6);
+  }
+  #tg[data-season="vinter"] .tg-card::before {
+    content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+    background:
+      radial-gradient(circle at 0 0, rgba(150, 200, 235, .55) 0, rgba(150, 200, 235, 0) 70px),
+      radial-gradient(circle at 100% 0, rgba(150, 200, 235, .55) 0, rgba(150, 200, 235, 0) 70px),
+      radial-gradient(circle at 0 100%, rgba(150, 200, 235, .45) 0, rgba(150, 200, 235, 0) 60px),
+      radial-gradient(circle at 100% 100%, rgba(150, 200, 235, .45) 0, rgba(150, 200, 235, 0) 60px);
+  }
+  .tg-tree--grow .tg-tree-pic {
+    filter: grayscale(calc(1 - var(--p))) brightness(calc(.55 + .45 * var(--p))) opacity(calc(.4 + .6 * var(--p))) drop-shadow(0 .4rem .5rem rgba(0, 0, 0, .35));
+    transition: filter 1.4s ease-out;
+  }
+  .tg-wipe {
+    position: fixed; inset: 0; z-index: 90; pointer-events: none;
+    background:
+      radial-gradient(circle at 20% 30%, #fff 0 3px, transparent 4px), radial-gradient(circle at 70% 60%, #fff 0 2.5px, transparent 3.5px),
+      radial-gradient(circle at 45% 85%, #fff 0 3px, transparent 4px),
+      linear-gradient(90deg, #eaf3fa 0 78%, rgba(234, 243, 250, 0) 100%);
+    background-size: 90px 90px, 70px 70px, 120px 120px, 100% 100%;
+    animation: tg-wipe .9s cubic-bezier(.6, .1, .8, .5) forwards;
+  }
+  @keyframes tg-wipe { 0% { transform: translateX(0); } 25% { transform: translateX(0); } 100% { transform: translateX(105%); } }
+  @media (prefers-reduced-motion: reduce) {
+    .tg-snow, .tg-wipe { display: none; }
+    .tg-tree--grow .tg-tree-pic { transition: none; }
+  }
   .tg-shadow { display: flex; justify-content: center; align-items: center; min-height: clamp(7rem, 30vw, 11rem); margin: var(--space-3) auto 0; padding: .6rem; background: #dbe8f2; border-radius: 16px; max-width: 18rem; box-shadow: inset 0 0 0 3px #fff; }
   .tg-shadow img { height: clamp(5.5rem, 24vw, 9rem); width: auto; display: block; filter: brightness(0) opacity(.85); transition: filter .5s; }
   .tg-shadow > span { font-size: 5rem; line-height: 1; filter: brightness(0) opacity(.85); transition: filter .5s; }

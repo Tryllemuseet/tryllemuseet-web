@@ -1,6 +1,6 @@
 # Replikker: jul (nb)
 
-Laget av `scripts/tryllegarden-audio.mjs list`. 261 replikker, 15343 tegn.
+Laget av `scripts/tryllegarden-audio.mjs list`. 264 replikker, 15479 tegn.
 Les teksten ordrett. `id` er filnavnet (se brief.md).
 
 | # | id | Hvem | Hvor | Type | Tekst |
@@ -264,5 +264,8 @@ Les teksten ordrett. `id` er filnavnet (se brief.md).
 | 257 | `0dzbyy2` | forteller | Minispill | tilbakemelding | Riktig! Nye lys. |
 | 258 | `0arpg3b` | forteller | Kartet | tilbakemelding | Hvor vil du gå? |
 | 259 | `0hrc7a3` | forteller | Kartet | tilbakemelding | Stjerna lyser på toppen! |
-| 260 | `116k585` | forteller | Kartet | tilbakemelding | Nok pynt henger på treet! Nå mangler bare stjerna. |
-| 261 | `070j6o2` | forteller | Kartet | tilbakemelding | All pynten henger! Nå mangler bare stjerna. |
+| 260 | `07qs6iw` | forteller | Minispill | tilbakemelding | Snømannen er ferdig, med hatt og det hele! |
+| 261 | `1e686h4` | forteller | Minispill | tilbakemelding | Nok biter er på plass! Nå mangler bare hatten. |
+| 262 | `12r0we7` | forteller | Minispill | tilbakemelding | Alle bitene er på plass! Nå mangler bare hatten. |
+| 263 | `116k585` | forteller | Kartet | tilbakemelding | Nok pynt henger på treet! Nå mangler bare stjerna. |
+| 264 | `070j6o2` | forteller | Kartet | tilbakemelding | All pynten henger! Nå mangler bare stjerna. |

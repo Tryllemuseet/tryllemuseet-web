@@ -194,6 +194,8 @@ export interface FarmSeason {
   loftImageUrl?: string
   /** Colours of the game's frame. Any CSS colour. */
   palette: { sky: string; ground: string; accent: string; accent2: string; glow: string }
+  /** Optional pictures for the three level buttons (built-in packs only), by level key. Falls back to the shared ornament-sheet icons. */
+  levelIconUrls?: Partial<Record<FarmLevel, string>>
   /** The thing being filled: "Juletreet", "Påskekurven" … */
   collectionName:    string
   collectionNameEn?: string

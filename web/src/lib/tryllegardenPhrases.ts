@@ -64,6 +64,9 @@ export const PHRASES = {
   riktigNyeLys: ["Riktig! Nye lys.", "Right! New candles."],
   hvorVilDuGa: ["Hvor vil du gå?", "Where do you want to go?"],
   stjernaLyserPaToppen: ["Stjerna lyser på toppen!", "The star is shining on top!"],
+  snomannenErFerdig: ["Snømannen er ferdig, med hatt og det hele!", "The snowman is finished, hat and all!"],
+  nokBiterPaPlass: ["Nok biter er på plass! Nå mangler bare hatten.", "Enough pieces are in place! Only the hat is missing."],
+  alleBiterPaPlass: ["Alle bitene er på plass! Nå mangler bare hatten.", "All the pieces are in place! Only the hat is missing."],
   nokPyntHengerPaTreet: ["Nok pynt henger på treet! Nå mangler bare stjerna.", "Enough ornaments are up! Only the star is missing."],
   allPyntenHengerNaMangler: ["All pynten henger! Nå mangler bare stjerna.", "All the ornaments are up! Only the star is missing."],
 } as const satisfies Record<string, readonly [string, string]>

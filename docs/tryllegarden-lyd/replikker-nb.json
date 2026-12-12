@@ -2353,17 +2353,44 @@
       "before": "Hvor vil du gå?"
     },
     {
-      "id": "116k585",
+      "id": "07qs6iw",
       "n": 260,
       "who": "forteller",
-      "text": "Nok pynt henger på treet! Nå mangler bare stjerna.",
-      "where": "Kartet",
+      "text": "Snømannen er ferdig, med hatt og det hele!",
+      "where": "Minispill",
       "kind": "tilbakemelding",
       "before": "Stjerna lyser på toppen!"
     },
     {
-      "id": "070j6o2",
+      "id": "1e686h4",
       "n": 261,
+      "who": "forteller",
+      "text": "Nok biter er på plass! Nå mangler bare hatten.",
+      "where": "Minispill",
+      "kind": "tilbakemelding",
+      "before": "Snømannen er ferdig, med hatt og det hele!"
+    },
+    {
+      "id": "12r0we7",
+      "n": 262,
+      "who": "forteller",
+      "text": "Alle bitene er på plass! Nå mangler bare hatten.",
+      "where": "Minispill",
+      "kind": "tilbakemelding",
+      "before": "Nok biter er på plass! Nå mangler bare hatten."
+    },
+    {
+      "id": "116k585",
+      "n": 263,
+      "who": "forteller",
+      "text": "Nok pynt henger på treet! Nå mangler bare stjerna.",
+      "where": "Kartet",
+      "kind": "tilbakemelding",
+      "before": "Alle bitene er på plass! Nå mangler bare hatten."
+    },
+    {
+      "id": "070j6o2",
+      "n": 264,
       "who": "forteller",
       "text": "All pynten henger! Nå mangler bare stjerna.",
       "where": "Kartet",
