@@ -333,9 +333,9 @@ export function buildVinter(jul: FarmSeason): FarmSeason {
       title: 'Lyktestien',
       ornament: '🏮',
       ornamentImageUrl: '/images/tryllegarden/pynt/lykt.webp',
-      backdrop: 'sti',
+      sceneImageUrl: '/images/tryllegarden/scene/lyktestien-vinter.webp',
       nisseInScene: false,
-      sceneAlt: 'En snødekt sti med fire lykter på rekke.',
+      sceneAlt: 'En snødekt sti mellom snøtunge graner og bjørker, med et gjerde langs stien.',
       intro: [
         { who: 'gutt',  text: 'Om vinteren blir det mørkt tidlig. Da tenner vi lyktene langs stien.' },
         { who: 'jente', text: 'Men nissen har tullet med dem. Noen lykter henger sammen!' },
@@ -566,8 +566,8 @@ export function buildVinter(jul: FarmSeason): FarmSeason {
         'Pepper flyter på vannet i en tallerken. Du stikker fingeren i, og alt pepperet flykter mot kanten!',
       trickAge: 4,
       trickSlug: 'pepperet-som-rommer',
-      // No dancer overlay: the winter picture already has Loco painted in (with scarf), and an overlay would show him twice.
-      // TODO(art): Loco-free scene (or a dancing Loco with scarf) to get the dance back.
+      // The winter scene has no painted Loco, so the game draws him on the perch (and he dances at right answers).
+      dancer: { name: 'Loco', imageUrl: '/images/tryllegarden/honsehus/loco.webp', danceImageUrl: '/images/tryllegarden/honsehus/loco-danser.webp', idleImageUrls: ['/images/tryllegarden/honsehus/loco-skra-1.webp', '/images/tryllegarden/honsehus/loco-skra-2.webp'], x: 38, y: 38, size: 18 },
     },
     // ── 13 Tryllemuseet ────────────────────────────────────────
     {
@@ -693,6 +693,11 @@ export function buildVinter(jul: FarmSeason): FarmSeason {
     mapAlt: 'Tryllegården sett ovenfra en vinterdag: de røde byggene i snøen, en frossen dam bak låven og spor over tunet.',
     treeImageUrl: '/images/tryllegarden/snomann.webp',
     loftImageUrl: '/images/tryllegarden/scene/vinterloftet.webp',
+    levelIconUrls: {
+      smanisse: '/images/tryllegarden/pynt/nivaa-vinter-smanisse.webp',
+      laerling: '/images/tryllegarden/pynt/nivaa-vinter-laerling.webp',
+      mester: '/images/tryllegarden/pynt/nivaa-vinter-mester.webp',
+    },
     palette: { sky: '#cfe3f3', ground: '#f4f8fb', accent: '#2a6f97', accent2: '#1f5c3a', glow: '#f6c453' },
     collectionName: 'Snømannen',
     collectionTop: '🎩',

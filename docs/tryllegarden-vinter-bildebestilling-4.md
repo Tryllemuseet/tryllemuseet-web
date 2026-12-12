@@ -20,7 +20,7 @@ Krav til ikonene (3–5): RGBA webp, ca. 220 px høye, uten bakgrunn og skygge. 
 
 | # | Bilde | Fil | Beskrivelse |
 |---|---|---|---|
-| 6 | Nissens ansikt | `ansikt/nisse.webp` | Er fortsatt julenissen. Tegn om etter folketroen (besluttet 11.12.2026): liten, gammel mann på størrelse med en guttunge, langt grått eller hvitt skjegg, rød topplue, grå vadmelsklær. Ingen julenisse-drakt. |
+| 6 | Nissens ansikt (se bestilling nr. 5) | `ansikt/nisse.webp` | Er fortsatt julenissen. Tegn om etter folketroen (besluttet 11.12.2026): liten, gammel mann på størrelse med en guttunge, langt grått eller hvitt skjegg, rød topplue, grå vadmelsklær. Ingen julenisse-drakt. |
 | 7 | Nissen i full figur, tre poser | `figur/nisse-grubler.webp`, `nisse-klapper.webp`, `nisse-vinker.webp` | Samme utseende som nr. 6, i de samme tre posene som i dag. Bør lages sammen med nr. 6 så de passer. |
 | 8 | Barna i vinterantrekk | `figur/gutt-*.webp`, `figur/jente-*.webp` (4 + 4) og `ansikt/gutt-*.webp`, `ansikt/jente-*.webp` (4 + 4) | Blått hattebånd og stripete skjerf. Valgfritt: avgjør om det er verdt arbeidet. Hvis det gjøres, bør alle åtte posene i begge settene byttes samtidig. |
 
@@ -35,3 +35,7 @@ Krav til ikonene (3–5): RGBA webp, ca. 220 px høye, uten bakgrunn og skygge. 
 
 - Scener og ikoner: legger filene inn, slår på Loco-dansen i Fuglehuset og legger til `levelIconUrls` på vintersesongen.
 - Nissen og barna: bytter filene i `ansikt/` og `figur/`. Siden julespillet bruker de samme filene, lager jeg egne vinterfiler (for eksempel `nisse-vinter.webp`) i stedet for å overskrive dem, slik at julespillet beholder sitt utseende.
+
+## Status 12. desember 2026
+
+Levert og lagt inn: Lyktestien (1), Fuglehuset uten Loco (2; Loco tegnes av spillet og danser igjen) og de tre nivåikonene (3–5). Gjenstår: nissen (6 og 7, se `docs/tryllegarden-vinter-bildebestilling-5.md`) og eventuelt barna i vinterantrekk (8).
