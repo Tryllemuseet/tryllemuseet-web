@@ -69,6 +69,13 @@ export const PHRASES = {
   alleBiterPaPlass: ["Alle bitene er på plass! Nå mangler bare hatten.", "All the pieces are in place! Only the hat is missing."],
   nokPyntHengerPaTreet: ["Nok pynt henger på treet! Nå mangler bare stjerna.", "Enough ornaments are up! Only the star is missing."],
   allPyntenHengerNaMangler: ["All pynten henger! Nå mangler bare stjerna.", "All the ornaments are up! Only the star is missing."],
+  janTenkerPaEttKort: ["Jan tenker på ett kort. Still spørsmål, så finner du det!", "Jan is thinking of a card. Ask questions and you will find it!"],
+  janSierJa: ["Jan sier: ja!", "Jan says: yes!"],
+  janSierNei: ["Jan sier: nei.", "Jan says: no."],
+  ingenSporsmalIgjen: ["Du har brukt opp spørsmålene. Gjett på ett av kortene som er igjen!", "You have used all your questions. Guess one of the cards that are left!"],
+  trykkPaEtKortOgGjett: ["Trykk på et kort, og så på «Dette er kortet!»", "Tap a card, then «This is the card!»"],
+  duLesteJansTanker: ["Riktig! Du leste Jans tanker!", "Right! You read Jan's mind!"],
+  janTenkerPaEtNyttKort: ["Jan tenker på et nytt kort.", "Jan is thinking of a new card."],
 } as const satisfies Record<string, readonly [string, string]>
 
 export type PhraseKey = keyof typeof PHRASES

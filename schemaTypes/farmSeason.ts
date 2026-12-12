@@ -205,6 +205,7 @@ const place = defineArrayMember({
           { title: 'Hva hører ikke hjemme her?', value: 'utenfor' },
           { title: 'Memory (finn parene)', value: 'memory' },
           { title: 'Speilvend mønsteret', value: 'speil' },
+          { title: 'Bli tankeleser (spørsmål og kort)', value: 'tankeleser' },
         ],
       },
     }),

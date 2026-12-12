@@ -1,6 +1,6 @@
 # Replikker uten innspilling: jul (nb)
 
-Laget av `scripts/tryllegarden-audio.mjs list`. 17 replikker, 550 tegn. Samme brief og samme stemmer som før (se brief.md).
+Laget av `scripts/tryllegarden-audio.mjs list`. 24 replikker, 802 tegn. Samme brief og samme stemmer som før (se brief.md).
 Les teksten ordrett. `id` er filnavnet.
 
 | # | id | Hvem | Hvor | Type | Tekst |
@@ -22,3 +22,10 @@ Les teksten ordrett. `id` er filnavnet.
 | 15 | `07qs6iw` | forteller | Minispill | tilbakemelding | Snømannen er ferdig, med hatt og det hele! |
 | 16 | `1e686h4` | forteller | Minispill | tilbakemelding | Nok biter er på plass! Nå mangler bare hatten. |
 | 17 | `12r0we7` | forteller | Minispill | tilbakemelding | Alle bitene er på plass! Nå mangler bare hatten. |
+| 18 | `17qre4q` | forteller | Minispill | tilbakemelding | Jan tenker på ett kort. Still spørsmål, så finner du det! |
+| 19 | `1ucxs7n` | forteller | Minispill | tilbakemelding | Jan sier: ja! |
+| 20 | `1pb6l1z` | forteller | Minispill | tilbakemelding | Jan sier: nei. |
+| 21 | `0lpuakr` | forteller | Minispill | tilbakemelding | Du har brukt opp spørsmålene. Gjett på ett av kortene som er igjen! |
+| 22 | `0e3y6h0` | forteller | Minispill | tilbakemelding | Trykk på et kort, og så på «Dette er kortet!» |
+| 23 | `0dov4e0` | forteller | Minispill | tilbakemelding | Riktig! Du leste Jans tanker! |
+| 24 | `08z3qnm` | forteller | Minispill | tilbakemelding | Jan tenker på et nytt kort. |
