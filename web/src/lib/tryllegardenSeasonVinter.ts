@@ -111,7 +111,11 @@ export function buildVinter(jul: FarmSeason): FarmSeason {
         'Varm drikke etter en lang dag ute i kulda er koselig. Det gjelder både for barn og voksne.',
       traditionLong:
         'På Årvoll gård er det kafé i fjøset, og der er det ofte varm kakao og noe godt å spise på kalde dager.',
-      ...NO_TRICK,
+      trickTitle: 'Den svevende pappkoppen',
+      trickEffect:
+        'Du holder en pappkopp mellom hendene, og den svever fritt i luften!',
+      trickAge: 6,
+      trickSlug: 'den-svevende-pappkoppen',
     },
     // ── 2 Låven ────────────────────────────────────────────────
     {
@@ -305,7 +309,11 @@ export function buildVinter(jul: FarmSeason): FarmSeason {
         'På stabburet oppbevarte gården maten gjennom vinteren. Huset står på stolper, så musene ikke kommer seg inn.',
       traditionLong:
         'Sylte, saft, tørket frukt og kornvarer ble lagret her. Maten måtte vare til våren, så ingenting fikk gå til spille.',
-      ...NO_TRICK,
+      trickTitle: 'Bananen som skjærer seg selv',
+      trickEffect:
+        'En venn skreller en banan, og den faller ut av skallet i ferdige, jevne skiver. Du har bare skåret den i luften med en usynlig kniv!',
+      trickAge: 7,
+      trickSlug: 'bananen-som-skjaerer-seg-selv',
     },
     // ── 7 Lyktestien ───────────────────────────────────────────
     {
