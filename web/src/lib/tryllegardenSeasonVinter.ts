@@ -28,12 +28,6 @@ function inherit(jul: FarmSeason, key: string): Pick<FarmPlace,
   return { key, slot, requiredFor, bonus, mechanic, icon, iconImageUrl, mapX, mapY, levels, nisseX, nisseY, nisseInScene }
 }
 
-const NO_TRICK = {
-  trickTitle: 'Flere triks venter',
-  trickEffect: 'På noen steder på gården finner du triks. Se etter dem på de andre stedene!',
-  trickNote: 'Her har nissen ikke noe triks i dag. Se etter triks på de andre stedene på gården.',
-}
-
 export function buildVinter(jul: FarmSeason): FarmSeason {
   const museum = jul.places.find(p => p.key === 'tryllemuseet')!
 
@@ -384,7 +378,11 @@ export function buildVinter(jul: FarmSeason): FarmSeason {
         'Før i tida hadde hester bjeller på selen når de trakk sleden. Da hørte alle at du kom, selv i snøfokk.',
       traditionLong:
         'Bjellene lød over snøen og varslet at noen var på vei. Slede-turer var en hyggelig måte å komme seg fram om vinteren.',
-      ...NO_TRICK,
+      trickTitle: 'Tommelen som faller av',
+      trickEffect:
+        'Du drar av deg tommelen og setter den på plass igjen!',
+      trickAge: 6,
+      trickSlug: 'tommelen-som-faller-av',
     },
     // ── 9 Skogen ───────────────────────────────────────────────
     {
@@ -430,7 +428,11 @@ export function buildVinter(jul: FarmSeason): FarmSeason {
         'Dyra i skogen setter spor i snøen. Er du god til å se, kan du lese hvem som har gått forbi.',
       traditionLong:
         'Harer, rev og rådyr går gjerne samme vei hver natt. Spor i nysnø forteller hvem som har vært på tur.',
-      ...NO_TRICK,
+      trickTitle: 'Den magnetiske blyanten',
+      trickEffect:
+        'Du legger en blyant i hånden og retter ut fingrene. Blyanten blir hengende fast, som om hånden din er en magnet!',
+      trickAge: 5,
+      trickSlug: 'den-magnetiske-blyanten',
     },
     // ── 10 Porten ──────────────────────────────────────────────
     {
@@ -512,7 +514,11 @@ export function buildVinter(jul: FarmSeason): FarmSeason {
         'Før i tida reparerte folk tingene sine i stedet for å kjøpe nytt. Om vinteren ble kjelker og sparker satt i stand.',
       traditionLong:
         'Med en kjelke eller en spark kunne barna ake i bakkene hele vinteren. Den som tok godt vare på kjelken sin, kunne bruke den i mange år.',
-      ...NO_TRICK,
+      trickTitle: 'Perlen som klatrer',
+      trickEffect:
+        'En perle sitter på en strikk. Du slipper strikken sakte, og perlen klatrer oppover helt av seg selv!',
+      trickAge: 5,
+      trickSlug: 'perlen-som-klatrer',
     },
     // ── 12 Fuglehuset ──────────────────────────────────────────
     {
@@ -547,7 +553,11 @@ export function buildVinter(jul: FarmSeason): FarmSeason {
         'Om vinteren trenger fuglene og dyra ekstra varme og ekstra mat. Hønene legger færre egg når det er mørkt.',
       traditionLong:
         'Høner liker lys og varme. Mange bønder satte på en lampe i hønsehuset om vinteren, så hønene ikke fryser.',
-      ...NO_TRICK,
+      trickTitle: 'Pepperet som rømmer',
+      trickEffect:
+        'Pepper flyter på vannet i en tallerken. Du stikker fingeren i, og alt pepperet flykter mot kanten!',
+      trickAge: 4,
+      trickSlug: 'pepperet-som-rommer',
       // No dancer overlay: the winter picture already has Loco painted in (with scarf), and an overlay would show him twice.
       // TODO(art): Loco-free scene (or a dancing Loco with scarf) to get the dance back.
     },
