@@ -563,6 +563,11 @@ export function buildVinter(jul: FarmSeason): FarmSeason {
         { who: 'gutt',  text: 'Klarer du å se hvilket kort som er byttet?' },
       ],
       trickNote: 'Kom innom Tryllemuseet søndager kl. 12–15, så viser Jan deg hvordan. Barnas vinterdag er en søndag i februar.',
+      trickTitle: 'Nøkkelkortet',
+      trickEffect:
+        'En venn velger et kort og legger det tilbake i bunken. Vennen kutter bunken så mange ganger hen vil. Likevel finner du akkurat det kortet!',
+      trickAge: 9,
+      trickSlug: 'nokkelkortet',
     },
     // ── 14 Akebakken (Årvollia) ────────────────────────────────
     {
