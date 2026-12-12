@@ -115,7 +115,7 @@ export function buildVinter(jul: FarmSeason): FarmSeason {
       traditionShort:
         'Varm drikke etter en lang dag ute i kulda er koselig. Det gjelder både for barn og voksne.',
       traditionLong:
-        'På Årvoll gård er det kafé i fjøset, og der er det ofte varm kakao og noe godt å spise på kalde dager.',
+        'På Årvoll gård er det kafé i fjøset, og der kan du ofte få noe godt å spise på kalde dager.',
       trickTitle: 'Den svevende pappkoppen',
       trickEffect:
         'Du holder en pappkopp mellom hendene, og den svever fritt i luften!',
@@ -194,7 +194,7 @@ export function buildVinter(jul: FarmSeason): FarmSeason {
       ],
       done: 'Du mistet ikke tråden! En tryllekunstner følger med på én ting, selv når mye skjer.',
       traditionShort:
-        'Hester må ha varme, tørre stall og masse hø om vinteren. Før i tida trakk de også sleder over snøen.',
+        'Hester må ha varme, tørre stall og masse høy om vinteren. Før i tida trakk de også sleder over snøen.',
       traditionLong:
         'Før bilene kom, var hesten viktig hele vinteren. Den trakk ved og varer på slede, og folk passet godt på den.',
       trickTitle: 'Tankeleser-votten',
