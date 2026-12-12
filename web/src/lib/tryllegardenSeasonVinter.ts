@@ -693,6 +693,8 @@ export function buildVinter(jul: FarmSeason): FarmSeason {
     mapAlt: 'Tryllegården sett ovenfra en vinterdag: de røde byggene i snøen, en frossen dam bak låven og spor over tunet.',
     treeImageUrl: '/images/tryllegarden/snomann.webp',
     loftImageUrl: '/images/tryllegarden/scene/vinterloftet.webp',
+    childFaceDir: '/images/tryllegarden/ansikt/vinter',
+    nisseFaceUrl: '/images/tryllegarden/ansikt/nisse-vinter.webp',
     levelIconUrls: {
       smanisse: '/images/tryllegarden/pynt/nivaa-vinter-smanisse.webp',
       laerling: '/images/tryllegarden/pynt/nivaa-vinter-laerling.webp',

@@ -198,7 +198,7 @@ const paletteStyle = `--tg-sky:${pal.sky};--tg-ground:${pal.ground};--tg-accent:
   interface Season {
     key: string; title: string; titleEn?: string; subtitle?: string; subtitleEn?: string
     intro: string; introEn?: string; heroImageUrl?: string; heroAlt?: string
-    mapImageUrl?: string; mapAlt?: string; treeImageUrl?: string; loftImageUrl?: string
+    mapImageUrl?: string; mapAlt?: string; treeImageUrl?: string; loftImageUrl?: string; nisseFaceUrl?: string; childFaceDir?: string
     collectionName: string; collectionNameEn?: string; collectionTop: string; collectionTopUrl?: string
     levelIconUrls?: Partial<Record<Level, string>>
     places: Place[]; finaleTitle: string; finaleTitleEn?: string; finale: Line[]
@@ -535,8 +535,8 @@ const paletteStyle = `--tg-sky:${pal.sky};--tg-ground:${pal.ground};--tg-accent:
     const poseFor = (line: Line): Pose =>
       line.pose ?? (/\?/.test(line.text) ? 'peker' : /!/.test(line.text) ? 'overrasket' : 'hei')
     const avatarFor = (who: Who, pose: Pose): string | null =>
-      who === 'jente' || who === 'gutt' ? `/images/tryllegarden/ansikt/${who}-${pose}.webp`
-      : who === 'nisse' ? '/images/tryllegarden/ansikt/nisse.webp'
+      who === 'jente' || who === 'gutt' ? `${season.childFaceDir ?? '/images/tryllegarden/ansikt'}/${who}-${pose}.webp`
+      : who === 'nisse' ? (season.nisseFaceUrl ?? '/images/tryllegarden/ansikt/nisse.webp')
       : who === 'jan' ? '/images/tryllegarden/ansikt/jan.webp'
       : null
     const whoName = (who: Who) =>
