@@ -38,3 +38,5 @@ Siden julespillet bruker de gamle nissebildene, lager jeg egne filnavn for vinte
 ## Status 12. desember 2026
 
 Levert og lagt inn: ansikt (`ansikt/nisse-vinter.webp`, brukt i replikkene via `nisseFaceUrl` på vintersesongen) og de tre posene (`figur/nisse-vinter-grubler|klapper|vinker.webp`). Posene i full figur er lagret, men vises ikke i spillet ennå: vinterspillet bruker egne scener der julespillet bruker figurene. Gjenstår valgfritt: «titter fram» og «hvisker».
+
+**Barna:** vinterversjonene av Trym og Tiril (svart flosshatt med blått bånd, blått skjerf og strikkegenser) er levert som arker med fire poser. Ansiktene er klippet ut og ligger i `ansikt/vinter/` (`gutt|jente-hei|jubler|overrasket|peker.webp`); vintersesongen peker dit via `childFaceDir`. Posene er brukt slik: *hei* = vinker, *jubler* = klapper, *peker* (spørsmål) = grubler, *overrasket* (utrop) = viser fram med tryllestav. Arkene med uteklær (lue og jakke) og med genser uten hatt er ikke brukt.
