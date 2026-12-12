@@ -228,9 +228,9 @@ export function buildVinter(jul: FarmSeason): FarmSeason {
         'I februar spiser mange fastelavnsboller med krem. Barna kler seg ut og slår katta ut av tønna.',
       traditionLong:
         'Vafler og lapper er hverdagsmat som alle liker. Lefse er flatbrød av potet som mange koser seg med, og skolebrød er en bolle med vaniljekrem og kokos.',
-      trickTitle: 'Pepperkaka som vet svaret',
+      trickTitle: 'Kjeksen som vet svaret',
       trickEffect:
-        'En venn tenker på et hemmelig tall og regner litt i hodet. Så løfter du på en pepperkake. Under den ligger en lapp – med svaret!',
+        'En venn tenker på et hemmelig tall og regner litt i hodet. Så løfter du på en kjeks. Under den ligger en lapp – med svaret!',
       trickAge: 8,
       trickSlug: 'pepperkaka-som-vet-svaret',
     },
