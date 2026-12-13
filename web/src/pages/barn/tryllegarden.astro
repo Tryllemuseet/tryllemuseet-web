@@ -219,7 +219,7 @@ const paletteStyle = `--tg-sky:${pal.sky};--tg-ground:${pal.ground};--tg-accent:
     voice?: { enabled: boolean; offScreens: string[] }
     secrets: boolean
   }
-  interface SeasonSave { done: Record<string, { smor: boolean }>; hats: string[]; finale: boolean }
+  interface SeasonSave { done: Record<string, { smor: boolean; n?: number }>; hats: string[]; finale: boolean }
   interface Store { level: Level | null; read: boolean | null; lang?: 'nb' | 'en'; seasons: Record<string, SeasonSave> }
 
   const dataEl = document.getElementById('tg-data')
@@ -284,7 +284,16 @@ const paletteStyle = `--tg-sky:${pal.sky};--tg-ground:${pal.ground};--tg-accent:
       laerling: { name: t('Tryllelærling', 'Apprentice'),         age: t('7–9 år', 'Ages 7–9'),         icon: levelPic('laerling', 'hatt') },
       mester:   { name: t('Tryllemester', 'Master Magician'),     age: t('10 år og oppover', 'Ages 10+'), icon: levelPic('mester', 'stjerne8') },
     }
-    const level = (): Level => store.level ?? 'smanisse'
+    // A replay can be played one step harder («Prøv en vri»): the boost lasts until the child is back on the map.
+    let levelBoost: Level | null = null
+    const level = (): Level => levelBoost ?? store.level ?? 'smanisse'
+    // Per visit only (never stored): how many places were finished since the page opened,
+    // when the child last was offered a rest, and where the child stands on the map.
+    let finishedThisVisit = 0
+    let restOfferedAt = 0
+    let walkerAt: string | null = null
+    let walking = false
+    const walkerWho: 'jente' | 'gutt' = Math.random() < 0.5 ? 'jente' : 'gutt'
     const levelIndex = (l: Level | undefined) => Math.max(0, LEVELS.indexOf(l ?? 'smanisse'))
     /** Items that belong on the current level. */
     const forLevel = (items: Item[]) => items.filter(i => levelIndex(i.from) <= levelIndex(level()))
@@ -304,7 +313,7 @@ const paletteStyle = `--tg-sky:${pal.sky};--tg-ground:${pal.ground};--tg-accent:
     // (farmGameConfig.voiceEnabled / voiceOffScreens). `screenKey` is the
     // place key, or 'start', 'kart' or 'finale'.
     let screenKey = 'start'
-    const voiceOn = () => data.voice?.enabled !== false && !(data.voice?.offScreens ?? []).includes(screenKey)
+    const voiceOn = () => data.voice?.enabled !== false && !(data.voice?.offScreens ?? []).includes(screenKey === 'hvile' ? 'kart' : screenKey)
     // The level can only be changed on the start page and the map, never in the
     // middle of a place: there the nisse's hints help instead.
     const levelLocked = () => screenKey !== 'start' && screenKey !== 'kart'
@@ -312,6 +321,7 @@ const paletteStyle = `--tg-sky:${pal.sky};--tg-ground:${pal.ground};--tg-accent:
       const wasLocked = levelLocked()
       const prev = screenKey
       screenKey = key
+      if (key === 'start' || key === 'kart' || key === 'finale') levelBoost = null
       if (winter && !calm && prev !== 'start' && key !== 'start' && (prev === 'kart') !== (key === 'kart')) snowWipe()
       section.classList.toggle('tg-voice-off', !voiceOn())
       section.classList.toggle('tg-voice-all-off', data.voice?.enabled === false)
@@ -690,6 +700,29 @@ const paletteStyle = `--tg-sky:${pal.sky};--tg-ground:${pal.ground};--tg-accent:
     // The finale opens when every place required on the chosen level has its ornament.
     const allDone = () => season.places.filter(p => isRequired(p)).every(p => mine.done[p.key])
 
+    /** The save code with a copy button, filled into `box` (on the map and on the goodnight screen). */
+    function fillCodeBox(box: HTMLElement) {
+      const code = encodeProgress(season.key, season.places, mine, { level: store.level, read: store.read })
+      box.innerHTML = `
+        <h2 class="tg-h2">${t('Din lagrekode', 'Your save code')}</h2>
+        <p class="tg-code" id="tg-codetext">${esc(code)}</p>
+        <p>${t('Skriv den ned eller send den til deg selv. På en annen mobil eller PC trykker du «Har du en lagrekode fra før?» på startsiden og skriver inn koden. Da fortsetter du der du slapp.', 'Write it down or send it to yourself. On another phone or computer, tap “Do you have a save code?” on the start page and type it in. Then you carry on where you left off.')}</p>
+        <p class="tg-center"><button type="button" class="tg-btn tg-btn--ghost" id="tg-copycode">📋 ${t('Kopier koden', 'Copy the code')}</button></p>`
+      askPersist()
+      box.querySelector('#tg-copycode')!.addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText(code)
+          toast(t('Koden er kopiert.', 'The code is copied.'))
+        } catch {
+          // No clipboard access: select the text so it can be copied by hand.
+          const range = document.createRange()
+          range.selectNodeContents(box.querySelector('#tg-codetext')!)
+          const sel = window.getSelection(); sel?.removeAllRanges(); sel?.addRange(range)
+          toast(t('Trykk og hold på koden for å kopiere.', 'Press and hold the code to copy it.'))
+        }
+      })
+    }
+
     function renderMap(celebrate?: string) {
       enterScreen('kart')
       const doneCount = season.places.filter(p => mine.done[p.key]).length
@@ -715,9 +748,12 @@ const paletteStyle = `--tg-sky:${pal.sky};--tg-ground:${pal.ground};--tg-accent:
       const growFrom = lastGrowth
       lastGrowth = growth
       const where = ph('hvorVilDuGa')
+      const next = nextSuggestion(walkerAt)
+      const nextText = next ? t(`Hva med ${L(next, 'title')}? Nissen har vært innom der.`, `How about ${L(next, 'title')}? The nisse has been there.`) : ''
+      const walkAt = season.places.find(p => p.key === walkerAt) ?? season.places[0]
 
       show(`<div class="tg-card">
-        <div class="tg-head"><h1 class="tg-h1" tabindex="-1" data-focus>${esc(fill('{gard}'))}</h1>${sayBtn([where, status])}</div>
+        <div class="tg-head"><h1 class="tg-h1" tabindex="-1" data-focus>${esc(fill('{gard}'))}</h1>${sayBtn([where, status, nextText].filter(Boolean))}</div>
         <p class="tg-lead tg-lead--tight">${esc(where)}</p>
         <div class="tg-scene tg-map tg-map--${level()}">
           ${winter ? '<div class="tg-snow" aria-hidden="true"></div>' : ''}
@@ -727,12 +763,18 @@ const paletteStyle = `--tg-sky:${pal.sky};--tg-ground:${pal.ground};--tg-accent:
             ${ornaments}
             ${mine.finale ? `<span class="tg-treetop" aria-hidden="true">${topOf('tg-top-img')}</span>` : ''}
           </div>
-          ${season.places.map(p => `<button type="button" class="tg-spot${mine.done[p.key] ? ' is-done' : ''}${isRequired(p) ? '' : ' is-extra'}" data-place="${esc(p.key)}" style="left:${p.mapX}%;top:${p.mapY}%">
-            <span class="tg-spot-icon" aria-hidden="true">${p.iconImageUrl ? `<img src="${esc(p.iconImageUrl)}" alt="">` : esc(p.icon)}</span>
-            <span class="tg-spot-name">${esc(L(p, 'title'))}${isRequired(p) ? '' : `<span class="tg-sr">${t(' (ekstra)', ' (extra)')}</span>`}${mine.done[p.key] ? ` <span aria-hidden="true">✓</span><span class="tg-sr">${t(' (ferdig)', ' (done)')}</span>` : ''}</span>
+          ${season.places.map(p => `<button type="button" class="tg-spot${mine.done[p.key] ? ' is-done' : ''}${isRequired(p) ? '' : ' is-extra'}${next?.key === p.key ? ' is-next' : ''}" data-place="${esc(p.key)}" style="left:${p.mapX}%;top:${p.mapY}%">
+            ${next?.key === p.key ? '<span class="tg-spot-flag" aria-hidden="true">👇</span>' : ''}<span class="tg-spot-icon" aria-hidden="true">${p.iconImageUrl ? `<img src="${esc(p.iconImageUrl)}" alt="">` : esc(p.icon)}</span>
+            <span class="tg-spot-name">${esc(L(p, 'title'))}${isRequired(p) ? '' : `<span class="tg-sr">${t(' (ekstra)', ' (extra)')}</span>`}${next?.key === p.key ? `<span class="tg-sr">${t(' (nissen foreslår dette)', ' (the nisse suggests this)')}</span>` : ''}${mine.done[p.key] ? ` <span aria-hidden="true">✓</span><span class="tg-sr">${t(' (ferdig)', ' (done)')}</span>` : ''}</span>
           </button>`).join('')}
+          ${walkAt ? `<span class="tg-walker" style="left:${walkAt.mapX}%;top:${walkAt.mapY}%;--side:${walkAt.mapX > 50 ? -1 : 1}" aria-hidden="true"><img src="/images/tryllegarden/figur/${walkerWho}-hei.webp" alt=""></span>` : ''}
         </div>
         <p class="tg-status">${esc(status)}</p>
+        ${next ? `<div class="tg-next">
+          <img class="tg-next-face" src="${esc(season.nisseFaceUrl ?? '/images/tryllegarden/ansikt/nisse.webp')}" alt="" width="56" height="56">
+          <p class="tg-next-text">${esc(nextText)}</p>
+          <button type="button" class="tg-btn tg-btn--ghost" data-place="${esc(next.key)}">👉 ${t('Gå dit', 'Go there')}</button>
+        </div>` : ''}
         ${hasExtras ? `<p class="tg-note tg-center">${level() === 'smanisse'
           ? t('Besøk stedene som lyser. De små, grå stedene er ekstra – dem kan du ta senere.', 'Visit the places that glow. The small grey places are extras – you can do them later.')
           : t('De små, grå stedene er ekstra. Du trenger dem ikke for å nå finalen, men nissen blir glad for besøk.', 'The small grey places are extras. You do not need them for the finale, but the nisse is happy to see you.')}</p>` : ''}
@@ -751,7 +793,7 @@ const paletteStyle = `--tg-sky:${pal.sky};--tg-ground:${pal.ground};--tg-accent:
       root.querySelectorAll<HTMLButtonElement>('[data-place]').forEach(btn =>
         btn.addEventListener('click', () => {
           const place = season.places.find(p => p.key === btn.dataset.place)
-          if (place) runPlace(place)
+          if (place) goTo(place)
         }),
       )
       root.querySelector('[data-act="finale"]')?.addEventListener('click', () => runFinale())
@@ -759,31 +801,13 @@ const paletteStyle = `--tg-sky:${pal.sky};--tg-ground:${pal.ground};--tg-accent:
         const btn = e.currentTarget as HTMLButtonElement
         const box = root.querySelector<HTMLElement>('#tg-codebox')!
         if (!box.hidden) { box.hidden = true; btn.setAttribute('aria-expanded', 'false'); return }
-        const code = encodeProgress(season.key, season.places, mine, { level: store.level, read: store.read })
-        box.innerHTML = `
-          <h2 class="tg-h2">${t('Din lagrekode', 'Your save code')}</h2>
-          <p class="tg-code" id="tg-codetext">${esc(code)}</p>
-          <p>${t('Skriv den ned eller send den til deg selv. På en annen mobil eller PC trykker du «Har du en lagrekode fra før?» på startsiden og skriver inn koden. Da fortsetter du der du slapp.', 'Write it down or send it to yourself. On another phone or computer, tap “Do you have a save code?” on the start page and type it in. Then you carry on where you left off.')}</p>
-          <p class="tg-center"><button type="button" class="tg-btn tg-btn--ghost" id="tg-copycode">📋 ${t('Kopier koden', 'Copy the code')}</button></p>`
+        fillCodeBox(box)
         box.hidden = false
         btn.setAttribute('aria-expanded', 'true')
-        askPersist()
-        box.querySelector('#tg-copycode')!.addEventListener('click', async () => {
-          try {
-            await navigator.clipboard.writeText(code)
-            toast(t('Koden er kopiert.', 'The code is copied.'))
-          } catch {
-            // No clipboard access: select the text so it can be copied by hand.
-            const range = document.createRange()
-            range.selectNodeContents(box.querySelector('#tg-codetext')!)
-            const sel = window.getSelection(); sel?.removeAllRanges(); sel?.addRange(range)
-            toast(t('Trykk og hold på koden for å kopiere.', 'Press and hold the code to copy it.'))
-          }
-        })
         box.scrollIntoView({ block: 'nearest', behavior: 'smooth' })
       })
       if (celebrate) toast(t('Pynten henger på treet!', 'The ornament is on the tree!'))
-      auto([where, status])
+      auto([where, status, nextText].filter(Boolean))
     }
 
     // ── Samtale: én replikk om gangen ────────────────────────────
@@ -815,9 +839,168 @@ const paletteStyle = `--tg-sky:${pal.sky};--tg-ground:${pal.ground};--tg-accent:
     interface Game { reveal: () => void }
 
     function runPlace(place: Place) {
+      // A place that was done before gets a short «welcome back» instead of the whole introduction.
+      if (mine.done[place.key]) { renderReplay(place); return }
       enterScreen(place.key)
       const title = L(place, 'title')
       dialog(title, place.intro, t('Jeg hjelper til!', 'I will help!'), () => playGame(place))
+    }
+
+    // ── Kartet: forslag om neste sted, og barnet som går dit ─────
+    /** A place the child has not done yet, picked gently: the next one after `after` on the farm. */
+    function nextSuggestion(after?: string | null): Place | null {
+      // When the finale is waiting, the finale button on the map is the suggestion.
+      if (allDone() && !mine.finale) return null
+      const places = season.places
+      const i = after ? places.findIndex(p => p.key === after) : -1
+      const order = [...places.slice(i + 1), ...places.slice(0, i + 1)]
+      return order.find(p => !mine.done[p.key] && isRequired(p)) ?? order.find(p => !mine.done[p.key]) ?? null
+    }
+    /** Walk the child figure across the map to the place, then go in. Straight in when motion is reduced. */
+    function goTo(place: Place) {
+      if (walking) return
+      const figure = root.querySelector<HTMLElement>('.tg-walker')
+      const from = season.places.find(p => p.key === walkerAt) ?? season.places[0]
+      if (!figure || calm || !from || from.key === place.key) { walkerAt = place.key; runPlace(place); return }
+      walking = true
+      const ms = Math.round(Math.min(1100, 400 + Math.hypot(place.mapX - from.mapX, place.mapY - from.mapY) * 14))
+      figure.style.transitionDuration = `${ms}ms`
+      figure.classList.add('is-walking')
+      figure.style.left = `${place.mapX}%`
+      figure.style.top = `${place.mapY}%`
+      figure.style.setProperty('--side', place.mapX > 50 ? '-1' : '1')
+      window.setTimeout(() => {
+        walking = false
+        // The child may have left the map while walking.
+        if (screenKey !== 'kart') return
+        walkerAt = place.key
+        runPlace(place)
+      }, ms + 120)
+    }
+
+    // ── Små pauser: nissen hviler ────────────────────────────────
+    /** Back to the map; after every third place in one visit a calm offer to rest comes first. */
+    const restDue = () => finishedThisVisit >= restOfferedAt + 3 && !(allDone() && !mine.finale)
+    function backToMap(celebrate?: string) {
+      if (restDue()) {
+        restOfferedAt = finishedThisVisit
+        renderRest(celebrate)
+        return
+      }
+      renderMap(celebrate)
+    }
+    function renderRest(celebrate?: string) {
+      enterScreen('hvile')
+      if (levelBoost) { levelBoost = null; renderBar() }
+      const sleepy = winter ? 'nisse-vinter-vinker' : 'nisse-vinker'
+      const title = t('Lyktene trenger litt hvile', 'The lanterns need a little rest')
+      const text = t(
+        'Nå har du hjulpet til en god stund. Takk! Nissen gjesper og kryper under teppet. Vil du ta en pause, eller spille litt til?',
+        'You have been helping for a good while now. Thank you! The nisse yawns and pulls up his blanket. Would you like a break, or to play a little more?',
+      )
+      show(`<div class="tg-card tg-rest">
+        ${figures([`jente-hei`, sleepy, `gutt-hei`])}
+        <div class="tg-head"><h1 class="tg-h1" tabindex="-1" data-focus>${esc(title)}</h1>${sayBtn([title, text])}</div>
+        <p class="tg-lead tg-lead--tight">${esc(text)}</p>
+        <p class="tg-center tg-actions">
+          <button type="button" class="tg-btn" id="tg-pause">🌙 ${t('Ta en pause', 'Take a break')}</button>
+          <button type="button" class="tg-btn tg-btn--ghost" id="tg-more">▶ ${t('Spille litt til', 'Play a little more')}</button>
+        </p>
+      </div>`)
+      root.querySelector('#tg-pause')!.addEventListener('click', () => renderGoodnight())
+      root.querySelector('#tg-more')!.addEventListener('click', () => renderMap(celebrate))
+      auto([title, text])
+    }
+    function renderGoodnight() {
+      enterScreen('hvile')
+      hush()
+      const title = t('Ha det og takk for hjelpen!', 'Goodbye, and thanks for your help!')
+      const text = t(
+        'Pynten din ligger trygt i denne nettleseren. Kom gjerne tilbake i morgen: nissen har alltid noe nytt på gården. Vil du fortsette på en annen mobil eller PC, kan du lagre koden her først.',
+        'Your progress is kept safely in this browser. Come back tomorrow: the nisse always has something new on the farm. To carry on from another phone or computer, save the code here first.',
+      )
+      show(`<div class="tg-card tg-rest">
+        ${figures(['jente-jubler', 'gutt-jubler'])}
+        <div class="tg-head"><h1 class="tg-h1" tabindex="-1" data-focus>${esc(title)}</h1>${sayBtn([title, text])}</div>
+        <p class="tg-lead tg-lead--tight">${esc(text)}</p>
+        <div class="tg-fact" id="tg-codebox"></div>
+        <p class="tg-center tg-actions">
+          <a class="tg-btn" href="/barn">🏠 ${t('Tilbake til Tryllemuseet for barn', 'Back to Tryllemuseet for children')}</a>
+          <button type="button" class="tg-btn tg-btn--ghost" id="tg-back">🗺️ ${t('Jeg vil tilbake til gården', 'Take me back to the farm')}</button>
+        </p>
+      </div>`)
+      fillCodeBox(root.querySelector<HTMLElement>('#tg-codebox')!)
+      root.querySelector('#tg-back')!.addEventListener('click', () => renderMap())
+    }
+
+    // ── Å komme tilbake: korte hilsener, en vri og ingen gjentatt seremoni ─
+    const REPLAY_HELLO = ['velkommenTilbake1', 'velkommenTilbake2', 'velkommenTilbake3'] as const
+    const REPLAY_PRAISE = ['flottIgjen1', 'flottIgjen2', 'flottIgjen3'] as const
+    /** A fixed phrase as a speech bubble line; the speaker changes between children. */
+    const phraseLine = (key: PhraseKey, turn: number, pose: Pose): Line => ({ who: turn % 2 ? 'gutt' : 'jente', text: PHRASES[key][0], textEn: PHRASES[key][1], pose })
+    const timesDone = (place: Place) => mine.done[place.key]?.n ?? 1
+    /** One step above the level the child is playing on now, or null at the top. */
+    const harder = (): Level | null => LEVELS[levelIndex(level()) + 1] ?? null
+
+    function replayButtons(place: Place, opts: { again: string; trick: boolean }) {
+      const up = harder()
+      return `<p class="tg-center tg-actions">
+          <button type="button" class="tg-btn" id="tg-again">▶ ${opts.again}</button>
+          ${up ? `<button type="button" class="tg-btn tg-btn--ghost" id="tg-twist">✨ ${t('Prøv en vri: litt vanskeligere', 'Try a twist: a little harder')}</button>` : ''}
+        </p>
+        <p class="tg-center tg-actions">
+          ${opts.trick && place.hasTrick ? `<button type="button" class="tg-btn tg-btn--ghost" id="tg-retrick">🎩 ${t('Se nissens triks igjen', 'See the nisse’s trick again')}</button>` : ''}
+          <button type="button" class="tg-btn tg-btn--ghost" id="tg-tomap">🗺️ ${t('Til kartet', 'To the map')}</button>
+        </p>`
+    }
+    function wireReplay(place: Place) {
+      root.querySelector('#tg-again')?.addEventListener('click', () => { levelBoost = null; renderBar(); playGame(place) })
+      root.querySelector('#tg-twist')?.addEventListener('click', () => {
+        const up = harder()
+        if (!up) return
+        levelBoost = up
+        renderBar()
+        toast(t('En vri! Nå er det litt vanskeligere.', 'A twist! It is a little harder now.'))
+        playGame(place)
+      })
+      root.querySelector('#tg-retrick')?.addEventListener('click', () => showTrick(place, false, true))
+      root.querySelector('#tg-tomap')?.addEventListener('click', () => backToMap())
+    }
+
+    function renderReplay(place: Place) {
+      enterScreen(place.key)
+      const n = timesDone(place)
+      const hello = phraseLine(REPLAY_HELLO[n % REPLAY_HELLO.length], n, 'hei')
+      show(`<div class="tg-card">
+        <h1 class="tg-h1" tabindex="-1" data-focus>${esc(L(place, 'title'))}</h1>
+        <div class="tg-talk">${bubble(hello)}</div>
+        ${replayButtons(place, { again: t('Spill igjen', 'Play again'), trick: true })}
+      </div>`)
+      wireReplay(place)
+      auto(L(hello, 'text'))
+    }
+
+    function afterReplay(place: Place, noHints: boolean) {
+      enterScreen(place.key)
+      const before = mine.done[place.key]
+      const n = (before?.n ?? 1) + 1
+      mine.done[place.key] = { smor: noHints || !!before?.smor, n }
+      save()
+      const praise = phraseLine(REPLAY_PRAISE[n % REPLAY_PRAISE.length], n, 'jubler')
+      const earned = noHints && !before?.smor
+      const short = L(place, 'traditionShort')
+      const next = nextSuggestion(place.key)
+      show(`<div class="tg-card">
+        <h1 class="tg-h1" tabindex="-1" data-focus>${esc(L(place, 'title'))}</h1>
+        <div class="tg-talk">${bubble(praise)}</div>
+        ${earned ? `<p class="tg-note">${pic('smor', 'tg-tally-icon')} ${t('Du klarte det uten hint. Nissen la et smørøye i grøten din!', 'You did it without hints. The nisse put a butter-eye in your porridge!')}</p>` : ''}
+        ${short ? `<details class="tg-craft"><summary>${t('Visste du at …', 'Did you know …')}</summary><p>${esc(short)}</p></details>` : ''}
+        ${replayButtons(place, { again: t('Spill en gang til', 'Play once more'), trick: true })}
+        ${next ? `<p class="tg-center"><button type="button" class="tg-btn tg-btn--glow" id="tg-nextplace">👉 ${esc(t(`Hva med ${L(next, 'title')}?`, `How about ${L(next, 'title')}?`))}</button></p>` : ''}
+      </div>`)
+      wireReplay(place)
+      root.querySelector('#tg-nextplace')?.addEventListener('click', () => { if (!next) return; walkerAt = place.key; if (restDue()) { backToMap(); return } renderMap(); goTo(next) })
+      auto(L(praise, 'text'))
     }
 
     /** Mechanics played below the picture: the scene is only a strip of decor. */
@@ -830,6 +1013,7 @@ const paletteStyle = `--tg-sky:${pal.sky};--tg-ground:${pal.ground};--tg-accent:
       const hints = (lang === 'en' && place.hintsEn?.length ? place.hintsEn : place.hints ?? []).map(fill)
       let hintStep = 0
       let finished = false
+      const replay = !!mine.done[place.key]
 
       show(`<div class="tg-card tg-game tg-lvl-${level()}">
         <div class="tg-head"><h1 class="tg-h1" tabindex="-1" data-focus>${esc(title)}</h1>${sayBtn(task)}</div>
@@ -857,7 +1041,8 @@ const paletteStyle = `--tg-sky:${pal.sky};--tg-ground:${pal.ground};--tg-accent:
           if (finished) return
           finished = true
           hintBtn.disabled = true
-          window.setTimeout(() => afterGame(place, hintStep === 0), 900)
+          finishedThisVisit++
+          window.setTimeout(() => (replay ? afterReplay(place, hintStep === 0) : afterGame(place, hintStep === 0)), 900)
         },
         wait,
       }
@@ -2092,7 +2277,7 @@ const paletteStyle = `--tg-sky:${pal.sky};--tg-ground:${pal.ground};--tg-accent:
       auto([done, ...factParts])
     }
 
-    function showTrick(place: Place, noHints: boolean) {
+    function showTrick(place: Place, noHints: boolean, replay = false) {
       enterScreen(place.key)
       const title = L(place, 'trickTitle')
       const effect = L(place, 'trickEffect')
@@ -2114,7 +2299,7 @@ const paletteStyle = `--tg-sky:${pal.sky};--tg-ground:${pal.ground};--tg-accent:
             : `<p class="tg-note">${L(place, 'trickNote') || t(`Hemmeligheten ligger på ${loft}.`, `The secret is kept in ${loft}.`)}</p>`}
         </div>
         ${adultsHtml}
-        <p class="tg-center"><button type="button" class="tg-btn" id="tg-hang">${ornamentOf(place)} ${t('Heng pynten på treet', 'Hang the ornament on the tree')}</button></p>
+        <p class="tg-center"><button type="button" class="tg-btn" id="tg-hang">${replay ? `🗺️ ${t('Til kartet', 'To the map')}` : `${ornamentOf(place)} ${t('Heng pynten på treet', 'Hang the ornament on the tree')}`}</button></p>
       </div>`)
       const secret = root.querySelector<HTMLElement>('#tg-secret')!
       root.querySelector('#tg-reveal')?.addEventListener('click', async e => {
@@ -2135,11 +2320,13 @@ const paletteStyle = `--tg-sky:${pal.sky};--tg-ground:${pal.ground};--tg-accent:
         secret.querySelector<HTMLElement>('.tg-secret-body')!.scrollIntoView({ block: 'nearest', behavior: 'smooth' })
       })
       root.querySelector('#tg-hang')!.addEventListener('click', () => {
+        if (replay) { backToMap(); return }
         // A golden butter-eye, once earned, is kept on replays.
-        mine.done[place.key] = { smor: noHints || !!mine.done[place.key]?.smor }
+        mine.done[place.key] = { smor: noHints || !!mine.done[place.key]?.smor, n: mine.done[place.key]?.n ?? 1 }
         save()
         if (Object.keys(mine.done).length === 1) askPersist()
-        renderMap(place.key)
+        walkerAt = place.key
+        backToMap(place.key)
       })
       auto([title, effect])
     }
@@ -2665,6 +2852,20 @@ const paletteStyle = `--tg-sky:${pal.sky};--tg-ground:${pal.ground};--tg-accent:
   @keyframes tg-spot-pulse { 50% { box-shadow: 0 0 0 7px color-mix(in srgb, var(--tg-glow) 55%, transparent), 0 0 22px var(--tg-glow); } }
   .tg-chip:disabled { opacity: .45; cursor: not-allowed; }
   .tg-spot:hover .tg-spot-icon { transform: scale(1.06); }
+  /* The nisse's suggestion: a bobbing pointer and a gentle pulse on one place. */
+  .tg-spot.is-next .tg-spot-icon { border-color: var(--tg-accent); animation: tg-spot-pulse 1.8s ease-in-out infinite; }
+  .tg-spot-flag { position: absolute; top: -1.4em; left: 50%; transform: translateX(-50%); font-size: clamp(1rem, 4.4cqw, 1.7rem); line-height: 1; pointer-events: none; animation: tg-bob 1.1s ease-in-out infinite; }
+  @keyframes tg-bob { 50% { transform: translate(-50%, -28%); } }
+  /* The child figure that stands at the last place and walks to the next one. */
+  .tg-walker { position: absolute; z-index: 3; width: clamp(30px, 8cqw, 56px); pointer-events: none; transform: translate(calc(-50% + var(--side, 1) * 8cqw), -72%); transition: left .9s ease-in-out, top .9s ease-in-out, transform .9s ease-in-out; }
+  .tg-walker img { display: block; width: 100%; height: auto; filter: drop-shadow(0 2px 2px rgba(0, 0, 0, .35)); }
+  .tg-walker.is-walking img { animation: tg-hop .28s ease-in-out infinite alternate; }
+  @keyframes tg-hop { to { transform: translateY(-14%) rotate(-3deg); } }
+  .tg-next { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: var(--space-3); background: #fff; border-left: 6px solid var(--tg-glow); border-radius: 14px; padding: var(--space-3) var(--space-4); }
+  .tg-next-face { width: 56px; height: 56px; border-radius: 50%; object-fit: cover; background: #fff; }
+  .tg-next-text { margin: 0; flex: 1 1 12rem; font-size: 1.1rem; }
+  .tg-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-3); }
+  .tg-rest .tg-figs img { max-height: 9rem; width: auto; }
   .tg-tally { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-5); justify-content: center; font-size: 1.05rem; }
   .tg-tally li { display: inline-flex; align-items: center; gap: .4rem; }
   .tg-tally svg { width: 1.5rem; height: 1.5rem; }
