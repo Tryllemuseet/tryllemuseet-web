@@ -52,7 +52,7 @@ export function buildVinter(jul: FarmSeason): FarmSeason {
         { who: 'jente', text: 'Se, {gutt}! Det har kommet masse snø i natt.' },
         { who: 'gutt',  text: 'Og noen har gått over tunet. Små fotspor, og tingene ligger igjen i snøen!' },
         { who: 'jente', text: 'Jeg tror det er nissen. Hjelper du oss å finne det han har mistet?' },
-        { who: 'nisse', text: 'Votten min og skjerfet ligger vel et sted i snøen. Snøen sluker alt, den.' },
+        { who: 'nisse', text: 'Votten min ligger vel et sted i snøen, og kanskje mer til. Snøen sluker alt, den.' },
       ],
       task: 'Finn alle tingene nissen har mistet i snøen.',
       items: [
@@ -99,7 +99,7 @@ export function buildVinter(jul: FarmSeason): FarmSeason {
         { key: 'melk',   label: 'Hell melk i kjelen',         emoji: '🥛', imageUrl: '/images/tryllegarden/kort/melk.webp', order: 1 },
         { key: 'varm',   label: 'Varm melken sakte',          emoji: '🔥', imageUrl: '/images/tryllegarden/kort/varme.webp', order: 2, from: 'laerling' },
         { key: 'kakao',  label: 'Rør inn kakaopulver',        emoji: '🥄', imageUrl: '/images/tryllegarden/kort/kakao.webp', order: 3, from: 'laerling' },
-        { key: 'kopp',   label: 'Hell kakaoen i koppen',      emoji: '☕', imageUrl: '/images/tryllegarden/kort/kopp.webp', order: 4 },
+        { key: 'kopp',   label: 'Hell den varme drikken i koppen', emoji: '☕', imageUrl: '/images/tryllegarden/kort/kopp.webp', order: 4 },
         { key: 'krem',   label: 'Legg en skje krem på toppen', emoji: '🍦', imageUrl: '/images/tryllegarden/kort/krem.webp', order: 5, from: 'mester' },
         { key: 'ut',     label: 'Bær koppen ut til nissen',   emoji: '🏮', imageUrl: '/images/tryllegarden/kort/ut.webp', order: 6 },
         { key: 'snoball', label: 'Legg en snøball oppi',      emoji: '⚪', imageUrl: '/images/tryllegarden/kort/snoball.webp', decoy: true, from: 'mester',
@@ -174,7 +174,7 @@ export function buildVinter(jul: FarmSeason): FarmSeason {
       sceneImageUrl: '/images/tryllegarden/scene/stallen-vinter.webp',
       sceneAlt: 'Inne i stallen. Fjordhesten Blakken står i boksen sin med lang, lys man. Seletøy og lykt henger på veggen, og nissen titter fram bak en høyball.',
       intro: [
-        { who: 'gutt',  text: 'Blakken fryser så på beina! Noen har hengt klær til tørk i stallen.' },
+        { who: 'gutt',  text: 'Her er det varmt og godt for Blakken! Men noen har hengt klær til tørk i stallen.' },
         { who: 'jente', text: 'Det er nissen. Han har knyttet en tråd til hver ting, så han finner dem igjen.' },
         { who: 'nisse', text: 'Jeg knytter tråd på tingene mine, ellers glemmer jeg hvor jeg la dem. Det er alderen, det.' },
         { who: 'gutt',  text: 'Men trådene går i kryss og krok. Kan du følge dem med øynene?' },
@@ -274,7 +274,7 @@ export function buildVinter(jul: FarmSeason): FarmSeason {
       traditionShort:
         'Å strikke er en gammel måte å lage varme klær på. Norske strikkemønstre er kjent over hele verden.',
       traditionLong:
-        'Før i tida strikket folk det meste av klærne selv. Luer, votter og gensere holdt dem varme om vinteren. På Årvoll gård kan du finne Strikkeloftet.',
+        'Før i tida strikket folk det meste av klærne selv. Luer, votter og gensere holdt dem varme om vinteren. På Tryllegården kan du finne Strikkeloftet.',
       trickTitle: 'Kortet du tenkte på',
       trickEffect:
         'En venn tenker på ett av 21 kort, uten å si hvilket. Du spør bare hvilken bunke det ligger i, tre ganger, og så finner du kortet!',
@@ -461,8 +461,7 @@ export function buildVinter(jul: FarmSeason): FarmSeason {
       title: 'Porten',
       mechanic: 'skygge',
       levels: { smanisse: { rounds: [3] }, laerling: { rounds: [4] }, mester: { rounds: [5] } },
-      ornament: '⛄',
-      ornamentImageUrl: '/images/tryllegarden/pynt/snomann.webp',
+      ornament: '🧹', // TODO: painted broom (see docs/tryllegarden-vinter-bildebestilling-4.md); the emoji stands in until then
       sceneImageUrl: '/images/tryllegarden/scene/porten-vinter.webp',
       sceneAlt: 'Gårdsporten en snøfull dag, med røde hus og lys i vinduene. Nissen titter fram bak en grindstolpe.',
       intro: [
@@ -588,7 +587,7 @@ export function buildVinter(jul: FarmSeason): FarmSeason {
       items: [],
       levels: { smanisse: { rounds: [2] }, laerling: { rounds: [2] }, mester: { rounds: [2] } },
       intro: [
-        { who: 'jente', text: 'Bak låven, over låvebrua, ligger Tryllemuseet! Der bor tryllekunsten hele året, også om vinteren.' },
+        { who: 'jente', text: 'Bak låven, under låvebrua, ligger Tryllemuseet! Der bor tryllekunsten hele året, også om vinteren.' },
         { who: 'jan',   text: 'Hei, jeg heter Jan, og jeg er tryllekunstner her. I dag skal du bli tankeleser.' },
         { who: 'gutt',  text: 'Kan man lese tanker?!' },
         { who: 'jan',   text: 'Nesten. En tankeleser trenger ikke magi. Han stiller smarte spørsmål og tenker godt etter.' },
@@ -707,7 +706,7 @@ export function buildVinter(jul: FarmSeason): FarmSeason {
     title: 'Vinter på Tryllegården',
     subtitle: 'Vinternissens hemmelighet',
     intro:
-      'På {gard} (Årvoll gård?) er det vinter. Det ligger snø på tunet, dammen har frosset, og noen har lagt igjen votter og spor overalt. {jente} og {gutt} tror det bor en nisse her: en liten, gammel mann i grå vadmelsklær, med langt skjegg og rød topplue. Og de tror at han kan trylle!',
+      'På {gard} (Årvoll gård?) er det vinter. Det ligger snø på tunet, dammen har frosset, og noen har lagt igjen votter og spor overalt. {jente} og {gutt} tror det bor en nisse her: en liten, gammel mann i grå vadmelsklær, med langt skjegg og rød topplue. Og de tror at han kan trylle! Midt på tunet står en snømann som ikke er ferdig. For hvert sted du hjelper nissen, kommer det en ny bit til snømannen. Når alt er på plass, får han hatt!',
     heroImageUrl: '/images/tryllegarden/vinter-laven.webp',
     heroAlt: 'To tryllebarn i vinterklær står på tunet foran den røde låven. Den ene holder en flosshatt med en hvit kanin i, den andre tryller med en stav.',
     mapImageUrl: '/images/tryllegarden/kart-vinter.webp',
@@ -732,7 +731,7 @@ export function buildVinter(jul: FarmSeason): FarmSeason {
     places,
     finaleTitle: 'Hatten på snømannen',
     finale: [
-      { who: 'forteller', text: 'Alle bitene er på plass. Snømannen står ferdig på tunet, og nissen smiler fra et vindu.' },
+      { who: 'forteller', text: 'Alle bitene er på plass. Nissen setter hatten på snømannen, og nå står han ferdig på tunet. Nissen smiler fra et vindu.' },
       { who: 'nisse', text: 'Pent gjort, alle sammen. En gammel nisse kjenner god trolldom når han ser den.' },
       { who: 'jente',     text: 'I kveld holder vi vinterforestilling – for alle som bor på {gard}!' },
       { who: 'gutt',      text: 'Og du bestemmer hva vi skal vise.' },

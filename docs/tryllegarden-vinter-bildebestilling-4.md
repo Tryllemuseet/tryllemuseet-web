@@ -39,3 +39,7 @@ Krav til ikonene (3–5): RGBA webp, ca. 220 px høye, uten bakgrunn og skygge. 
 ## Status 12. desember 2026
 
 Levert og lagt inn: Lyktestien (1), Fuglehuset uten Loco (2; Loco tegnes av spillet og danser igjen) og de tre nivåikonene (3–5). Gjenstår: nissen (6 og 7, se `docs/tryllegarden-vinter-bildebestilling-5.md`) og eventuelt barna i vinterantrekk (8).
+
+## Tillegg 13. desember 2026
+
+Porten bruker midlertidig emojien 🧹 som pynt (snømannen i porten ble byttet ut, siden den ellers ble en snømann rundt en snømann). Bestilling: en **kost** (nissens, av never og kvister) som pynt-ikon: `pynt/kost.webp`, RGBA webp, ca. 220 px høy, uten bakgrunn, i samme stil som `pynt/skjerf.webp`. Når den er levert, settes `ornament`/`ornamentImageUrl` på `porten` i `tryllegardenSeasonVinter.ts`.
