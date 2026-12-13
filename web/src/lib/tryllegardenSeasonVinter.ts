@@ -2,7 +2,7 @@
 //
 // Same farm, same place keys and slots as the Christmas pack (so the map,
 // levels and save-code layout carry over), new texts, tasks and tricks, plus
-// two winter-only places: Akebakken (Årvollia, slot 14) and Isdammen (slot 15).
+// two winter-only places: Akebakken (slot 14) and Isdammen (slot 15).
 //
 // Plan, open decisions and art needs: docs/tryllegarden-vinter-plan.md
 //
@@ -607,13 +607,13 @@ export function buildVinter(jul: FarmSeason): FarmSeason {
       trickAge: 9,
       trickSlug: 'nokkelkortet',
     },
-    // ── 14 Akebakken (Årvollia) ────────────────────────────────
+    // ── 14 Akebakken ────────────────────────────────
     {
       key: 'akebakken',
       requiredFor: [],
       bonus: true,
       slot: 14,
-      title: 'Årvollia',
+      title: 'Akebakken',
       mechanic: 'memory',
       icon: '🛷',
       mapX: 7, mapY: 53,
@@ -621,9 +621,9 @@ export function buildVinter(jul: FarmSeason): FarmSeason {
       ornamentImageUrl: '/images/tryllegarden/pynt/kjelke.webp',
       backdrop: 'tun',
       sceneImageUrl: '/images/tryllegarden/scene/akebakken.webp',
-      sceneAlt: 'Akebakken Årvollia en vinterdag: en bratt, snødekt bakke der barn aker, og nissen titter fram bak en snøfonn.',
+      sceneAlt: 'Akebakken en vinterdag: en bratt, snødekt bakke der barn aker, og nissen titter fram bak en snøfonn.',
       intro: [
-        { who: 'jente', text: 'Her ligger Årvollia! Før var det en hoppbakke her.' },
+        { who: 'jente', text: 'Her er akebakken! Før var det en hoppbakke her.' },
         { who: 'gutt',  text: 'Nå er det akebakke, og alle på gården kommer hit for å ake.' },
         { who: 'nisse', text: 'Jeg bodde her lenge før hoppbakken kom. Den gang gikk det bare sauer i bakken.' },
         { who: 'jente', text: 'Se, noen har lagt ut kort fra aketuren med bildesiden ned. Kan du finne parene?' },
@@ -643,7 +643,7 @@ export function buildVinter(jul: FarmSeason): FarmSeason {
       ],
       done: 'For et minne! En tryllekunstner husker hvor alt ligger.',
       traditionShort:
-        'Årvollia var en liten hoppbakke på 20 meter ved Fagerdalen, øst for Årvoll skole. Årvoll IL drev den.',
+        'Her var det en liten hoppbakke på 20 meter, drevet av den lokale idrettsklubben.',
       traditionLong:
         'Hoppbakken er revet, men bakken er der fortsatt. Om vinteren brukes den til aking, og om sommeren øver paraglidere der.',
       trickTitle: 'Skiløypa',
