@@ -437,6 +437,64 @@ const paletteStyle = `--tg-sky:${pal.sky};--tg-ground:${pal.ground};--tg-accent:
       focus?.focus({ preventScroll: true })
       section.scrollIntoView({ block: 'start', behavior: 'auto' })
     }
+    /**
+     * Makes a button draggable with finger, pen or mouse. A plain tap (and the keyboard) still
+     * works as a click, so dragging is an extra and never required. Mouse and pen start after
+     * a few pixels; touch starts after a short hold so the page can still be scrolled. The
+     * thing follows the pointer and `onDrop(hit)` is told whether it was let go over `target`;
+     * on a miss it simply glides back.
+     */
+    function dragify(el: HTMLElement, target: () => HTMLElement | null, onDrop: (hit: boolean) => void) {
+      let id = -1, sx = 0, sy = 0, dragging = false, swallow = false, timer = 0
+      const over = (x: number, y: number) => {
+        const r = target()?.getBoundingClientRect()
+        return !!r && x >= r.left - 12 && x <= r.right + 12 && y >= r.top - 12 && y <= r.bottom + 12
+      }
+      const begin = () => {
+        dragging = true
+        el.classList.add('is-dragging')
+        try { el.setPointerCapture(id) } catch { /* the pointer is already gone */ }
+      }
+      el.addEventListener('pointerdown', e => {
+        if (!e.isPrimary || (e.pointerType === 'mouse' && e.button !== 0) || (el as HTMLButtonElement).disabled) return
+        id = e.pointerId; sx = e.clientX; sy = e.clientY
+        if (e.pointerType === 'touch') timer = window.setTimeout(begin, 170)
+      })
+      el.addEventListener('pointermove', e => {
+        if (e.pointerId !== id) return
+        const dx = e.clientX - sx, dy = e.clientY - sy
+        if (!dragging) {
+          // Touch that moves before the hold is a scroll, not a drag.
+          if (e.pointerType === 'touch') { if (Math.hypot(dx, dy) > 10) window.clearTimeout(timer) }
+          else if (Math.hypot(dx, dy) > 8) begin()
+          if (!dragging) return
+        }
+        el.style.transform = `translate(${dx}px, ${dy}px) scale(1.06)`
+        target()?.classList.toggle('is-over', over(e.clientX, e.clientY))
+      })
+      const finish = (e: PointerEvent, cancelled: boolean) => {
+        if (e.pointerId !== id) return
+        window.clearTimeout(timer)
+        id = -1
+        if (!dragging) return
+        dragging = false
+        // The click the browser sends after a drag must not count as a tap.
+        swallow = true
+        window.setTimeout(() => { swallow = false }, 60)
+        el.classList.remove('is-dragging')
+        el.style.transform = ''
+        target()?.classList.remove('is-over')
+        if (!cancelled) onDrop(over(e.clientX, e.clientY))
+      }
+      el.addEventListener('pointerup', e => finish(e, false))
+      el.addEventListener('pointercancel', e => finish(e, true))
+      el.addEventListener('click', e => { if (swallow) { e.stopImmediatePropagation(); e.preventDefault() } }, true)
+      el.addEventListener('touchmove', e => { if (dragging) e.preventDefault() }, { passive: false })
+      el.addEventListener('contextmenu', e => { if (dragging || id !== -1) e.preventDefault() })
+      // Pictures inside would start the browser's own image drag and cancel ours.
+      el.addEventListener('dragstart', e => e.preventDefault())
+    }
+    const dragNote = () => `<p class="tg-note tg-center tg-dragnote">${t('Du kan trykke, eller dra med fingeren.', 'You can tap, or drag with your finger.')}</p>`
     const shuffle = <T,>(list: T[]): T[] => {
       const a = [...list]
       for (let i = a.length - 1; i > 0; i--) {
@@ -1132,11 +1190,13 @@ const paletteStyle = `--tg-sky:${pal.sky};--tg-ground:${pal.ground};--tg-accent:
       let wrong = 0
       board.innerHTML = `
         <ol class="tg-slots">${steps.map((_, n) => `<li class="tg-slot" data-n="${n}"><span class="tg-slot-num">${n + 1}</span><span class="tg-slot-body"></span></li>`).join('')}</ol>
-        <div class="tg-cards">${cards.map(i => `<button type="button" class="tg-cardbtn" data-k="${esc(i.key)}">${itemArt(i)} <span>${esc(L(i, 'label'))}</span></button>`).join('')}</div>`
+        <div class="tg-cards">${cards.map(i => `<button type="button" class="tg-cardbtn tg-drag" data-k="${esc(i.key)}">${itemArt(i)} <span>${esc(L(i, 'label'))}</span></button>`).join('')}</div>
+        ${dragNote()}`
       const cardEl = (key: string) => board.querySelector<HTMLButtonElement>(`.tg-cardbtn[data-k="${key}"]`)
       const reveal = () => { if (steps[next]) cardEl(steps[next].key)?.classList.add('is-hint') }
-      board.querySelectorAll<HTMLButtonElement>('.tg-cardbtn').forEach(btn =>
-        btn.addEventListener('click', () => {
+      // A tap and a drop on the list do the same thing: try this card as the next step.
+      const attempt = (btn: HTMLButtonElement) => {
+          if (btn.hidden || btn.disabled) return
           const item = items.find(i => i.key === btn.dataset.k)!
           if (item.decoy) {
             btn.disabled = true
@@ -1166,8 +1226,11 @@ const paletteStyle = `--tg-sky:${pal.sky};--tg-ground:${pal.ground};--tg-accent:
           } else {
             api.msg(ph('riktigHvaKommerSa'), false)
           }
-        }),
-      )
+      }
+      board.querySelectorAll<HTMLButtonElement>('.tg-cardbtn').forEach(btn => {
+        dragify(btn, () => board.querySelector<HTMLElement>('.tg-slots'), hit => { if (hit) attempt(btn) })
+        btn.addEventListener('click', () => attempt(btn))
+      })
       return { reveal }
     }
 
@@ -2209,10 +2272,12 @@ const paletteStyle = `--tg-sky:${pal.sky};--tg-ground:${pal.ground};--tg-accent:
           : (backwards()
             ? t('Nå: trykk på lysene fra det lengste til det korteste.', 'Now: tap the candles from the longest to the shortest.')
             : t('Trykk på lysene fra det korteste til det lengste.', 'Tap the candles from the shortest to the longest.'))
-        board.innerHTML = `<div class="tg-candles">${shown.map((c, k) => `<button type="button" class="tg-candle${pics.length ? ' tg-candle--pic' : tool ? ' tg-candle--tool' : ''}" data-id="${c.id}" style="--h:${c.h}" aria-label="${esc(name)} ${k + 1}">${pics.length ? `<img src="${esc(pics[c.id].imageUrl!)}" alt="">` : tool ? '' : '<span class="tg-flame"></span>'}<span class="tg-candle-num"></span></button>`).join('')}</div>`
+        board.innerHTML = `<div class="tg-candles">${shown.map((c, k) => `<button type="button" class="tg-candle tg-drag${pics.length ? ' tg-candle--pic' : tool ? ' tg-candle--tool' : ''}" data-id="${c.id}" style="--h:${c.h}" aria-label="${esc(name)} ${k + 1}">${pics.length ? `<img src="${esc(pics[c.id].imageUrl!)}" alt="">` : tool ? '' : '<span class="tg-flame"></span>'}<span class="tg-candle-num"></span></button>`).join('')}</div>
+          <ol class="tg-lineup" aria-hidden="true">${order.map((_, k) => `<li class="tg-lineup-slot" data-n="${k}"><span class="tg-lineup-num">${k + 1}</span></li>`).join('')}</ol>
+          ${dragNote()}`
         api.msg(q)
-        board.querySelectorAll<HTMLButtonElement>('.tg-candle').forEach(btn =>
-          btn.addEventListener('click', async () => {
+        // A tap and a drop on the line-up do the same thing: try this one as the next in the row.
+        const attempt = async (btn: HTMLButtonElement) => {
             if (locked || btn.classList.contains('is-taken')) return
             board.querySelectorAll('.is-hint').forEach(b => b.classList.remove('is-hint'))
             if (Number(btn.dataset.id) !== order[next].id) {
@@ -2226,7 +2291,21 @@ const paletteStyle = `--tg-sky:${pal.sky};--tg-ground:${pal.ground};--tg-accent:
             }
             next++
             btn.classList.add('is-taken')
-            btn.querySelector('.tg-candle-num')!.textContent = String(next)
+            // A copy stands in its place in the line-up; the original stays (hidden) so the row does not shift under the finger.
+            const slot = board.querySelector<HTMLElement>(`.tg-lineup-slot[data-n="${next - 1}"]`)
+            if (slot) {
+              const copy = btn.cloneNode(true) as HTMLElement
+              copy.removeAttribute('data-id')
+              copy.classList.remove('is-hint', 'is-dragging', 'tg-drag')
+              copy.classList.add('is-placed')
+              copy.setAttribute('aria-hidden', 'true')
+              copy.tabIndex = -1
+              copy.style.transform = ''
+              copy.querySelector('.tg-candle-num')!.textContent = String(next)
+              slot.appendChild(copy)
+              slot.classList.add('is-filled')
+            }
+            btn.style.visibility = 'hidden'
             if (next < order.length) { api.msg(ph('riktigHvaKommerSa'), false); return }
             locked = true
             round++
@@ -2238,8 +2317,11 @@ const paletteStyle = `--tg-sky:${pal.sky};--tg-ground:${pal.ground};--tg-accent:
             api.msg(tool ? ph('riktigEnGangTil') : ph('riktigNyeLys'), false)
             await api.wait(1500)
             if (board.isConnected) newRound()
-          }),
-        )
+        }
+        board.querySelectorAll<HTMLButtonElement>('.tg-candle').forEach(btn => {
+          dragify(btn, () => board.querySelector<HTMLElement>('.tg-lineup'), hit => { if (hit) attempt(btn) })
+          btn.addEventListener('click', () => attempt(btn))
+        })
       }
       newRound()
       return { reveal() { board.querySelector(`.tg-candle[data-id="${order[next]?.id}"]`)?.classList.add('is-hint') } }
@@ -2799,6 +2881,18 @@ const paletteStyle = `--tg-sky:${pal.sky};--tg-ground:${pal.ground};--tg-accent:
   .tg-candle--pic img { height: 100%; width: auto; display: block; filter: drop-shadow(0 2px 2px rgba(0, 0, 0, .35)); }
   .tg-candle--pic .tg-candle-num { position: absolute; bottom: 2px; }
   .tg-candle.is-taken { opacity: .55; cursor: default; }
+  /* Drag and drop: the thing lifts, follows the finger and glides back if dropped elsewhere. */
+  .tg-drag { user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; transition: transform .18s ease-out, box-shadow .18s; }
+  .tg-drag img { -webkit-user-drag: none; user-select: none; pointer-events: none; }
+  .tg-drag.is-dragging { position: relative; z-index: 30; transition: none; cursor: grabbing; box-shadow: 0 12px 26px rgba(0, 0, 0, .35); }
+  .tg-slots.is-over, .tg-lineup.is-over { outline: 3px dashed var(--tg-glow); outline-offset: 4px; border-radius: 14px; }
+  .tg-dragnote { margin-top: var(--space-2); }
+  .tg-lineup { list-style: none; margin: var(--space-3) 0 0; padding: 28px .6rem .5rem; display: flex; align-items: flex-end; justify-content: center; gap: 12px; border: 2px dashed color-mix(in srgb, var(--tg-accent2) 45%, transparent); border-radius: 14px; }
+  .tg-lineup-slot { position: relative; min-width: 44px; height: 168px; display: flex; align-items: flex-end; justify-content: center; border-bottom: 3px solid color-mix(in srgb, var(--tg-accent2) 40%, transparent); }
+  .tg-lineup-num { position: absolute; bottom: 4px; left: 50%; transform: translateX(-50%); font: 700 1rem var(--font-ui); color: color-mix(in srgb, var(--tg-accent2) 60%, #fff); }
+  .tg-lineup-slot.is-filled .tg-lineup-num { display: none; }
+  .tg-candle.is-placed { cursor: default; animation: tg-pop .3s ease-out; }
+  .tg-candle.is-placed .tg-candle-num { display: flex; }
   .tg-candle.is-taken .tg-candle-num { display: flex; }
   .tg-candle.is-shake { animation: tg-shake .35s; }
   .tg-secret-body h4 { font-size: 1.15rem; color: var(--tg-accent); }
