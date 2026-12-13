@@ -444,7 +444,7 @@ const paletteStyle = `--tg-sky:${pal.sky};--tg-ground:${pal.ground};--tg-accent:
      * thing follows the pointer and `onDrop(hit)` is told whether it was let go over `target`;
      * on a miss it simply glides back.
      */
-    function dragify(el: HTMLElement, target: () => HTMLElement | null, onDrop: (hit: boolean) => void) {
+    function dragify(el: HTMLElement, target: () => HTMLElement | null, onDrop: (hit: boolean, x: number, y: number) => void) {
       let id = -1, sx = 0, sy = 0, dragging = false, swallow = false, timer = 0
       const over = (x: number, y: number) => {
         const r = target()?.getBoundingClientRect()
@@ -484,7 +484,7 @@ const paletteStyle = `--tg-sky:${pal.sky};--tg-ground:${pal.ground};--tg-accent:
         el.classList.remove('is-dragging')
         el.style.transform = ''
         target()?.classList.remove('is-over')
-        if (!cancelled) onDrop(over(e.clientX, e.clientY))
+        if (!cancelled) onDrop(over(e.clientX, e.clientY), e.clientX, e.clientY)
       }
       el.addEventListener('pointerup', e => finish(e, false))
       el.addEventListener('pointercancel', e => finish(e, true))
@@ -494,6 +494,47 @@ const paletteStyle = `--tg-sky:${pal.sky};--tg-ground:${pal.ground};--tg-accent:
       // Pictures inside would start the browser's own image drag and cancel ours.
       el.addEventListener('dragstart', e => e.preventDefault())
     }
+    /**
+     * Squares in a grid (`button.tg-sq[data-i]`) can be tapped one by one or painted: press one
+     * and drag over the others, and they all get the same colour as the first one became. A tap
+     * is handled here too, so the click that follows is skipped (a keyboard or screen-reader
+     * click, which has no pointer press before it, still toggles).
+     */
+    function paintify(grid: HTMLElement, get: (i: number) => boolean, set: (i: number, v: boolean) => void) {
+      let painting = false, mode = false, last = -1, skip = false
+      const sq = (el: Element | null) => el?.closest<HTMLElement>('button.tg-sq') ?? null
+      grid.addEventListener('pointerdown', e => {
+        const b = sq(e.target as Element)
+        if (!b || !e.isPrimary || (e.pointerType === 'mouse' && e.button !== 0)) return
+        const i = Number(b.dataset.i)
+        painting = true; mode = !get(i); last = i
+        skip = true; window.setTimeout(() => { skip = false }, 500)
+        try { grid.setPointerCapture(e.pointerId) } catch { /* fine */ }
+        set(i, mode)
+      })
+      grid.addEventListener('pointermove', e => {
+        if (!painting) return
+        const b = sq(document.elementFromPoint(e.clientX, e.clientY))
+        if (!b || !grid.contains(b)) return
+        const i = Number(b.dataset.i)
+        if (i === last) return
+        last = i
+        if (get(i) !== mode) set(i, mode)
+      })
+      const stop = () => { painting = false }
+      grid.addEventListener('pointerup', stop)
+      grid.addEventListener('pointercancel', stop)
+      grid.addEventListener('click', e => {
+        const b = sq(e.target as Element)
+        // With pointer capture the click may land on the grid itself: the press already did the work.
+        if (!b) { skip = false; return }
+        if (skip) { skip = false; return }
+        const i = Number(b.dataset.i)
+        set(i, !get(i))
+      })
+      grid.addEventListener('contextmenu', e => { if (painting) e.preventDefault() })
+    }
+    const paintNote = () => `<p class="tg-note tg-center tg-dragnote">${t('Du kan trykke på rutene, eller dra fingeren over flere.', 'You can tap the squares, or drag your finger over several.')}</p>`
     const dragNote = () => `<p class="tg-note tg-center tg-dragnote">${t('Du kan trykke, eller dra med fingeren.', 'You can tap, or drag with your finger.')}</p>`
     const shuffle = <T,>(list: T[]): T[] => {
       const a = [...list]
@@ -1423,15 +1464,16 @@ const paletteStyle = `--tg-sky:${pal.sky};--tg-ground:${pal.ground};--tg-accent:
           <div class="tg-row" role="img" aria-label="${esc(row.map((k, i) => (holes.includes(i) ? '?' : L(k, 'label'))).join(', '))}">
             ${row.map((k, i) => `<span class="tg-cell${holes.includes(i) ? ' is-hole' : ''}" data-i="${i}">${holes.includes(i) ? '?' : itemArt(k)}</span>`).join('')}
           </div>
-          <div class="tg-cards">${choices.map(k => `<button type="button" class="tg-cardbtn" data-k="${esc(k.key)}">${itemArt(k)} <span>${esc(L(k, 'label'))}</span></button>`).join('')}</div>`
+          <div class="tg-cards">${choices.map(k => `<button type="button" class="tg-cardbtn tg-drag" data-k="${esc(k.key)}">${itemArt(k)} <span>${esc(L(k, 'label'))}</span></button>`).join('')}</div>
+          ${dragNote()}`
         locked = false
         mark()
         api.msg(ph('hvilkenKakeManglerDerDet'), false)
-        board.querySelectorAll<HTMLButtonElement>('.tg-cardbtn').forEach(btn =>
-          btn.addEventListener('click', async () => {
+        // A tap fills the first hole; a drop fills the hole it lands on (or the first, if it lands on the row).
+        const attempt = async (btn: HTMLButtonElement, wanted?: number) => {
             if (locked || !holes.length) return
             board.querySelectorAll('.is-hint').forEach(b => b.classList.remove('is-hint'))
-            const at = holes[0]
+            const at = wanted != null && holes.includes(wanted) ? wanted : holes[0]
             if (btn.dataset.k !== row[at].key) {
               btn.classList.remove('is-shake')
               void btn.offsetWidth
@@ -1443,7 +1485,7 @@ const paletteStyle = `--tg-sky:${pal.sky};--tg-ground:${pal.ground};--tg-accent:
             cell.classList.remove('is-hole', 'is-now')
             cell.classList.add('is-filled')
             cell.innerHTML = itemArt(row[at])
-            holes.shift()
+            holes.splice(holes.indexOf(at), 1)
             if (holes.length) { mark(); return }
             locked = true
             round++
@@ -1455,8 +1497,15 @@ const paletteStyle = `--tg-sky:${pal.sky};--tg-ground:${pal.ground};--tg-accent:
             api.msg(ph('riktigEnNyRad'))
             await api.wait(1400)
             if (board.isConnected) newRound()
-          }),
-        )
+        }
+        board.querySelectorAll<HTMLButtonElement>('.tg-cardbtn').forEach(btn => {
+          dragify(btn, () => board.querySelector<HTMLElement>('.tg-row'), (hit, x, y) => {
+            if (!hit) return
+            const cell = document.elementsFromPoint(x, y).find(el => el.classList.contains('is-hole')) as HTMLElement | undefined
+            attempt(btn, cell ? Number(cell.dataset.i) : undefined)
+          })
+          btn.addEventListener('click', () => attempt(btn))
+        })
       }
       function mark() {
         board.querySelectorAll('.is-now').forEach(c => c.classList.remove('is-now'))
@@ -1502,13 +1551,14 @@ const paletteStyle = `--tg-sky:${pal.sky};--tg-ground:${pal.ground};--tg-accent:
         board.innerHTML = `<div class="tg-weave-wrap">
           <figure><figcaption>${t('Mønsteret', 'The pattern')}</figcaption>${grid(target, 'tg-heart--small', false)}</figure>
           <figure><figcaption>${t('Kurven din', 'Your basket')}</figcaption>${grid(state, '', true)}</figure>
-        </div>`
+        </div>
+        ${paintNote()}`
         locked = false
-        board.querySelectorAll<HTMLButtonElement>('button.tg-sq').forEach(btn =>
-          btn.addEventListener('click', async () => {
-            if (locked) return
-            const i = Number(btn.dataset.i)
-            state[i] = !state[i]
+        // Set one square (tap, or painted by dragging over it) and see whether the basket is finished.
+        const setSquare = async (i: number, v: boolean) => {
+            if (locked || state[i] === v) return
+            const btn = board.querySelector<HTMLButtonElement>(`button.tg-sq[data-i="${i}"]`)!
+            state[i] = v
             btn.classList.remove('is-hint')
             btn.style.background = state[i] ? onColour : offColour
             btn.setAttribute('aria-pressed', String(state[i]))
@@ -1524,8 +1574,8 @@ const paletteStyle = `--tg-sky:${pal.sky};--tg-ground:${pal.ground};--tg-accent:
             api.msg(ph('heltLiktNaEnLitt'))
             await api.wait(1500)
             if (board.isConnected) newRound()
-          }),
-        )
+        }
+        paintify(board.querySelector('button.tg-sq')!.closest<HTMLElement>('.tg-weave')!, i => state[i], setSquare)
       }
       newRound()
       return {
@@ -2069,14 +2119,14 @@ const paletteStyle = `--tg-sky:${pal.sky};--tg-ground:${pal.ground};--tg-accent:
           return c < half
             ? `<span class="tg-sq${mid}" style="background:${v ? onColour : offColour}"></span>`
             : `<button type="button" class="tg-sq" data-i="${i}" aria-pressed="false" aria-label="${t(`Rad ${Math.floor(i / size) + 1}, rute ${c + 1}`, `Row ${Math.floor(i / size) + 1}, square ${c + 1}`)}: ${esc(L(off, 'label'))}" style="background:${offColour}"></button>`
-        }).join('')}</div></div>`
+        }).join('')}</div></div>
+        ${paintNote()}`
         api.msg(ph('tegnDenAndreHalvdelen'))
         locked = false
-        board.querySelectorAll<HTMLButtonElement>('button.tg-sq').forEach(btn =>
-          btn.addEventListener('click', async () => {
-            if (locked) return
-            const i = Number(btn.dataset.i)
-            state[i] = !state[i]
+        const setSquare = async (i: number, v: boolean) => {
+            if (locked || state[i] === v) return
+            const btn = board.querySelector<HTMLButtonElement>(`button.tg-sq[data-i="${i}"]`)!
+            state[i] = v
             btn.classList.remove('is-hint')
             btn.style.background = state[i] ? onColour : offColour
             btn.setAttribute('aria-pressed', String(state[i]))
@@ -2092,8 +2142,8 @@ const paletteStyle = `--tg-sky:${pal.sky};--tg-ground:${pal.ground};--tg-accent:
             api.msg(ph('likPaBeggeSiderNaStorre'))
             await api.wait(1500)
             if (board.isConnected) newRound()
-          }),
-        )
+        }
+        paintify(board.querySelector<HTMLElement>('.tg-weave')!, i => state[i], setSquare)
       }
       newRound()
       return {
@@ -2883,6 +2933,7 @@ const paletteStyle = `--tg-sky:${pal.sky};--tg-ground:${pal.ground};--tg-accent:
   .tg-candle.is-taken { opacity: .55; cursor: default; }
   /* Drag and drop: the thing lifts, follows the finger and glides back if dropped elsewhere. */
   .tg-drag { user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; transition: transform .18s ease-out, box-shadow .18s; }
+  .tg-weave { touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
   .tg-drag img { -webkit-user-drag: none; user-select: none; pointer-events: none; }
   .tg-drag.is-dragging { position: relative; z-index: 30; transition: none; cursor: grabbing; box-shadow: 0 12px 26px rgba(0, 0, 0, .35); }
   .tg-slots.is-over, .tg-lineup.is-over { outline: 3px dashed var(--tg-glow); outline-offset: 4px; border-radius: 14px; }
