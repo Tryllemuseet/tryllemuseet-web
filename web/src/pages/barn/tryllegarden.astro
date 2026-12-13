@@ -876,7 +876,7 @@ const paletteStyle = `--tg-sky:${pal.sky};--tg-ground:${pal.ground};--tg-accent:
         </div>` : ''}
         ${hasExtras ? `<p class="tg-note tg-center">${level() === 'smanisse'
           ? t('Besøk stedene som lyser. De små, grå stedene er ekstra – dem kan du ta senere.', 'Visit the places that glow. The small grey places are extras – you can do them later.')
-          : t('De små, grå stedene er ekstra. Du trenger dem ikke for å nå finalen, men nissen blir glad for besøk.', 'The small grey places are extras. You do not need them for the finale, but the nisse is happy to see you.')}</p>` : ''}
+          : t('Stedene med stiplet ring er ekstra. Du trenger dem ikke for å nå finalen, men du kan besøke dem likevel, og nissen blir glad for besøk.', 'The places with a dashed ring are extras. You do not need them for the finale, but you can visit them anyway, and the nisse is happy to see you.')}</p>` : ''}
         <ul class="tg-tally">
           <li>${HAT} ${t(`Nisseluer funnet: ${hats} av ${season.places.length}`, `Nisse hats found: ${hats} of ${season.places.length}`)}</li>
           <li>${pic('smor', 'tg-tally-icon')} ${t(`Smørøyne: ${smor}`, `Butter-eyes: ${smor}`)} <small>${t('(for steder uten hint)', '(for places done without hints)')}</small></li>
@@ -2296,6 +2296,8 @@ const paletteStyle = `--tg-sky:${pal.sky};--tg-ground:${pal.ground};--tg-accent:
       // Drawn things (each with its own picture and `size` = length) replace the built-in candles and spanners.
       const drawn = place.items.filter(i => i.imageUrl && i.size).sort((a, b) => a.size! - b.size!)
       const longest = drawn.length ? drawn[drawn.length - 1].size! : 1
+      // Screwdrivers are neuter in Norwegian («det korteste»), spanners and candles are not.
+      const neuter = tool && place.items[0].key.startsWith('skrujern')
       const name = tool ? L(place.items[0], 'label') : t('Lys', 'Candle')
 
       function newRound() {
@@ -2315,7 +2317,11 @@ const paletteStyle = `--tg-sky:${pal.sky};--tg-ground:${pal.ground};--tg-accent:
         next = 0
         locked = false
         const shown = shuffle(order)
-        const q = tool
+        const q = neuter
+          ? (backwards()
+            ? t('Nå: trykk fra det lengste til det korteste.', 'Now: tap from the longest to the shortest.')
+            : t('Trykk fra det korteste til det lengste.', 'Tap from the shortest to the longest.'))
+          : tool
           ? (backwards()
             ? t('Nå: trykk fra den lengste til den korteste.', 'Now: tap from the longest to the shortest.')
             : t('Trykk fra den korteste til den lengste.', 'Tap from the shortest to the longest.'))
@@ -2334,7 +2340,9 @@ const paletteStyle = `--tg-sky:${pal.sky};--tg-ground:${pal.ground};--tg-accent:
               btn.classList.remove('is-shake')
               void btn.offsetWidth
               btn.classList.add('is-shake')
-              api.msg(tool
+              api.msg(neuter
+                ? (backwards() ? ph('finnesDetEtLengreSkrujern') : ph('finnesDetEtKortereSkrujern'))
+                : tool
                 ? (backwards() ? ph('finnesDetEnSomEr') : ph('finnesDetEnSomEr2'))
                 : (backwards() ? ph('finnesDetEtLengreLys') : ph('finnesDetEtKortereLys')))
               return
@@ -2990,6 +2998,13 @@ const paletteStyle = `--tg-sky:${pal.sky};--tg-ground:${pal.ground};--tg-accent:
   .tg-spot.is-extra:not(.is-done) { opacity: .55; transform: translate(-50%, -50%) scale(.72); }
   .tg-spot.is-extra:not(.is-done) .tg-spot-icon { filter: grayscale(1); }
   .tg-spot.is-extra:not(.is-done) .tg-spot-name { background: rgba(40, 40, 40, .55); font-weight: 600; }
+  /* Apprentices and masters can play every place: the extras keep only the dashed ring, and look like the rest. */
+  .tg-map--laerling .tg-spot.is-extra:not(.is-done),
+  .tg-map--mester .tg-spot.is-extra:not(.is-done) { opacity: 1; transform: translate(-50%, -50%); }
+  .tg-map--laerling .tg-spot.is-extra:not(.is-done) .tg-spot-icon,
+  .tg-map--mester .tg-spot.is-extra:not(.is-done) .tg-spot-icon { filter: none; border-color: var(--tg-glow); }
+  .tg-map--laerling .tg-spot.is-extra:not(.is-done) .tg-spot-name,
+  .tg-map--mester .tg-spot.is-extra:not(.is-done) .tg-spot-name { background: var(--tg-accent); font-weight: 700; }
   /* The youngest: extras almost fade away (no name), and the places to visit pulse gently. */
   .tg-map--smanisse .tg-spot.is-extra:not(.is-done) { opacity: .35; transform: translate(-50%, -50%) scale(.6); }
   .tg-map--smanisse .tg-spot.is-extra:not(.is-done) .tg-spot-name { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; padding: 0; }

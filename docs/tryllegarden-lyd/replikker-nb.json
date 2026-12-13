@@ -2281,17 +2281,35 @@
       "before": "Finnes det en som er lengre?"
     },
     {
-      "id": "1ue3alu",
+      "id": "0v5abom",
       "n": 252,
       "who": "forteller",
-      "text": "Finnes det et lengre lys?",
+      "text": "Finnes det et lengre skrujern?",
       "where": "Minispill",
       "kind": "tilbakemelding",
       "before": "Finnes det en som er kortere?"
     },
     {
-      "id": "04f0od7",
+      "id": "145wnip",
       "n": 253,
+      "who": "forteller",
+      "text": "Finnes det et kortere skrujern?",
+      "where": "Minispill",
+      "kind": "tilbakemelding",
+      "before": "Finnes det et lengre skrujern?"
+    },
+    {
+      "id": "1ue3alu",
+      "n": 254,
+      "who": "forteller",
+      "text": "Finnes det et lengre lys?",
+      "where": "Minispill",
+      "kind": "tilbakemelding",
+      "before": "Finnes det et kortere skrujern?"
+    },
+    {
+      "id": "04f0od7",
+      "n": 255,
       "who": "forteller",
       "text": "Finnes det et kortere lys?",
       "where": "Minispill",
@@ -2300,7 +2318,7 @@
     },
     {
       "id": "1qny6et",
-      "n": 254,
+      "n": 256,
       "who": "forteller",
       "text": "Alt henger på rekke!",
       "where": "Minispill",
@@ -2309,7 +2327,7 @@
     },
     {
       "id": "0w2d0bj",
-      "n": 255,
+      "n": 257,
       "who": "forteller",
       "text": "Alle lysene står på rekke!",
       "where": "Minispill",
@@ -2318,7 +2336,7 @@
     },
     {
       "id": "04dyirv",
-      "n": 256,
+      "n": 258,
       "who": "forteller",
       "text": "Riktig! En gang til.",
       "where": "Minispill",
@@ -2327,7 +2345,7 @@
     },
     {
       "id": "0dzbyy2",
-      "n": 257,
+      "n": 259,
       "who": "forteller",
       "text": "Riktig! Nye lys.",
       "where": "Minispill",
@@ -2335,26 +2353,26 @@
       "before": "Riktig! En gang til."
     },
     {
-      "id": "0arpg3b",
-      "n": 258,
+      "id": "01sy29l",
+      "n": 260,
       "who": "forteller",
-      "text": "Hvor vil du gå?",
+      "text": "Hvor skal vi gå?",
       "where": "Kartet",
       "kind": "tilbakemelding",
       "before": "Riktig! Nye lys."
     },
     {
       "id": "0hrc7a3",
-      "n": 259,
+      "n": 261,
       "who": "forteller",
       "text": "Stjerna lyser på toppen!",
       "where": "Kartet",
       "kind": "tilbakemelding",
-      "before": "Hvor vil du gå?"
+      "before": "Hvor skal vi gå?"
     },
     {
       "id": "07qs6iw",
-      "n": 260,
+      "n": 262,
       "who": "forteller",
       "text": "Snømannen er ferdig, med hatt og det hele!",
       "where": "Minispill",
@@ -2363,7 +2381,7 @@
     },
     {
       "id": "1e686h4",
-      "n": 261,
+      "n": 263,
       "who": "forteller",
       "text": "Nok biter er på plass! Nå mangler bare hatten.",
       "where": "Minispill",
@@ -2372,7 +2390,7 @@
     },
     {
       "id": "12r0we7",
-      "n": 262,
+      "n": 264,
       "who": "forteller",
       "text": "Alle bitene er på plass! Nå mangler bare hatten.",
       "where": "Minispill",
@@ -2381,7 +2399,7 @@
     },
     {
       "id": "116k585",
-      "n": 263,
+      "n": 265,
       "who": "forteller",
       "text": "Nok pynt henger på treet! Nå mangler bare stjerna.",
       "where": "Kartet",
@@ -2390,7 +2408,7 @@
     },
     {
       "id": "070j6o2",
-      "n": 264,
+      "n": 266,
       "who": "forteller",
       "text": "All pynten henger! Nå mangler bare stjerna.",
       "where": "Kartet",
@@ -2399,7 +2417,7 @@
     },
     {
       "id": "17qre4q",
-      "n": 265,
+      "n": 267,
       "who": "forteller",
       "text": "Jan tenker på ett kort. Still spørsmål, så finner du det!",
       "where": "Minispill",
@@ -2408,7 +2426,7 @@
     },
     {
       "id": "1ucxs7n",
-      "n": 266,
+      "n": 268,
       "who": "forteller",
       "text": "Jan sier: ja!",
       "where": "Minispill",
@@ -2417,7 +2435,7 @@
     },
     {
       "id": "1pb6l1z",
-      "n": 267,
+      "n": 269,
       "who": "forteller",
       "text": "Jan sier: nei.",
       "where": "Minispill",
@@ -2426,7 +2444,7 @@
     },
     {
       "id": "0lpuakr",
-      "n": 268,
+      "n": 270,
       "who": "forteller",
       "text": "Du har brukt opp spørsmålene. Gjett på ett av kortene som er igjen!",
       "where": "Minispill",
@@ -2435,7 +2453,7 @@
     },
     {
       "id": "0e3y6h0",
-      "n": 269,
+      "n": 271,
       "who": "forteller",
       "text": "Trykk på et kort, og så på «Dette er kortet!»",
       "where": "Minispill",
@@ -2444,7 +2462,7 @@
     },
     {
       "id": "0dov4e0",
-      "n": 270,
+      "n": 272,
       "who": "forteller",
       "text": "Riktig! Du leste Jans tanker!",
       "where": "Minispill",
@@ -2453,7 +2471,7 @@
     },
     {
       "id": "0rd8ull",
-      "n": 271,
+      "n": 273,
       "who": "forteller",
       "text": "Velkommen tilbake! Her er det alltid noe nytt å se hvis man ser nøye etter.",
       "where": "Minispill",
@@ -2462,7 +2480,7 @@
     },
     {
       "id": "09s27dt",
-      "n": 272,
+      "n": 274,
       "who": "forteller",
       "text": "Nissen har vært her igjen. Han har flyttet litt på tingene!",
       "where": "Minispill",
@@ -2471,7 +2489,7 @@
     },
     {
       "id": "0pmu68b",
-      "n": 273,
+      "n": 275,
       "who": "forteller",
       "text": "Én gang til? Du er blitt en ekte tryllekunstner!",
       "where": "Minispill",
@@ -2480,7 +2498,7 @@
     },
     {
       "id": "1iu8nts",
-      "n": 274,
+      "n": 276,
       "who": "forteller",
       "text": "Flott! Det gikk enda bedre denne gangen.",
       "where": "Minispill",
@@ -2489,7 +2507,7 @@
     },
     {
       "id": "1lqgcv1",
-      "n": 275,
+      "n": 277,
       "who": "forteller",
       "text": "Det gikk som en lek!",
       "where": "Minispill",
@@ -2498,7 +2516,7 @@
     },
     {
       "id": "1icdeyj",
-      "n": 276,
+      "n": 278,
       "who": "forteller",
       "text": "Så flink du er! Nissen klapper i det skjulte.",
       "where": "Minispill",
@@ -2507,7 +2525,7 @@
     },
     {
       "id": "08z3qnm",
-      "n": 277,
+      "n": 279,
       "who": "forteller",
       "text": "Jan tenker på et nytt kort.",
       "where": "Minispill",
