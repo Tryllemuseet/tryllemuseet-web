@@ -905,7 +905,7 @@ const paletteStyle = `--tg-sky:${pal.sky};--tg-ground:${pal.ground};--tg-accent:
         btn.setAttribute('aria-expanded', 'true')
         box.scrollIntoView({ block: 'nearest', behavior: 'smooth' })
       })
-      if (celebrate) toast(t('Pynten henger på treet!', 'The ornament is on the tree!'))
+      if (celebrate) toast(winter ? t('Biten ligger ved snømannen!', 'The piece is next to the snowman!') : t('Pynten henger på treet!', 'The ornament is on the tree!'))
       auto([where, status, nextText].filter(Boolean))
     }
 
@@ -1015,7 +1015,7 @@ const paletteStyle = `--tg-sky:${pal.sky};--tg-ground:${pal.ground};--tg-accent:
       hush()
       const title = t('Ha det og takk for hjelpen!', 'Goodbye, and thanks for your help!')
       const text = t(
-        'Pynten din ligger trygt i denne nettleseren. Kom gjerne tilbake i morgen: nissen har alltid noe nytt på gården. Vil du fortsette på en annen mobil eller PC, kan du lagre koden her først.',
+        (winter ? 'Fremgangen din' : 'Pynten din') + ' ligger trygt i denne nettleseren. Kom gjerne tilbake i morgen: nissen har alltid noe nytt på gården. Vil du fortsette på en annen mobil eller PC, kan du lagre koden her først.',
         'Your progress is kept safely in this browser. Come back tomorrow: the nisse always has something new on the farm. To carry on from another phone or computer, save the code here first.',
       )
       show(`<div class="tg-card tg-rest">
@@ -2431,7 +2431,7 @@ const paletteStyle = `--tg-sky:${pal.sky};--tg-ground:${pal.ground};--tg-accent:
             : `<p class="tg-note">${L(place, 'trickNote') || t(`Hemmeligheten ligger på ${loft}.`, `The secret is kept in ${loft}.`)}</p>`}
         </div>
         ${adultsHtml}
-        <p class="tg-center"><button type="button" class="tg-btn" id="tg-hang">${replay ? `🗺️ ${t('Til kartet', 'To the map')}` : `${ornamentOf(place)} ${t('Heng pynten på treet', 'Hang the ornament on the tree')}`}</button></p>
+        <p class="tg-center"><button type="button" class="tg-btn" id="tg-hang">${replay ? `🗺️ ${t('Til kartet', 'To the map')}` : `${ornamentOf(place)} ${winter ? t('Legg biten ved snømannen', 'Put the piece next to the snowman') : t('Heng pynten på treet', 'Hang the ornament on the tree')}`}</button></p>
       </div>`)
       const secret = root.querySelector<HTMLElement>('#tg-secret')!
       root.querySelector('#tg-reveal')?.addEventListener('click', async e => {
@@ -2551,7 +2551,7 @@ const paletteStyle = `--tg-sky:${pal.sky};--tg-ground:${pal.ground};--tg-accent:
             { who: 'nisse', text: t('Takk for hjelpa, og takk for forestillingen. Triksene mine ligger på loftet. Hilsen N.', 'Thank you for the help, and for the show. My tricks are in the loft. Yours, N.') },
             { who: 'gutt', text: t(`Nissen har gitt oss nøkkelen til ${loft}! Men husk: En tryllekunstner forteller aldri hvordan det gjøres.`, `The nisse has given us the key to ${loft}! But remember: a magician never tells how it is done.`) },
           ]
-          dialog(t('Juleforestillingen', 'The Christmas show'), lines, t('Ta imot nøkkelen 🔑', 'Take the key 🔑'), ending)
+          dialog(winter ? t('Vinterforestillingen', 'The winter show') : t('Juleforestillingen', 'The Christmas show'), lines, t('Ta imot nøkkelen 🔑', 'Take the key 🔑'), ending)
         }
         draw()
       }
