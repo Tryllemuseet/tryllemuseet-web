@@ -66,6 +66,16 @@ mini-game is a "which one is it under" game, and no trick is a cup trick
   countdowns, no "you failed" wording — a wrong try gets a warm nudge.
 - The animals are an audience and friends, never in danger.
 
+### Test for anything that brings children back
+
+A new hook (a reward, a reminder, a share button, a collection) must pass all five before it is built:
+
+1. The child can stop at any time without losing anything.
+2. Nobody is compared and nothing is scarce (no streaks, countdowns, limited offers, scores or push messages).
+3. It points at something real: a trick to try, a tradition, a visit to the museum.
+4. It works without sound and without reading.
+5. A grown-up decides anything that leaves the game (sharing, shopping, sign-ups); those belong in the «Til voksne» area, never in the child's flow.
+
 ## Characters
 
 - **Tryllebarna** — the museum's two child magicians (girl with red hair, boy
@@ -511,6 +521,15 @@ start picture, the ornaments for Tunet, Fjøset and Låven, the star for the tre
 the other mini-game objects (birds, biscuits, shelf food) and the tree are
 still simple drawings or emoji. See `docs/tryllegarden-art-brief.md`. The
 lantern picture has a ragged lower edge from the original sheet.
+
+- **Gentle pacing and return visits (December 2026).** None of this is stored on a server and none of it can be lost or failed:
+  - *Neste sted.* The map marks one place the nisse suggests (bobbing pointer, pulse and a «Hva med …?» card with a button). It is the next unfinished required place after the one the child last visited, then extras; while the finale is waiting the finale button is the only suggestion. After a replay the end screen offers the next place too.
+  - *Nissen hviler.* After every third finished round in one visit (counted in memory per page load, replays included) the child is offered a calm «Lyktene trenger litt hvile» screen with two equal buttons: «Ta en pause» (a goodnight screen with the save code and a link back to `/barn`) or «Spille litt til». It never blocks, and it is skipped when the finale is waiting so it does not interrupt that moment.
+  - *Å komme tilbake.* A place that is done opens a short «welcome back» (rotating greetings, alternating Tiril and Trym) instead of the whole introduction. The choices are «Spill igjen», **«Prøv en vri»** (the same game one level up for that round; the level bar shows it and it is cleared when the child is back on the map, the saved level is never changed) and «Se nissens triks igjen». After a replay there is a rotating praise line, the butter-eye if it was just earned, the tradition text folded away, and no ornament ceremony. How many times a place was done is kept as `n` on `done[place]` in `localStorage`; it is not part of the save code.
+  - *Bevegelse.* A child figure (Tiril or Trym, chosen per visit) stands at the last visited place on the map and walks to the place that is tapped before the place opens (about 0.4–1.1 s, skipped with `prefers-reduced-motion`).
+  - *Dra og slipp (start).* In `rekkefolge` (cards onto the list of steps) and `sorter` (candles or tools into a numbered line-up) a piece can be dragged as well as tapped; both do exactly the same thing, so nothing is required and keyboards still work. Mouse and pen start dragging after a few pixels, touch after a short hold so the page can still be scrolled; a drop outside the target just glides back with no message. A correct piece in `sorter` now moves into its slot in the line-up (the original stays hidden so the row does not shift). The helper is `dragify()` in the page script. `monster` (biscuits onto the row; a drop fills the hole it lands on, a tap fills the first one) uses it too. `flett` and `speil` use `paintify()`: tap a square, or press one and drag over others to give them all the same colour; the grids have `touch-action: none`, so a finger on the grid paints instead of scrolling, and keyboard clicks still toggle.
+  - The new fixed sentences are in `tryllegardenPhrases.ts` (`velkommenTilbake1–3`, `flottIgjen1–3`) and appear in the audio list as lines without recordings, so they use speech synthesis until recorded.
+  - Deliberately not built, because they pull children back by pressure: streaks, daily rewards, countdowns, push messages, scores or comparison between children. A new hook must pass the five-point test under «Design pillars» («Test for anything that brings children back»).
 
 **Not built yet:** the diploma, the museum QR ornament, seasons by date,
 recorded voices, English texts, scene pictures.

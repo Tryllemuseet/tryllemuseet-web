@@ -2452,13 +2452,67 @@
       "before": "Trykk på et kort, og så på «Dette er kortet!»"
     },
     {
-      "id": "08z3qnm",
+      "id": "0rd8ull",
       "n": 271,
+      "who": "forteller",
+      "text": "Velkommen tilbake! Her er det alltid noe nytt å se hvis man ser nøye etter.",
+      "where": "Minispill",
+      "kind": "tilbakemelding",
+      "before": "Riktig! Du leste Jans tanker!"
+    },
+    {
+      "id": "09s27dt",
+      "n": 272,
+      "who": "forteller",
+      "text": "Nissen har vært her igjen. Han har flyttet litt på tingene!",
+      "where": "Minispill",
+      "kind": "tilbakemelding",
+      "before": "Velkommen tilbake! Her er det alltid noe nytt å se hvis man ser nøye etter."
+    },
+    {
+      "id": "0pmu68b",
+      "n": 273,
+      "who": "forteller",
+      "text": "Én gang til? Du er blitt en ekte tryllekunstner!",
+      "where": "Minispill",
+      "kind": "tilbakemelding",
+      "before": "Nissen har vært her igjen. Han har flyttet litt på tingene!"
+    },
+    {
+      "id": "1iu8nts",
+      "n": 274,
+      "who": "forteller",
+      "text": "Flott! Det gikk enda bedre denne gangen.",
+      "where": "Minispill",
+      "kind": "tilbakemelding",
+      "before": "Én gang til? Du er blitt en ekte tryllekunstner!"
+    },
+    {
+      "id": "1lqgcv1",
+      "n": 275,
+      "who": "forteller",
+      "text": "Det gikk som en lek!",
+      "where": "Minispill",
+      "kind": "tilbakemelding",
+      "before": "Flott! Det gikk enda bedre denne gangen."
+    },
+    {
+      "id": "1icdeyj",
+      "n": 276,
+      "who": "forteller",
+      "text": "Så flink du er! Nissen klapper i det skjulte.",
+      "where": "Minispill",
+      "kind": "tilbakemelding",
+      "before": "Det gikk som en lek!"
+    },
+    {
+      "id": "08z3qnm",
+      "n": 277,
       "who": "forteller",
       "text": "Jan tenker på et nytt kort.",
       "where": "Minispill",
       "kind": "tilbakemelding",
-      "before": "Riktig! Du leste Jans tanker!"
+      "before": "Så flink du er! Nissen klapper i det skjulte."
     }
   ]
 }

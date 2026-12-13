@@ -1,6 +1,6 @@
 # Replikker uten innspilling: jul (nb)
 
-Laget av `scripts/tryllegarden-audio.mjs list`. 24 replikker, 802 tegn. Samme brief og samme stemmer som før (se brief.md).
+Laget av `scripts/tryllegarden-audio.mjs list`. 30 replikker, 1089 tegn. Samme brief og samme stemmer som før (se brief.md).
 Les teksten ordrett. `id` er filnavnet.
 
 | # | id | Hvem | Hvor | Type | Tekst |
@@ -28,4 +28,10 @@ Les teksten ordrett. `id` er filnavnet.
 | 21 | `0lpuakr` | forteller | Minispill | tilbakemelding | Du har brukt opp spørsmålene. Gjett på ett av kortene som er igjen! |
 | 22 | `0e3y6h0` | forteller | Minispill | tilbakemelding | Trykk på et kort, og så på «Dette er kortet!» |
 | 23 | `0dov4e0` | forteller | Minispill | tilbakemelding | Riktig! Du leste Jans tanker! |
-| 24 | `08z3qnm` | forteller | Minispill | tilbakemelding | Jan tenker på et nytt kort. |
+| 24 | `0rd8ull` | forteller | Minispill | tilbakemelding | Velkommen tilbake! Her er det alltid noe nytt å se hvis man ser nøye etter. |
+| 25 | `09s27dt` | forteller | Minispill | tilbakemelding | Nissen har vært her igjen. Han har flyttet litt på tingene! |
+| 26 | `0pmu68b` | forteller | Minispill | tilbakemelding | Én gang til? Du er blitt en ekte tryllekunstner! |
+| 27 | `1iu8nts` | forteller | Minispill | tilbakemelding | Flott! Det gikk enda bedre denne gangen. |
+| 28 | `1lqgcv1` | forteller | Minispill | tilbakemelding | Det gikk som en lek! |
+| 29 | `1icdeyj` | forteller | Minispill | tilbakemelding | Så flink du er! Nissen klapper i det skjulte. |
+| 30 | `08z3qnm` | forteller | Minispill | tilbakemelding | Jan tenker på et nytt kort. |
