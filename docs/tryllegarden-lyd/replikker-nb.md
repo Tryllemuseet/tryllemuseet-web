@@ -1,6 +1,6 @@
 # Replikker: jul (nb)
 
-Laget av `scripts/tryllegarden-audio.mjs list`. 277 replikker, 16018 tegn.
+Laget av `scripts/tryllegarden-audio.mjs list`. 279 replikker, 16080 tegn.
 Les teksten ordrett. `id` er filnavnet (se brief.md).
 
 | # | id | Hvem | Hvor | Type | Tekst |
@@ -256,29 +256,31 @@ Les teksten ordrett. `id` er filnavnet (se brief.md).
 | 249 | `17f9vx8` | forteller | Minispill | tilbakemelding | Riktig! Her kommer nye. |
 | 250 | `1cl9qo0` | forteller | Minispill | tilbakemelding | Finnes det en som er lengre? |
 | 251 | `0kjy2gd` | forteller | Minispill | tilbakemelding | Finnes det en som er kortere? |
-| 252 | `1ue3alu` | forteller | Minispill | tilbakemelding | Finnes det et lengre lys? |
-| 253 | `04f0od7` | forteller | Minispill | tilbakemelding | Finnes det et kortere lys? |
-| 254 | `1qny6et` | forteller | Minispill | tilbakemelding | Alt henger på rekke! |
-| 255 | `0w2d0bj` | forteller | Minispill | tilbakemelding | Alle lysene står på rekke! |
-| 256 | `04dyirv` | forteller | Minispill | tilbakemelding | Riktig! En gang til. |
-| 257 | `0dzbyy2` | forteller | Minispill | tilbakemelding | Riktig! Nye lys. |
-| 258 | `0arpg3b` | forteller | Kartet | tilbakemelding | Hvor vil du gå? |
-| 259 | `0hrc7a3` | forteller | Kartet | tilbakemelding | Stjerna lyser på toppen! |
-| 260 | `07qs6iw` | forteller | Minispill | tilbakemelding | Snømannen er ferdig, med hatt og det hele! |
-| 261 | `1e686h4` | forteller | Minispill | tilbakemelding | Nok biter er på plass! Nå mangler bare hatten. |
-| 262 | `12r0we7` | forteller | Minispill | tilbakemelding | Alle bitene er på plass! Nå mangler bare hatten. |
-| 263 | `116k585` | forteller | Kartet | tilbakemelding | Nok pynt henger på treet! Nå mangler bare stjerna. |
-| 264 | `070j6o2` | forteller | Kartet | tilbakemelding | All pynten henger! Nå mangler bare stjerna. |
-| 265 | `17qre4q` | forteller | Minispill | tilbakemelding | Jan tenker på ett kort. Still spørsmål, så finner du det! |
-| 266 | `1ucxs7n` | forteller | Minispill | tilbakemelding | Jan sier: ja! |
-| 267 | `1pb6l1z` | forteller | Minispill | tilbakemelding | Jan sier: nei. |
-| 268 | `0lpuakr` | forteller | Minispill | tilbakemelding | Du har brukt opp spørsmålene. Gjett på ett av kortene som er igjen! |
-| 269 | `0e3y6h0` | forteller | Minispill | tilbakemelding | Trykk på et kort, og så på «Dette er kortet!» |
-| 270 | `0dov4e0` | forteller | Minispill | tilbakemelding | Riktig! Du leste Jans tanker! |
-| 271 | `0rd8ull` | forteller | Minispill | tilbakemelding | Velkommen tilbake! Her er det alltid noe nytt å se hvis man ser nøye etter. |
-| 272 | `09s27dt` | forteller | Minispill | tilbakemelding | Nissen har vært her igjen. Han har flyttet litt på tingene! |
-| 273 | `0pmu68b` | forteller | Minispill | tilbakemelding | Én gang til? Du er blitt en ekte tryllekunstner! |
-| 274 | `1iu8nts` | forteller | Minispill | tilbakemelding | Flott! Det gikk enda bedre denne gangen. |
-| 275 | `1lqgcv1` | forteller | Minispill | tilbakemelding | Det gikk som en lek! |
-| 276 | `1icdeyj` | forteller | Minispill | tilbakemelding | Så flink du er! Nissen klapper i det skjulte. |
-| 277 | `08z3qnm` | forteller | Minispill | tilbakemelding | Jan tenker på et nytt kort. |
+| 252 | `0v5abom` | forteller | Minispill | tilbakemelding | Finnes det et lengre skrujern? |
+| 253 | `145wnip` | forteller | Minispill | tilbakemelding | Finnes det et kortere skrujern? |
+| 254 | `1ue3alu` | forteller | Minispill | tilbakemelding | Finnes det et lengre lys? |
+| 255 | `04f0od7` | forteller | Minispill | tilbakemelding | Finnes det et kortere lys? |
+| 256 | `1qny6et` | forteller | Minispill | tilbakemelding | Alt henger på rekke! |
+| 257 | `0w2d0bj` | forteller | Minispill | tilbakemelding | Alle lysene står på rekke! |
+| 258 | `04dyirv` | forteller | Minispill | tilbakemelding | Riktig! En gang til. |
+| 259 | `0dzbyy2` | forteller | Minispill | tilbakemelding | Riktig! Nye lys. |
+| 260 | `01sy29l` | forteller | Kartet | tilbakemelding | Hvor skal vi gå? |
+| 261 | `0hrc7a3` | forteller | Kartet | tilbakemelding | Stjerna lyser på toppen! |
+| 262 | `07qs6iw` | forteller | Minispill | tilbakemelding | Snømannen er ferdig, med hatt og det hele! |
+| 263 | `1e686h4` | forteller | Minispill | tilbakemelding | Nok biter er på plass! Nå mangler bare hatten. |
+| 264 | `12r0we7` | forteller | Minispill | tilbakemelding | Alle bitene er på plass! Nå mangler bare hatten. |
+| 265 | `116k585` | forteller | Kartet | tilbakemelding | Nok pynt henger på treet! Nå mangler bare stjerna. |
+| 266 | `070j6o2` | forteller | Kartet | tilbakemelding | All pynten henger! Nå mangler bare stjerna. |
+| 267 | `17qre4q` | forteller | Minispill | tilbakemelding | Jan tenker på ett kort. Still spørsmål, så finner du det! |
+| 268 | `1ucxs7n` | forteller | Minispill | tilbakemelding | Jan sier: ja! |
+| 269 | `1pb6l1z` | forteller | Minispill | tilbakemelding | Jan sier: nei. |
+| 270 | `0lpuakr` | forteller | Minispill | tilbakemelding | Du har brukt opp spørsmålene. Gjett på ett av kortene som er igjen! |
+| 271 | `0e3y6h0` | forteller | Minispill | tilbakemelding | Trykk på et kort, og så på «Dette er kortet!» |
+| 272 | `0dov4e0` | forteller | Minispill | tilbakemelding | Riktig! Du leste Jans tanker! |
+| 273 | `0rd8ull` | forteller | Minispill | tilbakemelding | Velkommen tilbake! Her er det alltid noe nytt å se hvis man ser nøye etter. |
+| 274 | `09s27dt` | forteller | Minispill | tilbakemelding | Nissen har vært her igjen. Han har flyttet litt på tingene! |
+| 275 | `0pmu68b` | forteller | Minispill | tilbakemelding | Én gang til? Du er blitt en ekte tryllekunstner! |
+| 276 | `1iu8nts` | forteller | Minispill | tilbakemelding | Flott! Det gikk enda bedre denne gangen. |
+| 277 | `1lqgcv1` | forteller | Minispill | tilbakemelding | Det gikk som en lek! |
+| 278 | `1icdeyj` | forteller | Minispill | tilbakemelding | Så flink du er! Nissen klapper i det skjulte. |
+| 279 | `08z3qnm` | forteller | Minispill | tilbakemelding | Jan tenker på et nytt kort. |

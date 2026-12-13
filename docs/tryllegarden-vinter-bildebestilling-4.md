@@ -43,3 +43,6 @@ Levert og lagt inn: Lyktestien (1), Fuglehuset uten Loco (2; Loco tegnes av spil
 ## Tillegg 13. desember 2026
 
 Porten bruker midlertidig emojien 🧹 som pynt (snømannen i porten ble byttet ut, siden den ellers ble en snømann rundt en snømann). Bestilling: en **kost** (nissens, av never og kvister) som pynt-ikon: `pynt/kost.webp`, RGBA webp, ca. 220 px høy, uten bakgrunn, i samme stil som `pynt/skjerf.webp`. Når den er levert, settes `ornament`/`ornamentImageUrl` på `porten` i `tryllegardenSeasonVinter.ts`.
+
+**Skrujern i Sykkelverkstedet (13. desember 2026).** Fastnøklene er byttet ut med skrujern, så vinterspillet ikke gjentar julespillets verktøy. Seks hjemmelagde plassholdere ligger i `verktoy/skrujern-1.webp` til `skrujern-6.webp` (høyde 124, 156, 184, 203, 222 og 250 px, loddrett, tuppen opp, i økende lengde) og `pynt/skrujern.webp` (premien, 250 × 256 px, skrått). Bestilling: malte skrujern i samme stil som fastnøklene (`verktoy/nokkel-1.webp` til `-6.webp`), med samme filnavn og mål, så de bare kan erstatte plassholderne.
+
