@@ -174,7 +174,7 @@ export function buildVinter(jul: FarmSeason): FarmSeason {
       sceneImageUrl: '/images/tryllegarden/scene/stallen-vinter.webp',
       sceneAlt: 'Inne i stallen. Fjordhesten Blakken står i boksen sin med lang, lys man. Seletøy og lykt henger på veggen, og nissen titter fram bak en høyball.',
       intro: [
-        { who: 'gutt',  text: 'Blakken fryser så på beina! Noen har hengt klær til tørk i stallen.' },
+        { who: 'gutt',  text: 'Her er det varmt og godt for Blakken! Men noen har hengt klær til tørk i stallen.' },
         { who: 'jente', text: 'Det er nissen. Han har knyttet en tråd til hver ting, så han finner dem igjen.' },
         { who: 'nisse', text: 'Jeg knytter tråd på tingene mine, ellers glemmer jeg hvor jeg la dem. Det er alderen, det.' },
         { who: 'gutt',  text: 'Men trådene går i kryss og krok. Kan du følge dem med øynene?' },
@@ -274,7 +274,7 @@ export function buildVinter(jul: FarmSeason): FarmSeason {
       traditionShort:
         'Å strikke er en gammel måte å lage varme klær på. Norske strikkemønstre er kjent over hele verden.',
       traditionLong:
-        'Før i tida strikket folk det meste av klærne selv. Luer, votter og gensere holdt dem varme om vinteren. På Årvoll gård kan du finne Strikkeloftet.',
+        'Før i tida strikket folk det meste av klærne selv. Luer, votter og gensere holdt dem varme om vinteren. På Tryllegården kan du finne Strikkeloftet.',
       trickTitle: 'Kortet du tenkte på',
       trickEffect:
         'En venn tenker på ett av 21 kort, uten å si hvilket. Du spør bare hvilken bunke det ligger i, tre ganger, og så finner du kortet!',
@@ -461,8 +461,7 @@ export function buildVinter(jul: FarmSeason): FarmSeason {
       title: 'Porten',
       mechanic: 'skygge',
       levels: { smanisse: { rounds: [3] }, laerling: { rounds: [4] }, mester: { rounds: [5] } },
-      ornament: '⛄',
-      ornamentImageUrl: '/images/tryllegarden/pynt/snomann.webp',
+      ornament: '🧹', // TODO: painted broom (see docs/tryllegarden-vinter-bildebestilling-4.md); the emoji stands in until then
       sceneImageUrl: '/images/tryllegarden/scene/porten-vinter.webp',
       sceneAlt: 'Gårdsporten en snøfull dag, med røde hus og lys i vinduene. Nissen titter fram bak en grindstolpe.',
       intro: [
@@ -588,7 +587,7 @@ export function buildVinter(jul: FarmSeason): FarmSeason {
       items: [],
       levels: { smanisse: { rounds: [2] }, laerling: { rounds: [2] }, mester: { rounds: [2] } },
       intro: [
-        { who: 'jente', text: 'Bak låven, over låvebrua, ligger Tryllemuseet! Der bor tryllekunsten hele året, også om vinteren.' },
+        { who: 'jente', text: 'Bak låven, under låvebrua, ligger Tryllemuseet! Der bor tryllekunsten hele året, også om vinteren.' },
         { who: 'jan',   text: 'Hei, jeg heter Jan, og jeg er tryllekunstner her. I dag skal du bli tankeleser.' },
         { who: 'gutt',  text: 'Kan man lese tanker?!' },
         { who: 'jan',   text: 'Nesten. En tankeleser trenger ikke magi. Han stiller smarte spørsmål og tenker godt etter.' },
