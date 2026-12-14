@@ -2328,7 +2328,11 @@ const paletteStyle = `--tg-sky:${pal.sky};--tg-ground:${pal.ground};--tg-accent:
           : (backwards()
             ? t('Nå: trykk på lysene fra det lengste til det korteste.', 'Now: tap the candles from the longest to the shortest.')
             : t('Trykk på lysene fra det korteste til det lengste.', 'Tap the candles from the shortest to the longest.'))
-        board.innerHTML = `<div class="tg-candles">${shown.map((c, k) => `<button type="button" class="tg-candle tg-drag${pics.length ? ' tg-candle--pic' : tool ? ' tg-candle--tool' : ''}" data-id="${c.id}" style="--h:${c.h}" aria-label="${esc(name)} ${k + 1}">${pics.length ? `<img src="${esc(pics[c.id].imageUrl!)}" alt="">` : tool ? '' : '<span class="tg-flame"></span>'}<span class="tg-candle-num"></span></button>`).join('')}</div>
+        // A banner that stays above the row, so it is clear on a small screen when the order is reversed.
+        const dirBanner = backwards()
+          ? `<p class="tg-sortdir is-reverse" role="status"><span class="tg-sortdir-flip">${t('NÅ OMVENDT!', 'NOW REVERSED!')}</span> ${t('Lengst først, kortest sist', 'Longest first, shortest last')} ↔</p>`
+          : `<p class="tg-sortdir" role="status">${t('Kortest først, lengst sist', 'Shortest first, longest last')} →</p>`
+        board.innerHTML = `${dirBanner}<div class="tg-candles">${shown.map((c, k) => `<button type="button" class="tg-candle tg-drag${pics.length ? ' tg-candle--pic' : tool ? ' tg-candle--tool' : ''}" data-id="${c.id}" style="--h:${c.h}" aria-label="${esc(name)} ${k + 1}">${pics.length ? `<img src="${esc(pics[c.id].imageUrl!)}" alt="">` : tool ? '' : '<span class="tg-flame"></span>'}<span class="tg-candle-num"></span></button>`).join('')}</div>
           <ol class="tg-lineup" aria-hidden="true">${order.map((_, k) => `<li class="tg-lineup-slot" data-n="${k}"><span class="tg-lineup-num">${k + 1}</span></li>`).join('')}</ol>
           ${dragNote()}`
         api.msg(q)
@@ -2990,6 +2994,11 @@ const paletteStyle = `--tg-sky:${pal.sky};--tg-ground:${pal.ground};--tg-accent:
   .tg-spot { display: flex; flex-direction: column; align-items: center; gap: 4px; }
   .tg-spot-icon { width: clamp(38px, 9.46cqw, 68px); aspect-ratio: 1; border-radius: 50%; background: #fff; border: 4px solid var(--tg-glow); font-size: clamp(1.5rem, 6.6cqw, 2.5rem); display: flex; align-items: center; justify-content: center; box-shadow: 0 0 18px color-mix(in srgb, var(--tg-glow) 70%, transparent); }
   .tg-spot-name { font: 700 clamp(.68rem, 2.42cqw, 1rem) var(--font-ui); color: #fff; background: var(--tg-accent); border-radius: 999px; padding: .15em .8em; white-space: nowrap; }
+  .tg-sortdir { margin: 0 0 .6rem; text-align: center; font-weight: 700; color: var(--tg-accent); }
+  .tg-sortdir.is-reverse { background: #b3262d; color: #fff; border-radius: 999px; padding: .45rem .9rem; font-size: 1.05rem; animation: tg-sortdir-pop .5s ease-out 1; }
+  .tg-sortdir-flip { display: block; font-size: 1.25rem; letter-spacing: .04em; }
+  @keyframes tg-sortdir-pop { 0% { transform: scale(.8); } 60% { transform: scale(1.06); } 100% { transform: scale(1); } }
+  @media (prefers-reduced-motion: reduce) { .tg-sortdir.is-reverse { animation: none; } }
   .tg-spot.is-done .tg-spot-icon { border-color: var(--tg-accent2); box-shadow: none; }
   .tg-spot.is-done .tg-spot-name { background: var(--tg-accent2); }
   /* Extras (not needed for the finale) are only toned down for the youngest, so they see where to go.
