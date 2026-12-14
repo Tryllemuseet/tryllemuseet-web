@@ -681,7 +681,7 @@ const paletteStyle = `--tg-sky:${pal.sky};--tg-ground:${pal.ground};--tg-accent:
       bar.hidden = store.level === null
       bar.innerHTML = `
         <a class="tg-chip tg-exit" href="/barn" aria-label="${t('Tilbake til Tryllemuseet for barn', 'Back to Tryllemuseet for children')}">←</a>
-        <button type="button" class="tg-chip" data-act="map">🗺️ <span>${t('Gården', 'The farm')}</span></button>
+        <button type="button" class="tg-chip tg-chip--map" data-act="map"><span class="tg-chip-ico" aria-hidden="true">🗺️</span> <span>${t('Gården', 'The farm')}</span></button>
         <div class="tg-levels" role="group" aria-label="${t('Vanskelighetsgrad', 'Difficulty')}">
           ${LEVELS.map(l => `<button type="button" class="tg-chip${l === level() ? ' is-on' : ''}" data-level="${l}" aria-pressed="${l === level()}"${levelLocked() && l !== level() ? ` disabled title="${esc(t('Bytt nivå når du er på kartet', 'Change level on the map'))}"` : ` title="${esc(LEVEL_NAMES[l].age)}"`}>${LEVEL_NAMES[l].icon} <span>${esc(LEVEL_NAMES[l].name)}</span></button>`).join('')}
         </div>
@@ -2652,6 +2652,9 @@ const paletteStyle = `--tg-sky:${pal.sky};--tg-ground:${pal.ground};--tg-accent:
     font: 600 .95rem var(--font-ui); color: #fff; cursor: pointer;
     background: rgba(255, 255, 255, .12); border: 2px solid rgba(255, 255, 255, .35); border-radius: 999px;
   }
+  /* The map button is the way back to the farm: a bigger icon and a label on every screen size. */
+  .tg-chip--map { padding-inline: 1rem; background: var(--tg-accent); border-color: var(--tg-glow); color: #fff; }
+  .tg-chip--map .tg-chip-ico { font-size: 1.7rem; line-height: 1; }
   .tg-chip.is-on { background: var(--tg-glow); border-color: var(--tg-glow); color: var(--ink); }
 
   /* Start: who are you? */
@@ -3058,6 +3061,7 @@ const paletteStyle = `--tg-sky:${pal.sky};--tg-ground:${pal.ground};--tg-accent:
     .tg-pick-btn { flex-direction: row; justify-content: flex-start; gap: var(--space-3); padding: var(--space-3) var(--space-4); }
     .tg-chip span { display: none; }
     .tg-chip.is-on span { display: inline; }
+    .tg-chip--map span { display: inline; }
     .tg-avatar { width: 52px; height: 52px; }
   }
   /* Wide landscape (tablet, laptop, desktop): picture on the left, task and board on the right. */
