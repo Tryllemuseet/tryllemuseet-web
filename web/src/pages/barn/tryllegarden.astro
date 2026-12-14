@@ -790,7 +790,7 @@ const paletteStyle = `--tg-sky:${pal.sky};--tg-ground:${pal.ground};--tg-accent:
     // With the big tree picture the slots are in % of the tree box (about 3:8), wide at the bottom, narrow at the top.
     const IMG_TREE_SLOTS = [[50, 20], [44, 32], [56, 32], [38, 45], [50, 45], [62, 45], [32, 58], [44, 58], [56, 58], [68, 58], [26, 72], [38, 72], [50, 72], [62, 72]]
     // Winter: the pieces gather around the snowman (in % of the snowman's box; some are outside it, on the snow).
-    const WINTER_SLOTS = [[-14, 92], [114, 92], [-6, 106], [106, 106], [22, 112], [78, 112], [50, 114], [-22, 72], [122, 72], [-16, 50], [116, 50], [-8, 28], [108, 28], [2, 8], [98, 8], [50, -6]]
+    const WINTER_SLOTS = [[-28, 45], [128, 45], [38, 122], [28, -6], [112, 100], [-12, 100], [72, -6], [62, 122], [122, 14], [-22, 14], [124, 74], [-24, 74], [15, 114], [85, 114], [-14, 58], [114, 58]]
     let lastGrowth = 0
     const TREE_SLOTS = [[50, 40], [36, 60], [64, 60], [50, 72], [28, 82], [72, 82], [44, 88], [58, 52], [60, 90], [46, 50], [54, 80], [34, 72], [42, 66], [66, 74]]
     // Which places a level must play: the youngest get fewer (`requiredFor` per
@@ -3028,11 +3028,11 @@ const paletteStyle = `--tg-sky:${pal.sky};--tg-ground:${pal.ground};--tg-accent:
   /* Map */
   .tg-map { aspect-ratio: 16 / 12; --ar: 1.333; }
   /* Winter: the snowman's own screen. */
-  .tg-snowview { position: relative; margin: var(--space-3) 0; padding: 12% 0 24%; border-radius: 16px; overflow: hidden;
+  .tg-snowview { position: relative; margin: var(--space-3) 0; padding: 20% 0 26%; border-radius: 16px; overflow: hidden;
     background: linear-gradient(#dcebf7, #f4f9fd 70%, #fff); }
   .tg-snowview-box { position: relative; width: min(52%, 15rem); margin: 0 auto; }
   .tg-snowview-pic { width: 100%; height: auto; display: block; filter: drop-shadow(0 .4rem .5rem rgba(0, 0, 0, .3)); }
-  .tg-snowview .tg-ornament { font-size: clamp(1.7rem, 9vw, 2.8rem); }
+  .tg-snowview .tg-ornament { font-size: clamp(1.7rem, 9vw, 2.8rem); width: max-content; }
   .tg-snowview .tg-orn-img { width: clamp(40px, 12vw, 68px); }
   .tg-snowview .tg-treetop { top: 5%; }
   .tg-snowview .tg-top-img { width: clamp(50px, 16vw, 90px); }
