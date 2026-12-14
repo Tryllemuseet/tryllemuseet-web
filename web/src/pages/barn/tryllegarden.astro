@@ -843,7 +843,7 @@ const paletteStyle = `--tg-sky:${pal.sky};--tg-ground:${pal.ground};--tg-accent:
           : doneCount < season.places.length ? ph(winter ? 'nokBiterPaPlass' : 'nokPyntHengerPaTreet')
           : ph(winter ? 'alleBiterPaPlass' : 'allPyntenHengerNaMangler'))
         : winter
-          ? t(`${doneRequired} av ${required.length} biter er på plass rundt snømannen.`, `${doneRequired} of ${required.length} pieces are in place around the snowman.`)
+          ? t(`${doneRequired} av ${required.length} biter er på plass. Samle ${required.length} for å åpne finalen.${doneCount > doneRequired ? ` +${doneCount - doneRequired} ekstra` : ''}`, `${doneRequired} of ${required.length} pieces are in place. Collect ${required.length} to open the finale.${doneCount > doneRequired ? ` +${doneCount - doneRequired} extra` : ''}`)
           : t(`${doneRequired} av ${required.length} pynt henger på treet.`, `${doneRequired} of ${required.length} ornaments are on the tree.`)
       const growth = winter ? (mine.finale ? 1 : required.length ? doneRequired / required.length : 0) : 0
       const growFrom = lastGrowth
@@ -922,7 +922,7 @@ const paletteStyle = `--tg-sky:${pal.sky};--tg-ground:${pal.ground};--tg-accent:
       const doneCount = season.places.filter(p => mine.done[p.key]).length
       const status = allDone()
         ? (mine.finale ? ph('snomannenErFerdig') : doneCount < season.places.length ? ph('nokBiterPaPlass') : ph('alleBiterPaPlass'))
-        : t(`${doneRequired} av ${required.length} biter er på plass rundt snømannen.`, `${doneRequired} of ${required.length} pieces are in place around the snowman.`)
+        : t(`${doneRequired} av ${required.length} biter er på plass. Samle ${required.length} for å åpne finalen.${doneCount > doneRequired ? ` +${doneCount - doneRequired} ekstra` : ''}`, `${doneRequired} of ${required.length} pieces are in place. Collect ${required.length} to open the finale.${doneCount > doneRequired ? ` +${doneCount - doneRequired} extra` : ''}`)
       const pieces = season.places
         .map((p, i) => ({ p, slot: WINTER_SLOTS[i % WINTER_SLOTS.length] }))
         .filter(o => mine.done[o.p.key])
