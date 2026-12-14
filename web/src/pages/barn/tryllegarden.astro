@@ -836,6 +836,8 @@ const paletteStyle = `--tg-sky:${pal.sky};--tg-ground:${pal.ground};--tg-accent:
         .filter(o => mine.done[o.p.key])
         .map(o => `<span class="tg-ornament${o.p.key === celebrate ? ' is-new' : ''}" style="left:${o.slot[0]}%;top:${o.slot[1]}%" aria-hidden="true">${ornamentOf(o.p)}</span>`)
         .join('')
+      // In winter the pieces are not drawn on the map (too crowded): they are on the snowman's own screen.
+      const mapOrnaments = winter ? '' : ornaments
       const status = allDone()
         ? (mine.finale ? ph(winter ? 'snomannenErFerdig' : 'stjernaLyserPaToppen')
           : doneCount < season.places.length ? ph(winter ? 'nokBiterPaPlass' : 'nokPyntHengerPaTreet')
@@ -859,7 +861,7 @@ const paletteStyle = `--tg-sky:${pal.sky};--tg-ground:${pal.ground};--tg-accent:
           ${season.mapImageUrl ? `<img class="tg-backdrop" src="${esc(season.mapImageUrl)}" alt="${esc(season.mapAlt ?? '')}">` : backdropSvg('map')}
           <div class="tg-tree${season.treeImageUrl ? ' tg-tree--img' : ''}${winter && season.treeImageUrl ? ' tg-tree--grow' : ''}" style="--p:${growFrom}" role="img" aria-label="${esc(`${collection}. ${status}`)}">
             ${season.treeImageUrl ? `<img class="tg-tree-pic" src="${esc(season.treeImageUrl)}" alt="">` : `<svg viewBox="0 0 60 80" aria-hidden="true"><rect x="26" y="68" width="8" height="12" fill="#6b4226"/><path d="M30 6 L10 34 H20 L6 54 H18 L4 72 H56 L42 54 H54 L40 34 H50Z" fill="#1f5c3a"/><path d="M30 6 L22 18 Q30 22 38 18Z" fill="#f4f8fc"/></svg>`}
-            ${ornaments}
+            ${mapOrnaments}
             ${mine.finale ? `<span class="tg-treetop" aria-hidden="true">${topOf('tg-top-img')}</span>` : ''}
           </div>
           ${season.places.map(p => `<button type="button" class="tg-spot${mine.done[p.key] ? ' is-done' : ''}${isRequired(p) ? '' : ' is-extra'}${next?.key === p.key ? ' is-next' : ''}" data-place="${esc(p.key)}" style="left:${p.mapX}%;top:${p.mapY}%">
@@ -869,6 +871,7 @@ const paletteStyle = `--tg-sky:${pal.sky};--tg-ground:${pal.ground};--tg-accent:
           ${walkAt ? `<span class="tg-walker" style="left:${walkAt.mapX}%;top:${walkAt.mapY}%;--side:${walkAt.mapX > 50 ? -1 : 1}" aria-hidden="true"><img src="/images/tryllegarden/figur/${walkerWho}-hei.webp" alt=""></span>` : ''}
         </div>
         <p class="tg-status">${esc(status)}</p>
+        ${winter ? `<p class="tg-center"><button type="button" class="tg-btn tg-btn--ghost" data-act="snowman">⛄ ${t('Se snømannen', 'See the snowman')}</button></p>` : ''}
         ${next ? `<div class="tg-next">
           <img class="tg-next-face" src="${esc(season.nisseFaceUrl ?? '/images/tryllegarden/ansikt/nisse.webp')}" alt="" width="56" height="56">
           <p class="tg-next-text">${esc(nextText)}</p>
@@ -896,6 +899,8 @@ const paletteStyle = `--tg-sky:${pal.sky};--tg-ground:${pal.ground};--tg-accent:
         }),
       )
       root.querySelector('[data-act="finale"]')?.addEventListener('click', () => runFinale())
+      root.querySelector('[data-act="snowman"]')?.addEventListener('click', () => renderSnowman())
+      root.querySelector('.tg-tree--grow')?.addEventListener('click', () => renderSnowman())
       root.querySelector<HTMLButtonElement>('#tg-savecode')!.addEventListener('click', e => {
         const btn = e.currentTarget as HTMLButtonElement
         const box = root.querySelector<HTMLElement>('#tg-codebox')!
@@ -907,6 +912,42 @@ const paletteStyle = `--tg-sky:${pal.sky};--tg-ground:${pal.ground};--tg-accent:
       })
       if (celebrate) toast(winter ? t('Biten ligger ved snømannen!', 'The piece is next to the snowman!') : t('Pynten henger på treet!', 'The ornament is on the tree!'))
       auto([where, status, nextText].filter(Boolean))
+    }
+
+    /** Winter: the snowman alone and large, with every piece gathered around him (the map would be too crowded). */
+    function renderSnowman(celebrate?: string) {
+      enterScreen('snomann')
+      const required = season.places.filter(p => isRequired(p))
+      const doneRequired = required.filter(p => mine.done[p.key]).length
+      const doneCount = season.places.filter(p => mine.done[p.key]).length
+      const status = allDone()
+        ? (mine.finale ? ph('snomannenErFerdig') : doneCount < season.places.length ? ph('nokBiterPaPlass') : ph('alleBiterPaPlass'))
+        : t(`${doneRequired} av ${required.length} biter er på plass rundt snømannen.`, `${doneRequired} of ${required.length} pieces are in place around the snowman.`)
+      const pieces = season.places
+        .map((p, i) => ({ p, slot: WINTER_SLOTS[i % WINTER_SLOTS.length] }))
+        .filter(o => mine.done[o.p.key])
+        .map(o => `<span class="tg-ornament${o.p.key === celebrate ? ' is-new' : ''}" style="left:${o.slot[0]}%;top:${o.slot[1]}%" aria-hidden="true">${ornamentOf(o.p)}</span>`)
+        .join('')
+      const title = t('Snømannen', 'The snowman')
+      show(`<div class="tg-card">
+        <div class="tg-head"><h1 class="tg-h1" tabindex="-1" data-focus>${esc(title)}</h1>${sayBtn([status])}</div>
+        <p class="tg-lead tg-lead--tight">${esc(status)}</p>
+        <div class="tg-snowview" role="img" aria-label="${esc(`${title}. ${status}`)}">
+          <div class="tg-snow" aria-hidden="true"></div>
+          <div class="tg-snowview-box">
+            <img class="tg-snowview-pic" src="${esc(season.treeImageUrl ?? '/images/tryllegarden/snomann.webp')}" alt="">
+            ${pieces}
+            ${mine.finale ? `<span class="tg-treetop" aria-hidden="true">${topOf('tg-top-img')}</span>` : ''}
+          </div>
+        </div>
+        <p class="tg-center tg-actions">
+          <button type="button" class="tg-btn" id="tg-back">🗺️ ${t('Tilbake til gården', 'Back to the farm')}</button>
+          ${allDone() ? `<button type="button" class="tg-btn tg-btn--glow" data-act="finale">${topOf('tg-btn-icon')} ${esc(mine.finale ? L(season, 'loftName') : L(season, 'finaleTitle'))}</button>` : ''}
+        </p>
+      </div>`)
+      root.querySelector('#tg-back')!.addEventListener('click', () => renderMap())
+      root.querySelector('[data-act="finale"]')?.addEventListener('click', () => runFinale())
+      auto([status])
     }
 
     // ── Samtale: én replikk om gangen ────────────────────────────
@@ -986,7 +1027,8 @@ const paletteStyle = `--tg-sky:${pal.sky};--tg-ground:${pal.ground};--tg-accent:
         renderRest(celebrate)
         return
       }
-      renderMap(celebrate)
+      if (winter && celebrate) renderSnowman(celebrate)
+      else renderMap(celebrate)
     }
     function renderRest(celebrate?: string) {
       enterScreen('hvile')
@@ -1007,7 +1049,7 @@ const paletteStyle = `--tg-sky:${pal.sky};--tg-ground:${pal.ground};--tg-accent:
         </p>
       </div>`)
       root.querySelector('#tg-pause')!.addEventListener('click', () => renderGoodnight())
-      root.querySelector('#tg-more')!.addEventListener('click', () => renderMap(celebrate))
+      root.querySelector('#tg-more')!.addEventListener('click', () => (winter && celebrate ? renderSnowman(celebrate) : renderMap(celebrate)))
       auto([title, text])
     }
     function renderGoodnight() {
@@ -1141,9 +1183,14 @@ const paletteStyle = `--tg-sky:${pal.sky};--tg-ground:${pal.ground};--tg-accent:
           finished = true
           hintBtn.disabled = true
           finishedThisVisit++
-          window.setTimeout(() => (replay ? afterReplay(place, hintStep === 0) : afterGame(place, hintStep === 0)), 900)
+          api.wait(900).then(() => { if (scene.isConnected) (replay ? afterReplay(place, hintStep === 0) : afterGame(place, hintStep === 0)) })
         },
-        wait,
+        // Waits the given time, and (when reading aloud) until the line being read is finished, so the next message does not cut it off.
+        wait: async (ms: number) => {
+          await wait(ms)
+          const t0 = Date.now()
+          while (store.read && (speakingEl || synth?.speaking) && Date.now() - t0 < 10000) await wait(150)
+        },
       }
 
       root.querySelector('#tg-hat')?.addEventListener('click', e => {
@@ -2976,6 +3023,15 @@ const paletteStyle = `--tg-sky:${pal.sky};--tg-ground:${pal.ground};--tg-accent:
 
   /* Map */
   .tg-map { aspect-ratio: 16 / 12; --ar: 1.333; }
+  /* Winter: the snowman's own screen. */
+  .tg-snowview { position: relative; margin: var(--space-3) 0; padding: 12% 0 24%; border-radius: 16px; overflow: hidden;
+    background: linear-gradient(#dcebf7, #f4f9fd 70%, #fff); }
+  .tg-snowview-box { position: relative; width: min(52%, 15rem); margin: 0 auto; }
+  .tg-snowview-pic { width: 100%; height: auto; display: block; filter: drop-shadow(0 .4rem .5rem rgba(0, 0, 0, .3)); }
+  .tg-snowview .tg-ornament { font-size: clamp(1.7rem, 9vw, 2.8rem); }
+  .tg-snowview .tg-orn-img { width: clamp(40px, 12vw, 68px); }
+  .tg-snowview .tg-treetop { top: 5%; }
+  .tg-snowview .tg-top-img { width: clamp(50px, 16vw, 90px); }
   .tg-tree { position: absolute; left: 62%; top: 52%; width: 13%; transform: translate(-50%, -50%); }
   .tg-tree svg { width: 100%; height: auto; display: block; }
   /* The big tree: its foot stands in the middle of the yard and the top reaches well above the stable roof. */
