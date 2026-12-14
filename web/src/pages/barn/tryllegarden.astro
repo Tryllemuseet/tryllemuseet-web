@@ -639,7 +639,7 @@ const paletteStyle = `--tg-sky:${pal.sky};--tg-ground:${pal.ground};--tg-accent:
       const [body = '#777', breast = '#ddd', cap = '#222'] = c
       return `<svg viewBox="0 0 40 34" aria-hidden="true"><path d="M9 22 Q4 13 0 11 Q5 22 9 27Z" fill="${body}"/><ellipse cx="19" cy="20" rx="13" ry="10" fill="${body}"/><ellipse cx="21" cy="23" rx="8.5" ry="6.5" fill="${breast}"/><circle cx="29" cy="11" r="7" fill="${cap}"/><circle cx="30.5" cy="13.5" r="3.6" fill="#fff" opacity=".85"/><circle cx="31.5" cy="10" r="1.5" fill="#fff"/><circle cx="31.9" cy="10" r=".8" fill="#111"/><path d="M35.5 10.5 l4.5 1.6 l-4.5 1.6z" fill="#e0a030"/><path d="M17 30 v3.5 M22 30 v3.5" stroke="#3b2a18" stroke-width="1.3" stroke-linecap="round"/></svg>`
     }
-    const HAT = pic('nisselue', 'tg-tally-icon')
+    const HAT = season.seek ? `<img class="tg-tally-icon" src="${esc(season.seek.imageUrl)}" alt="">` : pic('nisselue', 'tg-tally-icon')
     const itemArt = (i: Item) =>
       i.imageUrl ? `<img src="${esc(i.imageUrl)}" alt=""${i.filter && /^[a-z0-9(),.% -]+$/i.test(i.filter) ? ` style="filter:${esc(i.filter)}"` : ''}>`
       : i.colors ? birdSvg(i.colors)
@@ -881,7 +881,7 @@ const paletteStyle = `--tg-sky:${pal.sky};--tg-ground:${pal.ground};--tg-accent:
           ? t('Besøk stedene som lyser. De små, grå stedene er ekstra – dem kan du ta senere.', 'Visit the places that glow. The small grey places are extras – you can do them later.')
           : t(`Du trenger ${required.length} av stedene for å nå finalen, men du kan besøke alle. Nissen blir glad for besøk.`, `You need ${required.length} of the places to reach the finale, but you can visit them all. The nisse is happy to see you.`)}</p>` : ''}
         <ul class="tg-tally">
-          <li>${HAT} ${t(`Nisseluer funnet: ${hats} av ${season.places.length}`, `Nisse hats found: ${hats} of ${season.places.length}`)}</li>
+          <li>${HAT} ${season.seek ? esc(t(season.seek.tally, season.seek.tallyEn ?? season.seek.tally).replace('{n}', String(hats)).replace('{total}', String(season.places.length))) : t(`Nisseluer funnet: ${hats} av ${season.places.length}`, `Nisse hats found: ${hats} of ${season.places.length}`)}</li>
           <li>${pic('smor', 'tg-tally-icon')} ${t(`Smørøyne: ${smor}`, `Butter-eyes: ${smor}`)} <small>${t('(for steder uten hint)', '(for places done without hints)')}</small></li>
         </ul>
         <p class="tg-center"><button type="button" class="tg-btn tg-btn--ghost" id="tg-savecode" aria-expanded="false" aria-controls="tg-codebox">💾 ${t('Lagre fremgang', 'Save progress')}</button></p>
@@ -1162,7 +1162,7 @@ const paletteStyle = `--tg-sky:${pal.sky};--tg-ground:${pal.ground};--tg-accent:
         <div class="tg-scene${SHORT_SCENE.includes(place.mechanic) ? (place.sceneImageUrl ? ' tg-scene--mid' : ' tg-scene--short') : ''}" id="tg-scene">
           ${winter ? '<div class="tg-snow" aria-hidden="true"></div>' : ''}
           ${sceneArt(place)}
-          ${place.nisseX != null && place.nisseY != null ? `<button type="button" class="tg-hat${place.nisseInScene ? ' tg-hat--ghost' : ''}${mine.hats.includes(place.key) ? ' is-found' : ''}" id="tg-hat" style="left:${place.nisseX}%;top:${place.nisseY}%" aria-label="${t('Noe rødt som stikker fram', 'Something red peeking out')}">${place.nisseInScene ? '' : `<img src="${peekFor(place.key)}" alt="">`}</button>` : ''}
+          ${place.nisseX != null && place.nisseY != null ? `<button type="button" class="tg-hat${season.seek ? ' tg-hat--seek' : place.nisseInScene ? ' tg-hat--ghost' : ''}${mine.hats.includes(place.key) ? ' is-found' : ''}" id="tg-hat" style="left:${place.nisseX}%;top:${place.nisseY}%" aria-label="${season.seek ? esc(t(season.seek.label, season.seek.labelEn ?? season.seek.label)) : t('Noe rødt som stikker fram', 'Something red peeking out')}">${season.seek ? `<img src="${esc(season.seek.imageUrl)}" alt="">` : place.nisseInScene ? '' : `<img src="${peekFor(place.key)}" alt="">`}</button>` : ''}
         </div>
         <div id="tg-board"></div>
         <p class="tg-msg" id="tg-msg" role="status" aria-live="polite"></p>
@@ -1200,7 +1200,7 @@ const paletteStyle = `--tg-sky:${pal.sky};--tg-ground:${pal.ground};--tg-accent:
           save()
         }
         hat.classList.add('is-found')
-        toast(t('Hihi! Du fant nissen. Han gjemmer seg på alle stedene.', 'Hee hee! You found the nisse. He hides in every place.'))
+        toast(season.seek ? t(season.seek.foundText, season.seek.foundTextEn ?? season.seek.foundText) : t('Hihi! Du fant nissen. Han gjemmer seg på alle stedene.', 'Hee hee! You found the nisse. He hides in every place.'))
       })
 
       const game: Game =
@@ -2758,6 +2758,8 @@ const paletteStyle = `--tg-sky:${pal.sky};--tg-ground:${pal.ground};--tg-accent:
   .is-hint { animation: tg-glow 1s ease-in-out infinite; border-radius: 16px; box-shadow: 0 0 0 4px var(--tg-glow); }
   .tg-hat { width: 14%; min-width: 56px; opacity: .92; transform: translate(-50%, -62%); }
   .tg-hat img, .tg-hat svg { width: 100%; height: auto; display: block; }
+  .tg-hat--seek { width: 11%; min-width: 44px; transform: translate(-50%, -50%); opacity: .95; filter: drop-shadow(0 0 5px rgba(255, 255, 255, .8)); }
+  .tg-hat--seek.is-found { filter: drop-shadow(0 0 8px var(--tg-glow)); }
   .tg-hat--ghost { width: 12%; aspect-ratio: 1; border-radius: 50%; transform: translate(-50%, -50%); opacity: 1; }
   .tg-hat--ghost.is-found { box-shadow: 0 0 0 4px var(--tg-glow), 0 0 18px var(--tg-glow); }
   .tg-hat.is-found { opacity: 1; filter: drop-shadow(0 0 6px var(--tg-glow)); }
