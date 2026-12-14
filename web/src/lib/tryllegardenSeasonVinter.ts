@@ -94,7 +94,7 @@ export function buildVinter(jul: FarmSeason): FarmSeason {
         { who: 'nisse', text: 'Kakao, sier du? Det sier jeg ikke nei til. Jeg har passet dyra her siden før bestefar ble født.' },
         { who: 'gutt',  text: 'Da må vi gjøre alt i riktig rekkefølge. Kan du hjelpe oss?' },
       ],
-      task: 'Trykk på det som skal skje først. Så det neste, helt til kakaoen er ferdig.',
+      task: 'Trykk på det som skal skje først, så det neste, helt til kakaoen er ferdig.',
       items: [
         { key: 'melk',   label: 'Hell melk i kjelen',         emoji: '🥛', imageUrl: '/images/tryllegarden/kort/melk.webp', order: 1 },
         { key: 'varm',   label: 'Varm melken sakte',          emoji: '🔥', imageUrl: '/images/tryllegarden/kort/varme.webp', order: 2, from: 'laerling' },
@@ -105,7 +105,7 @@ export function buildVinter(jul: FarmSeason): FarmSeason {
         { key: 'snoball', label: 'Legg en snøball oppi',      emoji: '⚪', imageUrl: '/images/tryllegarden/kort/snoball.webp', decoy: true, from: 'mester',
           wrong: 'En snøball i kakaoen? Nei, da blir den jo kald! Den hører ikke hjemme her.' },
         { key: 'salt',   label: 'Hell i en neve salt',        emoji: '🧂', imageUrl: '/images/tryllegarden/kort/salt.webp', decoy: true, from: 'mester',
-          wrong: 'Salt i kakaoen? Fy da! Den hører ikke hjemme her.' },
+          wrong: 'Salt i kakaoen? Fy da! Det hører ikke hjemme her.' },
       ],
       hints: [
         'Melken må varmes før noen kan drikke den.',
@@ -152,7 +152,7 @@ export function buildVinter(jul: FarmSeason): FarmSeason {
         'Si navnene høyt mens fuglene lander. Da er det lettere å huske.',
         'Trykk på «Vis en gang til» og følg med på den første fuglen.',
       ],
-      done: 'For en hukommelse! En tryllekunstner må huske alt – uten å se på lappen.',
+      done: 'Flott! Du holdt styr på alle fuglene. En tryllekunstner husker rekkefølgen.',
       traditionShort:
         'Mange setter ut frø og talg til småfuglene om vinteren. Da klarer de seg bedre i kulda.',
       traditionLong:
@@ -194,12 +194,12 @@ export function buildVinter(jul: FarmSeason): FarmSeason {
       ],
       done: 'Du mistet ikke tråden! En tryllekunstner følger med på én ting, selv når mye skjer.',
       traditionShort:
-        'Hester må ha varme, tørre stall og masse høy om vinteren. Før i tida trakk de også sleder over snøen.',
+        'Hester må ha en varm, tørr stall og masse høy om vinteren. Før i tida trakk de også sleder over snøen.',
       traditionLong:
         'Før bilene kom, var hesten viktig hele vinteren. Den trakk ved og varer på slede, og folk passet godt på den.',
       trickTitle: 'Tankeleser-votten',
       trickEffect:
-        'Fem votter ligger på rekke. En venn peker på noen av dem, og til slutt er det bare én vott igjen. Du sier at du har lest tankene hennes!',
+        'Fem votter ligger på rekke. En venn peker på noen av dem, og til slutt er det bare én vott igjen. Du sier at du har lest tankene til vennen!',
       trickAge: 8,
       trickSlug: 'tankeleser-votten',
     },
@@ -377,15 +377,15 @@ export function buildVinter(jul: FarmSeason): FarmSeason {
       sceneAlt: 'Inne i det lille klokketårnet: bjeller på en bjelke, et tykt bjelletau, et vindu og en tent lykt. Nissen titter over en bjelke.',
       intro: [
         { who: 'jente', text: 'Hører du det? Noen har ringt med bjellene i klokketårnet!' },
-        { who: 'gutt',  text: 'Det er sledebjellene, de fra slede-turene. Nissen øver i hemmelighet.' },
+        { who: 'gutt',  text: 'Det er sledebjellene, de fra sledeturene. Nissen øver i hemmelighet.' },
         { who: 'nisse', text: 'Ikke si det til noen! Jeg øver til neste sledetur.' },
         { who: 'jente', text: 'Klarer du å huske hvilken bjelle som ringte først, og hvilken som kom etterpå?' },
       ],
       task: 'Se hvilken bjelle som ringer først. Trykk på bjellene i samme rekkefølge.',
       items: [
         { key: 'gull',   label: 'Gullbjella',   imageUrl: '/images/tryllegarden/klokker/gull.webp',   x: 14, y: 72, size: 14 },
-        { key: 'grønn',  label: 'Grønn bjelle', imageUrl: '/images/tryllegarden/klokker/gronn.webp',  x: 30, y: 72, size: 14 },
-        { key: 'rød',    label: 'Rød bjelle',   imageUrl: '/images/tryllegarden/klokker/rod.webp',    x: 64, y: 72, size: 14 },
+        { key: 'grønn',  label: 'Grønnbjella', imageUrl: '/images/tryllegarden/klokker/gronn.webp',  x: 30, y: 72, size: 14 },
+        { key: 'rød',    label: 'Rødbjella',   imageUrl: '/images/tryllegarden/klokker/rod.webp',    x: 64, y: 72, size: 14 },
         { key: 'sølv',   label: 'Sølvbjella',   imageUrl: '/images/tryllegarden/klokker/solv.webp',   x: 80, y: 72, size: 14, from: 'laerling' },
         { key: 'kobber', label: 'Kobberbjella', imageUrl: '/images/tryllegarden/klokker/kobber.webp', x: 44, y: 72, size: 14, from: 'mester' },
       ],
@@ -397,7 +397,7 @@ export function buildVinter(jul: FarmSeason): FarmSeason {
       traditionShort:
         'Før i tida hadde hester bjeller på selen når de trakk sleden. Da hørte alle at du kom, selv i snøfokk.',
       traditionLong:
-        'Bjellene lød over snøen og varslet at noen var på vei. Slede-turer var en hyggelig måte å komme seg fram om vinteren.',
+        'Bjellene lød over snøen og varslet at noen var på vei. Sledeturer var en hyggelig måte å komme seg fram om vinteren.',
       trickTitle: 'Tommelen som faller av',
       trickEffect:
         'Du drar av deg tommelen og setter den på plass igjen!',
@@ -440,7 +440,7 @@ export function buildVinter(jul: FarmSeason): FarmSeason {
         { text: 'Haren vil ha det tredje høyeste treet.', answer: 'tre5', levels: ['mester'] },
       ],
       hints: [
-        'Se på alle trærne før du velger. Sammenlikn toppene.',
+        'Se på alle trærne før du velger. Sammenlign toppene.',
         'Se hvor mange greiner hvert tre har, og hvor høyt det rekker.',
       ],
       done: 'Det var det rette treet! En tryllekunstner ser forskjeller andre overser.',
@@ -595,7 +595,7 @@ export function buildVinter(jul: FarmSeason): FarmSeason {
         { who: 'nisse', text: 'Jeg spør alltid om det er et ess. Det er det aldri.' },
         { who: 'jan',   text: 'Nå tenker jeg på ett kort. Du kan stille noen få spørsmål, og jeg svarer bare ja eller nei. Finner du kortet?' },
       ],
-      task: 'Jan tenker på ett kort. Still spørsmål, og finn kortet hans!',
+      task: 'Jan tenker på ett kort. Still spørsmål, så finner du kortet hans.',
       hints: [
         'Et godt spørsmål fjerner omtrent halvparten av kortene. Spør heller om farge enn om ett bestemt kort.',
         'Se på kortene som er igjen, og velg spørsmålet som deler dem midt i to.',
@@ -604,7 +604,7 @@ export function buildVinter(jul: FarmSeason): FarmSeason {
       trickNote: 'Kom innom Tryllemuseet søndager kl. 12–15, så viser Jan deg hvordan. Barnas vinterdag er en søndag i februar.',
       trickTitle: 'Nøkkelkortet',
       trickEffect:
-        'En venn velger et kort og legger det tilbake i bunken. Vennen kutter bunken så mange ganger hen vil. Likevel finner du akkurat det kortet!',
+        'En venn velger et kort og legger det tilbake i bunken. Vennen kutter bunken så mange ganger vennen vil. Likevel finner du akkurat det kortet!',
       trickAge: 9,
       trickSlug: 'nokkelkortet',
     },
@@ -642,7 +642,7 @@ export function buildVinter(jul: FarmSeason): FarmSeason {
         'Husk hvor du så kortet første gang.',
         'Start øverst i hjørnet og snu ett kort om gangen. Si høyt hva du ser.',
       ],
-      done: 'For et minne! En tryllekunstner husker hvor alt ligger.',
+      done: 'Alle parene er funnet! En tryllekunstner husker hvor alt ligger.',
       traditionShort:
         'Her var det en liten hoppbakke på 20 meter, drevet av den lokale idrettsklubben.',
       traditionLong:
@@ -675,7 +675,7 @@ export function buildVinter(jul: FarmSeason): FarmSeason {
         { who: 'nisse', text: 'Jeg har skåret is siden før dere ble født. Men husk: voksne må alltid sjekke at isen holder!' },
         { who: 'gutt',  text: 'Skal vi skjære ut en isblokk sammen? Da må vi gjøre alt i riktig rekkefølge.' },
       ],
-      task: 'Trykk på det som skal skje først. Så det neste, helt til isblokken er på kjelken.',
+      task: 'Trykk på det som skal skje først, så det neste, helt til isblokken er hjemme.',
       items: [
         { key: 'sjekk',  label: 'Sjekk at isen er tykk nok',     emoji: '🔍', order: 1 },
         { key: 'merk',   label: 'Tegn en firkant i isen',        emoji: '✏️', order: 2, from: 'laerling' },
@@ -686,13 +686,13 @@ export function buildVinter(jul: FarmSeason): FarmSeason {
         { key: 'bal',    label: 'Tenn bål på isen',              emoji: '🔥', decoy: true, from: 'mester',
           wrong: 'Bål på isen? Da smelter jo isen! Det hører ikke hjemme her.' },
         { key: 'saks',   label: 'Klipp isen med saks',           emoji: '✂️', decoy: true, from: 'mester',
-          wrong: 'Saks klarer ikke is. Her trenger vi en skikkelig sag!' },
+          wrong: 'En saks klarer ikke å klippe is! Den hører ikke hjemme her.' },
       ],
       hints: [
-        'Før noen skjærer, må man vite at isen er sterk nok.',
-        'Man tegner opp blokken før man sager, og blokken må opp av vannet før den kan dras hjem.',
+        'Før du skjærer, må du være sikker på at isen er sterk nok.',
+        'Tegn opp blokken før du sager, og løft blokken opp av vannet før du drar den hjem.',
       ],
-      done: 'Fin isblokk! En tryllekunstner gjør alltid klart i riktig rekkefølge.',
+      done: 'Fin isblokk! En tryllekunstner sjekker alltid først, og tar ingen sjanser.',
       traditionShort:
         'Isen på dammen må være tykk nok før noen går ut på den. En voksen må alltid sjekke først.',
       traditionLong:

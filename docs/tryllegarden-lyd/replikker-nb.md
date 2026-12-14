@@ -1,6 +1,6 @@
 # Replikker: jul (nb)
 
-Laget av `scripts/tryllegarden-audio.mjs list`. 279 replikker, 16083 tegn.
+Laget av `scripts/tryllegarden-audio.mjs list`. 279 replikker, 16082 tegn.
 Les teksten ordrett. `id` er filnavnet (se brief.md).
 
 | # | id | Hvem | Hvor | Type | Tekst |
@@ -277,7 +277,7 @@ Les teksten ordrett. `id` er filnavnet (se brief.md).
 | 270 | `0lpuakr` | forteller | Minispill | tilbakemelding | Du har brukt opp spørsmålene. Gjett på ett av kortene som er igjen! |
 | 271 | `0e3y6h0` | forteller | Minispill | tilbakemelding | Trykk på et kort, og så på «Dette er kortet!» |
 | 272 | `0dov4e0` | forteller | Minispill | tilbakemelding | Riktig! Du leste Jans tanker! |
-| 273 | `0rd8ull` | forteller | Minispill | tilbakemelding | Velkommen tilbake! Her er det alltid noe nytt å se hvis man ser nøye etter. |
+| 273 | `15py6iw` | forteller | Minispill | tilbakemelding | Velkommen tilbake! Her er det alltid noe nytt å se hvis du ser nøye etter. |
 | 274 | `09s27dt` | forteller | Minispill | tilbakemelding | Nissen har vært her igjen. Han har flyttet litt på tingene! |
 | 275 | `0pmu68b` | forteller | Minispill | tilbakemelding | Én gang til? Du er blitt en ekte tryllekunstner! |
 | 276 | `1iu8nts` | forteller | Minispill | tilbakemelding | Flott! Det gikk enda bedre denne gangen. |

@@ -77,7 +77,7 @@ export const PHRASES = {
   ingenSporsmalIgjen: ["Du har brukt opp spørsmålene. Gjett på ett av kortene som er igjen!", "You have used all your questions. Guess one of the cards that are left!"],
   trykkPaEtKortOgGjett: ["Trykk på et kort, og så på «Dette er kortet!»", "Tap a card, then «This is the card!»"],
   duLesteJansTanker: ["Riktig! Du leste Jans tanker!", "Right! You read Jan's mind!"],
-  velkommenTilbake1: ["Velkommen tilbake! Her er det alltid noe nytt å se hvis man ser nøye etter.", "Welcome back! There is always something new to see if you look closely."],
+  velkommenTilbake1: ["Velkommen tilbake! Her er det alltid noe nytt å se hvis du ser nøye etter.", "Welcome back! There is always something new to see if you look closely."],
   velkommenTilbake2: ["Nissen har vært her igjen. Han har flyttet litt på tingene!", "The nisse has been here again. He has moved a few things!"],
   velkommenTilbake3: ["Én gang til? Du er blitt en ekte tryllekunstner!", "Once more? You have become a real magician!"],
   flottIgjen1: ["Flott! Det gikk enda bedre denne gangen.", "Lovely! It went even better this time."],

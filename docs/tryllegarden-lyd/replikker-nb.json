@@ -2470,10 +2470,10 @@
       "before": "Trykk på et kort, og så på «Dette er kortet!»"
     },
     {
-      "id": "0rd8ull",
+      "id": "15py6iw",
       "n": 273,
       "who": "forteller",
-      "text": "Velkommen tilbake! Her er det alltid noe nytt å se hvis man ser nøye etter.",
+      "text": "Velkommen tilbake! Her er det alltid noe nytt å se hvis du ser nøye etter.",
       "where": "Minispill",
       "kind": "tilbakemelding",
       "before": "Riktig! Du leste Jans tanker!"
@@ -2485,7 +2485,7 @@
       "text": "Nissen har vært her igjen. Han har flyttet litt på tingene!",
       "where": "Minispill",
       "kind": "tilbakemelding",
-      "before": "Velkommen tilbake! Her er det alltid noe nytt å se hvis man ser nøye etter."
+      "before": "Velkommen tilbake! Her er det alltid noe nytt å se hvis du ser nøye etter."
     },
     {
       "id": "0pmu68b",
