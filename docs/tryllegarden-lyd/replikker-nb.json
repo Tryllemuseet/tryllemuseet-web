@@ -2209,31 +2209,31 @@
       "before": "Ikke like. Prøv igjen!"
     },
     {
-      "id": "0festdh",
+      "id": "1adv511",
       "n": 244,
       "who": "forteller",
-      "text": "Tegn den andre halvdelen, så den blir lik på begge sider.",
+      "text": "Tegn den andre halvdelen speilvendt, som i et speil.",
       "where": "Minispill",
       "kind": "tilbakemelding",
       "before": "Du fant alle parene!"
     },
     {
-      "id": "1vryzfa",
+      "id": "1cmplk9",
       "n": 245,
       "who": "forteller",
-      "text": "Likt på begge sider!",
+      "text": "Speilvendt, helt riktig!",
       "where": "Minispill",
       "kind": "tilbakemelding",
-      "before": "Tegn den andre halvdelen, så den blir lik på begge sider."
+      "before": "Tegn den andre halvdelen speilvendt, som i et speil."
     },
     {
-      "id": "0aa7wm3",
+      "id": "1hqbrcm",
       "n": 246,
       "who": "forteller",
-      "text": "Likt på begge sider! Nå en litt større.",
+      "text": "Speilvendt, helt riktig! Nå en litt større.",
       "where": "Minispill",
       "kind": "tilbakemelding",
-      "before": "Likt på begge sider!"
+      "before": "Speilvendt, helt riktig!"
     },
     {
       "id": "015j6iz",
@@ -2242,7 +2242,7 @@
       "text": "Ikke helt. Se en gang til og tell sakte!",
       "where": "Minispill",
       "kind": "tilbakemelding",
-      "before": "Likt på begge sider! Nå en litt større."
+      "before": "Speilvendt, helt riktig! Nå en litt større."
     },
     {
       "id": "0h6z4m8",

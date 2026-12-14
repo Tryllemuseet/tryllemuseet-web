@@ -1,6 +1,6 @@
 # Replikker uten innspilling: jul (nb)
 
-Laget av `scripts/tryllegarden-audio.mjs list`. 33 replikker, 1166 tegn. Samme brief og samme stemmer som før (se brief.md).
+Laget av `scripts/tryllegarden-audio.mjs list`. 33 replikker, 1169 tegn. Samme brief og samme stemmer som før (se brief.md).
 Les teksten ordrett. `id` er filnavnet.
 
 | # | id | Hvem | Hvor | Type | Tekst |
@@ -16,9 +16,9 @@ Les teksten ordrett. `id` er filnavnet.
 | 9 | `0w1q2hw` | forteller | Minispill | tilbakemelding | Et par! |
 | 10 | `0rryr9o` | forteller | Minispill | tilbakemelding | Ikke like. Prøv igjen! |
 | 11 | `1wgs3v1` | forteller | Minispill | tilbakemelding | Du fant alle parene! |
-| 12 | `0festdh` | forteller | Minispill | tilbakemelding | Tegn den andre halvdelen, så den blir lik på begge sider. |
-| 13 | `1vryzfa` | forteller | Minispill | tilbakemelding | Likt på begge sider! |
-| 14 | `0aa7wm3` | forteller | Minispill | tilbakemelding | Likt på begge sider! Nå en litt større. |
+| 12 | `1adv511` | forteller | Minispill | tilbakemelding | Tegn den andre halvdelen speilvendt, som i et speil. |
+| 13 | `1cmplk9` | forteller | Minispill | tilbakemelding | Speilvendt, helt riktig! |
+| 14 | `1hqbrcm` | forteller | Minispill | tilbakemelding | Speilvendt, helt riktig! Nå en litt større. |
 | 15 | `0v5abom` | forteller | Minispill | tilbakemelding | Finnes det et lengre skrujern? |
 | 16 | `145wnip` | forteller | Minispill | tilbakemelding | Finnes det et kortere skrujern? |
 | 17 | `01sy29l` | forteller | Kartet | tilbakemelding | Hvor skal vi gå? |

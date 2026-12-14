@@ -259,16 +259,16 @@ export function buildVinter(jul: FarmSeason): FarmSeason {
         { who: 'gutt',  text: 'I stua sitter de og strikker varme luer og votter. Se, et mønster med ruter!' },
         { who: 'jente', text: 'Nissen har begynt på en lue, men han rakk bare halve mønsteret.' },
         { who: 'nisse', text: 'Strikking er ikke min sterkeste side. Skjegget kommer stadig i veien.' },
-        { who: 'gutt',  text: 'Mønsteret skal være likt på begge sider, som i et speil. Kan du strikke den andre halvdelen?' },
+        { who: 'gutt',  text: 'Den andre halvdelen skal strikkes speilvendt, som om du holder et speil ved midten. Kan du strikke den?' },
       ],
-      task: 'Halve mønsteret er strikket. Trykk på rutene til høyre så det blir likt på begge sider.',
+      task: 'Halve mønsteret er strikket. Trykk på rutene til høyre så de blir speilvendt av dem til venstre.',
       items: [
         { key: 'blaa', label: 'blå',  colors: ['#2f5da8'] },
         { key: 'hvit', label: 'hvit', colors: ['#ffffff'] },
       ],
       hints: [
-        'Se på rutene ved midten. Den første til høyre er lik den første til venstre.',
-        'Ta én rad om gangen, og speil den: ytterst til høyre er som ytterst til venstre.',
+        'Tenk deg et speil midt i mønsteret. Den første ruta til høyre ser ut som den første til venstre.',
+        'Ta én rad om gangen og snu den som i et speil: ytterst til høyre er som ytterst til venstre.',
       ],
       done: 'For et fint mønster! En tryllekunstner har tålmodige fingre.',
       traditionShort:

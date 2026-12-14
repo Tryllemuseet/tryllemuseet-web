@@ -1,6 +1,6 @@
 # Replikker: jul (nb)
 
-Laget av `scripts/tryllegarden-audio.mjs list`. 279 replikker, 16080 tegn.
+Laget av `scripts/tryllegarden-audio.mjs list`. 279 replikker, 16083 tegn.
 Les teksten ordrett. `id` er filnavnet (se brief.md).
 
 | # | id | Hvem | Hvor | Type | Tekst |
@@ -248,9 +248,9 @@ Les teksten ordrett. `id` er filnavnet (se brief.md).
 | 241 | `0w1q2hw` | forteller | Minispill | tilbakemelding | Et par! |
 | 242 | `0rryr9o` | forteller | Minispill | tilbakemelding | Ikke like. Prøv igjen! |
 | 243 | `1wgs3v1` | forteller | Minispill | tilbakemelding | Du fant alle parene! |
-| 244 | `0festdh` | forteller | Minispill | tilbakemelding | Tegn den andre halvdelen, så den blir lik på begge sider. |
-| 245 | `1vryzfa` | forteller | Minispill | tilbakemelding | Likt på begge sider! |
-| 246 | `0aa7wm3` | forteller | Minispill | tilbakemelding | Likt på begge sider! Nå en litt større. |
+| 244 | `1adv511` | forteller | Minispill | tilbakemelding | Tegn den andre halvdelen speilvendt, som i et speil. |
+| 245 | `1cmplk9` | forteller | Minispill | tilbakemelding | Speilvendt, helt riktig! |
+| 246 | `1hqbrcm` | forteller | Minispill | tilbakemelding | Speilvendt, helt riktig! Nå en litt større. |
 | 247 | `015j6iz` | forteller | Minispill | tilbakemelding | Ikke helt. Se en gang til og tell sakte! |
 | 248 | `0h6z4m8` | forteller | Minispill | tilbakemelding | Riktig! Du telte alt. |
 | 249 | `17f9vx8` | forteller | Minispill | tilbakemelding | Riktig! Her kommer nye. |
