@@ -876,7 +876,7 @@ const paletteStyle = `--tg-sky:${pal.sky};--tg-ground:${pal.ground};--tg-accent:
         </div>` : ''}
         ${hasExtras ? `<p class="tg-note tg-center">${level() === 'smanisse'
           ? t('Besøk stedene som lyser. De små, grå stedene er ekstra – dem kan du ta senere.', 'Visit the places that glow. The small grey places are extras – you can do them later.')
-          : t('Stedene med stiplet ring er ekstra. Du trenger dem ikke for å nå finalen, men du kan besøke dem likevel, og nissen blir glad for besøk.', 'The places with a dashed ring are extras. You do not need them for the finale, but you can visit them anyway, and the nisse is happy to see you.')}</p>` : ''}
+          : t(`Du trenger ${required.length} av stedene for å nå finalen. De små, grå stedene er ekstra, men du kan gjerne besøke dem også.`, `You need ${required.length} of the places to reach the finale. The small grey places are extras, but you are welcome to visit them too.`)}</p>` : ''}
         <ul class="tg-tally">
           <li>${HAT} ${t(`Nisseluer funnet: ${hats} av ${season.places.length}`, `Nisse hats found: ${hats} of ${season.places.length}`)}</li>
           <li>${pic('smor', 'tg-tally-icon')} ${t(`Smørøyne: ${smor}`, `Butter-eyes: ${smor}`)} <small>${t('(for steder uten hint)', '(for places done without hints)')}</small></li>
@@ -2992,19 +2992,13 @@ const paletteStyle = `--tg-sky:${pal.sky};--tg-ground:${pal.ground};--tg-accent:
   .tg-spot-name { font: 700 clamp(.68rem, 2.42cqw, 1rem) var(--font-ui); color: #fff; background: var(--tg-accent); border-radius: 999px; padding: .15em .8em; white-space: nowrap; }
   .tg-spot.is-done .tg-spot-icon { border-color: var(--tg-accent2); box-shadow: none; }
   .tg-spot.is-done .tg-spot-name { background: var(--tg-accent2); }
-  /* Extras (not needed for the finale at this level) are toned down so the child sees where to go. */
+  /* Extras (not needed for the finale) are toned down at every level: small, grey and faded (still clickable).
+     The youngest get them even fainter, below. */
   .tg-spot.is-extra { z-index: 0; }
   .tg-spot.is-extra .tg-spot-icon { border-style: dashed; border-color: #cfd6dc; box-shadow: none; }
-  .tg-spot.is-extra:not(.is-done) { opacity: .55; transform: translate(-50%, -50%) scale(.72); }
+  .tg-spot.is-extra:not(.is-done) { opacity: .7; transform: translate(-50%, -50%) scale(.75); }
   .tg-spot.is-extra:not(.is-done) .tg-spot-icon { filter: grayscale(1); }
-  .tg-spot.is-extra:not(.is-done) .tg-spot-name { background: rgba(40, 40, 40, .55); font-weight: 600; }
-  /* Apprentices and masters can play every place: the extras keep only the dashed ring, and look like the rest. */
-  .tg-map--laerling .tg-spot.is-extra:not(.is-done),
-  .tg-map--mester .tg-spot.is-extra:not(.is-done) { opacity: 1; transform: translate(-50%, -50%); }
-  .tg-map--laerling .tg-spot.is-extra:not(.is-done) .tg-spot-icon,
-  .tg-map--mester .tg-spot.is-extra:not(.is-done) .tg-spot-icon { filter: none; border-color: var(--tg-glow); }
-  .tg-map--laerling .tg-spot.is-extra:not(.is-done) .tg-spot-name,
-  .tg-map--mester .tg-spot.is-extra:not(.is-done) .tg-spot-name { background: var(--tg-accent); font-weight: 700; }
+  .tg-spot.is-extra:not(.is-done) .tg-spot-name { background: rgba(40, 40, 40, .7); font-weight: 600; }
   /* The youngest: extras almost fade away (no name), and the places to visit pulse gently. */
   .tg-map--smanisse .tg-spot.is-extra:not(.is-done) { opacity: .35; transform: translate(-50%, -50%) scale(.6); }
   .tg-map--smanisse .tg-spot.is-extra:not(.is-done) .tg-spot-name { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; padding: 0; }
