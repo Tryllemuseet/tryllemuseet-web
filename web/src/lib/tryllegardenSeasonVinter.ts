@@ -461,7 +461,8 @@ export function buildVinter(jul: FarmSeason): FarmSeason {
       title: 'Porten',
       mechanic: 'skygge',
       levels: { smanisse: { rounds: [3] }, laerling: { rounds: [4] }, mester: { rounds: [5] } },
-      ornament: '🧹', // TODO: painted broom (see docs/tryllegarden-vinter-bildebestilling-4.md); the emoji stands in until then
+      ornament: '🧹',
+      ornamentImageUrl: '/images/tryllegarden/pynt/kost.webp',
       sceneImageUrl: '/images/tryllegarden/scene/porten-vinter.webp',
       sceneAlt: 'Gårdsporten en snøfull dag, med røde hus og lys i vinduene.',
       intro: [
@@ -513,11 +514,11 @@ export function buildVinter(jul: FarmSeason): FarmSeason {
       ],
       task: 'Trykk på skrujernene i rekkefølge: først det korteste, så det neste, helt til det lengste.',
       items: [
-        { key: 'skrujern1', label: 'Skrujern', imageUrl: '/images/tryllegarden/verktoy/skrujern-1.webp', size: 124 },
-        { key: 'skrujern2', label: 'Skrujern', imageUrl: '/images/tryllegarden/verktoy/skrujern-2.webp', size: 156 },
-        { key: 'skrujern3', label: 'Skrujern', imageUrl: '/images/tryllegarden/verktoy/skrujern-3.webp', size: 184 },
-        { key: 'skrujern4', label: 'Skrujern', imageUrl: '/images/tryllegarden/verktoy/skrujern-4.webp', size: 203 },
-        { key: 'skrujern5', label: 'Skrujern', imageUrl: '/images/tryllegarden/verktoy/skrujern-5.webp', size: 222 },
+        { key: 'skrujern1', label: 'Skrujern', imageUrl: '/images/tryllegarden/verktoy/skrujern-1.webp', size: 137 },
+        { key: 'skrujern2', label: 'Skrujern', imageUrl: '/images/tryllegarden/verktoy/skrujern-2.webp', size: 160 },
+        { key: 'skrujern3', label: 'Skrujern', imageUrl: '/images/tryllegarden/verktoy/skrujern-3.webp', size: 181 },
+        { key: 'skrujern4', label: 'Skrujern', imageUrl: '/images/tryllegarden/verktoy/skrujern-4.webp', size: 204 },
+        { key: 'skrujern5', label: 'Skrujern', imageUrl: '/images/tryllegarden/verktoy/skrujern-5.webp', size: 227 },
         { key: 'skrujern6', label: 'Skrujern', imageUrl: '/images/tryllegarden/verktoy/skrujern-6.webp', size: 250 },
       ],
       hints: [
@@ -727,6 +728,7 @@ export function buildVinter(jul: FarmSeason): FarmSeason {
       tally: 'Snøkuler funnet: {n} av {total}', tallyEn: 'Snow globes found: {n} of {total}',
     },
     nisseFaceUrl: '/images/tryllegarden/ansikt/nisse-vinter.webp',
+    nisseWhisperUrl: '/images/tryllegarden/figur/nisse-vinter-hvisker.webp',
     levelIconUrls: {
       smanisse: '/images/tryllegarden/pynt/nivaa-vinter-smanisse.webp',
       laerling: '/images/tryllegarden/pynt/nivaa-vinter-laerling.webp',

@@ -23,3 +23,7 @@ Nr. 1–4: bytter filene (samme navn og mål), ingen kodeendring. Nr. 5: legger 
 ## Ikke i bestillingen
 
 Alt annet vinterspillet bruker er levert og lagt inn (se status i bestilling nr. 1 og 5).
+
+## Status 14. desember 2026
+
+Alt i bestillingen er levert og lagt inn: snøkulen (`titt/snokule.webp`), de seks skrujernene (`verktoy/skrujern-1` til `-6`, nå 137–250 px høye og smalere enn plassholderne; `size` i vinterpakken er justert til de nye høydene), skrujern som premie, kosten (Porten bruker `pynt/kost.webp`), kartknappen (`ikon/kart.webp`, brukt i toppknappen i alle sesonger) og den hviskende nissen (`figur/nisse-vinter-hvisker.webp`, vises på knappen «Nissen hvisker» i vinterpakken via `nisseWhisperUrl`).

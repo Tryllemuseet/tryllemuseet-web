@@ -681,7 +681,7 @@ const paletteStyle = `--tg-sky:${pal.sky};--tg-ground:${pal.ground};--tg-accent:
       bar.hidden = store.level === null
       bar.innerHTML = `
         <a class="tg-chip tg-exit" href="/barn" aria-label="${t('Tilbake til Tryllemuseet for barn', 'Back to Tryllemuseet for children')}">←</a>
-        <button type="button" class="tg-chip tg-chip--map" data-act="map"><span class="tg-chip-ico" aria-hidden="true">🗺️</span> <span>${t('Gården', 'The farm')}</span></button>
+        <button type="button" class="tg-chip tg-chip--map" data-act="map"><span class="tg-chip-ico" aria-hidden="true"><img src="/images/tryllegarden/ikon/kart.webp" alt="" width="40" height="40"></span> <span>${t('Gården', 'The farm')}</span></button>
         <div class="tg-levels" role="group" aria-label="${t('Vanskelighetsgrad', 'Difficulty')}">
           ${LEVELS.map(l => `<button type="button" class="tg-chip${l === level() ? ' is-on' : ''}" data-level="${l}" aria-pressed="${l === level()}"${levelLocked() && l !== level() ? ` disabled title="${esc(t('Bytt nivå når du er på kartet', 'Change level on the map'))}"` : ` title="${esc(LEVEL_NAMES[l].age)}"`}>${LEVEL_NAMES[l].icon} <span>${esc(LEVEL_NAMES[l].name)}</span></button>`).join('')}
         </div>
@@ -1166,7 +1166,7 @@ const paletteStyle = `--tg-sky:${pal.sky};--tg-ground:${pal.ground};--tg-accent:
         </div>
         <div id="tg-board"></div>
         <p class="tg-msg" id="tg-msg" role="status" aria-live="polite"></p>
-        <p class="tg-center"><button type="button" class="tg-btn tg-btn--ghost" id="tg-hint">🤫 ${t('Nissen hvisker', 'The nisse whispers')}</button></p>
+        <p class="tg-center"><button type="button" class="tg-btn tg-btn--ghost" id="tg-hint">${season.nisseWhisperUrl ? `<img class="tg-hint-img" src="${esc(season.nisseWhisperUrl)}" alt="">` : '🤫'} ${t('Nissen hvisker', 'The nisse whispers')}</button></p>
       </div>`)
       const scene = root.querySelector<HTMLElement>('#tg-scene')!
       const board = root.querySelector<HTMLElement>('#tg-board')!
@@ -2701,7 +2701,9 @@ const paletteStyle = `--tg-sky:${pal.sky};--tg-ground:${pal.ground};--tg-accent:
   }
   /* The map button is the way back to the farm: a bigger icon and a label on every screen size. */
   .tg-chip--map { padding-inline: 1rem; background: var(--tg-accent); border-color: var(--tg-glow); color: #fff; }
-  .tg-chip--map .tg-chip-ico { font-size: 1.7rem; line-height: 1; }
+  .tg-chip--map .tg-chip-ico { display: inline-flex; line-height: 1; }
+  .tg-chip--map .tg-chip-ico img { width: 40px; height: 40px; display: block; }
+  .tg-hint-img { height: 2.6rem; width: auto; display: block; }
   .tg-chip.is-on { background: var(--tg-glow); border-color: var(--tg-glow); color: var(--ink); }
 
   /* Start: who are you? */
