@@ -194,6 +194,13 @@ export interface FarmSeason {
   loftImageUrl?: string
   /** Face of the nisse in the dialogue (round avatar); falls back to the Christmas nisse. */
   nisseFaceUrl?: string
+  /**
+   * Something hidden at every place for the child to find (tap it). Without one, the nisse peeks out
+   * (Christmas). `foundText` is the toast; `tally` is the line on the map, with {n} and {total}.
+   */
+  seek?: { imageUrl: string; label: string; labelEn?: string; foundText: string; foundTextEn?: string; tally: string; tallyEn?: string }
+  /** The nisse with a hand by his mouth, shown on the «Nissen hvisker» button; without one the button has only text. */
+  nisseWhisperUrl?: string
   /** Two pictures of the nisse peeking out over an edge (the second is the mirror image); falls back to the Christmas pair. */
   nissePeekUrls?: [string, string]
   /** Folder with the children's faces (`gutt-hei.webp`, `jente-peker.webp`, ...); falls back to the Christmas set. */

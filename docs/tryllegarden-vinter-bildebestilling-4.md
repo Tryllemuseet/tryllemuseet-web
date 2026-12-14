@@ -46,3 +46,7 @@ Porten bruker midlertidig emojien 🧹 som pynt (snømannen i porten ble byttet 
 
 **Skrujern i Sykkelverkstedet (13. desember 2026).** Fastnøklene er byttet ut med skrujern, så vinterspillet ikke gjentar julespillets verktøy. Seks hjemmelagde plassholdere ligger i `verktoy/skrujern-1.webp` til `skrujern-6.webp` (høyde 124, 156, 184, 203, 222 og 250 px, loddrett, tuppen opp, i økende lengde) og `pynt/skrujern.webp` (premien, 250 × 256 px, skrått). Bestilling: malte skrujern i samme stil som fastnøklene (`verktoy/nokkel-1.webp` til `-6.webp`), med samme filnavn og mål, så de bare kan erstatte plassholderne.
 
+
+## Snow globe (replaces the peeking nisse in the winter pack)
+
+A snow globe is hidden at every place instead of the nisse peeking out (`season.seek` in `tryllegardenSeasonVinter.ts`). Current file `web/public/images/tryllegarden/titt/snokule.webp` is a generated placeholder (256×256, transparent background). Replace it with a painted snow globe in the game's style (a small farm with snow inside the glass, a wooden base), same filename and size. The hiding positions are the old `nisseX`/`nisseY` of each place; some may need nudging once the real picture is in.

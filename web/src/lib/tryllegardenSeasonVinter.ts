@@ -87,7 +87,7 @@ export function buildVinter(jul: FarmSeason): FarmSeason {
       ornament: '☕',
       ornamentImageUrl: '/images/tryllegarden/pynt/kakao.webp',
       sceneImageUrl: '/images/tryllegarden/scene/fjoset-vinter.webp',
-      sceneAlt: 'Inne i fjøset: en tent lykt, høyballer, en kjele på bordet og en nysgjerrig ku. Nissen titter fram bak høyet.',
+      sceneAlt: 'Inne i fjøset: en tent lykt, høyballer, en kjele på bordet og en nysgjerrig ku.',
       intro: [
         { who: 'gutt',  text: 'Brrr, så kaldt det er ute! Alle dyra trenger noe varmt.' },
         { who: 'jente', text: 'Nissen vil ha varm kakao etter morgenstellet. Skal vi lage den til ham?' },
@@ -131,7 +131,7 @@ export function buildVinter(jul: FarmSeason): FarmSeason {
       backdrop: 'lave',
       sceneImageUrl: '/images/tryllegarden/scene/laven-vinter.webp',
       nisseInScene: false,
-      sceneAlt: 'Fuglebrettet foran den røde låven en vinterdag. Nissen titter fram bak en snøfonn.',
+      sceneAlt: 'Fuglebrettet foran den røde låven en vinterdag.',
       intro: [
         { who: 'jente', text: 'Hysj! Det kommer fugler til fuglebrettet.' },
         { who: 'gutt',  text: 'De trenger mat om vinteren, når alt er dekket av snø. De lander én og én.' },
@@ -212,7 +212,7 @@ export function buildVinter(jul: FarmSeason): FarmSeason {
       ornamentImageUrl: '/images/tryllegarden/pynt/vaffel.webp',
       backdrop: 'bakst',
       sceneImageUrl: '/images/tryllegarden/scene/bakstehuset-vinter.webp',
-      sceneAlt: 'Bakstehuset: bakerovn med glør, et stort bord med mel og kjevle og noe godt som kjøler seg ned. Nissen titter fram bak ovnen.',
+      sceneAlt: 'Bakstehuset: bakerovn med glør, et stort bord med mel og kjevle og noe godt som kjøler seg ned.',
       intro: [
         { who: 'jente', text: 'Mmm, det lukter nystekt! Her bakes det i dag.' },
         { who: 'gutt',  text: 'Vafler, lapper og boller skal ligge i mønster i kurven. Men nissen har smakt på noen!' },
@@ -254,7 +254,7 @@ export function buildVinter(jul: FarmSeason): FarmSeason {
       ornamentImageUrl: '/images/tryllegarden/pynt/garn.webp',
       backdrop: 'stue',
       sceneImageUrl: '/images/tryllegarden/scene/stua-vinter.webp',
-      sceneAlt: 'Stua: peis med varme, et bord med garn og strikkepinner og en lenestol. Nissen titter fram bak en kurv.',
+      sceneAlt: 'Stua: peis med varme, et bord med garn og strikkepinner og en lenestol.',
       intro: [
         { who: 'gutt',  text: 'I stua sitter de og strikker varme luer og votter. Se, et mønster med ruter!' },
         { who: 'jente', text: 'Nissen har begynt på en lue, men han rakk bare halve mønsteret.' },
@@ -292,7 +292,7 @@ export function buildVinter(jul: FarmSeason): FarmSeason {
       ornamentImageUrl: '/images/tryllegarden/pynt/honning.webp',
       backdrop: 'stabbur',
       sceneImageUrl: '/images/tryllegarden/scene/stabburet-vinter.webp',
-      sceneAlt: 'Inne i stabburet: to hyller på tømmerveggen og en tent lykt. Nissen titter fram bak ei tønne.',
+      sceneAlt: 'Inne i stabburet: to hyller på tømmerveggen og en tent lykt.',
       intro: [
         { who: 'jente', text: 'Her på stabburet står maten som skal vare hele vinteren.' },
         { who: 'gutt',  text: 'Men noen har satt noe på feil sted! Nissen pleier å stikke innom og rote med ting.' },
@@ -461,9 +461,10 @@ export function buildVinter(jul: FarmSeason): FarmSeason {
       title: 'Porten',
       mechanic: 'skygge',
       levels: { smanisse: { rounds: [3] }, laerling: { rounds: [4] }, mester: { rounds: [5] } },
-      ornament: '🧹', // TODO: painted broom (see docs/tryllegarden-vinter-bildebestilling-4.md); the emoji stands in until then
+      ornament: '🧹',
+      ornamentImageUrl: '/images/tryllegarden/pynt/kost.webp',
       sceneImageUrl: '/images/tryllegarden/scene/porten-vinter.webp',
-      sceneAlt: 'Gårdsporten en snøfull dag, med røde hus og lys i vinduene. Nissen titter fram bak en grindstolpe.',
+      sceneAlt: 'Gårdsporten en snøfull dag, med røde hus og lys i vinduene.',
       intro: [
         { who: 'jente', text: 'Det er vinterdag på gården! Mange har kledd seg ut og står i porten.' },
         { who: 'gutt',  text: 'Men solen står lavt, så vi ser bare skyggene deres på snøen.' },
@@ -504,7 +505,7 @@ export function buildVinter(jul: FarmSeason): FarmSeason {
       ornament: '🪛',
       ornamentImageUrl: '/images/tryllegarden/pynt/skrujern.webp',
       sceneImageUrl: '/images/tryllegarden/scene/sykkelverkstedet-vinter.webp',
-      sceneAlt: 'Inne i sykkelverkstedet: en sykkel i reparasjonsstativ, en spark, hjul på veggen og en verktøytavle. Nissen titter fram bak et sykkelhjul.',
+      sceneAlt: 'Inne i sykkelverkstedet: en sykkel i reparasjonsstativ, en spark, hjul på veggen og en verktøytavle.',
       intro: [
         { who: 'gutt',  text: 'Denne kjelken har fått en bøyd meie! Her på verkstedet fikser de både sykler og kjelker.' },
         { who: 'jente', text: 'Men se på verktøytavla. Nissen har lånt skrujernene og hengt dem hulter til bulter.' },
@@ -513,11 +514,11 @@ export function buildVinter(jul: FarmSeason): FarmSeason {
       ],
       task: 'Trykk på skrujernene i rekkefølge: først det korteste, så det neste, helt til det lengste.',
       items: [
-        { key: 'skrujern1', label: 'Skrujern', imageUrl: '/images/tryllegarden/verktoy/skrujern-1.webp', size: 124 },
-        { key: 'skrujern2', label: 'Skrujern', imageUrl: '/images/tryllegarden/verktoy/skrujern-2.webp', size: 156 },
-        { key: 'skrujern3', label: 'Skrujern', imageUrl: '/images/tryllegarden/verktoy/skrujern-3.webp', size: 184 },
-        { key: 'skrujern4', label: 'Skrujern', imageUrl: '/images/tryllegarden/verktoy/skrujern-4.webp', size: 203 },
-        { key: 'skrujern5', label: 'Skrujern', imageUrl: '/images/tryllegarden/verktoy/skrujern-5.webp', size: 222 },
+        { key: 'skrujern1', label: 'Skrujern', imageUrl: '/images/tryllegarden/verktoy/skrujern-1.webp', size: 137 },
+        { key: 'skrujern2', label: 'Skrujern', imageUrl: '/images/tryllegarden/verktoy/skrujern-2.webp', size: 160 },
+        { key: 'skrujern3', label: 'Skrujern', imageUrl: '/images/tryllegarden/verktoy/skrujern-3.webp', size: 181 },
+        { key: 'skrujern4', label: 'Skrujern', imageUrl: '/images/tryllegarden/verktoy/skrujern-4.webp', size: 204 },
+        { key: 'skrujern5', label: 'Skrujern', imageUrl: '/images/tryllegarden/verktoy/skrujern-5.webp', size: 227 },
         { key: 'skrujern6', label: 'Skrujern', imageUrl: '/images/tryllegarden/verktoy/skrujern-6.webp', size: 250 },
       ],
       hints: [
@@ -667,7 +668,7 @@ export function buildVinter(jul: FarmSeason): FarmSeason {
       ornamentImageUrl: '/images/tryllegarden/pynt/skoyte.webp',
       backdrop: 'sti',
       sceneImageUrl: '/images/tryllegarden/scene/isdammen.webp',
-      sceneAlt: 'Isdammen en vinterdag: en frossen dam med blank is, skøytespor og noen trær rundt. Nissen titter fram bak en stein.',
+      sceneAlt: 'Isdammen en vinterdag: en frossen dam med blank is, skøytespor og noen trær rundt.',
       intro: [
         { who: 'gutt',  text: 'Bak gården ligger Isdammen. Når det er kaldt nok, fryser den til tykk is.' },
         { who: 'jente', text: 'Før i tida skar folk ut store isblokker her. Isen ble lagret og brukt til å holde maten kald.' },
@@ -719,7 +720,15 @@ export function buildVinter(jul: FarmSeason): FarmSeason {
     loftImageUrl: '/images/tryllegarden/scene/vinterloftet.webp',
     childFaceDir: '/images/tryllegarden/ansikt/vinter',
     nissePeekUrls: ['/images/tryllegarden/titt/titt-vinter-1.webp', '/images/tryllegarden/titt/titt-vinter-2.webp'],
+    // A snow globe hides at every place (instead of the nisse peeking out).
+    seek: {
+      imageUrl: '/images/tryllegarden/titt/snokule.webp',
+      label: 'Noe som glitrer', labelEn: 'Something sparkling',
+      foundText: 'Se, en snøkule! Det gjemmer seg en på hvert sted.', foundTextEn: 'Look, a snow globe! There is one hiding at every place.',
+      tally: 'Snøkuler funnet: {n} av {total}', tallyEn: 'Snow globes found: {n} of {total}',
+    },
     nisseFaceUrl: '/images/tryllegarden/ansikt/nisse-vinter.webp',
+    nisseWhisperUrl: '/images/tryllegarden/figur/nisse-vinter-hvisker.webp',
     levelIconUrls: {
       smanisse: '/images/tryllegarden/pynt/nivaa-vinter-smanisse.webp',
       laerling: '/images/tryllegarden/pynt/nivaa-vinter-laerling.webp',
