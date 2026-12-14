@@ -681,7 +681,7 @@ const paletteStyle = `--tg-sky:${pal.sky};--tg-ground:${pal.ground};--tg-accent:
       bar.hidden = store.level === null
       bar.innerHTML = `
         <a class="tg-chip tg-exit" href="/barn" aria-label="${t('Tilbake til Tryllemuseet for barn', 'Back to Tryllemuseet for children')}">←</a>
-        <button type="button" class="tg-chip" data-act="map">🗺️ <span>${t('Gården', 'The farm')}</span></button>
+        <button type="button" class="tg-chip tg-chip--map" data-act="map"><span class="tg-chip-ico" aria-hidden="true">🗺️</span> <span>${t('Gården', 'The farm')}</span></button>
         <div class="tg-levels" role="group" aria-label="${t('Vanskelighetsgrad', 'Difficulty')}">
           ${LEVELS.map(l => `<button type="button" class="tg-chip${l === level() ? ' is-on' : ''}" data-level="${l}" aria-pressed="${l === level()}"${levelLocked() && l !== level() ? ` disabled title="${esc(t('Bytt nivå når du er på kartet', 'Change level on the map'))}"` : ` title="${esc(LEVEL_NAMES[l].age)}"`}>${LEVEL_NAMES[l].icon} <span>${esc(LEVEL_NAMES[l].name)}</span></button>`).join('')}
         </div>
@@ -876,7 +876,7 @@ const paletteStyle = `--tg-sky:${pal.sky};--tg-ground:${pal.ground};--tg-accent:
         </div>` : ''}
         ${hasExtras ? `<p class="tg-note tg-center">${level() === 'smanisse'
           ? t('Besøk stedene som lyser. De små, grå stedene er ekstra – dem kan du ta senere.', 'Visit the places that glow. The small grey places are extras – you can do them later.')
-          : t(`Du trenger ${required.length} av stedene for å nå finalen. De små, grå stedene er ekstra, men du kan gjerne besøke dem også.`, `You need ${required.length} of the places to reach the finale. The small grey places are extras, but you are welcome to visit them too.`)}</p>` : ''}
+          : t(`Du trenger ${required.length} av stedene for å nå finalen, men du kan besøke alle. Nissen blir glad for besøk.`, `You need ${required.length} of the places to reach the finale, but you can visit them all. The nisse is happy to see you.`)}</p>` : ''}
         <ul class="tg-tally">
           <li>${HAT} ${t(`Nisseluer funnet: ${hats} av ${season.places.length}`, `Nisse hats found: ${hats} of ${season.places.length}`)}</li>
           <li>${pic('smor', 'tg-tally-icon')} ${t(`Smørøyne: ${smor}`, `Butter-eyes: ${smor}`)} <small>${t('(for steder uten hint)', '(for places done without hints)')}</small></li>
@@ -2328,7 +2328,11 @@ const paletteStyle = `--tg-sky:${pal.sky};--tg-ground:${pal.ground};--tg-accent:
           : (backwards()
             ? t('Nå: trykk på lysene fra det lengste til det korteste.', 'Now: tap the candles from the longest to the shortest.')
             : t('Trykk på lysene fra det korteste til det lengste.', 'Tap the candles from the shortest to the longest.'))
-        board.innerHTML = `<div class="tg-candles">${shown.map((c, k) => `<button type="button" class="tg-candle tg-drag${pics.length ? ' tg-candle--pic' : tool ? ' tg-candle--tool' : ''}" data-id="${c.id}" style="--h:${c.h}" aria-label="${esc(name)} ${k + 1}">${pics.length ? `<img src="${esc(pics[c.id].imageUrl!)}" alt="">` : tool ? '' : '<span class="tg-flame"></span>'}<span class="tg-candle-num"></span></button>`).join('')}</div>
+        // A banner that stays above the row, so it is clear on a small screen when the order is reversed.
+        const dirBanner = backwards()
+          ? `<p class="tg-sortdir is-reverse" role="status"><span class="tg-sortdir-flip">${t('NÅ OMVENDT!', 'NOW REVERSED!')}</span> ${t('Lengst først, kortest sist', 'Longest first, shortest last')} ↔</p>`
+          : `<p class="tg-sortdir" role="status">${t('Kortest først, lengst sist', 'Shortest first, longest last')} →</p>`
+        board.innerHTML = `${dirBanner}<div class="tg-candles">${shown.map((c, k) => `<button type="button" class="tg-candle tg-drag${pics.length ? ' tg-candle--pic' : tool ? ' tg-candle--tool' : ''}" data-id="${c.id}" style="--h:${c.h}" aria-label="${esc(name)} ${k + 1}">${pics.length ? `<img src="${esc(pics[c.id].imageUrl!)}" alt="">` : tool ? '' : '<span class="tg-flame"></span>'}<span class="tg-candle-num"></span></button>`).join('')}</div>
           <ol class="tg-lineup" aria-hidden="true">${order.map((_, k) => `<li class="tg-lineup-slot" data-n="${k}"><span class="tg-lineup-num">${k + 1}</span></li>`).join('')}</ol>
           ${dragNote()}`
         api.msg(q)
@@ -2648,6 +2652,9 @@ const paletteStyle = `--tg-sky:${pal.sky};--tg-ground:${pal.ground};--tg-accent:
     font: 600 .95rem var(--font-ui); color: #fff; cursor: pointer;
     background: rgba(255, 255, 255, .12); border: 2px solid rgba(255, 255, 255, .35); border-radius: 999px;
   }
+  /* The map button is the way back to the farm: a bigger icon and a label on every screen size. */
+  .tg-chip--map { padding-inline: 1rem; background: var(--tg-accent); border-color: var(--tg-glow); color: #fff; }
+  .tg-chip--map .tg-chip-ico { font-size: 1.7rem; line-height: 1; }
   .tg-chip.is-on { background: var(--tg-glow); border-color: var(--tg-glow); color: var(--ink); }
 
   /* Start: who are you? */
@@ -2990,15 +2997,20 @@ const paletteStyle = `--tg-sky:${pal.sky};--tg-ground:${pal.ground};--tg-accent:
   .tg-spot { display: flex; flex-direction: column; align-items: center; gap: 4px; }
   .tg-spot-icon { width: clamp(38px, 9.46cqw, 68px); aspect-ratio: 1; border-radius: 50%; background: #fff; border: 4px solid var(--tg-glow); font-size: clamp(1.5rem, 6.6cqw, 2.5rem); display: flex; align-items: center; justify-content: center; box-shadow: 0 0 18px color-mix(in srgb, var(--tg-glow) 70%, transparent); }
   .tg-spot-name { font: 700 clamp(.68rem, 2.42cqw, 1rem) var(--font-ui); color: #fff; background: var(--tg-accent); border-radius: 999px; padding: .15em .8em; white-space: nowrap; }
+  .tg-sortdir { margin: 0 0 .6rem; text-align: center; font-weight: 700; color: var(--tg-accent); }
+  .tg-sortdir.is-reverse { background: #b3262d; color: #fff; border-radius: 999px; padding: .45rem .9rem; font-size: 1.05rem; animation: tg-sortdir-pop .5s ease-out 1; }
+  .tg-sortdir-flip { display: block; font-size: 1.25rem; letter-spacing: .04em; }
+  @keyframes tg-sortdir-pop { 0% { transform: scale(.8); } 60% { transform: scale(1.06); } 100% { transform: scale(1); } }
+  @media (prefers-reduced-motion: reduce) { .tg-sortdir.is-reverse { animation: none; } }
   .tg-spot.is-done .tg-spot-icon { border-color: var(--tg-accent2); box-shadow: none; }
   .tg-spot.is-done .tg-spot-name { background: var(--tg-accent2); }
-  /* Extras (not needed for the finale) are toned down at every level: small, grey and faded (still clickable).
-     The youngest get them even fainter, below. */
-  .tg-spot.is-extra { z-index: 0; }
-  .tg-spot.is-extra .tg-spot-icon { border-style: dashed; border-color: #cfd6dc; box-shadow: none; }
-  .tg-spot.is-extra:not(.is-done) { opacity: .7; transform: translate(-50%, -50%) scale(.75); }
-  .tg-spot.is-extra:not(.is-done) .tg-spot-icon { filter: grayscale(1); }
-  .tg-spot.is-extra:not(.is-done) .tg-spot-name { background: rgba(40, 40, 40, .7); font-weight: 600; }
+  /* Extras (not needed for the finale) are only toned down for the youngest, so they see where to go.
+     Apprentices and masters can play every place, so every place looks the same to them. */
+  .tg-map--smanisse .tg-spot.is-extra { z-index: 0; }
+  .tg-map--smanisse .tg-spot.is-extra .tg-spot-icon { border-style: dashed; border-color: #cfd6dc; box-shadow: none; }
+  .tg-map--smanisse .tg-spot.is-extra:not(.is-done) { opacity: .55; transform: translate(-50%, -50%) scale(.72); }
+  .tg-map--smanisse .tg-spot.is-extra:not(.is-done) .tg-spot-icon { filter: grayscale(1); }
+  .tg-map--smanisse .tg-spot.is-extra:not(.is-done) .tg-spot-name { background: rgba(40, 40, 40, .55); font-weight: 600; }
   /* The youngest: extras almost fade away (no name), and the places to visit pulse gently. */
   .tg-map--smanisse .tg-spot.is-extra:not(.is-done) { opacity: .35; transform: translate(-50%, -50%) scale(.6); }
   .tg-map--smanisse .tg-spot.is-extra:not(.is-done) .tg-spot-name { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; padding: 0; }
@@ -3049,6 +3061,7 @@ const paletteStyle = `--tg-sky:${pal.sky};--tg-ground:${pal.ground};--tg-accent:
     .tg-pick-btn { flex-direction: row; justify-content: flex-start; gap: var(--space-3); padding: var(--space-3) var(--space-4); }
     .tg-chip span { display: none; }
     .tg-chip.is-on span { display: inline; }
+    .tg-chip--map span { display: inline; }
     .tg-avatar { width: 52px; height: 52px; }
   }
   /* Wide landscape (tablet, laptop, desktop): picture on the left, task and board on the right. */
