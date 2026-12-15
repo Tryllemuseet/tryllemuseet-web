@@ -56,11 +56,22 @@ export function buildVinter(jul: FarmSeason): FarmSeason {
       intro: [
         { who: 'jente', text: 'Se, {gutt}! Det har kommet masse snø i natt.' },
         { who: 'gutt',  text: 'Og noen har gått over tunet. Små fotspor, og tingene ligger igjen i snøen!' },
+        // First moment of magic: no wrong answer, every snowball does something.
+        { who: 'gutt',  text: 'Vent! Se på de tre snøballene ved trappa. Den lille der blunket! Så du det? Trykk på en av dem.', textEn: 'Wait! Look at the three snowballs by the steps. The little one winked! Did you see it? Tap one of them.', choices: [
+          { label: '⚪ Den lille', labelEn: '⚪ The little one', who: 'jente', reply: 'Se! Den blunket til deg! Snøballene her er nok ikke helt vanlige.', replyEn: 'Look! It winked at you! The snowballs here are not quite ordinary.' },
+          { label: '⚪ Den i midten', labelEn: '⚪ The middle one', who: 'jente', reply: 'Atsjo! Den nøs, og snøen føk! Den må ha blitt forkjølet.', replyEn: 'Achoo! It sneezed and the snow flew! It must have caught a cold.' },
+          { label: '⚪ Den store', labelEn: '⚪ The big one', who: 'jente', reply: 'Den ristet litt på seg. Kanskje den ler av oss?', replyEn: 'It shook a little. Maybe it is laughing at us?' },
+        ] },
         { who: 'jente', text: 'Jeg tror det er nissen. Hjelper du oss å finne det han har mistet?', choices: [
           { label: 'Ja, jeg hjelper til!', labelEn: 'Yes, I will help!', who: 'gutt', reply: 'Fint! Da leter vi sammen.', replyEn: 'Great! Then we will search together.' },
           { label: 'Hva har han mistet?', labelEn: 'What did he lose?', who: 'gutt', reply: 'Votten, og kanskje mye mer. Se godt etter i snøen!', replyEn: 'His mitten, and maybe a lot more. Look closely in the snow!' },
         ] },
         { who: 'nisse', text: 'Votten min ligger vel et sted i snøen, og kanskje mer til. Snøen sluker alt, den.' },
+        // Both answers lead to the same free search; the nisse's guidance stays.
+        { who: 'gutt',  text: 'Skal vi følge sporene, eller se oss rundt først?', textEn: 'Shall we follow the tracks, or look around first?', choices: [
+          { label: '👣 Følg sporene', labelEn: '👣 Follow the tracks', who: 'jente', reply: 'Sporene går nedover i snøen. Det ligger noe i dem!', replyEn: 'The tracks go down into the snow. There is something in them!' },
+          { label: '👀 Se deg rundt', labelEn: '👀 Look around', who: 'jente', reply: 'Bra! Se godt etter, både ved den røde veggen og langs gjerdet.', replyEn: 'Good! Look carefully, both by the red wall and along the fence.' },
+        ] },
       ],
       task: 'Finn alle tingene nissen har mistet i snøen.',
       items: [
