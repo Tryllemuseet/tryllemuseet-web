@@ -1823,6 +1823,15 @@ const paletteStyle = `--tg-sky:${pal.sky};--tg-ground:${pal.ground};--tg-accent:
         reveal() {
           if (phase === 'guess') scene.querySelector(`button.tg-shelf[data-n="${changed}"]`)?.classList.add('is-hint')
         },
+        // Step 2 says roughly where the change is.
+        hint(step) {
+          if (step !== 2 || phase !== 'guess') return null
+          const n = scene.querySelectorAll('button.tg-shelf').length
+          if (n < 3) return null
+          const pos = changed / (n - 1)
+          return t(pos < 0.34 ? 'Nissen har rotet i den venstre delen.' : pos > 0.66 ? 'Nissen har rotet i den høyre delen.' : 'Nissen har rotet et sted i midten.',
+                   pos < 0.34 ? 'The nisse fiddled on the left side.' : pos > 0.66 ? 'The nisse fiddled on the right side.' : 'The nisse fiddled somewhere in the middle.')
+        },
       }
     }
 
@@ -2233,6 +2242,12 @@ const paletteStyle = `--tg-sky:${pal.sky};--tg-ground:${pal.ground};--tg-accent:
           if (!first) return
           board.querySelectorAll<HTMLButtonElement>(`.tg-mem[data-k="${first.dataset.k}"]:not(.is-matched)`).forEach(b => b.classList.add('is-hint'))
         },
+        hint(step) {
+          if (step !== 1) return null
+          const pairs = Math.floor(board.querySelectorAll('.tg-mem:not(.is-matched)').length / 2)
+          if (pairs < 1) return null
+          return t(pairs === 1 ? 'Det er ett par igjen.' : `Det er ${pairs} par igjen. Husk hvor du har sett dem.`, pairs === 1 ? 'There is one pair left.' : `There are ${pairs} pairs left. Remember where you saw them.`)
+        },
       }
     }
 
@@ -2300,6 +2315,13 @@ const paletteStyle = `--tg-sky:${pal.sky};--tg-ground:${pal.ground};--tg-accent:
         reveal() {
           const i = state.findIndex((v, n) => v !== target[n])
           if (i >= 0) board.querySelector(`button.tg-sq[data-i="${i}"]`)?.classList.add('is-hint')
+        },
+        hint(step) {
+          const wrong = state.reduce((n, v, k) => n + (v !== target[k] ? 1 : 0), 0)
+          if (!wrong) return null
+          if (step === 1) return t(wrong === 1 ? 'Én rute stemmer ikke ennå.' : `${wrong} ruter stemmer ikke ennå.`, wrong === 1 ? 'One square is still wrong.' : `${wrong} squares are still wrong.`)
+          const row = Math.floor(state.findIndex((v, k) => v !== target[k]) / size) + 1
+          return t(`Se nøye på rad ${row} ovenfra.`, `Look closely at row ${row} from the top.`)
         },
       }
     }
@@ -2427,6 +2449,14 @@ const paletteStyle = `--tg-sky:${pal.sky};--tg-ground:${pal.ground};--tg-accent:
         reveal() {
           show()
           board.querySelector(`.tg-num[data-n="${answer}"]`)?.classList.add('is-hint')
+        },
+        // Cross out about half of the wrong numbers.
+        hint(step) {
+          if (step !== 1) return null
+          const wrongs = [...board.querySelectorAll<HTMLButtonElement>('.tg-num')].filter(b => b.dataset.n !== String(answer) && !b.classList.contains('is-dim'))
+          if (wrongs.length < 2) return null
+          wrongs.slice(0, Math.floor(wrongs.length / 2)).forEach(b => b.classList.add('is-dim'))
+          return t('Nissen har strøket over noen tall som ikke stemmer.', 'The nisse crossed out some numbers that are wrong.')
         },
       }
     }
@@ -2886,7 +2916,7 @@ const paletteStyle = `--tg-sky:${pal.sky};--tg-ground:${pal.ground};--tg-accent:
   .tg-thing.is-found { opacity: 1; background: color-mix(in srgb, var(--tg-glow) 75%, transparent); box-shadow: 0 0 0 3px #fff; cursor: default; }
   .tg-btn.is-nudge { animation: tg-glow 1s ease-in-out infinite; box-shadow: 0 0 0 4px var(--tg-glow); }
   @media (prefers-reduced-motion: reduce) { .tg-btn.is-nudge { animation: none; } }
-  .tg-guess.is-dim { opacity: .3; filter: grayscale(1); }
+  .tg-num.is-dim, .tg-guess.is-dim { opacity: .3; filter: grayscale(1); }
   .is-hint { animation: tg-glow 1s ease-in-out infinite; border-radius: 16px; box-shadow: 0 0 0 4px var(--tg-glow); }
   .tg-hat { width: 14%; min-width: 56px; opacity: .92; transform: translate(-50%, -62%); }
   .tg-hat img, .tg-hat svg { width: 100%; height: auto; display: block; }
