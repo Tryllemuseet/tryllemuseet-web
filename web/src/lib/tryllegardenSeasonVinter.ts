@@ -56,7 +56,10 @@ export function buildVinter(jul: FarmSeason): FarmSeason {
       intro: [
         { who: 'jente', text: 'Se, {gutt}! Det har kommet masse snø i natt.' },
         { who: 'gutt',  text: 'Og noen har gått over tunet. Små fotspor, og tingene ligger igjen i snøen!' },
-        { who: 'jente', text: 'Jeg tror det er nissen. Hjelper du oss å finne det han har mistet?' },
+        { who: 'jente', text: 'Jeg tror det er nissen. Hjelper du oss å finne det han har mistet?', choices: [
+          { label: 'Ja, jeg hjelper til!', labelEn: 'Yes, I will help!', who: 'gutt', reply: 'Fint! Da leter vi sammen.', replyEn: 'Great! Then we will search together.' },
+          { label: 'Hva har han mistet?', labelEn: 'What did he lose?', who: 'gutt', reply: 'Votten, og kanskje mye mer. Se godt etter i snøen!', replyEn: 'His mitten, and maybe a lot more. Look closely in the snow!' },
+        ] },
         { who: 'nisse', text: 'Votten min ligger vel et sted i snøen, og kanskje mer til. Snøen sluker alt, den.' },
       ],
       task: 'Finn alle tingene nissen har mistet i snøen.',
@@ -611,7 +614,10 @@ export function buildVinter(jul: FarmSeason): FarmSeason {
       sceneAlt: 'Inne i fuglehuset: reirkasser med halm og egg, en tent lykt, et vindu mot vinterhimmelen og et trau. Nissen titter fram fra en reirkasse.',
       intro: [
         { who: 'gutt',  text: 'Dette er fuglehuset! Her bor hønene, og en kanin. Det er varmt og godt her inne.' },
-        { who: 'jente', text: 'Og der sitter kakaduen Loco! Han liker ikke kulda, så han bor inne om vinteren. Loco danser når han blir glad.' },
+        { who: 'jente', text: 'Og der sitter kakaduen Loco! Han liker ikke kulda, så han bor inne om vinteren. Loco danser når han blir glad.', choices: [
+          { label: 'Hei, Loco!', labelEn: 'Hello, Loco!', who: 'gutt', reply: 'Loco sier hei tilbake! Se, han vipper med toppfjæra.', replyEn: 'Loco says hello back! Look, he bobs his crest.' },
+          { label: 'Hvorfor danser han?', labelEn: 'Why does he dance?', who: 'gutt', reply: 'Han blir glad når noen er snille mot ham. Og når du teller riktig!', replyEn: 'He gets happy when people are kind to him. And when you count right!' },
+        ] },
         { who: 'gutt',  text: 'Nissen har prøvd å telle hønene og eggene, men han mister alltid tellingen.' },
         { who: 'nisse', text: 'En, to, tre ... og så glemmer jeg det igjen. Det er mange høner, vet du.' },
         { who: 'jente', text: 'Kan du hjelpe ham? Tell riktig, så danser Loco for deg.' },

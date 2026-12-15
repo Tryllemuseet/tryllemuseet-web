@@ -36,6 +36,18 @@ export interface FarmLine {
   pose?:   FarmPose
   text:    string
   textEn?: string
+  /** Optional answers the child can tap after this line (2–3, winter pack only so far). One
+   *  short reply follows, then the talk goes on. No score and no right answer. */
+  choices?: FarmChoice[]
+}
+
+export interface FarmChoice {
+  label:    string
+  labelEn?: string
+  reply:    string
+  replyEn?: string
+  /** Who answers; default: the speaker of the line the choices belong to. */
+  who?:     FarmSpeaker
 }
 
 /** One thing in a mini-game: something to find, a step to order, a bird. */

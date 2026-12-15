@@ -177,7 +177,8 @@ const paletteStyle = `--tg-sky:${pal.sky};--tg-ground:${pal.ground};--tg-accent:
   type Level = 'smanisse' | 'laerling' | 'mester'
   type Who = 'jente' | 'gutt' | 'nisse' | 'forteller' | 'jan'
   type Pose = 'hei' | 'peker' | 'overrasket' | 'jubler'
-  interface Line { who: Who; text: string; textEn?: string; pose?: Pose }
+  interface Choice { label: string; labelEn?: string; reply: string; replyEn?: string; who?: Who }
+  interface Line { who: Who; text: string; textEn?: string; pose?: Pose; choices?: Choice[] }
   interface Item {
     key: string; label: string; labelEn?: string; emoji?: string; imageUrl?: string
     x?: number; y?: number; from?: Level; order?: number; decoy?: boolean
@@ -979,6 +980,31 @@ const paletteStyle = `--tg-sky:${pal.sky};--tg-ground:${pal.ground};--tg-accent:
         i++
         next.textContent = i >= lines.length ? nextLabel : t('Videre ▶', 'Next ▶')
         el.scrollIntoView({ block: 'nearest', behavior: 'smooth' })
+        const choices = lines[i - 1].choices
+        if (choices && choices.length) {
+          // The child answers with one tap; one short reply follows, then the talk goes on.
+          const speaker = lines[i - 1].who
+          next.hidden = true
+          const box = document.createElement('div')
+          box.className = 'tg-choices'
+          choices.forEach(c => {
+            const b = document.createElement('button')
+            b.type = 'button'
+            b.className = 'tg-btn tg-btn--choice'
+            b.textContent = L(c, 'label')
+            b.addEventListener('click', () => {
+              box.remove()
+              talk.insertAdjacentHTML('beforeend', bubble({ who: c.who ?? speaker, text: c.reply, textEn: c.replyEn }))
+              const r = talk.lastElementChild!
+              auto(L(c, 'reply'), r)
+              r.scrollIntoView({ block: 'nearest', behavior: 'smooth' })
+              next.hidden = false
+              next.focus()
+            })
+            box.appendChild(b)
+          })
+          talk.after(box)
+        }
       }
       next.addEventListener('click', step)
       if (lines.length === 0) onEnd()
@@ -2775,6 +2801,8 @@ const paletteStyle = `--tg-sky:${pal.sky};--tg-ground:${pal.ground};--tg-accent:
   .tg-bubble--nisse { background: #fff8e6; font-family: var(--font-body); font-style: italic; }
   .tg-bubble--forteller { background: transparent; box-shadow: none; }
   .tg-bubble-body { flex: 1; }
+  .tg-choices { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-2); margin-top: var(--space-3); }
+  .tg-btn.tg-btn--choice { min-height: 48px; width: auto; background: #fff; color: inherit; border: 2px solid currentColor; }
   .tg-avatar { width: 64px; height: 64px; border-radius: 50%; object-fit: cover; object-position: center top; flex-shrink: 0; border: 3px solid var(--tg-glow); background: #fff; }
   .tg-avatar--book { display: flex; align-items: center; justify-content: center; font-size: 1.8rem; background: #fff; border-color: transparent; }
   .tg-who { font-size: .85rem; font-weight: 700; color: var(--tg-accent2); }
