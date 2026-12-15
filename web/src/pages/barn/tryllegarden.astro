@@ -222,7 +222,7 @@ const paletteStyle = `--tg-sky:${pal.sky};--tg-ground:${pal.ground};--tg-accent:
     secrets: boolean
   }
   interface Crystal { strokes: { c: number; p: number[] }[] }
-  interface SeasonSave { done: Record<string, { smor: boolean; n?: number }>; hats: string[]; finale: boolean; fav?: string[]; crystals?: Crystal[] }
+  interface SeasonSave { done: Record<string, { smor: boolean; n?: number }>; hats: string[]; finale: boolean; fav?: string[]; tried?: string[]; crystals?: Crystal[] }
   interface Store { level: Level | null; read: boolean | null; lang?: 'nb' | 'en'; seasons: Record<string, SeasonSave> }
 
   const dataEl = document.getElementById('tg-data')
@@ -295,6 +295,8 @@ const paletteStyle = `--tg-sky:${pal.sky};--tg-ground:${pal.ground};--tg-accent:
     let finishedThisVisit = 0
     let restOfferedAt = 0
     let walkerAt: string | null = null
+    /** Places entered this visit, oldest first: the suggestion avoids the ones the child just came from. */
+    const visitedNow: string[] = []
     let walking = false
     const walkerWho: 'jente' | 'gutt' = Math.random() < 0.5 ? 'jente' : 'gutt'
     const levelIndex = (l: Level | undefined) => Math.max(0, LEVELS.indexOf(l ?? 'smanisse'))
@@ -1139,16 +1141,18 @@ const paletteStyle = `--tg-sky:${pal.sky};--tg-ground:${pal.ground};--tg-accent:
     function renderBook() {
       enterScreen('book')
       const fav = (mine.fav ??= [])
+      const tried = (mine.tried ??= [])
       const learned = season.places.filter(p => mine.done[p.key] && L(p, 'trickTitle'))
       const sorted = [...learned.filter(p => fav.includes(p.key)), ...learned.filter(p => !fav.includes(p.key))]
       show(`<div class="tg-card">
         <h1 class="tg-h1" tabindex="-1" data-focus>📖 ${t('Mine triks', 'My tricks')}</h1>
         <p class="tg-lead tg-lead--tight">${esc(learned.length
-          ? t(`Du har lært ${learned.length} triks. Øv på dem før du viser dem fram. Trykk på stjernen for å velge favoritter.`, `You have learned ${learned.length} ${learned.length === 1 ? 'trick' : 'tricks'}. Practise them before you show them. Tap the star to pick favourites.`)
+          ? t(`Du har lært ${learned.length} triks. Øv på dem før du viser dem fram. Trykk på stjernen for å velge favoritter, og merk «Jeg har prøvd» når du har øvd.`, `You have learned ${learned.length} ${learned.length === 1 ? 'trick' : 'tricks'}. Practise them before you show them. Tap the star to pick favourites, and tick «I have tried it» when you have.`)
           : t('Boka er tom ennå. Når du har besøkt et sted, kommer trikset ditt hit.', 'The book is empty for now. When you have visited a place, your trick will appear here.'))}</p>
         <ul class="tg-book">${sorted.map(p => `<li class="tg-book-row">
           <span class="tg-book-orn" aria-hidden="true">${ornamentOf(p)}</span>
-          <span class="tg-book-body"><strong>${esc(L(p, 'trickTitle'))}</strong><small>${esc(L(p, 'title'))}${p.trickAge ? ` · ${t(`fra ${p.trickAge} år`, `ages ${p.trickAge}+`)}` : ''}</small></span>
+          <span class="tg-book-body"><strong>${esc(L(p, 'trickTitle'))}</strong><small>${esc(L(p, 'title'))}${p.trickAge ? ` · ${t(`fra ${p.trickAge} år`, `ages ${p.trickAge}+`)}` : ''}</small>
+            <button type="button" class="tg-tried${tried.includes(p.key) ? ' is-on' : ''}" data-tried="${esc(p.key)}" aria-pressed="${tried.includes(p.key)}">${tried.includes(p.key) ? '✅' : '⬜'} ${t('Jeg har prøvd', 'I have tried it')}</button></span>
           <button type="button" class="tg-star${fav.includes(p.key) ? ' is-on' : ''}" data-fav="${esc(p.key)}" aria-pressed="${fav.includes(p.key)}" aria-label="${esc(t(`Favoritt: ${L(p, 'trickTitle')}`, `Favourite: ${L(p, 'trickTitle')}`))}">${fav.includes(p.key) ? '⭐' : '☆'}</button>
           <button type="button" class="tg-btn tg-btn--ghost tg-book-open" data-open="${esc(p.key)}">${t('Vis', 'Open')}</button>
         </li>`).join('')}</ul>
@@ -1159,6 +1163,13 @@ const paletteStyle = `--tg-sky:${pal.sky};--tg-ground:${pal.ground};--tg-accent:
         const k = b.dataset.fav!
         const i = fav.indexOf(k)
         if (i >= 0) fav.splice(i, 1); else fav.push(k)
+        save()
+        renderBook()
+      }))
+      root.querySelectorAll<HTMLButtonElement>('[data-tried]').forEach(b => b.addEventListener('click', () => {
+        const k = b.dataset.tried!
+        const i = tried.indexOf(k)
+        if (i >= 0) tried.splice(i, 1); else tried.push(k)
         save()
         renderBook()
       }))
@@ -1264,6 +1275,7 @@ const paletteStyle = `--tg-sky:${pal.sky};--tg-ground:${pal.ground};--tg-accent:
     interface Game { reveal: () => void; /** Optional state-aware whisper for hint step 1 or 2 (winter only). */ hint?: (step: 1 | 2) => string | null }
 
     function runPlace(place: Place) {
+      if (!visitedNow.includes(place.key)) visitedNow.push(place.key)
       // A place that was done before gets a short «welcome back» instead of the whole introduction.
       if (mine.done[place.key]) { renderReplay(place); return }
       enterScreen(place.key)
@@ -1279,7 +1291,13 @@ const paletteStyle = `--tg-sky:${pal.sky};--tg-ground:${pal.ground};--tg-accent:
       const places = season.places
       const i = after ? places.findIndex(p => p.key === after) : -1
       const order = [...places.slice(i + 1), ...places.slice(0, i + 1)]
-      return order.find(p => !mine.done[p.key] && isRequired(p)) ?? order.find(p => !mine.done[p.key]) ?? null
+      const open = order.filter(p => !mine.done[p.key])
+      // Prefer places not visited this time round (the child may have left one unfinished),
+      // never the one just come from unless it is the only one left.
+      const fresh = open.filter(p => !visitedNow.includes(p.key) && p.key !== after)
+      const pool = fresh.length ? fresh : open.filter(p => p.key !== after && p.key !== walkerAt)
+      const list = pool.length ? pool : open
+      return list.find(isRequired) ?? list[0] ?? null
     }
     /** Walk the child figure across the map to the place, then go in. Straight in when motion is reduced. */
     function goTo(place: Place) {
@@ -3111,16 +3129,34 @@ const paletteStyle = `--tg-sky:${pal.sky};--tg-ground:${pal.ground};--tg-accent:
       // Put the show together: three numbers from the nisse's tricks and a
       // magic word. There are no wrong choices.
       const compose = () => {
-        const tricks = season.places.map(p => L(p, 'trickTitle')).filter(Boolean)
+        // Only tricks the child has met (a season that needs every place has them all).
+        const learned = season.places.filter(p => mine.done[p.key]).map(p => L(p, 'trickTitle')).filter(Boolean)
+        const tricks = learned.length ? learned : season.places.map(p => L(p, 'trickTitle')).filter(Boolean)
+        const openings = [
+          t('Mine damer og herrer, kuer og sauer!', 'Ladies and gentlemen, cows and sheep!'),
+          t('Kom nærmere, alle sammen!', 'Come closer, everyone!'),
+          t('Nå skal dere få se noe helt ufattelig!', 'Now you will see something quite unbelievable!'),
+        ]
+        let opening = openings[0]
         const words = ((lang === 'en' && season.showWordsEn?.length ? season.showWordsEn : season.showWords) ?? []).map(fill)
         if (!words.length) words.push('Hokus pokus')
         const slots = [t('Først', 'First'), t('Så', 'Then'), t('Til slutt', 'Last')].slice(0, Math.min(3, tricks.length))
         const chosen: (string | null)[] = slots.map(() => null)
         let word = words[0]
+        // «Velg for meg»: a whole show in one tap.
+        const surprise = () => {
+          const mix = shuffle([...tricks])
+          slots.forEach((_, n) => { chosen[n] = mix[n] ?? null })
+          opening = pick(openings)
+          word = pick(words)
+        }
         const draw = () => {
           show(`<div class="tg-card">
             <h1 class="tg-h1" tabindex="-1" data-focus>${t('Lag forestillingen', 'Plan the show')}</h1>
-            <p class="tg-lead tg-lead--tight">${t('Velg tre triks, ett til hver plass. Alt du velger, blir bra!', 'Choose three tricks, one for each spot. Whatever you choose will be good!')}</p>
+            <p class="tg-lead tg-lead--tight">${t('Velg ett til tre triks. Alt du velger, blir bra! Eller trykk «Velg for meg».', 'Choose one to three tricks. Whatever you choose will be good! Or tap “Choose for me”.')}</p>
+            <p class="tg-center"><button type="button" class="tg-btn tg-btn--ghost" id="tg-surprise">🎲 ${t('Velg for meg', 'Choose for me')}</button></p>
+            <fieldset class="tg-slotpick"><legend>${t('Åpningen', 'The opening')}</legend>
+              <div class="tg-cards">${openings.map((o, k) => `<button type="button" class="tg-cardbtn${o === opening ? ' is-picked' : ''}" data-open="${k}" aria-pressed="${o === opening}"><span>${esc(o)}</span></button>`).join('')}</div></fieldset>
             ${slots.map((label, n) => `<fieldset class="tg-slotpick"><legend>${esc(label)}</legend>
               <div class="tg-cards">${tricks.map((tr, k) => {
                 const taken = chosen.some((c, m) => c === tr && m !== n)
@@ -3128,12 +3164,19 @@ const paletteStyle = `--tg-sky:${pal.sky};--tg-ground:${pal.ground};--tg-accent:
               }).join('')}</div></fieldset>`).join('')}
             <fieldset class="tg-slotpick"><legend>${t('Trylleordet', 'The magic word')}</legend>
               <div class="tg-cards">${words.map((w, k) => `<button type="button" class="tg-cardbtn${w === word ? ' is-picked' : ''}" data-word="${k}" aria-pressed="${w === word}"><span>${esc(w)}!</span></button>`).join('')}</div></fieldset>
-            <p class="tg-center"><button type="button" class="tg-btn tg-btn--glow" id="tg-showtime"${chosen.includes(null) ? ' disabled' : ''}>🎩 ${t('Start forestillingen', 'Start the show')}</button></p>
+            <p class="tg-center"><button type="button" class="tg-btn tg-btn--glow" id="tg-showtime"${chosen.every(c => c === null) ? ' disabled' : ''}>🎩 ${t('Start forestillingen', 'Start the show')}</button></p>
           </div>`)
           root.querySelectorAll<HTMLButtonElement>('[data-slot]').forEach(b => b.addEventListener('click', () => {
             const n = Number(b.dataset.slot)
             const tr = tricks[Number(b.dataset.trick)]
             chosen[n] = chosen[n] === tr ? null : tr
+            const y = window.scrollY
+            draw()
+            window.scrollTo(0, y)
+          }))
+          root.querySelector('#tg-surprise')!.addEventListener('click', () => { surprise(); draw(); window.scrollTo(0, 0) })
+          root.querySelectorAll<HTMLButtonElement>('[data-open]').forEach(b => b.addEventListener('click', () => {
+            opening = openings[Number(b.dataset.open)]
             const y = window.scrollY
             draw()
             window.scrollTo(0, y)
@@ -3147,10 +3190,11 @@ const paletteStyle = `--tg-sky:${pal.sky};--tg-ground:${pal.ground};--tg-accent:
           root.querySelector('#tg-showtime')!.addEventListener('click', perform)
         }
         const perform = () => {
-          const [a, b, c] = chosen as string[]
+          const acts = chosen.filter((c): c is string => !!c)
+          const [a, b, c] = acts
           const lines: Line[] = [
             { who: 'forteller', text: t('Lyktene dempes. Kua, hesten, sauene og katten sitter helt stille.', 'The lanterns dim. The cow, the horse, the sheep and the cat sit perfectly still.') },
-            { who: 'jente', pose: 'jubler', text: t(`Mine damer og herrer, kuer og sauer! Først: ${a}. ${word}!`, `Ladies and gentlemen, cows and sheep! First: ${a}. ${word}!`) },
+            { who: 'jente', pose: 'jubler', text: acts.length > 1 ? t(`${opening} Først: ${a}. ${word}!`, `${opening} First: ${a}. ${word}!`) : t(`${opening} Her kommer det: ${a}. ${word}!`, `${opening} Here it comes: ${a}. ${word}!`) },
             { who: 'forteller', text: t('Dyra måper. Katten glemmer å vaske seg.', 'The animals gape. The cat forgets to wash.') },
             ...(b ? [{ who: 'gutt' as Who, pose: 'jubler' as Pose, text: t(`Og nå: ${b}. ${word}!`, `And now: ${b}. ${word}!`) }] : []),
             ...(c ? [{ who: 'jente' as Who, pose: 'jubler' as Pose, text: t(`Til slutt det aller beste: ${c}. Alle sammen: ${word}!`, `And last, the very best: ${c}. All together: ${word}!`) }] : []),
@@ -3698,6 +3742,8 @@ const paletteStyle = `--tg-sky:${pal.sky};--tg-ground:${pal.ground};--tg-accent:
   .tg-book-body { flex: 1; display: grid; text-align: left; }
   .tg-book-body small { color: #4a5b6c; }
   .tg-star { background: none; border: 0; font-size: 1.7rem; min-width: 44px; min-height: 44px; cursor: pointer; }
+  .tg-tried { background: none; border: 0; padding: .3rem 0; min-height: 44px; font: inherit; font-size: .9rem; color: inherit; cursor: pointer; text-align: left; }
+  .tg-tried.is-on { font-weight: 700; }
   .tg-star:not(.is-on) { color: #9fb3c8; }
   .tg-star.is-on { filter: drop-shadow(0 0 4px #f5b942); }
   .tg-book-open { min-height: 44px; width: auto; padding: .4rem .8rem; }
