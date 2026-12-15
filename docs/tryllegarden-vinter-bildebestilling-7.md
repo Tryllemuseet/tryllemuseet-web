@@ -65,3 +65,7 @@ Barnet henger opp snøkrystaller de har tegnet, i et vindu. I dag er det en blå
 ## Ikke i bestillingen
 
 Alt annet vinterspillet bruker er levert (se bestilling nr. 6). Julepakken er uberørt.
+
+## Status 15. desember 2026
+
+Levert og lagt inn: alle seksten snømannlag (`snomann/*.webp`), flosshatt og kanin i hatt (`ting/kaninhatt.webp`, `ting/kanin-titter.webp`; kaninen skal bli i hatten, så `kanin-hopper.webp` ligger klar men er ikke i bruk ennå) og vinduskarmen (`ting/vindu-ramme.webp`, beskåret i koden). Alt er fra denne bestillingen; ingenting gjenstår.

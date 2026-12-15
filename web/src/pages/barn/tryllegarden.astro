@@ -795,35 +795,38 @@ const paletteStyle = `--tg-sky:${pal.sky};--tg-ground:${pal.ground};--tg-accent:
     // With the big tree picture the slots are in % of the tree box (about 3:8), wide at the bottom, narrow at the top.
     const IMG_TREE_SLOTS = [[50, 20], [44, 32], [56, 32], [38, 45], [50, 45], [62, 45], [32, 58], [44, 58], [56, 58], [68, 58], [26, 72], [38, 72], [50, 72], [62, 72]]
     // Winter: the pieces gather around the snowman (in % of the snowman's box; some are outside it, on the snow).
-    // Winter: the child builds the snowman from parts, one new part per finished place. The parts are
-    // drawn in code for now (viewBox 0 0 200 266, layered); painted layers can replace them later
-    // (docs/tryllegarden-vinter-bildebestilling-7.md).
-    const SNOW_PARTS: { id: string; icon: string; nb: string; en: string; svg: string }[] = [
-      { id: 'bunn', icon: '⚪', nb: 'Nederste kule', en: 'Bottom ball', svg: '<circle cx="100" cy="196" r="58" fill="#f4f9ff" stroke="#7f9fc0" stroke-width="3.5"/>' },
-      { id: 'midt', icon: '⚪', nb: 'Midtkule', en: 'Middle ball', svg: '<circle cx="100" cy="120" r="43" fill="#f8fbff" stroke="#7f9fc0" stroke-width="3.5"/>' },
-      { id: 'hode', icon: '⚪', nb: 'Hode', en: 'Head', svg: '<circle cx="100" cy="64" r="31" fill="#ffffff" stroke="#7f9fc0" stroke-width="3.5"/>' },
-      { id: 'oyne', icon: '👀', nb: 'Øyne', en: 'Eyes', svg: '<circle cx="90" cy="57" r="3.8" fill="#222"/><circle cx="110" cy="57" r="3.8" fill="#222"/>' },
-      { id: 'nese', icon: '🥕', nb: 'Nese', en: 'Nose', svg: '<path d="M100 63 L130 70 L100 75Z" fill="#f08a24" stroke="#c96a10" stroke-width="1.5"/>' },
-      { id: 'munn', icon: '😊', nb: 'Munn', en: 'Mouth', svg: '<g fill="#222"><circle cx="86" cy="76" r="2"/><circle cx="92" cy="81" r="2"/><circle cx="100" cy="83" r="2"/><circle cx="108" cy="81" r="2"/><circle cx="114" cy="76" r="2"/></g>' },
-      { id: 'knapper', icon: '🔘', nb: 'Knapper', en: 'Buttons', svg: '<g fill="#222"><circle cx="100" cy="106" r="4"/><circle cx="100" cy="122" r="4"/><circle cx="100" cy="138" r="4"/></g>' },
-      { id: 'skjerf', icon: '🧣', nb: 'Skjerf', en: 'Scarf', svg: '<path d="M70 92 Q100 108 130 92 L132 103 Q100 119 68 103Z" fill="#c0392b"/><rect x="114" y="104" width="14" height="34" rx="3" fill="#c0392b"/><path d="M114 114 H128 M114 124 H128" stroke="#fff" stroke-width="3"/>' },
-      { id: 'armer', icon: '🌿', nb: 'Armer', en: 'Arms', svg: '<g stroke="#6b4a2b" stroke-width="4" stroke-linecap="round" fill="none"><path d="M62 112 L22 92 M34 98 L28 84 M142 112 L178 92 M168 97 L174 83"/></g>' },
-      { id: 'votter', icon: '🧤', nb: 'Votter', en: 'Mittens', svg: '<circle cx="20" cy="91" r="8" fill="#c0392b"/><circle cx="180" cy="91" r="8" fill="#c0392b"/>' },
-      { id: 'orevarmere', icon: '🎧', nb: 'Ørevarmere', en: 'Ear muffs', svg: '<path d="M71 56 Q100 22 129 56" fill="none" stroke="#3b7ddd" stroke-width="6"/><circle cx="69" cy="62" r="10" fill="#3b7ddd"/><circle cx="131" cy="62" r="10" fill="#3b7ddd"/>' },
-      { id: 'kost', icon: '🧹', nb: 'Kost', en: 'Broom', svg: '<path d="M168 248 L182 150" stroke="#8a6a3f" stroke-width="4" stroke-linecap="round"/><path d="M156 252 L180 232 L196 250Z" fill="#c9a24a" stroke="#8a6a3f" stroke-width="2"/>' },
-      { id: 'fugl', icon: '🐦', nb: 'Fugl', en: 'Bird', svg: '<ellipse cx="170" cy="82" rx="9" ry="7" fill="#3b7ddd"/><circle cx="177" cy="77" r="4.5" fill="#3b7ddd"/><path d="M181 77 L187 79 L181 80Z" fill="#f6c453"/><circle cx="178" cy="76" r="1" fill="#fff"/>' },
-      { id: 'lykt', icon: '🏮', nb: 'Lykt', en: 'Lantern', svg: '<circle cx="34" cy="232" r="20" fill="#f6c453" opacity=".28"/><rect x="26" y="220" width="16" height="22" rx="3" fill="#f6c453" stroke="#7a5a1a" stroke-width="2"/><path d="M29 220 Q34 210 39 220" fill="none" stroke="#7a5a1a" stroke-width="2"/>' },
-      { id: 'snofnugg', icon: '❄️', nb: 'Snøfnugg', en: 'Snowflakes', svg: '<g font-size="16" text-anchor="middle"><text x="22" y="50">❄️</text><text x="176" y="140">❄️</text><text x="30" y="160">❄️</text></g>' },
-      { id: 'stjerne', icon: '⭐', nb: 'Stjerne', en: 'Star', svg: '<text x="158" y="40" font-size="20" text-anchor="middle">⭐</text>' },
+    // Winter: the child builds the snowman from parts, one new part per finished place. Each part is a
+    // painted layer on the same 1200 × 1600 canvas (images/tryllegarden/snomann/<id>.webp), stacked in SNOW_Z.
+    const SNOW_PARTS: { id: string; icon: string; nb: string; en: string }[] = [
+      { id: 'bunn', icon: '⚪', nb: 'Nederste kule', en: 'Bottom ball' },
+      { id: 'midt', icon: '⚪', nb: 'Midtkule', en: 'Middle ball' },
+      { id: 'hode', icon: '⚪', nb: 'Hode', en: 'Head' },
+      { id: 'oyne', icon: '👀', nb: 'Øyne', en: 'Eyes' },
+      { id: 'nese', icon: '🥕', nb: 'Nese', en: 'Nose' },
+      { id: 'munn', icon: '😊', nb: 'Munn', en: 'Mouth' },
+      { id: 'knapper', icon: '🔘', nb: 'Knapper', en: 'Buttons' },
+      { id: 'skjerf', icon: '🧣', nb: 'Skjerf', en: 'Scarf' },
+      { id: 'armer', icon: '🌿', nb: 'Armer', en: 'Arms' },
+      { id: 'votter', icon: '🧤', nb: 'Votter', en: 'Mittens' },
+      { id: 'orevarmere', icon: '🎧', nb: 'Ørevarmere', en: 'Ear muffs' },
+      { id: 'kost', icon: '🧹', nb: 'Kost', en: 'Broom' },
+      { id: 'fugl', icon: '🐦', nb: 'Fugl', en: 'Bird' },
+      { id: 'lykt', icon: '🏮', nb: 'Lykt', en: 'Lantern' },
+      { id: 'snofnugg', icon: '❄️', nb: 'Snøfnugg', en: 'Snowflakes' },
+      { id: 'stjerne', icon: '⭐', nb: 'Stjerne', en: 'Star' },
     ]
+    /** Back to front: arms behind the body parts, the broom, bird and lantern in front. */
+    const SNOW_Z = ['bunn', 'midt', 'armer', 'votter', 'hode', 'oyne', 'nese', 'munn', 'knapper', 'skjerf', 'orevarmere', 'kost', 'lykt', 'fugl', 'snofnugg', 'stjerne']
     /** Parts the child has earned (one per finished place) and has put on so far. */
     const snowEarned = () => Math.min(SNOW_PARTS.length, season.places.filter(p => mine.done[p.key]).length)
     const snowPlaced = () => (mine.snow ??= []).filter(id => SNOW_PARTS.some(p => p.id === id))
-    const snowmanSvg = (placed: string[], cls = '') =>
-      `<svg class="${cls}" viewBox="0 0 200 266" aria-hidden="true"><ellipse cx="100" cy="256" rx="70" ry="8" fill="#9db8d3" opacity=".45"/>`
-      + SNOW_PARTS.slice(0, 3).filter(p => !placed.includes(p.id)).map(p => `<g opacity=".28" style="filter:grayscale(1)">${p.svg.replace(/fill="#[0-9a-f]+"/i, 'fill="#cfd8e2"')}</g>`).join('')
-      + SNOW_PARTS.filter(p => placed.includes(p.id)).map(p => `<g class="tg-spart">${p.svg}</g>`).join('')
-      + '</svg>'
+    const snowmanSvg = (placed: string[], cls = '') => {
+      const img = (id: string, extra = '') => `<img class="tg-spart${extra}" src="/images/tryllegarden/snomann/${id}.webp" alt="" loading="lazy" decoding="async">`
+      return `<div class="tg-snowstack ${cls}" aria-hidden="true">`
+        + ['bunn', 'midt', 'hode'].filter(id => !placed.includes(id)).map(id => img(id, ' tg-spart--ghost')).join('')
+        + SNOW_Z.filter(id => placed.includes(id)).map(id => img(id)).join('')
+        + '</div>'
+    }
     let lastGrowth = 0
     const TREE_SLOTS = [[50, 40], [36, 60], [64, 60], [50, 72], [28, 82], [72, 82], [44, 88], [58, 52], [60, 90], [46, 50], [54, 80], [34, 72], [42, 66], [66, 74]]
     // Which places a level must play: the youngest get fewer (`requiredFor` per
@@ -1082,6 +1085,7 @@ const paletteStyle = `--tg-sky:${pal.sky};--tg-ground:${pal.ground};--tg-accent:
         </p>
         <h2 class="tg-h2">${t('Vinduet', 'The window')}</h2>
         <div class="tg-cs-window" id="tg-cs-window"></div>
+        <p class="tg-note tg-center tg-cs-empty">${t('Vinduet er tomt. Heng opp din første snøkrystall!', 'The window is empty. Hang up your first snow crystal!')}</p>
         <p class="tg-center"><button type="button" class="tg-btn" id="tg-back">🗺️ ${t('Tilbake til gården', 'Back to the farm')}</button></p>
       </div>`)
       const wrap = root.querySelector<HTMLElement>('#tg-cs-wrap')!
@@ -1119,10 +1123,13 @@ const paletteStyle = `--tg-sky:${pal.sky};--tg-ground:${pal.ground};--tg-accent:
         svg.addEventListener('pointerup', stop)
         svg.addEventListener('pointercancel', stop)
       }
+      const PANES = [[24.0, 26.9], [76.0, 26.9], [39.2, 50.8], [60.5, 50.8], [24.0, 74.6], [76.0, 74.6]]
       const paintWindow = () => {
-        win.innerHTML = saved.length
-          ? saved.map((c, i) => `<button type="button" class="tg-cs-thumb" data-i="${i}" aria-label="${esc(t(`Snøkrystall ${i + 1}. Trykk for å lage videre.`, `Snow crystal ${i + 1}. Tap to keep working on it.`))}">${crystalSvg(c, `tg-cs-w${i}`)}</button>`).join('')
-          : `<p class="tg-note">${t('Vinduet er tomt. Heng opp din første snøkrystall!', 'The window is empty. Hang up your first snow crystal!')}</p>`
+        win.innerHTML = `<img class="tg-cs-frame" src="/images/tryllegarden/ting/vindu-ramme.webp" alt="">` + (saved.length
+          ? saved.map((c, i) => `<button type="button" class="tg-cs-thumb" style="left:${PANES[i % PANES.length][0]}%;top:${PANES[i % PANES.length][1]}%" data-i="${i}" aria-label="${esc(t(`Snøkrystall ${i + 1}. Trykk for å lage videre.`, `Snow crystal ${i + 1}. Tap to keep working on it.`))}">${crystalSvg(c, `tg-cs-w${i}`)}</button>`).join('')
+          : '')
+        win.classList.toggle('is-empty', !saved.length)
+        root.querySelector<HTMLElement>('.tg-cs-empty')!.hidden = saved.length > 0
         win.querySelectorAll<HTMLButtonElement>('.tg-cs-thumb').forEach(b => b.addEventListener('click', () => {
           cr = JSON.parse(JSON.stringify(saved[Number(b.dataset.i)]))
           paint()
@@ -2829,8 +2836,8 @@ const paletteStyle = `--tg-sky:${pal.sky};--tg-ground:${pal.ground};--tg-accent:
         board.innerHTML = `
           <svg class="tg-machine" viewBox="0 0 ${W} 96" role="img" aria-label="${t('Maskin med tannhjul', 'Machine with gears')}">
             ${gears}
-            <text class="tg-hat-rabbit" x="${hatX}" y="${CY - 6}" font-size="26" text-anchor="middle">🐰</text>
-            <text x="${hatX}" y="${CY + 22}" font-size="30" text-anchor="middle">🎩</text>
+            <image href="/images/tryllegarden/ting/kaninhatt.webp" x="${hatX - 34}" y="${CY - 38}" width="68" height="68"/>
+            <image class="tg-hat-rabbit" href="/images/tryllegarden/ting/kanin-titter.webp" x="${hatX - 34}" y="${CY - 38}" width="68" height="68"/>
           </svg>
           <p class="tg-center"><button type="button" class="tg-btn" id="tg-crank">🔄 ${t('Sveiv!', 'Crank!')}</button></p>
           <div class="tg-spares" role="group" aria-label="${t('Tannhjul å velge mellom', 'Gears to choose from')}">${spares.filter(s => !s.used).map(s =>
@@ -3407,8 +3414,8 @@ const paletteStyle = `--tg-sky:${pal.sky};--tg-ground:${pal.ground};--tg-accent:
   .tg-gslot { cursor: pointer; }
   .tg-gslot.is-hint circle:first-child { stroke: var(--tg-glow); stroke-width: 4; }
   .tg-gslot.is-shake { animation: tg-shake .35s; }
-  .tg-hat-rabbit { opacity: 0; transform: translateY(18px); transition: opacity .5s .3s, transform .6s .3s; }
-  .tg-machine.is-done .tg-hat-rabbit { opacity: 1; transform: translateY(-4px); }
+  .tg-hat-rabbit { opacity: 0; transition: opacity .6s .3s; }
+  .tg-machine.is-done .tg-hat-rabbit { opacity: 1; }
   .tg-spares { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: var(--space-3); margin-top: var(--space-2); }
   .tg-spare { background: #fff; border: 3px solid transparent; border-radius: 16px; padding: 6px; cursor: pointer; max-width: 120px; box-shadow: var(--shadow-sm); }
   .tg-spare svg { width: 100%; height: auto; display: block; }
@@ -3701,22 +3708,26 @@ const paletteStyle = `--tg-sky:${pal.sky};--tg-ground:${pal.ground};--tg-accent:
   /* Map */
   .tg-map { aspect-ratio: 16 / 12; --ar: 1.333; }
   /* Winter: the snowman's own screen. */
-  .tg-snowview { position: relative; margin: var(--space-3) 0; padding: 20% 0 26%; border-radius: 16px; overflow: hidden;
+  .tg-snowview { position: relative; margin: var(--space-3) 0; padding: 4% 0 4%; border-radius: 16px; overflow: hidden;
     background: linear-gradient(#dcebf7, #f4f9fd 70%, #fff); }
-  .tg-snowview-box { position: relative; width: min(62%, 17rem); margin: 0 auto; }
+  .tg-snowview-box { position: relative; width: min(70%, 19rem); margin: 0 auto; }
   .tg-snowview-pic { width: 100%; height: auto; display: block; filter: drop-shadow(0 .4rem .5rem rgba(0, 0, 0, .3)); }
   .tg-parts { display: grid; grid-template-columns: repeat(auto-fill, minmax(5.2rem, 1fr)); gap: .5rem; margin: var(--space-3) 0; }
   .tg-part { display: flex; flex-direction: column; align-items: center; gap: .1rem; min-height: 4.2rem; padding: .4rem .2rem; border: 2px solid #b7cde2; border-radius: 12px; background: #fff; font: inherit; cursor: pointer; color: inherit; }
   .tg-part > span { font-size: 1.6rem; line-height: 1.2; }
   .tg-part small { font-size: .75rem; line-height: 1.1; text-align: center; }
   .tg-part.is-on { background: #e3f1ff; border-color: #3b7ddd; box-shadow: inset 0 0 0 2px #fff; }
-  .tg-tree--grow svg.tg-tree-pic { width: 100%; height: auto; display: block; filter: drop-shadow(0 .4rem .5rem rgba(0, 0, 0, .35)); }
-  .tg-spart { animation: tg-spart-in .45s ease-out; transform-box: fill-box; transform-origin: center; }
+  .tg-snowstack { position: relative; width: 100%; aspect-ratio: 3 / 4; }
+  .tg-snowstack .tg-spart { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 .2rem .3rem rgba(0, 0, 0, .18)); }
+  .tg-snowstack .tg-spart--ghost { opacity: .22; filter: grayscale(1) brightness(.9); animation: none; }
+  .tg-tree--grow .tg-snowstack.tg-tree-pic { filter: none; }
+  .tg-spart { animation: tg-spart-in .45s ease-out; }
   @keyframes tg-spart-in { from { opacity: 0; transform: scale(.7); } to { opacity: 1; transform: scale(1); } }
   @media (prefers-reduced-motion: reduce) { .tg-spart { animation: none; } }
   .tg-snowview .tg-ornament { font-size: clamp(1.7rem, 9vw, 2.8rem); width: max-content; }
   .tg-snowview .tg-orn-img { width: clamp(40px, 12vw, 68px); }
-  .tg-snowview .tg-treetop { top: 5%; }
+  .tg-snowview .tg-treetop { top: 26%; }
+  .tg-tree--grow .tg-treetop { top: 26%; }
   .tg-snowview .tg-top-img { width: clamp(50px, 16vw, 90px); }
   .tg-tree { position: absolute; left: 62%; top: 52%; width: 13%; transform: translate(-50%, -50%); }
   .tg-tree svg { width: 100%; height: auto; display: block; }
@@ -3787,8 +3798,9 @@ const paletteStyle = `--tg-sky:${pal.sky};--tg-ground:${pal.ground};--tg-accent:
   .tg-cs-col.is-on { box-shadow: 0 0 0 4px var(--tg-glow); transform: scale(1.1); }
   .tg-cs-acts { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-2); }
   .tg-cs-acts .tg-btn { width: auto; min-height: 44px; }
-  .tg-cs-window { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-2); background: #e8f1f9; border-radius: 16px; padding: var(--space-3); margin-bottom: var(--space-4); }
-  .tg-cs-thumb { width: 29%; min-width: 84px; background: none; border: 0; padding: 0; cursor: pointer; }
+  .tg-cs-window { position: relative; aspect-ratio: 1.174 / 1; background: #cfe3f2; border-radius: 12px; overflow: hidden; margin-bottom: var(--space-4); }
+  .tg-cs-frame { position: absolute; max-width: none; left: -19.4%; top: -4.3%; width: 138.9%; height: 108.7%; pointer-events: none; z-index: 2; }
+  .tg-cs-thumb { position: absolute; z-index: 1; width: 13%; transform: translate(-50%, -50%); min-width: 44px; min-height: 44px; background: none; border: 0; padding: 0; cursor: pointer; }
   .tg-cs-thumb svg { width: 100%; height: auto; display: block; }
   .tg-book { list-style: none; margin: 0 0 var(--space-4); padding: 0; display: grid; gap: var(--space-2); }
   .tg-book-row { display: flex; align-items: center; gap: var(--space-3); background: #fff; border-radius: 16px; padding: var(--space-2) var(--space-3); box-shadow: var(--shadow-sm); }
