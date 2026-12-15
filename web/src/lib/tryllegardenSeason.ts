@@ -23,8 +23,8 @@ export type FarmLevel = 'smanisse' | 'laerling' | 'mester'
 export const FARM_LEVELS: FarmLevel[] = ['smanisse', 'laerling', 'mester']
 
 /** Mini-game mechanics the engine can play. A new one needs code. */
-export type FarmMechanic = 'finn' | 'rekkefolge' | 'husk' | 'folg-traden' | 'monster' | 'flett' | 'forandret' | 'tenn' | 'gjett' | 'tell' | 'sorter' | 'skygge' | 'utenfor' | 'memory' | 'speil' | 'tankeleser'
-export const FARM_MECHANICS: FarmMechanic[] = ['finn', 'rekkefolge', 'husk', 'folg-traden', 'monster', 'flett', 'forandret', 'tenn', 'gjett', 'tell', 'sorter', 'skygge', 'utenfor', 'memory', 'speil', 'tankeleser']
+export type FarmMechanic = 'finn' | 'rekkefolge' | 'husk' | 'folg-traden' | 'monster' | 'flett' | 'forandret' | 'tenn' | 'gjett' | 'tell' | 'sorter' | 'skygge' | 'utenfor' | 'memory' | 'speil' | 'tankeleser' | 'tannhjul'
+export const FARM_MECHANICS: FarmMechanic[] = ['finn', 'rekkefolge', 'husk', 'folg-traden', 'monster', 'flett', 'forandret', 'tenn', 'gjett', 'tell', 'sorter', 'skygge', 'utenfor', 'memory', 'speil', 'tankeleser', 'tannhjul']
 
 export type FarmSpeaker = 'jente' | 'gutt' | 'nisse' | 'forteller' | 'jan'
 
@@ -95,7 +95,7 @@ export interface FarmLevelParams {
    * husk = birds to remember, folg-traden = braids, monster = biscuits in the
    * row, flett = squares per side, forandret = things on the shelf,
    * tenn = lanterns, gjett = the first number is how many rounds are played,
-   * tell = the most things in a round, sorter = candles in a round.
+   * tell = the most things in a round, sorter = candles in a round, tannhjul = missing gears in a round.
    */
   rounds?: number[]
   /** husk: the last round must be answered backwards. */

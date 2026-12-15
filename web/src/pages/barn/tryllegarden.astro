@@ -187,7 +187,7 @@ const paletteStyle = `--tg-sky:${pal.sky};--tg-ground:${pal.ground};--tg-accent:
   interface Clue { text: string; textEn?: string; answer: string; levels?: Level[] }
   interface Place {
     key: string; slot?: number; title: string; titleEn?: string
-    mechanic: 'finn' | 'rekkefolge' | 'husk' | 'folg-traden' | 'monster' | 'flett' | 'forandret' | 'tenn' | 'gjett' | 'tell' | 'sorter' | 'skygge' | 'utenfor' | 'memory' | 'speil' | 'tankeleser'
+    mechanic: 'finn' | 'rekkefolge' | 'husk' | 'folg-traden' | 'monster' | 'flett' | 'forandret' | 'tenn' | 'gjett' | 'tell' | 'sorter' | 'skygge' | 'utenfor' | 'memory' | 'speil' | 'tankeleser' | 'tannhjul'
     clues?: Clue[]; pokes?: { x: number; y: number; r?: number; emoji: string; say: string; sayEn?: string }[]; bonus?: boolean; requiredFor?: Level[]
     icon: string; iconImageUrl?: string; mapX: number; mapY: number; ornament: string; ornamentImageUrl?: string
     backdrop?: string; sceneImageUrl?: string; sceneAlt?: string
@@ -1189,7 +1189,7 @@ const paletteStyle = `--tg-sky:${pal.sky};--tg-ground:${pal.ground};--tg-accent:
     }
 
     /** Mechanics played below the picture: the scene is only a strip of decor. */
-    const SHORT_SCENE = ['rekkefolge', 'folg-traden', 'monster', 'flett', 'gjett', 'sorter', 'skygge', 'utenfor', 'memory', 'speil', 'tankeleser']
+    const SHORT_SCENE = ['rekkefolge', 'folg-traden', 'monster', 'flett', 'gjett', 'sorter', 'skygge', 'utenfor', 'memory', 'speil', 'tankeleser', 'tannhjul']
 
     function playGame(place: Place) {
       enterScreen(place.key)
@@ -1278,6 +1278,7 @@ const paletteStyle = `--tg-sky:${pal.sky};--tg-ground:${pal.ground};--tg-accent:
         : place.mechanic === 'memory' ? gameMemory(place, board, api)
         : place.mechanic === 'speil' ? gameMirror(place, board, api)
         : place.mechanic === 'tankeleser' ? gameMindReader(place, board, api)
+        : place.mechanic === 'tannhjul' ? gameGears(place, board, api)
         : gameFind(place, scene, board, api)
 
       hintBtn.addEventListener('click', () => {
@@ -2461,6 +2462,157 @@ const paletteStyle = `--tg-sky:${pal.sky};--tg-ground:${pal.ground};--tg-accent:
       }
     }
 
+    // Minispill 17: tannhjul (the rabbit machine). A chain of gears runs from a crank to a top hat;
+    // some gears are missing. The child picks a spare of the right size for each gap, then cranks:
+    // only the connected gears turn, so a gap shows where the chain stops. All drawn as inline SVG.
+    function gameGears(place: Place, board: HTMLElement, api: GameApi): Game {
+      const gaps = roundsFor(place, { smanisse: [1], laerling: [1, 2], mester: [2, 3] })
+      const SIZES = [14, 18, 22, 26]
+      const CY = 44
+      interface Cog { r: number; gap: boolean }
+      interface Spare { id: number; r: number; used: boolean }
+      let round = 0
+      let chain: Cog[] = []
+      let spares: Spare[] = []
+      let sel: number | null = null
+      let cranked = false
+      let locked = false
+      let turnTimer = 0
+
+      const teeth = (r: number) => { const n = Math.max(6, Math.round((2 * Math.PI * r) / 9)); const d = (2 * Math.PI * r) / n / 2; return `${d.toFixed(2)} ${d.toFixed(2)}` }
+      const cogSvg = (r: number, cx: number, extra = '') =>
+        `<circle cx="${cx}" cy="${CY}" r="${r}" fill="none" stroke="#8a5a2b" stroke-width="6" stroke-dasharray="${teeth(r)}"/>
+         <circle cx="${cx}" cy="${CY}" r="${r - 3}" fill="#c98a45" stroke="#8a5a2b" stroke-width="1.5"/>
+         <circle cx="${cx}" cy="${CY}" r="${Math.max(3, r / 4)}" fill="#8a5a2b"/>
+         <line x1="${cx}" y1="${CY}" x2="${cx + r - 6}" y2="${CY}" stroke="#8a5a2b" stroke-width="2.5" stroke-linecap="round"/>${extra}`
+
+      function newRound() {
+        const n = gaps[round]
+        const radii = Array.from({ length: n + 3 }, () => pick(SIZES))
+        const idx = shuffle(Array.from({ length: radii.length - 1 }, (_, k) => k + 1)).slice(0, n)
+        chain = radii.map((r, k) => ({ r, gap: idx.includes(k) }))
+        const need = chain.filter(c => c.gap).map(c => c.r)
+        const spare = need.map(r => r)
+        const others = SIZES.filter(s => !need.includes(s))
+        if (others.length) spare.push(pick(others))
+        if (level() === 'mester' && others.length > 1) spare.push(pick(others.filter(o => o !== spare[spare.length - 1])))
+        spares = shuffle(spare).map((r, id) => ({ id, r, used: false }))
+        sel = null
+        cranked = false
+        locked = false
+        draw()
+        api.msg(t('Her mangler det hjul i maskinen. Sveiv og se hvor hjulene stopper!', 'Some gears are missing in the machine. Turn the crank and see where the gears stop!'))
+      }
+
+      function draw() {
+        let x = 8
+        const cx: number[] = []
+        chain.forEach((c, k) => { x += (k ? chain[k - 1].r : 0) + c.r; cx.push(x) })
+        const W = x + chain[chain.length - 1].r + 56
+        const gears = chain.map((c, k) => {
+          const dir = k % 2 ? -1 : 1
+          const dur = ((c.r / 22) * 1.6).toFixed(2)
+          if (c.gap) {
+            return `<g class="tg-gslot" data-i="${k}" role="button" tabindex="0" aria-label="${t('Tomt sted for et tannhjul', 'Empty place for a gear')}">
+              <circle cx="${cx[k]}" cy="${CY}" r="${c.r}" fill="rgba(255,255,255,.55)" stroke="#8a5a2b" stroke-width="2.5" stroke-dasharray="5 4"/>
+              <circle cx="${cx[k]}" cy="${CY}" r="${c.r + 6}" fill="transparent"/></g>`
+          }
+          const crank = k === 0 ? `<line x1="${cx[k]}" y1="${CY}" x2="${cx[k] + c.r * 0.8}" y2="${CY - c.r * 0.8}" stroke="#5b3a18" stroke-width="3.5" stroke-linecap="round"/><circle cx="${cx[k] + c.r * 0.8}" cy="${CY - c.r * 0.8}" r="4.5" fill="#d9534f" stroke="#5b3a18"/>` : ''
+          return `<g class="tg-gear" data-i="${k}" data-dir="${dir}" style="transform-origin:${cx[k]}px ${CY}px;--dur:${dur}s">${cogSvg(c.r, cx[k], crank)}</g>`
+        }).join('')
+        const hatX = cx[cx.length - 1] + chain[chain.length - 1].r + 28
+        board.innerHTML = `
+          <svg class="tg-machine" viewBox="0 0 ${W} 96" role="img" aria-label="${t('Maskin med tannhjul', 'Machine with gears')}">
+            ${gears}
+            <text class="tg-hat-rabbit" x="${hatX}" y="${CY - 6}" font-size="26" text-anchor="middle">🐰</text>
+            <text x="${hatX}" y="${CY + 22}" font-size="30" text-anchor="middle">🎩</text>
+          </svg>
+          <p class="tg-center"><button type="button" class="tg-btn" id="tg-crank">🔄 ${t('Sveiv!', 'Crank!')}</button></p>
+          <div class="tg-spares" role="group" aria-label="${t('Tannhjul å velge mellom', 'Gears to choose from')}">${spares.filter(s => !s.used).map(s =>
+            `<button type="button" class="tg-spare${sel === s.id ? ' is-sel' : ''}" data-id="${s.id}" aria-label="${t('Tannhjul', 'Gear')}" style="width:${(s.r * 2 + 12) * 1.25}px"><svg viewBox="${-(s.r + 6)} ${-(s.r + 6)} ${(s.r + 6) * 2} ${(s.r + 6) * 2}" aria-hidden="true">${cogSvg(s.r, 0).replace(new RegExp(`cy="${CY}"`, 'g'), 'cy="0"').replace(new RegExp(`y1="${CY}"`, 'g'), 'y1="0"').replace(new RegExp(`y2="${CY}"`, 'g'), 'y2="0"')}</svg></button>`).join('')}</div>`
+        board.querySelectorAll<SVGGElement>('.tg-gslot').forEach(g => {
+          const go = () => place2(Number(g.dataset.i))
+          g.addEventListener('click', go)
+          g.addEventListener('keydown', e => { if ((e as KeyboardEvent).key === 'Enter' || (e as KeyboardEvent).key === ' ') { e.preventDefault(); go() } })
+        })
+        board.querySelectorAll<HTMLButtonElement>('.tg-spare').forEach(b => b.addEventListener('click', () => choose(Number(b.dataset.id))))
+        board.querySelector('#tg-crank')!.addEventListener('click', crank)
+      }
+
+      const firstGap = () => chain.findIndex(c => c.gap)
+
+      function choose(id: number) {
+        if (locked) return
+        sel = id
+        const open = chain.map((c, k) => (c.gap ? k : -1)).filter(k => k >= 0)
+        if (open.length === 1) { place2(open[0]); return }
+        draw()
+        api.msg(t('Trykk på det tomme stedet der hjulet skal sitte.', 'Tap the empty place where the gear belongs.'))
+      }
+
+      function place2(i: number) {
+        if (locked) return
+        if (sel == null) { api.msg(t('Velg først et tannhjul nederst.', 'First choose a gear at the bottom.')); return }
+        const sp = spares.find(s => s.id === sel)!
+        const slot = chain[i]
+        if (sp.r !== slot.r) {
+          const g = board.querySelector(`.tg-gslot[data-i="${i}"]`)
+          g?.classList.remove('is-shake'); void (g as SVGGElement | null)?.getBoundingClientRect(); g?.classList.add('is-shake')
+          api.msg(sp.r > slot.r ? t('Det hjulet er for stort. Prøv et mindre.', 'That gear is too big. Try a smaller one.') : t('Det hjulet er for lite. Prøv et større.', 'That gear is too small. Try a bigger one.'))
+          sel = null
+          draw()
+          return
+        }
+        sp.used = true
+        slot.gap = false
+        sel = null
+        draw()
+        api.msg(chain.some(c => c.gap) ? t('Det passet! Er det flere hull?', 'It fits! Are there more gaps?') : t('Nå er kjeden hel. Sveiv!', 'The chain is whole now. Crank it!'))
+      }
+
+      async function crank() {
+        if (locked) return
+        cranked = true
+        const stop = firstGap()
+        const limit = stop < 0 ? chain.length : stop
+        board.querySelectorAll('.tg-gear').forEach(g => { if (Number((g as HTMLElement).dataset.i) < limit) g.classList.add('is-turning') })
+        window.clearTimeout(turnTimer)
+        if (stop >= 0) {
+          api.msg(t('Hjulene stopper her. Det mangler et hjul i mellomrommet!', 'The gears stop here. A gear is missing in the gap!'))
+          turnTimer = window.setTimeout(() => board.querySelectorAll('.tg-gear').forEach(g => g.classList.remove('is-turning')), 2600)
+          return
+        }
+        locked = true
+        board.querySelector('.tg-machine')?.classList.add('is-done')
+        api.msg(t('Alle hjulene går rundt! Se, kaninen titter fram!', 'All the gears turn! Look, the rabbit peeks out!'))
+        await api.wait(2800)
+        if (!board.isConnected) return
+        round++
+        if (round === gaps.length) { api.msg(t('Kaninmaskinen virker! Ferdig!', 'The rabbit machine works! Done!')); api.done(); return }
+        api.msg(t('Bra! Nå en ny maskin.', 'Well done! Now a new machine.'), false)
+        await api.wait(1200)
+        if (board.isConnected) newRound()
+      }
+
+      newRound()
+      return {
+        reveal() {
+          const k = firstGap()
+          if (k < 0) return
+          board.querySelector(`.tg-gslot[data-i="${k}"]`)?.classList.add('is-hint')
+          const sp = spares.find(s => !s.used && s.r === chain[k].r)
+          if (sp) board.querySelector(`.tg-spare[data-id="${sp.id}"]`)?.classList.add('is-hint')
+        },
+        hint(step) {
+          if (firstGap() < 0) return null
+          if (step === 1) return cranked
+            ? t('Se på det første mellomrommet. Hvilket hjul fyller det akkurat?', 'Look at the first gap. Which gear fills it exactly?')
+            : t('Sveiv først og se hvor hjulene stopper.', 'Crank first and see where the gears stop.')
+          return t('Hjulet må være like stort som mellomrommet.', 'The gear must be exactly as big as the gap.')
+        },
+      }
+    }
+
     // Minispill 11: sorter. Candles of different lengths; tap them from the
     // shortest to the longest (the last round on Tryllemester: the other way).
     function gameSort(place: Place, board: HTMLElement, api: GameApi): Game {
@@ -2916,6 +3068,22 @@ const paletteStyle = `--tg-sky:${pal.sky};--tg-ground:${pal.ground};--tg-accent:
   .tg-thing.is-found { opacity: 1; background: color-mix(in srgb, var(--tg-glow) 75%, transparent); box-shadow: 0 0 0 3px #fff; cursor: default; }
   .tg-btn.is-nudge { animation: tg-glow 1s ease-in-out infinite; box-shadow: 0 0 0 4px var(--tg-glow); }
   @media (prefers-reduced-motion: reduce) { .tg-btn.is-nudge { animation: none; } }
+  .tg-machine { width: 100%; max-height: 190px; display: block; background: #fff8e6; border-radius: 16px; }
+  .tg-gear.is-turning { animation: tg-spin var(--dur) linear infinite; }
+  .tg-gear[data-dir="-1"].is-turning { animation-name: tg-spin-rev; }
+  @keyframes tg-spin { to { transform: rotate(360deg); } }
+  @keyframes tg-spin-rev { to { transform: rotate(-360deg); } }
+  .tg-gslot { cursor: pointer; }
+  .tg-gslot.is-hint circle:first-child { stroke: var(--tg-glow); stroke-width: 4; }
+  .tg-gslot.is-shake { animation: tg-shake .35s; }
+  .tg-hat-rabbit { opacity: 0; transform: translateY(18px); transition: opacity .5s .3s, transform .6s .3s; }
+  .tg-machine.is-done .tg-hat-rabbit { opacity: 1; transform: translateY(-4px); }
+  .tg-spares { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: var(--space-3); margin-top: var(--space-2); }
+  .tg-spare { background: #fff; border: 3px solid transparent; border-radius: 16px; padding: 6px; cursor: pointer; max-width: 120px; box-shadow: var(--shadow-sm); }
+  .tg-spare svg { width: 100%; height: auto; display: block; }
+  .tg-spare.is-sel { border-color: var(--tg-glow); }
+  .tg-spare.is-hint { animation: tg-glow 1s ease-in-out infinite; }
+  @media (prefers-reduced-motion: reduce) { .tg-gear.is-turning { animation: none; filter: drop-shadow(0 0 3px #f5b942); } .tg-hat-rabbit { transition: none; } }
   .tg-num.is-dim, .tg-guess.is-dim { opacity: .3; filter: grayscale(1); }
   .is-hint { animation: tg-glow 1s ease-in-out infinite; border-radius: 16px; box-shadow: 0 0 0 4px var(--tg-glow); }
   .tg-hat { width: 14%; min-width: 56px; opacity: .92; transform: translate(-50%, -62%); }

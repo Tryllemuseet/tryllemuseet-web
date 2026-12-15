@@ -582,26 +582,22 @@ export function buildVinter(jul: FarmSeason): FarmSeason {
       ornamentImageUrl: '/images/tryllegarden/pynt/skrujern.webp',
       sceneImageUrl: '/images/tryllegarden/scene/sykkelverkstedet-vinter.webp',
       sceneAlt: 'Inne i sykkelverkstedet: en sykkel i reparasjonsstativ, en spark, hjul på veggen og en verktøytavle.',
+      mechanic: 'tannhjul',
+      // Number of missing gears per round (the Christmas screwdriver ranges do not apply).
+      levels: { smanisse: { rounds: [1] }, laerling: { rounds: [1, 2] }, mester: { rounds: [2, 3] } },
       intro: [
-        { who: 'gutt',  text: 'Denne kjelken har fått en bøyd meie! Her på verkstedet fikser de både sykler og kjelker.' },
-        { who: 'jente', text: 'Men se på verktøytavla. Nissen har lånt skrujernene og hengt dem hulter til bulter.' },
-        { who: 'nisse', text: 'Jeg skulle bare skru litt. Nå vet jeg ikke hvor noe av det hører hjemme.' },
-        { who: 'gutt',  text: 'Kan du henge dem på rekke, fra det korteste til det lengste? Da får vi fikset kjelken.' },
+        { who: 'gutt',  text: 'Se, en maskin i verkstedet! Den har sveiv, tannhjul og en flosshatt.' },
+        { who: 'jente', text: 'Den skal få en kanin til å titte opp av hatten. Men noen av tannhjulene mangler.' },
+        { who: 'nisse', text: 'Jeg skulle bare smøre litt. Så falt hjulene av, og nå vet jeg ikke hvilke som passer.' },
+        { who: 'gutt',  text: 'Hjulene må gripe i hverandre, så de snurrer sammen. Kan du sette dem på plass?' },
       ],
-      task: 'Trykk på skrujernene i rekkefølge: først det korteste, så det neste, helt til det lengste.',
-      items: [
-        { key: 'skrujern1', label: 'Skrujern', imageUrl: '/images/tryllegarden/verktoy/skrujern-1.webp', size: 137 },
-        { key: 'skrujern2', label: 'Skrujern', imageUrl: '/images/tryllegarden/verktoy/skrujern-2.webp', size: 160 },
-        { key: 'skrujern3', label: 'Skrujern', imageUrl: '/images/tryllegarden/verktoy/skrujern-3.webp', size: 181 },
-        { key: 'skrujern4', label: 'Skrujern', imageUrl: '/images/tryllegarden/verktoy/skrujern-4.webp', size: 204 },
-        { key: 'skrujern5', label: 'Skrujern', imageUrl: '/images/tryllegarden/verktoy/skrujern-5.webp', size: 227 },
-        { key: 'skrujern6', label: 'Skrujern', imageUrl: '/images/tryllegarden/verktoy/skrujern-6.webp', size: 250 },
-      ],
+      task: 'Velg riktig tannhjul til hvert tomme sted. Sveiv så kaninen titter fram.',
+      items: [],
       hints: [
-        'Sammenlign to og to som henger ved siden av hverandre.',
-        'Les beskjeden over verktøyene. Den sier om du skal begynne med det korteste eller det lengste.',
+        'Sveiv først og se hvor hjulene stopper.',
+        'Hjulet må være like stort som mellomrommet.',
       ],
-      done: 'Kjelken er som ny! En tryllekunstner har orden på tingene sine.',
+      done: 'Kaninen titter ut av hatten! Maskinen går som en klokke.',
       traditionShort:
         'Før i tida reparerte folk tingene sine i stedet for å kjøpe nytt. Om vinteren ble kjelker og sparker satt i stand.',
       traditionLong:
