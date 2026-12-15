@@ -103,7 +103,10 @@ export function buildVinter(jul: FarmSeason): FarmSeason {
       sceneAlt: 'Inne i fjøset: en tent lykt, høyballer, en kjele på bordet og en nysgjerrig ku.',
       intro: [
         { who: 'gutt',  text: 'Brrr, så kaldt det er ute! Alle dyra trenger noe varmt.' },
-        { who: 'jente', text: 'Nissen vil ha varm kakao etter morgenstellet. Skal vi lage den til ham?' },
+        { who: 'jente', text: 'Nissen vil ha varm kakao etter morgenstellet. Skal vi lage den til ham?', choices: [
+          { label: 'Ja, vi lager kakao!', labelEn: 'Yes, let us make cocoa!', who: 'gutt', reply: 'Det blir godt! Men først må vi få alt riktig, steg for steg.', replyEn: 'Lovely! But first we must get it all right, step by step.' },
+          { label: 'Har nissen gjort morgenstellet?', labelEn: 'Has the nisse done the morning chores?', who: 'gutt', reply: 'Det har han, før alle andre. Nå fortjener han noe varmt.', replyEn: 'He has, before everyone else. Now he deserves something warm.' },
+        ] },
         { who: 'nisse', text: 'Kakao, sier du? Det sier jeg ikke nei til. Jeg har passet dyra her siden før bestefar ble født.' },
         { who: 'gutt',  text: 'Da må vi gjøre alt i riktig rekkefølge. Kan du hjelpe oss?' },
       ],
@@ -198,7 +201,10 @@ export function buildVinter(jul: FarmSeason): FarmSeason {
       intro: [
         { who: 'gutt',  text: 'Her er det varmt og godt for Blakken! Men noen har hengt klær til tørk i stallen.' },
         { who: 'jente', text: 'Det er nissen. Han har knyttet en tråd til hver ting, så han finner dem igjen.' },
-        { who: 'nisse', text: 'Jeg knytter tråd på tingene mine, ellers glemmer jeg hvor jeg la dem. Det er alderen, det.' },
+        { who: 'nisse', text: 'Jeg knytter tråd på tingene mine, ellers glemmer jeg hvor jeg la dem. Det er alderen, det.', choices: [
+          { label: 'Hvor gammel er du?', labelEn: 'How old are you?', who: 'nisse', reply: 'Gammel nok til å ha glemt det. Følg trådene, så blir du ikke like glemsom som meg!', replyEn: 'Old enough to have forgotten. Follow the threads, and you will not be as forgetful as me!' },
+          { label: 'Jeg følger trådene!', labelEn: 'I will follow the threads!', who: 'gutt', reply: 'Bra! Hold øynene på tråden hele veien.', replyEn: 'Good! Keep your eyes on the thread all the way.' },
+        ] },
         { who: 'gutt',  text: 'Men trådene går i kryss og krok. Kan du følge dem med øynene?' },
       ],
       task: 'Følg tråden fra sløyfa og helt ned. Trykk på riktig sløyfe.',
@@ -290,7 +296,10 @@ export function buildVinter(jul: FarmSeason): FarmSeason {
       intro: [
         { who: 'gutt',  text: 'I stua sitter de og strikker varme luer og votter. Se, et mønster med ruter!' },
         { who: 'jente', text: 'Nissen har begynt på en lue, men han rakk bare halve mønsteret.' },
-        { who: 'nisse', text: 'Strikking er ikke min sterkeste side. Skjegget kommer stadig i veien.' },
+        { who: 'nisse', text: 'Strikking er ikke min sterkeste side. Skjegget kommer stadig i veien.', choices: [
+          { label: 'Jeg hjelper deg!', labelEn: 'I will help you!', who: 'nisse', reply: 'Takk, snille deg. Da slipper jeg å strikke skjegget fast i luen.', replyEn: 'Thank you, kind one. Then I will not knit my beard into the hat.' },
+          { label: 'Hva slags lue blir det?', labelEn: 'What kind of hat will it be?', who: 'jente', reply: 'En varm lue med røde og hvite ruter. Den må bli lik på begge sider!', replyEn: 'A warm hat with red and white squares. It must look the same on both sides!' },
+        ] },
         { who: 'gutt',  text: 'Den andre halvdelen skal strikkes speilvendt, som om du holder et speil ved midten. Kan du strikke den?' },
       ],
       task: 'Halve mønsteret er strikket. Trykk på rutene til høyre så de blir speilvendt av dem til venstre.',
@@ -467,7 +476,10 @@ export function buildVinter(jul: FarmSeason): FarmSeason {
       intro: [
         { who: 'gutt',  text: 'Haren vil gjemme seg for reven, men han har glemt hvilket tre som er best!' },
         { who: 'jente', text: 'Han har gitt oss små ledetråder. Se godt på trærne og finn det rette.' },
-        { who: 'gutt',  text: 'Fotsporene går mellom trærne. Hvem har gått her?' },
+        { who: 'gutt',  text: 'Fotsporene går mellom trærne. Hvem har gått her?', choices: [
+          { label: 'Er det reven?', labelEn: 'Is it the fox?', who: 'nisse', reply: 'Nei da, det er mine spor. Reven går mykere på labbene.', replyEn: 'No, those are my tracks. The fox walks softer on his paws.' },
+          { label: 'Er det nissen?', labelEn: 'Is it the nisse?', who: 'nisse', reply: 'Ja, det stemmer. Du er skarp, du!', replyEn: 'Yes, that is right. You are sharp!' },
+        ] },
         { who: 'nisse', text: 'Det er mine spor, de der. Haren er smart, men jeg har sett hvilket tre han liker best.' },
       ],
       task: 'Les ledetråden. Trykk på treet haren vil ha.',
@@ -524,7 +536,10 @@ export function buildVinter(jul: FarmSeason): FarmSeason {
       intro: [
         { who: 'jente', text: 'Det er vinterdag på gården! Mange har kledd seg ut og står i porten.' },
         { who: 'gutt',  text: 'Men solen står lavt, så vi ser bare skyggene deres på snøen.' },
-        { who: 'nisse', text: 'Jeg kjente igjen snømannen med én gang. Han har lånt kosten min.' },
+        { who: 'nisse', text: 'Jeg kjente igjen snømannen med én gang. Han har lånt kosten min.', choices: [
+          { label: 'Hvorfor lånte han kosten?', labelEn: 'Why did he borrow the broom?', who: 'nisse', reply: 'Han ville se ut som en ekte feier, sa han. Jeg fikk den ikke tilbake.', replyEn: 'He wanted to look like a real sweeper, he said. I never got it back.' },
+          { label: 'Jeg finner dem!', labelEn: 'I will find them!', who: 'jente', reply: 'Det tror jeg også. Se godt på formene til skyggene.', replyEn: 'I think so too. Look closely at the shapes of the shadows.' },
+        ] },
         { who: 'jente', text: 'Hvem er hvem? Se på skyggen og finn den som kaster den.' },
       ],
       task: 'Se på skyggen. Trykk på den som kaster den.',
