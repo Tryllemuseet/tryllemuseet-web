@@ -3145,6 +3145,7 @@ const paletteStyle = `--tg-sky:${pal.sky};--tg-ground:${pal.ground};--tg-accent:
     function runFinale() {
       enterScreen('finale')
       const loft = L(season, 'loftName')
+      let lastShow: (() => void) | null = null
       const ending = () => {
         mine.finale = true
         save()
@@ -3158,9 +3159,27 @@ const paletteStyle = `--tg-sky:${pal.sky};--tg-ground:${pal.ground};--tg-accent:
               ? `<p class="tg-center"><button type="button" class="tg-btn tg-btn--glow" id="tg-open">${pic('nokkel', 'tg-btn-icon')} ${t(`Åpne ${loft}`, `Open ${loft}`)}</button></p>`
               : `<p class="tg-note">${t(`${loft} er stengt akkurat nå. Prøv igjen senere.`, `${loft} is closed right now. Try again later.`)}</p>`}
           </div>
+          ${winter ? `<p class="tg-center tg-actions">
+            <button type="button" class="tg-btn tg-btn--ghost" id="tg-again">🔁 ${t('Spill showet igjen', 'Play the show again')}</button>
+            <button type="button" class="tg-btn tg-btn--ghost" id="tg-other">🎲 ${t('Lag et annet show', 'Make another show')}</button>
+            <button type="button" class="tg-btn tg-btn--ghost" id="tg-tricks">📖 ${t('Mine triks', 'My tricks')}</button>
+            <button type="button" class="tg-btn tg-btn--ghost" id="tg-bye">🌙 ${t('Ferdig for i dag', 'Done for today')}</button>
+          </p>` : ''}
           <p class="tg-center"><button type="button" class="tg-btn tg-btn--ghost" id="tg-back">🗺️ ${t('Tilbake til gården', 'Back to the farm')}</button></p>
         </div>`)
         root.querySelector('#tg-back')!.addEventListener('click', () => renderMap())
+        root.querySelector('#tg-again')?.addEventListener('click', () => (lastShow ?? compose)())
+        root.querySelector('#tg-other')?.addEventListener('click', () => compose())
+        root.querySelector('#tg-tricks')?.addEventListener('click', () => renderBook())
+        root.querySelector('#tg-bye')?.addEventListener('click', () => {
+          show(`<div class="tg-card tg-finale">
+            <h1 class="tg-h1" tabindex="-1" data-focus>${t('Takk for i dag!', 'Thank you for today!')}</h1>
+            <p class="tg-lead">${t('Gården sover nå. Triksene dine ligger trygt i trylleboka. Kom tilbake når du vil.', 'The farm is sleeping now. Your tricks are safe in your magic book. Come back whenever you like.')}</p>
+            <p class="tg-center"><button type="button" class="tg-btn" id="tg-back2">🗺️ ${t('Til gården', 'To the farm')}</button></p>
+          </div>`)
+          root.querySelector('#tg-back2')!.addEventListener('click', () => renderMap())
+          auto(t('Takk for i dag! Gården sover nå.', 'Thank you for today! The farm is sleeping now.'))
+        })
         root.querySelector('#tg-open')?.addEventListener('click', async e => {
           const btn = e.currentTarget as HTMLButtonElement
           btn.disabled = true
@@ -3178,6 +3197,83 @@ const paletteStyle = `--tg-sky:${pal.sky};--tg-ground:${pal.ground};--tg-accent:
             </div>
             <p class="tg-center"><a class="tg-btn tg-btn--glow" href="${esc(res.url)}">${pic('nokkel', 'tg-btn-icon')} ${t(`Gå inn på ${loft}`, `Enter ${loft}`)}</a></p>`
         })
+      }
+      // Winter: the big trick, played with taps only (no wrong choices, works without sound).
+      // 1) pick a scarf colour and put it in the hat, 2) wave the wand: the colour changes and the snowman's
+      // hat jumps, 3) find the rabbit (it turns up somewhere unexpected), 4) thanks, then the key.
+      const hatShow = (word: string) => {
+        const SC = [['#d6453d', 'rødt', 'red'], ['#3b7ddd', 'blått', 'blue'], ['#f2c230', 'gult', 'yellow'], ['#3f9b5b', 'grønt', 'green']]
+        const placed = snowPlaced()
+        let c1 = 0
+        let c2 = 1
+        const stage = (inner: string) => `<div class="tg-hs-stage">
+          <span class="tg-hs-snow">${snowmanSvg(placed, '')}${topOf("tg-hs-snowhat")}</span>
+          <img class="tg-hs-hat" src="/images/tryllegarden/ting/kaninhatt.webp" alt="">
+          ${inner}
+        </div>`
+        const draw = (body: string, inner = '') => show(`<div class="tg-card tg-hatshow">${body.replace('%STAGE%', stage(inner))}</div>`)
+        const step1 = () => {
+          draw(`<h1 class="tg-h1" tabindex="-1" data-focus>${t('Hattetrikset', 'The hat trick')}</h1>
+            <p class="tg-lead tg-lead--tight">${t('Velg et tørkle og legg det i hatten.', 'Choose a scarf and put it in the hat.')}</p>
+            %STAGE%
+            <div class="tg-cs-cols" role="group" aria-label="${t('Farge', 'Colour')}">${SC.map((c, i) => `<button type="button" class="tg-cs-col" data-sc="${i}" style="background:${c[0]}" aria-label="${esc(t(c[1], c[2]))}"></button>`).join('')}</div>`)
+          auto(t('Velg et tørkle og legg det i hatten.', 'Choose a scarf and put it in the hat.'))
+          root.querySelectorAll<HTMLButtonElement>('[data-sc]').forEach(b => b.addEventListener('click', () => {
+            c1 = Number(b.dataset.sc)
+            c2 = (c1 + 1 + Math.floor(Math.random() * (SC.length - 1))) % SC.length
+            root.querySelectorAll<HTMLButtonElement>('[data-sc]').forEach(x => (x.disabled = true))
+            const stg = root.querySelector('.tg-hs-stage')!
+            stg.insertAdjacentHTML('beforeend', `<span class="tg-hs-scarf is-in" style="--c:${SC[c1][0]}"></span>`)
+            window.setTimeout(step2, 1300)
+          }))
+        }
+        const step2 = () => {
+          draw(`<h1 class="tg-h1" tabindex="-1" data-focus>${t('Sveip tryllestaven', 'Wave the wand')}</h1>
+            <p class="tg-lead tg-lead--tight">${t(`Tørkleet ligger i hatten. Si trylleordet: ${word}!`, `The scarf is in the hat. Say the magic word: ${word}!`)}</p>
+            %STAGE%
+            <p class="tg-center"><button type="button" class="tg-btn tg-btn--glow" id="tg-wand">🪄 ${esc(word)}!</button></p>`)
+          auto(t(`Tørkleet ligger i hatten. Si trylleordet: ${word}!`, `The scarf is in the hat. Say the magic word: ${word}!`))
+          root.querySelector('#tg-wand')!.addEventListener('click', e => {
+            ;(e.currentTarget as HTMLButtonElement).disabled = true
+            const stg = root.querySelector('.tg-hs-stage')!
+            stg.classList.add('is-bang')
+            stg.insertAdjacentHTML('beforeend', `<span class="tg-hs-scarf is-out" style="--c:${SC[c2][0]}"></span>`)
+            toast(t(`Se! Tørkleet ble ${SC[c2][1]}!`, `Look! The scarf turned ${SC[c2][2]}!`))
+            window.setTimeout(() => { toast(t('Snømannen blir så overrasket at hatten hopper av!', 'The snowman is so surprised that his hat jumps off!')) }, 900)
+            window.setTimeout(step3, 3200)
+          })
+        }
+        const step3 = () => {
+          const spots = [[10, 32], [46, 8], [80, 46]]
+          const at = Math.floor(Math.random() * spots.length)
+          draw(`<h1 class="tg-h1" tabindex="-1" data-focus>${t('Hvor ble kaninen av?', 'Where did the rabbit go?')}</h1>
+            <p class="tg-lead tg-lead--tight">${t('Kaninen er ikke i hatten! Trykk der du tror den gjemmer seg.', 'The rabbit is not in the hat! Tap where you think it is hiding.')}</p>
+            %STAGE%`, spots.map((p, i) => `<button type="button" class="tg-hs-spot" data-spot="${i}" style="left:${p[0]}%;top:${p[1]}%" aria-label="${esc(t('Se her', 'Look here'))}">❔</button>`).join(''))
+          auto(t('Kaninen er ikke i hatten! Trykk der du tror den gjemmer seg.', 'The rabbit is not in the hat! Tap where you think it is hiding.'))
+          root.querySelectorAll<HTMLButtonElement>('[data-spot]').forEach(b => b.addEventListener('click', () => {
+            const i = Number(b.dataset.spot)
+            if (i !== at) { b.classList.add('is-empty'); b.textContent = '💨'; toast(t('Ikke her. Prøv et annet sted!', 'Not here. Try another spot!')); return }
+            const p = spots[at]
+            root.querySelectorAll<HTMLButtonElement>('[data-spot]').forEach(x => x.remove())
+            root.querySelector('.tg-hs-stage')!.insertAdjacentHTML('beforeend', `<img class="tg-hs-rabbit" src="/images/tryllegarden/ting/kanin-hopper.webp" alt="" style="left:${p[0]}%;top:${p[1]}%">`)
+            toast(t('Der var den! Loco bukker.', 'There it is! Loco bows.'))
+            window.setTimeout(step4, 2400)
+          }))
+        }
+        const step4 = () => {
+          const learned = season.places.filter(p => mine.done[p.key] && L(p, 'trickTitle') && p.hasTrick)
+          const msg = t(`Takk for hjelpa! Nå har jeg tryllet for noen for første gang. Vil du vise noen et triks selv? Men husk: En tryllekunstner forteller aldri hvordan det gjøres. Nøkkelen til ${loft} er din.`, `Thank you for the help! Now I have done magic for someone for the first time. Would you like to show someone a trick yourself? But remember: a magician never tells how it is done. The key to ${loft} is yours.`)
+          draw(`<h1 class="tg-h1" tabindex="-1" data-focus>${t('Bravo!', 'Bravo!')}</h1>
+            <div class="tg-talk">${bubble({ who: 'nisse', text: msg })}</div>
+            <p class="tg-center tg-actions">
+              <button type="button" class="tg-btn tg-btn--glow" id="tg-key2">🔑 ${t('Ta imot nøkkelen', 'Take the key')}</button>
+              ${learned.length ? `<button type="button" class="tg-btn tg-btn--ghost" id="tg-practise">🎩 ${t('Øv på et triks', 'Practise a trick')}</button>` : ''}
+            </p>`)
+          auto(msg)
+          root.querySelector('#tg-key2')!.addEventListener('click', ending)
+          root.querySelector('#tg-practise')?.addEventListener('click', () => showTrick(pick(learned), true, true))
+        }
+        step1()
       }
       // Put the show together: three numbers from the nisse's tricks and a
       // magic word. There are no wrong choices.
@@ -3251,11 +3347,14 @@ const paletteStyle = `--tg-sky:${pal.sky};--tg-ground:${pal.ground};--tg-accent:
             { who: 'forteller', text: t('Dyra måper. Katten glemmer å vaske seg.', 'The animals gape. The cat forgets to wash.') },
             ...(b ? [{ who: 'gutt' as Who, pose: 'jubler' as Pose, text: t(`Og nå: ${b}. ${word}!`, `And now: ${b}. ${word}!`) }] : []),
             ...(c ? [{ who: 'jente' as Who, pose: 'jubler' as Pose, text: t(`Til slutt det aller beste: ${c}. Alle sammen: ${word}!`, `And last, the very best: ${c}. All together: ${word}!`) }] : []),
-            { who: 'forteller', text: t('Helt bakerst sitter en liten kar med rød lue. Han klapper så vottene ryker.', 'At the very back sits a little fellow in a red hat. He claps until his mittens smoke.') },
-            { who: 'nisse', text: t('Takk for hjelpa, og takk for forestillingen. Triksene mine ligger på loftet. Hilsen N.', 'Thank you for the help, and for the show. My tricks are in the loft. Yours, N.') },
-            { who: 'gutt', text: t(`Nissen har gitt oss nøkkelen til ${loft}! Men husk: En tryllekunstner forteller aldri hvordan det gjøres.`, `The nisse has given us the key to ${loft}! But remember: a magician never tells how it is done.`) },
+            ...(winter ? [] : [
+              { who: 'forteller' as Who, text: t('Helt bakerst sitter en liten kar med rød lue. Han klapper så vottene ryker.', 'At the very back sits a little fellow in a red hat. He claps until his mittens smoke.') },
+              { who: 'nisse' as Who, text: t('Takk for hjelpa, og takk for forestillingen. Triksene mine ligger på loftet. Hilsen N.', 'Thank you for the help, and for the show. My tricks are in the loft. Yours, N.') },
+              { who: 'gutt' as Who, text: t(`Nissen har gitt oss nøkkelen til ${loft}! Men husk: En tryllekunstner forteller aldri hvordan det gjøres.`, `The nisse has given us the key to ${loft}! But remember: a magician never tells how it is done.`) },
+            ]),
           ]
-          dialog(winter ? t('Vinterforestillingen', 'The winter show') : t('Juleforestillingen', 'The Christmas show'), lines, t('Ta imot nøkkelen 🔑', 'Take the key 🔑'), ending)
+          lastShow = perform
+          dialog(winter ? t('Vinterforestillingen', 'The winter show') : t('Juleforestillingen', 'The Christmas show'), lines, winter ? t('Nå kommer det store trikset ▶', 'Now comes the big trick ▶') : t('Ta imot nøkkelen 🔑', 'Take the key 🔑'), winter ? () => hatShow(word) : ending)
         }
         draw()
       }
@@ -3712,6 +3811,23 @@ const paletteStyle = `--tg-sky:${pal.sky};--tg-ground:${pal.ground};--tg-accent:
     background: linear-gradient(#dcebf7, #f4f9fd 70%, #fff); }
   .tg-snowview-box { position: relative; width: min(70%, 19rem); margin: 0 auto; }
   .tg-snowview-pic { width: 100%; height: auto; display: block; filter: drop-shadow(0 .4rem .5rem rgba(0, 0, 0, .3)); }
+  .tg-hs-stage { position: relative; height: 15rem; max-width: 22rem; margin: var(--space-3) auto; border-radius: 16px; overflow: hidden; background: linear-gradient(#cfe3f2, #eef5fb); box-shadow: inset 0 0 0 3px #fff; }
+  .tg-hs-hat { position: absolute; left: 50%; bottom: 4%; width: 44%; max-width: none; transform: translateX(-10%); }
+  .tg-hs-snow { position: absolute; left: 3%; bottom: 3%; width: 30%; }
+  .tg-hs-snow .tg-snowstack { width: 100%; }
+  .tg-hs-snowhat { position: absolute; left: 22%; top: 18%; width: 56%; max-width: none; }
+  .tg-hs-stage.is-bang .tg-hs-snowhat { animation: tg-hat-jump 1.6s .9s ease-out forwards; }
+  @keyframes tg-hat-jump { 0% { transform: translateY(0) rotate(0); } 35% { transform: translateY(-120%) rotate(-25deg); } 70% { transform: translateY(-40%) rotate(10deg); } 100% { transform: translateY(-50%) translateX(60%) rotate(30deg); } }
+  .tg-hs-scarf { position: absolute; left: 66%; bottom: 36%; width: 17%; height: 38%; border-radius: 45% 45% 12% 12%; background: var(--c); box-shadow: inset 0 -8px 0 rgba(255, 255, 255, .25); }
+  .tg-hs-scarf.is-in { animation: tg-scarf-in 1.1s ease-in forwards; }
+  .tg-hs-scarf.is-out { animation: tg-scarf-out 1.1s ease-out forwards; }
+  @keyframes tg-scarf-in { from { transform: translateY(-120%); opacity: 1; } to { transform: translateY(40%); opacity: 0; } }
+  @keyframes tg-scarf-out { from { transform: translateY(60%) scaleY(.4); opacity: 0; } to { transform: translateY(-30%) rotate(8deg); opacity: 1; } }
+  .tg-hs-spot { position: absolute; width: 44px; height: 44px; border-radius: 50%; border: 2px dashed #6a8fb3; background: rgba(255, 255, 255, .7); font-size: 1.3rem; cursor: pointer; transform: translate(-50%, 0); }
+  .tg-hs-spot.is-empty { opacity: .5; border-style: solid; }
+  .tg-hs-rabbit { position: absolute; width: 26%; max-width: none; transform: translate(-50%, 0); animation: tg-hop .8s ease-out; }
+  @keyframes tg-hop { from { transform: translate(-50%, 120%); opacity: 0; } to { transform: translate(-50%, 0); opacity: 1; } }
+  @media (prefers-reduced-motion: reduce) { .tg-hs-stage.is-bang .tg-hs-snowhat, .tg-hs-scarf.is-in, .tg-hs-scarf.is-out, .tg-hs-rabbit { animation: none; } .tg-hs-scarf.is-in { opacity: 0; } .tg-hs-stage.is-bang .tg-hs-snowhat { transform: translateY(-60%) rotate(20deg); } }
   .tg-parts { display: grid; grid-template-columns: repeat(auto-fill, minmax(5.2rem, 1fr)); gap: .5rem; margin: var(--space-3) 0; }
   .tg-part { display: flex; flex-direction: column; align-items: center; gap: .1rem; min-height: 4.2rem; padding: .4rem .2rem; border: 2px solid #b7cde2; border-radius: 12px; background: #fff; font: inherit; cursor: pointer; color: inherit; }
   .tg-part > span { font-size: 1.6rem; line-height: 1.2; }
