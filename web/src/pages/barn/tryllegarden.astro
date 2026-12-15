@@ -221,7 +221,8 @@ const paletteStyle = `--tg-sky:${pal.sky};--tg-ground:${pal.ground};--tg-accent:
     voice?: { enabled: boolean; offScreens: string[] }
     secrets: boolean
   }
-  interface SeasonSave { done: Record<string, { smor: boolean; n?: number }>; hats: string[]; finale: boolean; fav?: string[] }
+  interface Crystal { strokes: { c: number; p: number[] }[] }
+  interface SeasonSave { done: Record<string, { smor: boolean; n?: number }>; hats: string[]; finale: boolean; fav?: string[]; crystals?: Crystal[] }
   interface Store { level: Level | null; read: boolean | null; lang?: 'nb' | 'en'; seasons: Record<string, SeasonSave> }
 
   const dataEl = document.getElementById('tg-data')
@@ -882,7 +883,7 @@ const paletteStyle = `--tg-sky:${pal.sky};--tg-ground:${pal.ground};--tg-accent:
           ${walkAt ? `<span class="tg-walker" style="left:${walkAt.mapX}%;top:${walkAt.mapY}%;--side:${walkAt.mapX > 50 ? -1 : 1}" aria-hidden="true"><img src="/images/tryllegarden/figur/${walkerWho}-hei.webp" alt=""></span>` : ''}
         </div>
         <p class="tg-status">${esc(status)}</p>
-        ${winter ? `<p class="tg-center"><button type="button" class="tg-btn tg-btn--ghost" data-act="snowman">⛄ ${t('Se snømannen', 'See the snowman')}</button>${Object.keys(mine.done).length ? ` <button type="button" class="tg-btn tg-btn--ghost" data-act="book">📖 ${t('Mine triks', 'My tricks')}</button>` : ''}</p>` : ''}
+        ${winter ? `<p class="tg-center"><button type="button" class="tg-btn tg-btn--ghost" data-act="snowman">⛄ ${t('Se snømannen', 'See the snowman')}</button> <button type="button" class="tg-btn tg-btn--ghost" data-act="crystals">❄️ ${t('Snøkrystaller', 'Snow crystals')}</button>${Object.keys(mine.done).length ? ` <button type="button" class="tg-btn tg-btn--ghost" data-act="book">📖 ${t('Mine triks', 'My tricks')}</button>` : ''}</p>` : ''}
         ${next ? `<div class="tg-next">
           <img class="tg-next-face" src="${esc(season.nisseFaceUrl ?? '/images/tryllegarden/ansikt/nisse.webp')}" alt="" width="56" height="56">
           <p class="tg-next-text">${esc(nextText)}</p>
@@ -913,6 +914,7 @@ const paletteStyle = `--tg-sky:${pal.sky};--tg-ground:${pal.ground};--tg-accent:
       root.querySelector('[data-act="finale"]')?.addEventListener('click', () => runFinale())
       root.querySelector('[data-act="snowman"]')?.addEventListener('click', () => renderSnowman())
       root.querySelector('[data-act="book"]')?.addEventListener('click', () => renderBook())
+      root.querySelector('[data-act="crystals"]')?.addEventListener('click', () => renderCrystals())
       root.querySelector('.tg-tree--grow')?.addEventListener('click', () => renderSnowman())
       root.querySelector<HTMLButtonElement>('#tg-savecode')!.addEventListener('click', e => {
         const btn = e.currentTarget as HTMLButtonElement
@@ -928,6 +930,121 @@ const paletteStyle = `--tg-sky:${pal.sky};--tg-ground:${pal.ground};--tg-accent:
     }
 
     /** Winter: the snowman alone and large, with every piece gathered around him (the map would be too crowded). */
+    // Snøkrystallverkstedet (winter): free drawing that is mirrored six times and reflected, like a snow crystal.
+    // No score. «Heng i vinduet» keeps the strokes (not a picture) in the browser, up to six crystals.
+    const CRYSTAL_COLOURS = ['#bfe6ff', '#ffffff', '#ffb3d1', '#ffd66b']
+    const CRYSTAL_NAMES: [string, string][] = [['isblå', 'ice blue'], ['hvit', 'white'], ['rosa', 'pink'], ['gull', 'gold']]
+    function crystalSvg(cr: Crystal, id: string): string {
+      const paths = cr.strokes.map(st => {
+        const pts = st.p
+        let d = `M${pts[0]} ${pts[1]}`
+        if (pts.length <= 2) d += ' l0.01 0'
+        for (let i = 2; i < pts.length; i += 2) d += ` L${pts[i]} ${pts[i + 1]}`
+        return `<path d="${d}" fill="none" stroke="${CRYSTAL_COLOURS[st.c] ?? '#fff'}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>`
+      }).join('')
+      const uses = Array.from({ length: 6 }, (_, k) => `<use href="#${id}" transform="rotate(${60 * k})"/><use href="#${id}" transform="scale(-1 1) rotate(${60 * k})"/>`).join('')
+      return `<svg class="tg-cs" viewBox="-100 -100 200 200" role="img" aria-label="${t('Snøkrystall', 'Snow crystal')}"><defs><g id="${id}">${paths}</g></defs><circle r="99" fill="#12305a"/>${uses}</svg>`
+    }
+    function renderCrystals() {
+      enterScreen('krystall')
+      const saved = (mine.crystals ??= [])
+      let cr: Crystal = { strokes: [] }
+      let colour = 0
+      show(`<div class="tg-card">
+        <h1 class="tg-h1" tabindex="-1" data-focus>❄️ ${t('Snøkrystallverkstedet', 'The snow crystal workshop')}</h1>
+        <p class="tg-lead tg-lead--tight">${t('Tegn med fingeren. Alt du tegner blir speilet, så det blir en snøkrystall. Ingen er like!', 'Draw with your finger. Everything you draw is mirrored, so it becomes a snow crystal. No two are alike!')}</p>
+        <div id="tg-cs-wrap"></div>
+        <div class="tg-cs-cols" role="group" aria-label="${t('Farge', 'Colour')}">${CRYSTAL_COLOURS.map((c, i) => `<button type="button" class="tg-cs-col" data-col="${i}" style="background:${c}" aria-label="${esc(t(CRYSTAL_NAMES[i][0], CRYSTAL_NAMES[i][1]))}"></button>`).join('')}</div>
+        <p class="tg-center tg-cs-acts">
+          <button type="button" class="tg-btn tg-btn--ghost" id="tg-cs-undo">↩️ ${t('Angre', 'Undo')}</button>
+          <button type="button" class="tg-btn tg-btn--ghost" id="tg-cs-clear">🧹 ${t('Tøm', 'Clear')}</button>
+          <button type="button" class="tg-btn tg-btn--ghost" id="tg-cs-rand">🎲 ${t('Overrask meg', 'Surprise me')}</button>
+          <button type="button" class="tg-btn" id="tg-cs-save">🪟 ${t('Heng i vinduet', 'Hang in the window')}</button>
+        </p>
+        <h2 class="tg-h2">${t('Vinduet', 'The window')}</h2>
+        <div class="tg-cs-window" id="tg-cs-window"></div>
+        <p class="tg-center"><button type="button" class="tg-btn" id="tg-back">🗺️ ${t('Tilbake til gården', 'Back to the farm')}</button></p>
+      </div>`)
+      const wrap = root.querySelector<HTMLElement>('#tg-cs-wrap')!
+      const win = root.querySelector<HTMLElement>('#tg-cs-window')!
+      const paint = () => {
+        wrap.innerHTML = crystalSvg(cr, 'tg-cs-src')
+        const svg = wrap.querySelector<SVGSVGElement>('svg')!
+        svg.classList.add('tg-cs--live')
+        const pt = (e: PointerEvent) => {
+          const m = svg.getScreenCTM()!.inverse()
+          const q = new DOMPoint(e.clientX, e.clientY).matrixTransform(m)
+          return [Math.round(q.x * 10) / 10, Math.round(q.y * 10) / 10] as const
+        }
+        let drawing = false
+        const redraw = () => { const g = svg.querySelector('#tg-cs-src'); if (g) g.innerHTML = crystalSvg(cr, 'x').match(/<g id="x">([\s\S]*?)<\/g><\/defs>/)![1] }
+        svg.addEventListener('pointerdown', e => {
+          const [x, y] = pt(e)
+          if (Math.hypot(x, y) > 99) return
+          e.preventDefault()
+          svg.setPointerCapture(e.pointerId)
+          drawing = true
+          cr.strokes.push({ c: colour, p: [x, y] })
+          redraw()
+        })
+        svg.addEventListener('pointermove', e => {
+          if (!drawing) return
+          const [x, y] = pt(e)
+          const st = cr.strokes[cr.strokes.length - 1]
+          const lx = st.p[st.p.length - 2], ly = st.p[st.p.length - 1]
+          if (Math.hypot(x - lx, y - ly) < 2.5 || Math.hypot(x, y) > 99 || st.p.length > 400) return
+          st.p.push(x, y)
+          redraw()
+        })
+        const stop = () => { drawing = false }
+        svg.addEventListener('pointerup', stop)
+        svg.addEventListener('pointercancel', stop)
+      }
+      const paintWindow = () => {
+        win.innerHTML = saved.length
+          ? saved.map((c, i) => `<button type="button" class="tg-cs-thumb" data-i="${i}" aria-label="${esc(t(`Snøkrystall ${i + 1}. Trykk for å lage videre.`, `Snow crystal ${i + 1}. Tap to keep working on it.`))}">${crystalSvg(c, `tg-cs-w${i}`)}</button>`).join('')
+          : `<p class="tg-note">${t('Vinduet er tomt. Heng opp din første snøkrystall!', 'The window is empty. Hang up your first snow crystal!')}</p>`
+        win.querySelectorAll<HTMLButtonElement>('.tg-cs-thumb').forEach(b => b.addEventListener('click', () => {
+          cr = JSON.parse(JSON.stringify(saved[Number(b.dataset.i)]))
+          paint()
+          toast(t('Fortsett å tegne!', 'Keep drawing!'))
+        }))
+      }
+      const marks = () => root.querySelectorAll<HTMLButtonElement>('.tg-cs-col').forEach(b => b.classList.toggle('is-on', Number(b.dataset.col) === colour))
+      root.querySelectorAll<HTMLButtonElement>('.tg-cs-col').forEach(b => b.addEventListener('click', () => { colour = Number(b.dataset.col); marks() }))
+      root.querySelector('#tg-cs-undo')!.addEventListener('click', () => { cr.strokes.pop(); paint() })
+      root.querySelector('#tg-cs-clear')!.addEventListener('click', () => { cr = { strokes: [] }; paint() })
+      root.querySelector('#tg-cs-rand')!.addEventListener('click', () => {
+        // A few random walks inside one wedge; the mirroring does the rest.
+        for (let n = 0; n < 3; n++) {
+          let a = (Math.random() * 40 - 20) * Math.PI / 180
+          let x = 0, y = 0
+          const p: number[] = [0, 0]
+          const c = Math.floor(Math.random() * CRYSTAL_COLOURS.length)
+          for (let k = 0; k < 7 + Math.floor(Math.random() * 6); k++) {
+            a += (Math.random() - 0.5) * 1.1
+            x += Math.cos(a) * 8; y += Math.sin(a) * 8
+            if (Math.hypot(x, y) > 95) break
+            p.push(Math.round(x * 10) / 10, Math.round(y * 10) / 10)
+          }
+          cr.strokes.push({ c, p })
+        }
+        paint()
+      })
+      root.querySelector('#tg-cs-save')!.addEventListener('click', () => {
+        if (!cr.strokes.length) { toast(t('Tegn noe først!', 'Draw something first!')); return }
+        saved.push(JSON.parse(JSON.stringify(cr)))
+        while (saved.length > 6) saved.shift()
+        save()
+        paintWindow()
+        toast(t('Hengt i vinduet! ✨', 'Hung in the window! ✨'))
+      })
+      root.querySelector('#tg-back')!.addEventListener('click', () => renderMap())
+      marks()
+      paint()
+      paintWindow()
+    }
+
     // «Mine triks» (winter): the tricks the child has learned, with a star for favourites. Kept in the browser only
     // (not part of the save code); the trick itself is opened again through the normal trick card.
     function renderBook() {
@@ -3470,6 +3587,16 @@ const paletteStyle = `--tg-sky:${pal.sky};--tg-ground:${pal.ground};--tg-accent:
   .tg-next-text { margin: 0; flex: 1 1 12rem; font-size: 1.1rem; }
   .tg-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-3); }
   .tg-rest .tg-figs img { max-height: 9rem; width: auto; }
+  .tg-cs { width: 100%; max-width: 380px; display: block; margin: 0 auto; }
+  .tg-cs--live { touch-action: none; cursor: crosshair; border-radius: 50%; box-shadow: 0 0 0 4px #fff, var(--shadow-sm); }
+  .tg-cs-cols { display: flex; justify-content: center; gap: var(--space-3); margin: var(--space-3) 0; }
+  .tg-cs-col { width: 44px; height: 44px; border-radius: 50%; border: 3px solid #fff; box-shadow: 0 0 0 2px #12305a; cursor: pointer; }
+  .tg-cs-col.is-on { box-shadow: 0 0 0 4px var(--tg-glow); transform: scale(1.1); }
+  .tg-cs-acts { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-2); }
+  .tg-cs-acts .tg-btn { width: auto; min-height: 44px; }
+  .tg-cs-window { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-2); background: #e8f1f9; border-radius: 16px; padding: var(--space-3); margin-bottom: var(--space-4); }
+  .tg-cs-thumb { width: 29%; min-width: 84px; background: none; border: 0; padding: 0; cursor: pointer; }
+  .tg-cs-thumb svg { width: 100%; height: auto; display: block; }
   .tg-book { list-style: none; margin: 0 0 var(--space-4); padding: 0; display: grid; gap: var(--space-2); }
   .tg-book-row { display: flex; align-items: center; gap: var(--space-3); background: #fff; border-radius: 16px; padding: var(--space-2) var(--space-3); box-shadow: var(--shadow-sm); }
   .tg-book-orn { font-size: 1.8rem; width: 2.4rem; text-align: center; flex: none; }
