@@ -2380,22 +2380,22 @@
       "before": "Stjerna lyser på toppen!"
     },
     {
-      "id": "1e686h4",
+      "id": "11bv4h8",
       "n": 263,
       "who": "forteller",
-      "text": "Nok biter er på plass! Nå mangler bare hatten.",
+      "text": "Nok steder er besøkt! Nå mangler bare hatten.",
       "where": "Minispill",
       "kind": "tilbakemelding",
       "before": "Snømannen er ferdig, med hatt og det hele!"
     },
     {
-      "id": "12r0we7",
+      "id": "1hchq1t",
       "n": 264,
       "who": "forteller",
-      "text": "Alle bitene er på plass! Nå mangler bare hatten.",
+      "text": "Alle stedene er besøkt! Nå mangler bare hatten.",
       "where": "Minispill",
       "kind": "tilbakemelding",
-      "before": "Nok biter er på plass! Nå mangler bare hatten."
+      "before": "Nok steder er besøkt! Nå mangler bare hatten."
     },
     {
       "id": "116k585",
@@ -2404,7 +2404,7 @@
       "text": "Nok pynt henger på treet! Nå mangler bare stjerna.",
       "where": "Kartet",
       "kind": "tilbakemelding",
-      "before": "Alle bitene er på plass! Nå mangler bare hatten."
+      "before": "Alle stedene er besøkt! Nå mangler bare hatten."
     },
     {
       "id": "070j6o2",

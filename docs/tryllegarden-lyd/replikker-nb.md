@@ -1,6 +1,6 @@
 # Replikker: jul (nb)
 
-Laget av `scripts/tryllegarden-audio.mjs list`. 279 replikker, 16078 tegn.
+Laget av `scripts/tryllegarden-audio.mjs list`. 279 replikker, 16076 tegn.
 Les teksten ordrett. `id` er filnavnet (se brief.md).
 
 | # | id | Hvem | Hvor | Type | Tekst |
@@ -267,8 +267,8 @@ Les teksten ordrett. `id` er filnavnet (se brief.md).
 | 260 | `01sy29l` | forteller | Kartet | tilbakemelding | Hvor skal vi gå? |
 | 261 | `0hrc7a3` | forteller | Kartet | tilbakemelding | Stjerna lyser på toppen! |
 | 262 | `07qs6iw` | forteller | Minispill | tilbakemelding | Snømannen er ferdig, med hatt og det hele! |
-| 263 | `1e686h4` | forteller | Minispill | tilbakemelding | Nok biter er på plass! Nå mangler bare hatten. |
-| 264 | `12r0we7` | forteller | Minispill | tilbakemelding | Alle bitene er på plass! Nå mangler bare hatten. |
+| 263 | `11bv4h8` | forteller | Minispill | tilbakemelding | Nok steder er besøkt! Nå mangler bare hatten. |
+| 264 | `1hchq1t` | forteller | Minispill | tilbakemelding | Alle stedene er besøkt! Nå mangler bare hatten. |
 | 265 | `116k585` | forteller | Kartet | tilbakemelding | Nok pynt henger på treet! Nå mangler bare stjerna. |
 | 266 | `070j6o2` | forteller | Kartet | tilbakemelding | All pynten henger! Nå mangler bare stjerna. |
 | 267 | `17qre4q` | forteller | Minispill | tilbakemelding | Jan tenker på ett kort. Still spørsmål, så finner du det! |

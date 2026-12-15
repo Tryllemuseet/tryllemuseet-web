@@ -222,7 +222,7 @@ const paletteStyle = `--tg-sky:${pal.sky};--tg-ground:${pal.ground};--tg-accent:
     secrets: boolean
   }
   interface Crystal { strokes: { c: number; p: number[] }[] }
-  interface SeasonSave { done: Record<string, { smor: boolean; n?: number }>; hats: string[]; finale: boolean; fav?: string[]; tried?: string[]; crystals?: Crystal[] }
+  interface SeasonSave { done: Record<string, { smor: boolean; n?: number }>; hats: string[]; finale: boolean; fav?: string[]; tried?: string[]; snow?: string[]; crystals?: Crystal[] }
   interface Store { level: Level | null; read: boolean | null; lang?: 'nb' | 'en'; seasons: Record<string, SeasonSave> }
 
   const dataEl = document.getElementById('tg-data')
@@ -795,7 +795,35 @@ const paletteStyle = `--tg-sky:${pal.sky};--tg-ground:${pal.ground};--tg-accent:
     // With the big tree picture the slots are in % of the tree box (about 3:8), wide at the bottom, narrow at the top.
     const IMG_TREE_SLOTS = [[50, 20], [44, 32], [56, 32], [38, 45], [50, 45], [62, 45], [32, 58], [44, 58], [56, 58], [68, 58], [26, 72], [38, 72], [50, 72], [62, 72]]
     // Winter: the pieces gather around the snowman (in % of the snowman's box; some are outside it, on the snow).
-    const WINTER_SLOTS = [[-28, 45], [128, 45], [38, 122], [28, -6], [112, 100], [-12, 100], [72, -6], [62, 122], [122, 14], [-22, 14], [124, 74], [-24, 74], [15, 114], [85, 114], [-14, 58], [114, 58]]
+    // Winter: the child builds the snowman from parts, one new part per finished place. The parts are
+    // drawn in code for now (viewBox 0 0 200 266, layered); painted layers can replace them later
+    // (docs/tryllegarden-vinter-bildebestilling-7.md).
+    const SNOW_PARTS: { id: string; icon: string; nb: string; en: string; svg: string }[] = [
+      { id: 'bunn', icon: '⚪', nb: 'Nederste kule', en: 'Bottom ball', svg: '<circle cx="100" cy="196" r="58" fill="#f4f9ff" stroke="#7f9fc0" stroke-width="3.5"/>' },
+      { id: 'midt', icon: '⚪', nb: 'Midtkule', en: 'Middle ball', svg: '<circle cx="100" cy="120" r="43" fill="#f8fbff" stroke="#7f9fc0" stroke-width="3.5"/>' },
+      { id: 'hode', icon: '⚪', nb: 'Hode', en: 'Head', svg: '<circle cx="100" cy="64" r="31" fill="#ffffff" stroke="#7f9fc0" stroke-width="3.5"/>' },
+      { id: 'oyne', icon: '👀', nb: 'Øyne', en: 'Eyes', svg: '<circle cx="90" cy="57" r="3.8" fill="#222"/><circle cx="110" cy="57" r="3.8" fill="#222"/>' },
+      { id: 'nese', icon: '🥕', nb: 'Nese', en: 'Nose', svg: '<path d="M100 63 L130 70 L100 75Z" fill="#f08a24" stroke="#c96a10" stroke-width="1.5"/>' },
+      { id: 'munn', icon: '😊', nb: 'Munn', en: 'Mouth', svg: '<g fill="#222"><circle cx="86" cy="76" r="2"/><circle cx="92" cy="81" r="2"/><circle cx="100" cy="83" r="2"/><circle cx="108" cy="81" r="2"/><circle cx="114" cy="76" r="2"/></g>' },
+      { id: 'knapper', icon: '🔘', nb: 'Knapper', en: 'Buttons', svg: '<g fill="#222"><circle cx="100" cy="106" r="4"/><circle cx="100" cy="122" r="4"/><circle cx="100" cy="138" r="4"/></g>' },
+      { id: 'skjerf', icon: '🧣', nb: 'Skjerf', en: 'Scarf', svg: '<path d="M70 92 Q100 108 130 92 L132 103 Q100 119 68 103Z" fill="#c0392b"/><rect x="114" y="104" width="14" height="34" rx="3" fill="#c0392b"/><path d="M114 114 H128 M114 124 H128" stroke="#fff" stroke-width="3"/>' },
+      { id: 'armer', icon: '🌿', nb: 'Armer', en: 'Arms', svg: '<g stroke="#6b4a2b" stroke-width="4" stroke-linecap="round" fill="none"><path d="M62 112 L22 92 M34 98 L28 84 M142 112 L178 92 M168 97 L174 83"/></g>' },
+      { id: 'votter', icon: '🧤', nb: 'Votter', en: 'Mittens', svg: '<circle cx="20" cy="91" r="8" fill="#c0392b"/><circle cx="180" cy="91" r="8" fill="#c0392b"/>' },
+      { id: 'orevarmere', icon: '🎧', nb: 'Ørevarmere', en: 'Ear muffs', svg: '<path d="M71 56 Q100 22 129 56" fill="none" stroke="#3b7ddd" stroke-width="6"/><circle cx="69" cy="62" r="10" fill="#3b7ddd"/><circle cx="131" cy="62" r="10" fill="#3b7ddd"/>' },
+      { id: 'kost', icon: '🧹', nb: 'Kost', en: 'Broom', svg: '<path d="M168 248 L182 150" stroke="#8a6a3f" stroke-width="4" stroke-linecap="round"/><path d="M156 252 L180 232 L196 250Z" fill="#c9a24a" stroke="#8a6a3f" stroke-width="2"/>' },
+      { id: 'fugl', icon: '🐦', nb: 'Fugl', en: 'Bird', svg: '<ellipse cx="170" cy="82" rx="9" ry="7" fill="#3b7ddd"/><circle cx="177" cy="77" r="4.5" fill="#3b7ddd"/><path d="M181 77 L187 79 L181 80Z" fill="#f6c453"/><circle cx="178" cy="76" r="1" fill="#fff"/>' },
+      { id: 'lykt', icon: '🏮', nb: 'Lykt', en: 'Lantern', svg: '<circle cx="34" cy="232" r="20" fill="#f6c453" opacity=".28"/><rect x="26" y="220" width="16" height="22" rx="3" fill="#f6c453" stroke="#7a5a1a" stroke-width="2"/><path d="M29 220 Q34 210 39 220" fill="none" stroke="#7a5a1a" stroke-width="2"/>' },
+      { id: 'snofnugg', icon: '❄️', nb: 'Snøfnugg', en: 'Snowflakes', svg: '<g font-size="16" text-anchor="middle"><text x="22" y="50">❄️</text><text x="176" y="140">❄️</text><text x="30" y="160">❄️</text></g>' },
+      { id: 'stjerne', icon: '⭐', nb: 'Stjerne', en: 'Star', svg: '<text x="158" y="40" font-size="20" text-anchor="middle">⭐</text>' },
+    ]
+    /** Parts the child has earned (one per finished place) and has put on so far. */
+    const snowEarned = () => Math.min(SNOW_PARTS.length, season.places.filter(p => mine.done[p.key]).length)
+    const snowPlaced = () => (mine.snow ??= []).filter(id => SNOW_PARTS.some(p => p.id === id))
+    const snowmanSvg = (placed: string[], cls = '') =>
+      `<svg class="${cls}" viewBox="0 0 200 266" aria-hidden="true"><ellipse cx="100" cy="256" rx="70" ry="8" fill="#9db8d3" opacity=".45"/>`
+      + SNOW_PARTS.slice(0, 3).filter(p => !placed.includes(p.id)).map(p => `<g opacity=".28" style="filter:grayscale(1)">${p.svg.replace(/fill="#[0-9a-f]+"/i, 'fill="#cfd8e2"')}</g>`).join('')
+      + SNOW_PARTS.filter(p => placed.includes(p.id)).map(p => `<g class="tg-spart">${p.svg}</g>`).join('')
+      + '</svg>'
     let lastGrowth = 0
     const TREE_SLOTS = [[50, 40], [36, 60], [64, 60], [50, 72], [28, 82], [72, 82], [44, 88], [58, 52], [60, 90], [46, 50], [54, 80], [34, 72], [42, 66], [66, 74]]
     // Which places a level must play: the youngest get fewer (`requiredFor` per
@@ -845,7 +873,7 @@ const paletteStyle = `--tg-sky:${pal.sky};--tg-ground:${pal.ground};--tg-accent:
       const smor = season.places.filter(p => mine.done[p.key]?.smor).length
       const collection = L(season, 'collectionName')
       const ornaments = season.places
-        .map((p, i) => ({ p, slot: (winter ? WINTER_SLOTS : season.treeImageUrl ? IMG_TREE_SLOTS : TREE_SLOTS)[i % (winter ? WINTER_SLOTS : TREE_SLOTS).length] }))
+        .map((p, i) => ({ p, slot: (season.treeImageUrl ? IMG_TREE_SLOTS : TREE_SLOTS)[i % TREE_SLOTS.length] }))
         .filter(o => mine.done[o.p.key])
         .map(o => `<span class="tg-ornament${o.p.key === celebrate ? ' is-new' : ''}" style="left:${o.slot[0]}%;top:${o.slot[1]}%" aria-hidden="true">${ornamentOf(o.p)}</span>`)
         .join('')
@@ -856,7 +884,7 @@ const paletteStyle = `--tg-sky:${pal.sky};--tg-ground:${pal.ground};--tg-accent:
           : doneCount < season.places.length ? ph(winter ? 'nokBiterPaPlass' : 'nokPyntHengerPaTreet')
           : ph(winter ? 'alleBiterPaPlass' : 'allPyntenHengerNaMangler'))
         : winter
-          ? t(`${doneRequired} av ${goal} biter er på plass. Samle ${goal} for å åpne finalen.${doneCount > doneRequired ? ` +${doneCount - doneRequired} ekstra` : ''}`, `${doneRequired} of ${goal} pieces are in place. Collect ${goal} to open the finale.${doneCount > doneRequired ? ` +${doneCount - doneRequired} extra` : ''}`)
+          ? t(`${doneRequired} av ${goal} steder er besøkt. Besøk ${goal} for å åpne finalen.${doneCount > doneRequired ? ` +${doneCount - doneRequired} ekstra` : ''}${snowEarned() > snowPlaced().length ? ' Du har biter å sette på snømannen!' : ''}`, `${doneRequired} of ${goal} places visited. Visit ${goal} to open the finale.${doneCount > doneRequired ? ` +${doneCount - doneRequired} extra` : ''}${snowEarned() > snowPlaced().length ? ' You have parts to put on the snowman!' : ''}`)
           : t(`${doneRequired} av ${goal} pynt henger på treet.`, `${doneRequired} of ${goal} ornaments are on the tree.`)
       const growth = winter ? (mine.finale ? 1 : goal ? doneRequired / goal : 0) : 0
       const growFrom = lastGrowth
@@ -873,7 +901,7 @@ const paletteStyle = `--tg-sky:${pal.sky};--tg-ground:${pal.ground};--tg-accent:
           ${winter ? '<div class="tg-snow" aria-hidden="true"></div>' : ''}
           ${season.mapImageUrl ? `<img class="tg-backdrop" src="${esc(season.mapImageUrl)}" alt="${esc(season.mapAlt ?? '')}">` : backdropSvg('map')}
           <div class="tg-tree${season.treeImageUrl ? ' tg-tree--img' : ''}${winter && season.treeImageUrl ? ' tg-tree--grow' : ''}" style="--p:${growFrom}" role="img" aria-label="${esc(`${collection}. ${status}`)}">
-            ${season.treeImageUrl ? `<img class="tg-tree-pic" src="${esc(season.treeImageUrl)}" alt="">` : `<svg viewBox="0 0 60 80" aria-hidden="true"><rect x="26" y="68" width="8" height="12" fill="#6b4226"/><path d="M30 6 L10 34 H20 L6 54 H18 L4 72 H56 L42 54 H54 L40 34 H50Z" fill="#1f5c3a"/><path d="M30 6 L22 18 Q30 22 38 18Z" fill="#f4f8fc"/></svg>`}
+            ${winter ? snowmanSvg(snowPlaced(), 'tg-tree-pic') : season.treeImageUrl ? `<img class="tg-tree-pic" src="${esc(season.treeImageUrl)}" alt="">` : `<svg viewBox="0 0 60 80" aria-hidden="true"><rect x="26" y="68" width="8" height="12" fill="#6b4226"/><path d="M30 6 L10 34 H20 L6 54 H18 L4 72 H56 L42 54 H54 L40 34 H50Z" fill="#1f5c3a"/><path d="M30 6 L22 18 Q30 22 38 18Z" fill="#f4f8fc"/></svg>`}
             ${mapOrnaments}
             ${mine.finale ? `<span class="tg-treetop" aria-hidden="true">${topOf('tg-top-img')}</span>` : ''}
           </div>
@@ -928,7 +956,7 @@ const paletteStyle = `--tg-sky:${pal.sky};--tg-ground:${pal.ground};--tg-accent:
         btn.setAttribute('aria-expanded', 'true')
         box.scrollIntoView({ block: 'nearest', behavior: 'smooth' })
       })
-      if (celebrate) toast(winter ? t('Biten ligger ved snømannen!', 'The piece is next to the snowman!') : t('Pynten henger på treet!', 'The ornament is on the tree!'))
+      if (celebrate) toast(winter ? t('Du fikk en ny bit til snømannen!', 'You got a new part for the snowman!') : t('Pynten henger på treet!', 'The ornament is on the tree!'))
       auto([where, status, nextText].filter(Boolean))
     }
 
@@ -1179,31 +1207,37 @@ const paletteStyle = `--tg-sky:${pal.sky};--tg-ground:${pal.ground};--tg-accent:
       }))
     }
 
-    function renderSnowman(celebrate?: string) {
+    function renderSnowman(_celebrate?: string) {
       enterScreen('snomann')
       const goal = goalOf()
       const doneRequired = doneToward()
       const doneCount = season.places.filter(p => mine.done[p.key]).length
-      const status = allDone()
-        ? (mine.finale ? ph('snomannenErFerdig') : doneCount < season.places.length ? ph('nokBiterPaPlass') : ph('alleBiterPaPlass'))
-        : t(`${doneRequired} av ${goal} biter er på plass. Samle ${goal} for å åpne finalen.${doneCount > doneRequired ? ` +${doneCount - doneRequired} ekstra` : ''}`, `${doneRequired} of ${goal} pieces are in place. Collect ${goal} to open the finale.${doneCount > doneRequired ? ` +${doneCount - doneRequired} extra` : ''}`)
-      const pieces = season.places
-        .map((p, i) => ({ p, slot: WINTER_SLOTS[i % WINTER_SLOTS.length] }))
-        .filter(o => mine.done[o.p.key])
-        .map(o => `<span class="tg-ornament${o.p.key === celebrate ? ' is-new' : ''}" style="left:${o.slot[0]}%;top:${o.slot[1]}%" aria-hidden="true">${ornamentOf(o.p)}</span>`)
-        .join('')
+      const earned = snowEarned()
+      const placed = snowPlaced()
+      const left = earned - placed.length
       const title = t('Snømannen', 'The snowman')
+      const gate = allDone()
+        ? (mine.finale ? ph('snomannenErFerdig') : doneCount < season.places.length ? ph('nokBiterPaPlass') : ph('alleBiterPaPlass'))
+        : t(`${doneRequired} av ${goal} steder er besøkt. Besøk ${goal} for å åpne finalen.`, `${doneRequired} of ${goal} places visited. Visit ${goal} to open the finale.`)
+      const build = !earned
+        ? t('Du får en bit til snømannen for hvert sted du besøker.', 'You get a part for the snowman for every place you visit.')
+        : left > 0
+          ? t(`Du kan sette på ${left} ${left === 1 ? 'bit' : 'biter'} til. Trykk på en bit for å sette den på. Trykk igjen for å ta den av.`, `You can put on ${left} more ${left === 1 ? 'part' : 'parts'}. Tap a part to put it on. Tap again to take it off.`)
+          : t('Alle bitene du har, er satt på. Besøk flere steder for å få flere!', 'All your parts are on. Visit more places to get more!')
       show(`<div class="tg-card">
-        <div class="tg-head"><h1 class="tg-h1" tabindex="-1" data-focus>${esc(title)}</h1>${sayBtn([status])}</div>
-        <p class="tg-lead tg-lead--tight">${esc(status)}</p>
-        <div class="tg-snowview" role="img" aria-label="${esc(`${title}. ${status}`)}">
+        <div class="tg-head"><h1 class="tg-h1" tabindex="-1" data-focus>${esc(title)}</h1>${sayBtn([build, gate])}</div>
+        <p class="tg-lead tg-lead--tight">${esc(build)}</p>
+        <div class="tg-snowview" role="img" aria-label="${esc(`${title}. ${gate}`)}">
           <div class="tg-snow" aria-hidden="true"></div>
           <div class="tg-snowview-box">
-            <img class="tg-snowview-pic" src="${esc(season.treeImageUrl ?? '/images/tryllegarden/snomann.webp')}" alt="">
-            ${pieces}
+            ${snowmanSvg(placed, 'tg-snowview-pic')}
             ${mine.finale ? `<span class="tg-treetop" aria-hidden="true">${topOf('tg-top-img')}</span>` : ''}
           </div>
         </div>
+        <div class="tg-parts" role="group" aria-label="${esc(t('Biter til snømannen', 'Parts for the snowman'))}">
+          ${SNOW_PARTS.map(p => `<button type="button" class="tg-part${placed.includes(p.id) ? ' is-on' : ''}" data-part="${p.id}" aria-pressed="${placed.includes(p.id)}"><span aria-hidden="true">${p.icon}</span><small>${esc(t(p.nb, p.en))}</small></button>`).join('')}
+        </div>
+        <p class="tg-note tg-center">${esc(gate)}</p>
         <p class="tg-center tg-actions">
           <button type="button" class="tg-btn" id="tg-back">🗺️ ${t('Tilbake til gården', 'Back to the farm')}</button>
           ${allDone() ? `<button type="button" class="tg-btn tg-btn--glow" data-act="finale">${topOf('tg-btn-icon')} ${esc(mine.finale ? L(season, 'loftName') : L(season, 'finaleTitle'))}</button>` : ''}
@@ -1211,7 +1245,19 @@ const paletteStyle = `--tg-sky:${pal.sky};--tg-ground:${pal.ground};--tg-accent:
       </div>`)
       root.querySelector('#tg-back')!.addEventListener('click', () => renderMap())
       root.querySelector('[data-act="finale"]')?.addEventListener('click', () => runFinale())
-      auto([status])
+      root.querySelectorAll<HTMLButtonElement>('[data-part]').forEach(b => b.addEventListener('click', () => {
+        const id = b.dataset.part!
+        const list = mine.snow ??= []
+        const at = list.indexOf(id)
+        if (at >= 0) list.splice(at, 1)
+        else if (list.length >= earned) { toast(t('Du har ingen biter igjen. Besøk flere steder!', 'You have no parts left. Visit more places!')); return }
+        else list.push(id)
+        save()
+        const y = window.scrollY
+        renderSnowman()
+        window.scrollTo(0, y)
+      }))
+      auto([build, gate])
     }
 
     // ── Samtale: én replikk om gangen ────────────────────────────
@@ -3657,8 +3703,17 @@ const paletteStyle = `--tg-sky:${pal.sky};--tg-ground:${pal.ground};--tg-accent:
   /* Winter: the snowman's own screen. */
   .tg-snowview { position: relative; margin: var(--space-3) 0; padding: 20% 0 26%; border-radius: 16px; overflow: hidden;
     background: linear-gradient(#dcebf7, #f4f9fd 70%, #fff); }
-  .tg-snowview-box { position: relative; width: min(52%, 15rem); margin: 0 auto; }
+  .tg-snowview-box { position: relative; width: min(62%, 17rem); margin: 0 auto; }
   .tg-snowview-pic { width: 100%; height: auto; display: block; filter: drop-shadow(0 .4rem .5rem rgba(0, 0, 0, .3)); }
+  .tg-parts { display: grid; grid-template-columns: repeat(auto-fill, minmax(5.2rem, 1fr)); gap: .5rem; margin: var(--space-3) 0; }
+  .tg-part { display: flex; flex-direction: column; align-items: center; gap: .1rem; min-height: 4.2rem; padding: .4rem .2rem; border: 2px solid #b7cde2; border-radius: 12px; background: #fff; font: inherit; cursor: pointer; color: inherit; }
+  .tg-part > span { font-size: 1.6rem; line-height: 1.2; }
+  .tg-part small { font-size: .75rem; line-height: 1.1; text-align: center; }
+  .tg-part.is-on { background: #e3f1ff; border-color: #3b7ddd; box-shadow: inset 0 0 0 2px #fff; }
+  .tg-tree--grow svg.tg-tree-pic { width: 100%; height: auto; display: block; filter: drop-shadow(0 .4rem .5rem rgba(0, 0, 0, .35)); }
+  .tg-spart { animation: tg-spart-in .45s ease-out; transform-box: fill-box; transform-origin: center; }
+  @keyframes tg-spart-in { from { opacity: 0; transform: scale(.7); } to { opacity: 1; transform: scale(1); } }
+  @media (prefers-reduced-motion: reduce) { .tg-spart { animation: none; } }
   .tg-snowview .tg-ornament { font-size: clamp(1.7rem, 9vw, 2.8rem); width: max-content; }
   .tg-snowview .tg-orn-img { width: clamp(40px, 12vw, 68px); }
   .tg-snowview .tg-treetop { top: 5%; }
