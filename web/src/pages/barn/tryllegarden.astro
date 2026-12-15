@@ -135,7 +135,7 @@ const paletteStyle = `--tg-sky:${pal.sky};--tg-ground:${pal.ground};--tg-accent:
   description="Bli med tryllebarna til Tryllegården og finn ut hvem som tryller i fjøset. Et koselig spill for barn, med nissens egne trylletriks."
   noindex={config?.isActive !== true || !!seasonOverride}
 >
-  <section class="tg" id="tg" style={paletteStyle} data-season={season?.key}>
+  <section class="tg" id="tg" style={paletteStyle} data-season={season?.key} data-fx={season?.features?.snow ? 'snow' : ''}>
     <div class="tg-wrap">
       {playable ? (
         <>
@@ -209,6 +209,7 @@ const paletteStyle = `--tg-sky:${pal.sky};--tg-ground:${pal.ground};--tg-accent:
     collectionName: string; collectionNameEn?: string; collectionTop: string; collectionTopUrl?: string
     levelIconUrls?: Partial<Record<Level, string>>
     anyPlaces?: boolean
+    features?: { snow?: boolean; snowman?: boolean; play?: boolean }
     places: Place[]; finaleTitle: string; finaleTitleEn?: string; finale: Line[]
     loftName: string; loftNameEn?: string
     showWords?: string[]; showWordsEn?: string[]
@@ -229,8 +230,12 @@ const paletteStyle = `--tg-sky:${pal.sky};--tg-ground:${pal.ground};--tg-accent:
   if (dataEl) {
     const data: Data = JSON.parse(dataEl.textContent ?? '{}')
     const season = data.season
-    // Winter pack extras: falling snow, a snowman that grows, frost on the cards, a snow wipe between map and places.
-    const winter = season.key === 'vinter'
+    // Optional engine features, switched on per season by `season.features` (see SeasonFeatures in tryllegardenSeason.ts):
+    //  snow    falling snow, frost on the cards, a snow wipe between map and places
+    //  snowman a built figure that grows with every finished place, instead of ornaments on the tree
+    //  play    the extra interactivity: smarter hints, pokes, glow, book, workshop, recall, hat trick finale
+    // A season without `features` behaves like the Christmas pack. `tally` is the Christmas butter-eye tally.
+    const fx = { snow: !!season.features?.snow, snowman: !!season.features?.snowman, play: !!season.features?.play, tally: !season.features?.play }
     const calm = matchMedia('(prefers-reduced-motion: reduce)').matches
     const section = document.getElementById('tg')!
     const root = document.getElementById('tg-root')!
@@ -327,7 +332,7 @@ const paletteStyle = `--tg-sky:${pal.sky};--tg-ground:${pal.ground};--tg-accent:
       const prev = screenKey
       screenKey = key
       if (key === 'start' || key === 'kart' || key === 'finale') levelBoost = null
-      if (winter && !calm && prev !== 'start' && key !== 'start' && (prev === 'kart') !== (key === 'kart')) snowWipe()
+      if (fx.snow && !calm && prev !== 'start' && key !== 'start' && (prev === 'kart') !== (key === 'kart')) snowWipe()
       section.classList.toggle('tg-voice-off', !voiceOn())
       section.classList.toggle('tg-voice-all-off', data.voice?.enabled === false)
       if (wasLocked !== levelLocked()) renderBar()
@@ -881,15 +886,15 @@ const paletteStyle = `--tg-sky:${pal.sky};--tg-ground:${pal.ground};--tg-accent:
         .map(o => `<span class="tg-ornament${o.p.key === celebrate ? ' is-new' : ''}" style="left:${o.slot[0]}%;top:${o.slot[1]}%" aria-hidden="true">${ornamentOf(o.p)}</span>`)
         .join('')
       // In winter the pieces are not drawn on the map (too crowded): they are on the snowman's own screen.
-      const mapOrnaments = winter ? '' : ornaments
+      const mapOrnaments = fx.snowman ? '' : ornaments
       const status = allDone()
-        ? (mine.finale ? ph(winter ? 'snomannenErFerdig' : 'stjernaLyserPaToppen')
-          : doneCount < season.places.length ? ph(winter ? 'nokBiterPaPlass' : 'nokPyntHengerPaTreet')
-          : ph(winter ? 'alleBiterPaPlass' : 'allPyntenHengerNaMangler'))
-        : winter
+        ? (mine.finale ? ph(fx.snowman ? 'snomannenErFerdig' : 'stjernaLyserPaToppen')
+          : doneCount < season.places.length ? ph(fx.snowman ? 'nokBiterPaPlass' : 'nokPyntHengerPaTreet')
+          : ph(fx.snowman ? 'alleBiterPaPlass' : 'allPyntenHengerNaMangler'))
+        : fx.snowman
           ? t(`${doneRequired} av ${goal} steder er besøkt. Besøk ${goal} for å åpne finalen.${doneCount > doneRequired ? ` +${doneCount - doneRequired} ekstra` : ''}${snowEarned() > snowPlaced().length ? ' Du har biter å sette på snømannen!' : ''}`, `${doneRequired} of ${goal} places visited. Visit ${goal} to open the finale.${doneCount > doneRequired ? ` +${doneCount - doneRequired} extra` : ''}${snowEarned() > snowPlaced().length ? ' You have parts to put on the snowman!' : ''}`)
           : t(`${doneRequired} av ${goal} pynt henger på treet.`, `${doneRequired} of ${goal} ornaments are on the tree.`)
-      const growth = winter ? (mine.finale ? 1 : goal ? doneRequired / goal : 0) : 0
+      const growth = fx.snowman ? (mine.finale ? 1 : goal ? doneRequired / goal : 0) : 0
       const growFrom = lastGrowth
       lastGrowth = growth
       const where = ph('hvorVilDuGa')
@@ -901,14 +906,14 @@ const paletteStyle = `--tg-sky:${pal.sky};--tg-ground:${pal.ground};--tg-accent:
         <div class="tg-head"><h1 class="tg-h1" tabindex="-1" data-focus>${esc(fill('{gard}'))}</h1>${sayBtn([where, status, nextText].filter(Boolean))}</div>
         <p class="tg-lead tg-lead--tight">${esc(where)}</p>
         <div class="tg-scene tg-map tg-map--${level()}${season.anyPlaces ? ' tg-map--any' : ''}">
-          ${winter ? '<div class="tg-snow" aria-hidden="true"></div>' : ''}
+          ${fx.snow ? '<div class="tg-snow" aria-hidden="true"></div>' : ''}
           ${season.mapImageUrl ? `<img class="tg-backdrop" src="${esc(season.mapImageUrl)}" alt="${esc(season.mapAlt ?? '')}">` : backdropSvg('map')}
-          <div class="tg-tree${season.treeImageUrl ? ' tg-tree--img' : ''}${winter && season.treeImageUrl ? ' tg-tree--grow' : ''}" style="--p:${growFrom}" role="img" aria-label="${esc(`${collection}. ${status}`)}">
-            ${winter ? snowmanSvg(snowPlaced(), 'tg-tree-pic') : season.treeImageUrl ? `<img class="tg-tree-pic" src="${esc(season.treeImageUrl)}" alt="">` : `<svg viewBox="0 0 60 80" aria-hidden="true"><rect x="26" y="68" width="8" height="12" fill="#6b4226"/><path d="M30 6 L10 34 H20 L6 54 H18 L4 72 H56 L42 54 H54 L40 34 H50Z" fill="#1f5c3a"/><path d="M30 6 L22 18 Q30 22 38 18Z" fill="#f4f8fc"/></svg>`}
+          <div class="tg-tree${season.treeImageUrl ? ' tg-tree--img' : ''}${fx.snowman && season.treeImageUrl ? ' tg-tree--grow' : ''}" style="--p:${growFrom}" role="img" aria-label="${esc(`${collection}. ${status}`)}">
+            ${fx.snowman ? snowmanSvg(snowPlaced(), 'tg-tree-pic') : season.treeImageUrl ? `<img class="tg-tree-pic" src="${esc(season.treeImageUrl)}" alt="">` : `<svg viewBox="0 0 60 80" aria-hidden="true"><rect x="26" y="68" width="8" height="12" fill="#6b4226"/><path d="M30 6 L10 34 H20 L6 54 H18 L4 72 H56 L42 54 H54 L40 34 H50Z" fill="#1f5c3a"/><path d="M30 6 L22 18 Q30 22 38 18Z" fill="#f4f8fc"/></svg>`}
             ${mapOrnaments}
             ${mine.finale ? `<span class="tg-treetop" aria-hidden="true">${topOf('tg-top-img')}</span>` : ''}
           </div>
-          ${winter ? season.places.filter(p => mine.done[p.key]).map(p => `<span class="tg-glow" style="left:${p.mapX}%;top:${p.mapY}%" aria-hidden="true"></span>`).join('') : ''}
+          ${fx.play ? season.places.filter(p => mine.done[p.key]).map(p => `<span class="tg-glow" style="left:${p.mapX}%;top:${p.mapY}%" aria-hidden="true"></span>`).join('') : ''}
           ${season.places.map(p => `<button type="button" class="tg-spot${mine.done[p.key] ? ' is-done' : ''}${isRequired(p) ? '' : ' is-extra'}${next?.key === p.key ? ' is-next' : ''}" data-place="${esc(p.key)}" style="left:${p.mapX}%;top:${p.mapY}%">
             ${next?.key === p.key ? '<span class="tg-spot-flag" aria-hidden="true">👇</span>' : ''}<span class="tg-spot-icon" aria-hidden="true">${p.iconImageUrl ? `<img src="${esc(p.iconImageUrl)}" alt="">` : esc(p.icon)}</span>
             <span class="tg-spot-name">${esc(L(p, 'title'))}${isRequired(p) ? '' : `<span class="tg-sr">${t(' (ekstra)', ' (extra)')}</span>`}${next?.key === p.key ? `<span class="tg-sr">${t(' (nissen foreslår dette)', ' (the nisse suggests this)')}</span>` : ''}${mine.done[p.key] ? ` <span aria-hidden="true">✓</span><span class="tg-sr">${t(' (ferdig)', ' (done)')}</span>` : ''}</span>
@@ -916,7 +921,7 @@ const paletteStyle = `--tg-sky:${pal.sky};--tg-ground:${pal.ground};--tg-accent:
           ${walkAt ? `<span class="tg-walker" style="left:${walkAt.mapX}%;top:${walkAt.mapY}%;--side:${walkAt.mapX > 50 ? -1 : 1}" aria-hidden="true"><img src="/images/tryllegarden/figur/${walkerWho}-hei.webp" alt=""></span>` : ''}
         </div>
         <p class="tg-status">${esc(status)}</p>
-        ${winter ? `<p class="tg-center"><button type="button" class="tg-btn tg-btn--ghost" data-act="snowman">⛄ ${t('Se snømannen', 'See the snowman')}</button> <button type="button" class="tg-btn tg-btn--ghost" data-act="crystals">❄️ ${t('Snøkrystaller', 'Snow crystals')}</button>${Object.keys(mine.done).length ? ` <button type="button" class="tg-btn tg-btn--ghost" data-act="recall">🔍 ${t('Hvor så du?', 'Where did you see?')}</button>` : ''}${Object.keys(mine.done).length ? ` <button type="button" class="tg-btn tg-btn--ghost" data-act="book">📖 ${t('Mine triks', 'My tricks')}</button>` : ''}</p>` : ''}
+        ${fx.snowman ? `<p class="tg-center"><button type="button" class="tg-btn tg-btn--ghost" data-act="snowman">⛄ ${t('Se snømannen', 'See the snowman')}</button> <button type="button" class="tg-btn tg-btn--ghost" data-act="crystals">❄️ ${t('Snøkrystaller', 'Snow crystals')}</button>${Object.keys(mine.done).length ? ` <button type="button" class="tg-btn tg-btn--ghost" data-act="recall">🔍 ${t('Hvor så du?', 'Where did you see?')}</button>` : ''}${Object.keys(mine.done).length ? ` <button type="button" class="tg-btn tg-btn--ghost" data-act="book">📖 ${t('Mine triks', 'My tricks')}</button>` : ''}</p>` : ''}
         ${next ? `<div class="tg-next">
           <img class="tg-next-face" src="${esc(season.nisseFaceUrl ?? '/images/tryllegarden/ansikt/nisse.webp')}" alt="" width="56" height="56">
           <p class="tg-next-text">${esc(nextText)}</p>
@@ -928,13 +933,13 @@ const paletteStyle = `--tg-sky:${pal.sky};--tg-ground:${pal.ground};--tg-accent:
           : t(`Du trenger ${goal} av stedene for å nå finalen, men du kan besøke alle. Nissen blir glad for besøk.`, `You need ${goal} of the places to reach the finale, but you can visit them all. The nisse is happy to see you.`)}</p>` : ''}
         <ul class="tg-tally">
           <li>${HAT} ${season.seek ? esc(t(season.seek.tally, season.seek.tallyEn ?? season.seek.tally).replace('{n}', String(hats)).replace('{total}', String(season.places.length))) : t(`Nisseluer funnet: ${hats} av ${season.places.length}`, `Nisse hats found: ${hats} of ${season.places.length}`)}</li>
-          ${winter ? '' : `<li>${pic('smor', 'tg-tally-icon')} ${t(`Smørøyne: ${smor}`, `Butter-eyes: ${smor}`)} <small>${t('(for steder uten hint)', '(for places done without hints)')}</small></li>`}
+          ${fx.play ? '' : `<li>${pic('smor', 'tg-tally-icon')} ${t(`Smørøyne: ${smor}`, `Butter-eyes: ${smor}`)} <small>${t('(for steder uten hint)', '(for places done without hints)')}</small></li>`}
         </ul>
         <p class="tg-center"><button type="button" class="tg-btn tg-btn--ghost" id="tg-savecode" aria-expanded="false" aria-controls="tg-codebox">💾 ${t('Lagre fremgang', 'Save progress')}</button></p>
         <div class="tg-fact" id="tg-codebox" hidden></div>
         ${allDone() ? `<p class="tg-center"><button type="button" class="tg-btn tg-btn--glow" data-act="finale">${topOf('tg-btn-icon')} ${esc(mine.finale ? L(season, 'loftName') : L(season, 'finaleTitle'))}</button></p>` : ''}
       </div>`)
-      if (winter) {
+      if (fx.snowman) {
         const grow = root.querySelector<HTMLElement>('.tg-tree--grow')
         if (grow) requestAnimationFrame(() => requestAnimationFrame(() => grow.style.setProperty('--p', String(growth))))
       }
@@ -959,7 +964,7 @@ const paletteStyle = `--tg-sky:${pal.sky};--tg-ground:${pal.ground};--tg-accent:
         btn.setAttribute('aria-expanded', 'true')
         box.scrollIntoView({ block: 'nearest', behavior: 'smooth' })
       })
-      if (celebrate) toast(winter ? t('Du fikk en ny bit til snømannen!', 'You got a new part for the snowman!') : t('Pynten henger på treet!', 'The ornament is on the tree!'))
+      if (celebrate) toast(fx.snowman ? t('Du fikk en ny bit til snømannen!', 'You got a new part for the snowman!') : t('Pynten henger på treet!', 'The ornament is on the tree!'))
       auto([where, status, nextText].filter(Boolean))
     }
 
@@ -1447,13 +1452,13 @@ const paletteStyle = `--tg-sky:${pal.sky};--tg-ground:${pal.ground};--tg-accent:
         renderRest(celebrate)
         return
       }
-      if (winter && celebrate) renderSnowman(celebrate)
+      if (fx.snowman && celebrate) renderSnowman(celebrate)
       else renderMap(celebrate)
     }
     function renderRest(celebrate?: string) {
       enterScreen('hvile')
       if (levelBoost) { levelBoost = null; renderBar() }
-      const sleepy = winter ? 'nisse-vinter-vinker' : 'nisse-vinker'
+      const sleepy = fx.snow ? 'nisse-vinter-vinker' : 'nisse-vinker'
       const title = t('Lyktene trenger litt hvile', 'The lanterns need a little rest')
       const text = t(
         'Nå har du hjulpet til en god stund. Takk! Nissen gjesper og kryper under teppet. Vil du ta en pause, eller spille litt til?',
@@ -1469,7 +1474,7 @@ const paletteStyle = `--tg-sky:${pal.sky};--tg-ground:${pal.ground};--tg-accent:
         </p>
       </div>`)
       root.querySelector('#tg-pause')!.addEventListener('click', () => renderGoodnight())
-      root.querySelector('#tg-more')!.addEventListener('click', () => (winter && celebrate ? renderSnowman(celebrate) : renderMap(celebrate)))
+      root.querySelector('#tg-more')!.addEventListener('click', () => (fx.snowman && celebrate ? renderSnowman(celebrate) : renderMap(celebrate)))
       auto([title, text])
     }
     function renderGoodnight() {
@@ -1477,7 +1482,7 @@ const paletteStyle = `--tg-sky:${pal.sky};--tg-ground:${pal.ground};--tg-accent:
       hush()
       const title = t('Ha det og takk for hjelpen!', 'Goodbye, and thanks for your help!')
       const text = t(
-        (winter ? 'Fremgangen din' : 'Pynten din') + ' ligger trygt i denne nettleseren. Kom gjerne tilbake i morgen: nissen har alltid noe nytt på gården. Vil du fortsette på en annen mobil eller PC, kan du lagre koden her først.',
+        (fx.snowman ? 'Fremgangen din' : 'Pynten din') + ' ligger trygt i denne nettleseren. Kom gjerne tilbake i morgen: nissen har alltid noe nytt på gården. Vil du fortsette på en annen mobil eller PC, kan du lagre koden her først.',
         'Your progress is kept safely in this browser. Come back tomorrow: the nisse always has something new on the farm. To carry on from another phone or computer, save the code here first.',
       )
       show(`<div class="tg-card tg-rest">
@@ -1554,7 +1559,7 @@ const paletteStyle = `--tg-sky:${pal.sky};--tg-ground:${pal.ground};--tg-accent:
       show(`<div class="tg-card">
         <h1 class="tg-h1" tabindex="-1" data-focus>${esc(L(place, 'title'))}</h1>
         <div class="tg-talk">${bubble(praise)}</div>
-        ${earned && !winter ? `<p class="tg-note">${pic('smor', 'tg-tally-icon')} ${t('Du klarte det uten hint. Nissen la et smørøye i grøten din!', 'You did it without hints. The nisse put a butter-eye in your porridge!')}</p>` : ''}
+        ${earned && fx.tally ? `<p class="tg-note">${pic('smor', 'tg-tally-icon')} ${t('Du klarte det uten hint. Nissen la et smørøye i grøten din!', 'You did it without hints. The nisse put a butter-eye in your porridge!')}</p>` : ''}
         ${short ? `<details class="tg-craft"><summary>${t('Visste du at …', 'Did you know …')}</summary><p>${esc(short)}</p></details>` : ''}
         ${replayButtons(place, { again: t('Spill en gang til', 'Play once more'), trick: true })}
         ${next ? `<p class="tg-center"><button type="button" class="tg-btn tg-btn--glow" id="tg-nextplace">👉 ${esc(t(`Hva med ${L(next, 'title')}?`, `How about ${L(next, 'title')}?`))}</button></p>` : ''}
@@ -1580,7 +1585,7 @@ const paletteStyle = `--tg-sky:${pal.sky};--tg-ground:${pal.ground};--tg-accent:
         <div class="tg-head"><h1 class="tg-h1" tabindex="-1" data-focus>${esc(title)}</h1>${sayBtn(task)}</div>
         <p class="tg-task">${esc(task)}</p>
         <div class="tg-scene${SHORT_SCENE.includes(place.mechanic) ? (place.sceneImageUrl ? ' tg-scene--mid' : ' tg-scene--short') : ''}" id="tg-scene">
-          ${winter ? '<div class="tg-snow" aria-hidden="true"></div>' : ''}
+          ${fx.snow ? '<div class="tg-snow" aria-hidden="true"></div>' : ''}
           ${sceneArt(place)}
           ${(place.pokes ?? []).map((pk, i) => `<button type="button" class="tg-poke" data-poke="${i}" style="left:${pk.x}%;top:${pk.y}%;width:${pk.r ?? 12}%" aria-label="${t('Noe å trykke på', 'Something to tap')}"></button>`).join('')}
           ${place.nisseX != null && place.nisseY != null ? `<button type="button" class="tg-hat${season.seek ? ' tg-hat--seek' : place.nisseInScene ? ' tg-hat--ghost' : ''}${mine.hats.includes(place.key) ? ' is-found' : ''}" id="tg-hat" style="left:${place.nisseX}%;top:${place.nisseY}%" aria-label="${season.seek ? esc(t(season.seek.label, season.seek.labelEn ?? season.seek.label)) : t('Noe rødt som stikker fram', 'Something red peeking out')}">${season.seek ? `<img src="${esc(season.seek.imageUrl)}" alt="">` : place.nisseInScene ? '' : `<img src="${peekFor(place.key)}" alt="">`}</button>` : ''}
@@ -1662,7 +1667,7 @@ const paletteStyle = `--tg-sky:${pal.sky};--tg-ground:${pal.ground};--tg-accent:
         hintStep = Math.min(hintStep + 1, 3)
         armNudge()
         hintBtn.classList.remove('is-nudge')
-        const smart = winter && hintStep <= 2 ? game.hint?.(hintStep as 1 | 2) : null
+        const smart = fx.play && hintStep <= 2 ? game.hint?.(hintStep as 1 | 2) : null
         if (smart) {
           api.msg(smart)
         } else if (hintStep <= 2 && hints[hintStep - 1]) {
@@ -1682,7 +1687,7 @@ const paletteStyle = `--tg-sky:${pal.sky};--tg-ground:${pal.ground};--tg-accent:
       let nudged = -1
       function armNudge() {
         window.clearTimeout(nudgeTimer)
-        if (!winter || finished || hintStep >= 3 || nudged === hintStep) return
+        if (!fx.play || finished || hintStep >= 3 || nudged === hintStep) return
         nudgeTimer = window.setTimeout(() => {
           if (!scene.isConnected || finished || nudged === hintStep) return
           nudged = hintStep
@@ -1690,7 +1695,7 @@ const paletteStyle = `--tg-sky:${pal.sky};--tg-ground:${pal.ground};--tg-accent:
           api.msg(t('Står du fast? Nissen kan hviske et hint.', 'Stuck? The nisse can whisper a hint.'))
         }, 22000)
       }
-      if (winter) {
+      if (fx.play) {
         root.querySelector('.tg-game')!.addEventListener('pointerdown', () => { if (!hintBtn.classList.contains('is-nudge')) armNudge() })
         armNudge()
       }
@@ -2270,7 +2275,7 @@ const paletteStyle = `--tg-sky:${pal.sky};--tg-ground:${pal.ground};--tg-accent:
               if (i !== next) {
                 api.msg(lit[i]
                   ? ph('denLyserAllerede')
-                  : (winter ? t(`Først lykt nummer ${next + 1}. Én lykt om gangen!`, `Lantern number ${next + 1} first. One lantern at a time!`) : t(`Først lykt nummer ${next + 1}. Én søndag om gangen!`, `Lantern number ${next + 1} first. One Sunday at a time!`)))
+                  : (fx.play ? t(`Først lykt nummer ${next + 1}. Én lykt om gangen!`, `Lantern number ${next + 1} first. One lantern at a time!`) : t(`Først lykt nummer ${next + 1}. Én søndag om gangen!`, `Lantern number ${next + 1} first. One Sunday at a time!`)))
                 return
               }
               lit[i] = true
@@ -3122,7 +3127,7 @@ const paletteStyle = `--tg-sky:${pal.sky};--tg-ground:${pal.ground};--tg-accent:
           ${place.traditionLinkUrl ? `<p><a href="${esc(place.traditionLinkUrl)}">${esc(place.traditionLinkLabel || t('Les mer', 'Read more'))}</a></p>` : ''}
         </div>
         ${craftHtml}
-        ${noHints && !winter ? `<p class="tg-note">${pic('smor', 'tg-tally-icon')} ${t('Du klarte det uten hint. Nissen la et smørøye i grøten din!', 'You did it without hints. The nisse put a butter-eye in your porridge!')}</p>` : ''}
+        ${noHints && fx.tally ? `<p class="tg-note">${pic('smor', 'tg-tally-icon')} ${t('Du klarte det uten hint. Nissen la et smørøye i grøten din!', 'You did it without hints. The nisse put a butter-eye in your porridge!')}</p>` : ''}
         <p class="tg-center"><button type="button" class="tg-btn" id="tg-next">${t('Hva har nissen lagt igjen? ▶', 'What did the nisse leave? ▶')}</button></p>
       </div>`)
       root.querySelector('#tg-next')!.addEventListener('click', () => showTrick(place, noHints))
@@ -3146,14 +3151,14 @@ const paletteStyle = `--tg-sky:${pal.sky};--tg-ground:${pal.ground};--tg-accent:
         <p class="tg-lead tg-lead--tight">${esc(effect)}</p>
         ${place.trickAge ? `<p class="tg-age">${t(`Passer fra ${place.trickAge} år`, `Suits ages ${place.trickAge} and up`)}</p>` : ''}
         ${place.trickAge && place.trickAge >= 7 && level() === 'smanisse' ? `<p class="tg-note">${t('Dette trikset er litt vanskelig. Be en voksen hjelpe til!', 'This trick is a little tricky. Ask a grown-up to help!')}</p>` : ''}
-        ${winter && words.length ? `<div class="tg-spell"><p class="tg-note">${t('Si trylleordet først:', 'Say the magic word first:')}</p><div class="tg-spell-row">${words.map((w, k) => `<button type="button" class="tg-btn tg-btn--ghost tg-spell-btn" data-word="${k}">✨ ${esc(w)}!</button>`).join('')}</div></div>` : ''}
+        ${fx.play && words.length ? `<div class="tg-spell"><p class="tg-note">${t('Si trylleordet først:', 'Say the magic word first:')}</p><div class="tg-spell-row">${words.map((w, k) => `<button type="button" class="tg-btn tg-btn--ghost tg-spell-btn" data-word="${k}">✨ ${esc(w)}!</button>`).join('')}</div></div>` : ''}
         <div class="tg-secret" id="tg-secret">
           ${canReveal
             ? `<p class="tg-center"><button type="button" class="tg-btn tg-btn--ghost" id="tg-reveal">🔑 ${t('Vis hemmeligheten', 'Show the secret')}</button></p>`
             : `<p class="tg-note">${L(place, 'trickNote') || t(`Hemmeligheten ligger på ${loft}.`, `The secret is kept in ${loft}.`)}</p>`}
         </div>
         ${adultsHtml}
-        <p class="tg-center"><button type="button" class="tg-btn" id="tg-hang">${replay ? `🗺️ ${t('Til kartet', 'To the map')}` : `${ornamentOf(place)} ${winter ? t('Legg biten ved snømannen', 'Put the piece next to the snowman') : t('Heng pynten på treet', 'Hang the ornament on the tree')}`}</button></p>
+        <p class="tg-center"><button type="button" class="tg-btn" id="tg-hang">${replay ? `🗺️ ${t('Til kartet', 'To the map')}` : `${ornamentOf(place)} ${fx.snowman ? t('Legg biten ved snømannen', 'Put the piece next to the snowman') : t('Heng pynten på treet', 'Hang the ornament on the tree')}`}</button></p>
       </div>`)
       const secret = root.querySelector<HTMLElement>('#tg-secret')!
       root.querySelectorAll<HTMLButtonElement>('.tg-spell-btn').forEach(b => b.addEventListener('click', () => {
@@ -3173,7 +3178,7 @@ const paletteStyle = `--tg-sky:${pal.sky};--tg-ground:${pal.ground};--tg-accent:
         const videos = (res.videos ?? []).map(v => v.embed
           ? `<figure class="tg-video${v.portrait ? ' tg-video--portrait' : ''}"><div class="tg-video-wrap"><iframe src="${esc(v.embed)}" title="${esc(v.label || t('Video', 'Video'))}" loading="lazy" allow="fullscreen; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>${v.label ? `<figcaption>${esc(v.label)}</figcaption>` : ''}</figure>`
           : v.url ? `<p><a href="${esc(v.url)}" target="_blank" rel="noopener noreferrer">▶ ${esc(v.label || t('Se video', 'Watch video'))}</a></p>` : '').join('')
-        secret.innerHTML = `<div class="tg-secret-body"><div class="tg-head"><p class="tg-note">🤫 ${t('En tryllekunstner forteller aldri hvordan det gjøres!', 'A magician never tells how it is done!')}</p>${res.text ? sayBtn(res.text) : ''}</div>${videos}${res.html}${winter ? `<p class="tg-center"><button type="button" class="tg-btn" id="tg-ready">🎩 ${t('Klar for publikum', 'Ready for the audience')}</button></p>` : ''}</div>`
+        secret.innerHTML = `<div class="tg-secret-body"><div class="tg-head"><p class="tg-note">🤫 ${t('En tryllekunstner forteller aldri hvordan det gjøres!', 'A magician never tells how it is done!')}</p>${res.text ? sayBtn(res.text) : ''}</div>${videos}${res.html}${fx.play ? `<p class="tg-center"><button type="button" class="tg-btn" id="tg-ready">🎩 ${t('Klar for publikum', 'Ready for the audience')}</button></p>` : ''}</div>`
         secret.querySelector('#tg-ready')?.addEventListener('click', () => {
           secret.innerHTML = `<p class="tg-note">🎩 ${t('Hemmeligheten er lukket. Snu skjermen mot publikum, og vis trikset!', 'The secret is closed. Turn the screen to your audience and show the trick!')}</p><p class="tg-center"><button type="button" class="tg-btn tg-btn--ghost" id="tg-reopen">🔑 ${t('Vis hemmeligheten igjen', 'Show the secret again')}</button></p>`
           secret.querySelector('#tg-reopen')!.addEventListener('click', () => paintSecret(res))
@@ -3223,7 +3228,7 @@ const paletteStyle = `--tg-sky:${pal.sky};--tg-ground:${pal.ground};--tg-accent:
               ? `<p class="tg-center"><button type="button" class="tg-btn tg-btn--glow" id="tg-open">${pic('nokkel', 'tg-btn-icon')} ${t(`Åpne ${loft}`, `Open ${loft}`)}</button></p>`
               : `<p class="tg-note">${t(`${loft} er stengt akkurat nå. Prøv igjen senere.`, `${loft} is closed right now. Try again later.`)}</p>`}
           </div>
-          ${winter ? `<p class="tg-center tg-actions">
+          ${fx.play ? `<p class="tg-center tg-actions">
             <button type="button" class="tg-btn tg-btn--ghost" id="tg-again">🔁 ${t('Spill showet igjen', 'Play the show again')}</button>
             <button type="button" class="tg-btn tg-btn--ghost" id="tg-other">🎲 ${t('Lag et annet show', 'Make another show')}</button>
             <button type="button" class="tg-btn tg-btn--ghost" id="tg-tricks">📖 ${t('Mine triks', 'My tricks')}</button>
@@ -3411,14 +3416,14 @@ const paletteStyle = `--tg-sky:${pal.sky};--tg-ground:${pal.ground};--tg-accent:
             { who: 'forteller', text: t('Dyra måper. Katten glemmer å vaske seg.', 'The animals gape. The cat forgets to wash.') },
             ...(b ? [{ who: 'gutt' as Who, pose: 'jubler' as Pose, text: t(`Og nå: ${b}. ${word}!`, `And now: ${b}. ${word}!`) }] : []),
             ...(c ? [{ who: 'jente' as Who, pose: 'jubler' as Pose, text: t(`Til slutt det aller beste: ${c}. Alle sammen: ${word}!`, `And last, the very best: ${c}. All together: ${word}!`) }] : []),
-            ...(winter ? [] : [
+            ...(fx.play ? [] : [
               { who: 'forteller' as Who, text: t('Helt bakerst sitter en liten kar med rød lue. Han klapper så vottene ryker.', 'At the very back sits a little fellow in a red hat. He claps until his mittens smoke.') },
               { who: 'nisse' as Who, text: t('Takk for hjelpa, og takk for forestillingen. Triksene mine ligger på loftet. Hilsen N.', 'Thank you for the help, and for the show. My tricks are in the loft. Yours, N.') },
               { who: 'gutt' as Who, text: t(`Nissen har gitt oss nøkkelen til ${loft}! Men husk: En tryllekunstner forteller aldri hvordan det gjøres.`, `The nisse has given us the key to ${loft}! But remember: a magician never tells how it is done.`) },
             ]),
           ]
           lastShow = perform
-          dialog(winter ? t('Vinterforestillingen', 'The winter show') : t('Juleforestillingen', 'The Christmas show'), lines, winter ? t('Nå kommer det store trikset ▶', 'Now comes the big trick ▶') : t('Ta imot nøkkelen 🔑', 'Take the key 🔑'), winter ? () => hatShow(word) : ending)
+          dialog(fx.play ? t('Vinterforestillingen', 'The fx.play show') : t('Juleforestillingen', 'The Christmas show'), lines, fx.play ? t('Nå kommer det store trikset ▶', 'Now comes the big trick ▶') : t('Ta imot nøkkelen 🔑', 'Take the key 🔑'), fx.play ? () => hatShow(word) : ending)
         }
         draw()
       }
@@ -3741,11 +3746,11 @@ const paletteStyle = `--tg-sky:${pal.sky};--tg-ground:${pal.ground};--tg-accent:
   }
   @keyframes tg-snowfall-a { from { background-position: 0 0; } to { background-position: 24px 170px; } }
   @keyframes tg-snowfall-b { from { background-position: 0 0; } to { background-position: -16px 110px; } }
-  #tg[data-season="vinter"] .tg-card {
+  #tg[data-fx~="snow"] .tg-card {
     position: relative; border: 2px solid #bcd9ee;
     box-shadow: 0 10px 40px rgba(20, 60, 90, .3), inset 0 0 0 3px rgba(255, 255, 255, .9), inset 0 0 26px rgba(160, 205, 235, .6);
   }
-  #tg[data-season="vinter"] .tg-card::before {
+  #tg[data-fx~="snow"] .tg-card::before {
     content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
     background:
       radial-gradient(circle at 0 0, rgba(150, 200, 235, .55) 0, rgba(150, 200, 235, 0) 70px),
