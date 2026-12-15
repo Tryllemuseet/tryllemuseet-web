@@ -206,6 +206,7 @@ const place = defineArrayMember({
           { title: 'Memory (finn parene)', value: 'memory' },
           { title: 'Speilvend mønsteret', value: 'speil' },
           { title: 'Bli tankeleser (spørsmål og kort)', value: 'tankeleser' },
+          { title: 'Kaninmaskinen (tannhjul)', value: 'tannhjul' },
         ],
       },
     }),

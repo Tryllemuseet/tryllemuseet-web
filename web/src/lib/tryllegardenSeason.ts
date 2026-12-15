@@ -23,8 +23,8 @@ export type FarmLevel = 'smanisse' | 'laerling' | 'mester'
 export const FARM_LEVELS: FarmLevel[] = ['smanisse', 'laerling', 'mester']
 
 /** Mini-game mechanics the engine can play. A new one needs code. */
-export type FarmMechanic = 'finn' | 'rekkefolge' | 'husk' | 'folg-traden' | 'monster' | 'flett' | 'forandret' | 'tenn' | 'gjett' | 'tell' | 'sorter' | 'skygge' | 'utenfor' | 'memory' | 'speil' | 'tankeleser'
-export const FARM_MECHANICS: FarmMechanic[] = ['finn', 'rekkefolge', 'husk', 'folg-traden', 'monster', 'flett', 'forandret', 'tenn', 'gjett', 'tell', 'sorter', 'skygge', 'utenfor', 'memory', 'speil', 'tankeleser']
+export type FarmMechanic = 'finn' | 'rekkefolge' | 'husk' | 'folg-traden' | 'monster' | 'flett' | 'forandret' | 'tenn' | 'gjett' | 'tell' | 'sorter' | 'skygge' | 'utenfor' | 'memory' | 'speil' | 'tankeleser' | 'tannhjul'
+export const FARM_MECHANICS: FarmMechanic[] = ['finn', 'rekkefolge', 'husk', 'folg-traden', 'monster', 'flett', 'forandret', 'tenn', 'gjett', 'tell', 'sorter', 'skygge', 'utenfor', 'memory', 'speil', 'tankeleser', 'tannhjul']
 
 export type FarmSpeaker = 'jente' | 'gutt' | 'nisse' | 'forteller' | 'jan'
 
@@ -36,6 +36,18 @@ export interface FarmLine {
   pose?:   FarmPose
   text:    string
   textEn?: string
+  /** Optional answers the child can tap after this line (2–3, winter pack only so far). One
+   *  short reply follows, then the talk goes on. No score and no right answer. */
+  choices?: FarmChoice[]
+}
+
+export interface FarmChoice {
+  label:    string
+  labelEn?: string
+  reply:    string
+  replyEn?: string
+  /** Who answers; default: the speaker of the line the choices belong to. */
+  who?:     FarmSpeaker
 }
 
 /** One thing in a mini-game: something to find, a step to order, a bird. */
@@ -83,7 +95,7 @@ export interface FarmLevelParams {
    * husk = birds to remember, folg-traden = braids, monster = biscuits in the
    * row, flett = squares per side, forandret = things on the shelf,
    * tenn = lanterns, gjett = the first number is how many rounds are played,
-   * tell = the most things in a round, sorter = candles in a round.
+   * tell = the most things in a round, sorter = candles in a round, tannhjul = missing gears in a round.
    */
   rounds?: number[]
   /** husk: the last round must be answered backwards. */
@@ -173,6 +185,11 @@ export interface FarmPlace {
   dancer?: { name: string; imageUrl: string; danceImageUrl?: string; idleImageUrls?: string[]; x: number; y: number; size?: number }
   /** "Make it yourself" instructions shown after the mini-game. Never a trick's method. */
   craft?: FarmCraft
+  /**
+   * Small things in the scene to tap, with no score and no rules (a puff of `emoji` and a line of text).
+   * x, y and r (width) are % of the scene; keep them off the objects the game asks for.
+   */
+  pokes?: { x: number; y: number; r?: number; emoji: string; say: string; sayEn?: string }[]
 }
 
 export interface FarmSeason {
@@ -199,6 +216,11 @@ export interface FarmSeason {
    * (Christmas). `foundText` is the toast; `tally` is the line on the map, with {n} and {total}.
    */
   seek?: { imageUrl: string; label: string; labelEn?: string; foundText: string; foundTextEn?: string; tally: string; tallyEn?: string }
+  /**
+   * No required places: any N places open the finale (5 / 8 / 10 by level, see `GOALS` in the page), every place looks the same
+   * and `requiredFor` / `bonus` are ignored. Used by the winter pack; the Christmas pack keeps required places and extras.
+   */
+  anyPlaces?: boolean
   /** The nisse with a hand by his mouth, shown on the «Nissen hvisker» button; without one the button has only text. */
   nisseWhisperUrl?: string
   /** Two pictures of the nisse peeking out over an edge (the second is the mirror image); falls back to the Christmas pair. */
@@ -654,11 +676,11 @@ const jul: FarmSeason = {
       ],
       task: 'Se hvilken bjelle som ringer først. Trykk på bjellene i samme rekkefølge.',
       items: [
-        { key: 'gull',   label: 'Gullbjella',   imageUrl: '/images/tryllegarden/klokker/gull.webp',   x: 14, y: 72, size: 14 },
-        { key: 'grønn',  label: 'Grønn bjelle', imageUrl: '/images/tryllegarden/klokker/gronn.webp',  x: 30, y: 72, size: 14 },
-        { key: 'rød',    label: 'Rød bjelle',   imageUrl: '/images/tryllegarden/klokker/rod.webp',    x: 64, y: 72, size: 14 },
-        { key: 'sølv',   label: 'Sølvbjella',   imageUrl: '/images/tryllegarden/klokker/solv.webp',   x: 80, y: 72, size: 14, from: 'laerling' },
-        { key: 'kobber', label: 'Kobberbjella', imageUrl: '/images/tryllegarden/klokker/kobber.webp', x: 44, y: 72, size: 14, from: 'mester' },
+        { key: 'gull',   label: 'Gull',         imageUrl: '/images/tryllegarden/klokker/gull.webp',   x: 14, y: 72, size: 14 },
+        { key: 'grønn',  label: 'Grønn', imageUrl: '/images/tryllegarden/klokker/gronn.webp',  x: 30, y: 72, size: 14 },
+        { key: 'rød',    label: 'Rød',   imageUrl: '/images/tryllegarden/klokker/rod.webp',    x: 64, y: 72, size: 14 },
+        { key: 'sølv',   label: 'Sølv',         imageUrl: '/images/tryllegarden/klokker/solv.webp',   x: 80, y: 72, size: 14, from: 'laerling' },
+        { key: 'kobber', label: 'Kobber', imageUrl: '/images/tryllegarden/klokker/kobber.webp', x: 44, y: 72, size: 14, from: 'mester' },
       ],
       levels: {
         smanisse: { rounds: [2, 3] },

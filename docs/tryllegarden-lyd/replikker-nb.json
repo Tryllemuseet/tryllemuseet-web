@@ -1840,10 +1840,10 @@
       "before": "9 av 10 pynt henger på treet."
     },
     {
-      "id": "1vsfy4p",
+      "id": "1l88x8c",
       "n": 203,
       "who": "forteller",
-      "text": "Den hører ikke hjemme her!",
+      "text": "Den tingen hører ikke hjemme her!",
       "where": "Minispill",
       "kind": "tilbakemelding",
       "before": "Se der det lyser!"
@@ -1855,7 +1855,7 @@
       "text": "Ikke helt ennå. Hva må skje før det?",
       "where": "Minispill",
       "kind": "tilbakemelding",
-      "before": "Den hører ikke hjemme her!"
+      "before": "Den tingen hører ikke hjemme her!"
     },
     {
       "id": "1deu629",
@@ -1885,22 +1885,22 @@
       "before": "Riktig! Hva kommer så?"
     },
     {
-      "id": "0rsg55w",
+      "id": "05ya18j",
       "n": 208,
       "who": "forteller",
-      "text": "Din tur! Denne gangen baklengs: den siste fuglen først.",
+      "text": "Din tur! Denne gangen baklengs: den siste først.",
       "where": "Minispill",
       "kind": "tilbakemelding",
       "before": "Se nøye etter!"
     },
     {
-      "id": "1vb88du",
+      "id": "0ucv793",
       "n": 209,
       "who": "forteller",
-      "text": "Din tur! Trykk på fuglene i samme rekkefølge.",
+      "text": "Din tur! Trykk i samme rekkefølge.",
       "where": "Minispill",
       "kind": "tilbakemelding",
-      "before": "Din tur! Denne gangen baklengs: den siste fuglen først."
+      "before": "Din tur! Denne gangen baklengs: den siste først."
     },
     {
       "id": "00uh5tk",
@@ -1909,7 +1909,7 @@
       "text": "Oi, det ble ikke helt riktig. Se en gang til!",
       "where": "Minispill",
       "kind": "tilbakemelding",
-      "before": "Din tur! Trykk på fuglene i samme rekkefølge."
+      "before": "Din tur! Trykk i samme rekkefølge."
     },
     {
       "id": "1y1wgna",
@@ -2155,10 +2155,10 @@
       "before": "Ikke den. Se en gang til!"
     },
     {
-      "id": "11dnmjr",
+      "id": "1amlsho",
       "n": 238,
       "who": "forteller",
-      "text": "Riktig! Den hørte ikke hjemme her.",
+      "text": "Riktig! Den tingen hørte ikke hjemme her.",
       "where": "Minispill",
       "kind": "tilbakemelding",
       "before": "Hva hører ikke hjemme her?"
@@ -2170,7 +2170,7 @@
       "text": "Du fant alle som ikke hørte hjemme!",
       "where": "Minispill",
       "kind": "tilbakemelding",
-      "before": "Riktig! Den hørte ikke hjemme her."
+      "before": "Riktig! Den tingen hørte ikke hjemme her."
     },
     {
       "id": "1sjksnb",
@@ -2380,22 +2380,22 @@
       "before": "Stjerna lyser på toppen!"
     },
     {
-      "id": "1e686h4",
+      "id": "11bv4h8",
       "n": 263,
       "who": "forteller",
-      "text": "Nok biter er på plass! Nå mangler bare hatten.",
+      "text": "Nok steder er besøkt! Nå mangler bare hatten.",
       "where": "Minispill",
       "kind": "tilbakemelding",
       "before": "Snømannen er ferdig, med hatt og det hele!"
     },
     {
-      "id": "12r0we7",
+      "id": "1hchq1t",
       "n": 264,
       "who": "forteller",
-      "text": "Alle bitene er på plass! Nå mangler bare hatten.",
+      "text": "Alle stedene er besøkt! Nå mangler bare hatten.",
       "where": "Minispill",
       "kind": "tilbakemelding",
-      "before": "Nok biter er på plass! Nå mangler bare hatten."
+      "before": "Nok steder er besøkt! Nå mangler bare hatten."
     },
     {
       "id": "116k585",
@@ -2404,7 +2404,7 @@
       "text": "Nok pynt henger på treet! Nå mangler bare stjerna.",
       "where": "Kartet",
       "kind": "tilbakemelding",
-      "before": "Alle bitene er på plass! Nå mangler bare hatten."
+      "before": "Alle stedene er besøkt! Nå mangler bare hatten."
     },
     {
       "id": "070j6o2",
@@ -2470,10 +2470,10 @@
       "before": "Trykk på et kort, og så på «Dette er kortet!»"
     },
     {
-      "id": "0rd8ull",
+      "id": "15py6iw",
       "n": 273,
       "who": "forteller",
-      "text": "Velkommen tilbake! Her er det alltid noe nytt å se hvis man ser nøye etter.",
+      "text": "Velkommen tilbake! Her er det alltid noe nytt å se hvis du ser nøye etter.",
       "where": "Minispill",
       "kind": "tilbakemelding",
       "before": "Riktig! Du leste Jans tanker!"
@@ -2485,7 +2485,7 @@
       "text": "Nissen har vært her igjen. Han har flyttet litt på tingene!",
       "where": "Minispill",
       "kind": "tilbakemelding",
-      "before": "Velkommen tilbake! Her er det alltid noe nytt å se hvis man ser nøye etter."
+      "before": "Velkommen tilbake! Her er det alltid noe nytt å se hvis du ser nøye etter."
     },
     {
       "id": "0pmu68b",

@@ -43,6 +43,11 @@ export function buildVinter(jul: FarmSeason): FarmSeason {
       ...inherit(jul, 'tunet'),
       nisseX: 45, nisseY: 63, nisseInScene: false, // the winter picture has no painted nisse: the game draws him here
       title: 'Tunet',
+      pokes: [
+        { x: 97, y: 28, r: 10, emoji: '❄️', say: 'Plopp! Det falt snø ned fra grantreet.', sayEn: 'Plop! Snow fell down from the fir tree.' },
+        { x: 40, y: 16, r: 14, emoji: '❄️', say: 'Snøen ligger tykt på taket.', sayEn: 'The snow lies thick on the roof.' },
+        { x: 4, y: 27, r: 9, emoji: '✨', say: 'Treet er dekket av rim som glitrer.', sayEn: 'The tree is covered in sparkling frost.' },
+      ],
       ornament: '❄️',
       ornamentImageUrl: '/images/tryllegarden/pynt/snofnugg.webp',
       backdrop: 'tun',
@@ -51,7 +56,10 @@ export function buildVinter(jul: FarmSeason): FarmSeason {
       intro: [
         { who: 'jente', text: 'Se, {gutt}! Det har kommet masse snø i natt.' },
         { who: 'gutt',  text: 'Og noen har gått over tunet. Små fotspor, og tingene ligger igjen i snøen!' },
-        { who: 'jente', text: 'Jeg tror det er nissen. Hjelper du oss å finne det han har mistet?' },
+        { who: 'jente', text: 'Jeg tror det er nissen. Hjelper du oss å finne det han har mistet?', choices: [
+          { label: 'Ja, jeg hjelper til!', labelEn: 'Yes, I will help!', who: 'gutt', reply: 'Fint! Da leter vi sammen.', replyEn: 'Great! Then we will search together.' },
+          { label: 'Hva har han mistet?', labelEn: 'What did he lose?', who: 'gutt', reply: 'Votten, og kanskje mye mer. Se godt etter i snøen!', replyEn: 'His mitten, and maybe a lot more. Look closely in the snow!' },
+        ] },
         { who: 'nisse', text: 'Votten min ligger vel et sted i snøen, og kanskje mer til. Snøen sluker alt, den.' },
       ],
       task: 'Finn alle tingene nissen har mistet i snøen.',
@@ -84,17 +92,25 @@ export function buildVinter(jul: FarmSeason): FarmSeason {
       ...inherit(jul, 'fjoset'),
       nisseX: 85, nisseY: 64, nisseInScene: false, // the winter picture has no painted nisse: the game draws him peeking over an edge here
       title: 'Fjøset',
+      pokes: [
+        { x: 17, y: 40, r: 16, emoji: '🐄', say: 'Muuu! Kua er glad for besøk.', sayEn: 'Moo! The cow is glad to have a visitor.' },
+        { x: 84, y: 20, r: 12, emoji: '❄️', say: 'Det snør ute. Bra at det er varmt her inne.', sayEn: 'It is snowing outside. Good that it is warm in here.' },
+        { x: 45, y: 20, r: 10, emoji: '✨', say: 'Lykta lyser så varmt.', sayEn: 'The lantern glows so warmly.' },
+      ],
       ornament: '☕',
       ornamentImageUrl: '/images/tryllegarden/pynt/kakao.webp',
       sceneImageUrl: '/images/tryllegarden/scene/fjoset-vinter.webp',
       sceneAlt: 'Inne i fjøset: en tent lykt, høyballer, en kjele på bordet og en nysgjerrig ku.',
       intro: [
         { who: 'gutt',  text: 'Brrr, så kaldt det er ute! Alle dyra trenger noe varmt.' },
-        { who: 'jente', text: 'Nissen vil ha varm kakao etter morgenstellet. Skal vi lage den til ham?' },
+        { who: 'jente', text: 'Nissen vil ha varm kakao etter morgenstellet. Skal vi lage den til ham?', choices: [
+          { label: 'Ja, vi lager kakao!', labelEn: 'Yes, let us make cocoa!', who: 'gutt', reply: 'Det blir godt! Men først må vi få alt riktig, steg for steg.', replyEn: 'Lovely! But first we must get it all right, step by step.' },
+          { label: 'Har nissen gjort morgenstellet?', labelEn: 'Has the nisse done the morning chores?', who: 'gutt', reply: 'Det har han, før alle andre. Nå fortjener han noe varmt.', replyEn: 'He has, before everyone else. Now he deserves something warm.' },
+        ] },
         { who: 'nisse', text: 'Kakao, sier du? Det sier jeg ikke nei til. Jeg har passet dyra her siden før bestefar ble født.' },
         { who: 'gutt',  text: 'Da må vi gjøre alt i riktig rekkefølge. Kan du hjelpe oss?' },
       ],
-      task: 'Trykk på det som skal skje først. Så det neste, helt til kakaoen er ferdig.',
+      task: 'Trykk på det som skal skje først, så det neste, helt til kakaoen er ferdig.',
       items: [
         { key: 'melk',   label: 'Hell melk i kjelen',         emoji: '🥛', imageUrl: '/images/tryllegarden/kort/melk.webp', order: 1 },
         { key: 'varm',   label: 'Varm melken sakte',          emoji: '🔥', imageUrl: '/images/tryllegarden/kort/varme.webp', order: 2, from: 'laerling' },
@@ -105,7 +121,7 @@ export function buildVinter(jul: FarmSeason): FarmSeason {
         { key: 'snoball', label: 'Legg en snøball oppi',      emoji: '⚪', imageUrl: '/images/tryllegarden/kort/snoball.webp', decoy: true, from: 'mester',
           wrong: 'En snøball i kakaoen? Nei, da blir den jo kald! Den hører ikke hjemme her.' },
         { key: 'salt',   label: 'Hell i en neve salt',        emoji: '🧂', imageUrl: '/images/tryllegarden/kort/salt.webp', decoy: true, from: 'mester',
-          wrong: 'Salt i kakaoen? Fy da! Den hører ikke hjemme her.' },
+          wrong: 'Salt i kakaoen? Fy da! Det hører ikke hjemme her.' },
       ],
       hints: [
         'Melken må varmes før noen kan drikke den.',
@@ -126,6 +142,10 @@ export function buildVinter(jul: FarmSeason): FarmSeason {
     {
       ...inherit(jul, 'laven'),
       title: 'Låven',
+      pokes: [
+        { x: 65, y: 70, r: 8, emoji: '✨', say: 'Lykta ved døra er tent.', sayEn: 'The lantern by the door is lit.' },
+        { x: 98, y: 35, r: 10, emoji: '❄️', say: 'Plopp! Snø falt ned fra grana.', sayEn: 'Plop! Snow fell down from the fir.' },
+      ],
       ornament: '🐦',
       ornamentImageUrl: '/images/tryllegarden/pynt/fugl-bla.webp',
       backdrop: 'lave',
@@ -152,7 +172,7 @@ export function buildVinter(jul: FarmSeason): FarmSeason {
         'Si navnene høyt mens fuglene lander. Da er det lettere å huske.',
         'Trykk på «Vis en gang til» og følg med på den første fuglen.',
       ],
-      done: 'For en hukommelse! En tryllekunstner må huske alt – uten å se på lappen.',
+      done: 'Flott! Du holdt styr på alle fuglene. En tryllekunstner husker rekkefølgen.',
       traditionShort:
         'Mange setter ut frø og talg til småfuglene om vinteren. Da klarer de seg bedre i kulda.',
       traditionLong:
@@ -168,6 +188,11 @@ export function buildVinter(jul: FarmSeason): FarmSeason {
       ...inherit(jul, 'stallen'),
       nisseX: 22, nisseY: 48, nisseInScene: false, // the winter picture has no painted nisse: the game draws him peeking over an edge here
       title: 'Stallen',
+      pokes: [
+        { x: 55, y: 45, r: 18, emoji: '🐴', say: 'Prrr! Blakken blåser ut i kulda.', sayEn: 'Brrr! Blakken blows out into the cold.' },
+        { x: 25, y: 30, r: 8, emoji: '🔔', say: 'Pling! Bjella klinger.', sayEn: 'Ding! The bell rings.' },
+        { x: 85, y: 25, r: 12, emoji: '❄️', say: 'Det snør over låven.', sayEn: 'It is snowing over the barn.' },
+      ],
       ornament: '🧣',
       ornamentImageUrl: '/images/tryllegarden/pynt/skjerf.webp',
       backdrop: 'stall',
@@ -176,7 +201,10 @@ export function buildVinter(jul: FarmSeason): FarmSeason {
       intro: [
         { who: 'gutt',  text: 'Her er det varmt og godt for Blakken! Men noen har hengt klær til tørk i stallen.' },
         { who: 'jente', text: 'Det er nissen. Han har knyttet en tråd til hver ting, så han finner dem igjen.' },
-        { who: 'nisse', text: 'Jeg knytter tråd på tingene mine, ellers glemmer jeg hvor jeg la dem. Det er alderen, det.' },
+        { who: 'nisse', text: 'Jeg knytter tråd på tingene mine, ellers glemmer jeg hvor jeg la dem. Det er alderen, det.', choices: [
+          { label: 'Hvor gammel er du?', labelEn: 'How old are you?', who: 'nisse', reply: 'Gammel nok til å ha glemt det. Følg trådene, så blir du ikke like glemsom som meg!', replyEn: 'Old enough to have forgotten. Follow the threads, and you will not be as forgetful as me!' },
+          { label: 'Jeg følger trådene!', labelEn: 'I will follow the threads!', who: 'gutt', reply: 'Bra! Hold øynene på tråden hele veien.', replyEn: 'Good! Keep your eyes on the thread all the way.' },
+        ] },
         { who: 'gutt',  text: 'Men trådene går i kryss og krok. Kan du følge dem med øynene?' },
       ],
       task: 'Følg tråden fra sløyfa og helt ned. Trykk på riktig sløyfe.',
@@ -194,12 +222,12 @@ export function buildVinter(jul: FarmSeason): FarmSeason {
       ],
       done: 'Du mistet ikke tråden! En tryllekunstner følger med på én ting, selv når mye skjer.',
       traditionShort:
-        'Hester må ha varme, tørre stall og masse høy om vinteren. Før i tida trakk de også sleder over snøen.',
+        'Hester må ha en varm, tørr stall og masse høy om vinteren. Før i tida trakk de også sleder over snøen.',
       traditionLong:
         'Før bilene kom, var hesten viktig hele vinteren. Den trakk ved og varer på slede, og folk passet godt på den.',
       trickTitle: 'Tankeleser-votten',
       trickEffect:
-        'Fem votter ligger på rekke. En venn peker på noen av dem, og til slutt er det bare én vott igjen. Du sier at du har lest tankene hennes!',
+        'Fem votter ligger på rekke. En venn peker på noen av dem, og til slutt er det bare én vott igjen. Du sier at du har lest tankene til vennen!',
       trickAge: 8,
       trickSlug: 'tankeleser-votten',
     },
@@ -208,6 +236,11 @@ export function buildVinter(jul: FarmSeason): FarmSeason {
       ...inherit(jul, 'bakstehuset'),
       nisseX: 60, nisseY: 56, nisseInScene: false, // the winter picture has no painted nisse: the game draws him peeking over an edge here
       title: 'Bakstehuset',
+      pokes: [
+        { x: 17, y: 45, r: 14, emoji: '🔥', say: 'Det knitrer i bakeovnen.', sayEn: 'The baking oven is crackling.' },
+        { x: 58, y: 17, r: 8, emoji: '✨', say: 'Lykta henger rolig over bordet.', sayEn: 'The lantern hangs quietly over the table.' },
+        { x: 88, y: 25, r: 12, emoji: '🫙', say: 'Her står mange krukker på hylla.', sayEn: 'Many jars stand on the shelf.' },
+      ],
       ornament: '🧇',
       ornamentImageUrl: '/images/tryllegarden/pynt/vaffel.webp',
       backdrop: 'bakst',
@@ -248,6 +281,11 @@ export function buildVinter(jul: FarmSeason): FarmSeason {
       ...inherit(jul, 'stua'),
       nisseX: 62, nisseY: 39, nisseInScene: false, // the winter picture has no painted nisse: the game draws him peeking over an edge here
       title: 'Stua',
+      pokes: [
+        { x: 18, y: 40, r: 14, emoji: '🔥', say: 'Peisen varmer så godt.', sayEn: 'The fireplace is so warm.' },
+        { x: 52, y: 25, r: 12, emoji: '❄️', say: 'Det snør utenfor vinduet.', sayEn: 'It is snowing outside the window.' },
+        { x: 95, y: 60, r: 10, emoji: '🌿', say: 'Den lille planten trives inne i varmen.', sayEn: 'The little plant is happy in the warmth.' },
+      ],
       mechanic: 'speil',
       levels: { smanisse: { rounds: [4] }, laerling: { rounds: [4, 6] }, mester: { rounds: [6, 6] } },
       ornament: '🧶',
@@ -258,7 +296,10 @@ export function buildVinter(jul: FarmSeason): FarmSeason {
       intro: [
         { who: 'gutt',  text: 'I stua sitter de og strikker varme luer og votter. Se, et mønster med ruter!' },
         { who: 'jente', text: 'Nissen har begynt på en lue, men han rakk bare halve mønsteret.' },
-        { who: 'nisse', text: 'Strikking er ikke min sterkeste side. Skjegget kommer stadig i veien.' },
+        { who: 'nisse', text: 'Strikking er ikke min sterkeste side. Skjegget kommer stadig i veien.', choices: [
+          { label: 'Jeg hjelper deg!', labelEn: 'I will help you!', who: 'nisse', reply: 'Takk, snille deg. Da slipper jeg å strikke skjegget fast i luen.', replyEn: 'Thank you, kind one. Then I will not knit my beard into the hat.' },
+          { label: 'Hva slags lue blir det?', labelEn: 'What kind of hat will it be?', who: 'jente', reply: 'En varm lue med røde og hvite ruter. Den må bli lik på begge sider!', replyEn: 'A warm hat with red and white squares. It must look the same on both sides!' },
+        ] },
         { who: 'gutt',  text: 'Den andre halvdelen skal strikkes speilvendt, som om du holder et speil ved midten. Kan du strikke den?' },
       ],
       task: 'Halve mønsteret er strikket. Trykk på rutene til høyre så de blir speilvendt av dem til venstre.',
@@ -286,6 +327,11 @@ export function buildVinter(jul: FarmSeason): FarmSeason {
       ...inherit(jul, 'stabburet'),
       nisseX: 8, nisseY: 54, nisseInScene: false, // the winter picture has no painted nisse: the game draws him peeking over an edge here
       title: 'Stabburet',
+      pokes: [
+        { x: 73, y: 17, r: 8, emoji: '✨', say: 'Lykta lyser opp stabburet.', sayEn: 'The lantern lights up the storehouse.' },
+        { x: 5, y: 88, r: 12, emoji: '🌾', say: 'Kornsekken er full til randen.', sayEn: 'The grain sack is full to the brim.' },
+        { x: 82, y: 27, r: 8, emoji: '❄️', say: 'Det ligger snø på den lille ruta.', sayEn: 'Snow lies on the little window pane.' },
+      ],
       mechanic: 'utenfor',
       levels: { smanisse: { rounds: [3] }, laerling: { rounds: [4] }, mester: { rounds: [5] } },
       ornament: '🍯',
@@ -336,6 +382,10 @@ export function buildVinter(jul: FarmSeason): FarmSeason {
     {
       ...inherit(jul, 'lyktestien'),
       title: 'Lyktestien',
+      pokes: [
+        { x: 24, y: 22, r: 12, emoji: '❄️', say: 'Snøen glitrer i granene.', sayEn: 'The snow sparkles in the fir trees.' },
+        { x: 80, y: 12, r: 12, emoji: '🐿️', say: 'Se, et ekorn! Det hoppet bort.', sayEn: 'Look, a squirrel! It hopped away.' },
+      ],
       ornament: '🏮',
       ornamentImageUrl: '/images/tryllegarden/pynt/lykt.webp',
       sceneImageUrl: '/images/tryllegarden/scene/lyktestien-vinter.webp',
@@ -371,23 +421,28 @@ export function buildVinter(jul: FarmSeason): FarmSeason {
       ...inherit(jul, 'klokketarnet'),
       nisseX: 54, nisseY: 80, nisseInScene: false, // the winter picture has no painted nisse: the game draws him peeking over an edge here
       title: 'Klokketårnet',
+      pokes: [
+        { x: 57, y: 33, r: 16, emoji: '🔔', say: 'Dong! Den store bjella er for tung å ringe.', sayEn: 'Dong! The big bell is too heavy to ring.' },
+        { x: 36, y: 22, r: 8, emoji: '✨', say: 'Lykta svinger i vinden.', sayEn: 'The lantern sways in the wind.' },
+        { x: 18, y: 30, r: 14, emoji: '❄️', say: 'Det snør over trærne.', sayEn: 'It is snowing over the trees.' },
+      ],
       ornament: '🔔',
       ornamentImageUrl: '/images/tryllegarden/pynt/gullbjelle.webp',
       sceneImageUrl: '/images/tryllegarden/scene/klokketarnet-vinter.webp',
       sceneAlt: 'Inne i det lille klokketårnet: bjeller på en bjelke, et tykt bjelletau, et vindu og en tent lykt. Nissen titter over en bjelke.',
       intro: [
         { who: 'jente', text: 'Hører du det? Noen har ringt med bjellene i klokketårnet!' },
-        { who: 'gutt',  text: 'Det er sledebjellene, de fra slede-turene. Nissen øver i hemmelighet.' },
+        { who: 'gutt',  text: 'Det er sledebjellene, de fra sledeturene. Nissen øver i hemmelighet.' },
         { who: 'nisse', text: 'Ikke si det til noen! Jeg øver til neste sledetur.' },
         { who: 'jente', text: 'Klarer du å huske hvilken bjelle som ringte først, og hvilken som kom etterpå?' },
       ],
       task: 'Se hvilken bjelle som ringer først. Trykk på bjellene i samme rekkefølge.',
       items: [
-        { key: 'gull',   label: 'Gullbjella',   imageUrl: '/images/tryllegarden/klokker/gull.webp',   x: 14, y: 72, size: 14 },
-        { key: 'grønn',  label: 'Grønn bjelle', imageUrl: '/images/tryllegarden/klokker/gronn.webp',  x: 30, y: 72, size: 14 },
-        { key: 'rød',    label: 'Rød bjelle',   imageUrl: '/images/tryllegarden/klokker/rod.webp',    x: 64, y: 72, size: 14 },
-        { key: 'sølv',   label: 'Sølvbjella',   imageUrl: '/images/tryllegarden/klokker/solv.webp',   x: 80, y: 72, size: 14, from: 'laerling' },
-        { key: 'kobber', label: 'Kobberbjella', imageUrl: '/images/tryllegarden/klokker/kobber.webp', x: 44, y: 72, size: 14, from: 'mester' },
+        { key: 'gull',   label: 'Gull',         imageUrl: '/images/tryllegarden/klokker/gull.webp',   x: 14, y: 72, size: 14 },
+        { key: 'grønn',  label: 'Grønn', imageUrl: '/images/tryllegarden/klokker/gronn.webp',  x: 30, y: 72, size: 14 },
+        { key: 'rød',    label: 'Rød',   imageUrl: '/images/tryllegarden/klokker/rod.webp',    x: 64, y: 72, size: 14 },
+        { key: 'sølv',   label: 'Sølv',         imageUrl: '/images/tryllegarden/klokker/solv.webp',   x: 80, y: 72, size: 14, from: 'laerling' },
+        { key: 'kobber', label: 'Kobber', imageUrl: '/images/tryllegarden/klokker/kobber.webp', x: 44, y: 72, size: 14, from: 'mester' },
       ],
       hints: [
         'Si fargene høyt mens bjellene ringer: gull, grønn, rød …',
@@ -397,7 +452,7 @@ export function buildVinter(jul: FarmSeason): FarmSeason {
       traditionShort:
         'Før i tida hadde hester bjeller på selen når de trakk sleden. Da hørte alle at du kom, selv i snøfokk.',
       traditionLong:
-        'Bjellene lød over snøen og varslet at noen var på vei. Slede-turer var en hyggelig måte å komme seg fram om vinteren.',
+        'Bjellene lød over snøen og varslet at noen var på vei. Sledeturer var en hyggelig måte å komme seg fram om vinteren.',
       trickTitle: 'Tommelen som faller av',
       trickEffect:
         'Du drar av deg tommelen og setter den på plass igjen!',
@@ -409,6 +464,11 @@ export function buildVinter(jul: FarmSeason): FarmSeason {
       ...inherit(jul, 'skogen'),
       nisseX: 66, nisseY: 57, nisseInScene: false, // the winter picture has no painted nisse: the game draws him here
       title: 'Skogen',
+      pokes: [
+        { x: 14, y: 40, r: 14, emoji: '❄️', say: 'Snøen ligger tungt på grenene.', sayEn: 'The snow lies heavy on the branches.' },
+        { x: 70, y: 22, r: 14, emoji: '🐦', say: 'Tvitre-vitt! En liten fugl fløy bort.', sayEn: 'Tweet! A little bird flew away.' },
+        { x: 50, y: 85, r: 12, emoji: '👣', say: 'Her har noen gått. Hvem mon det var?', sayEn: 'Someone has walked here. Who could it be?' },
+      ],
       ornament: '🌲',
       ornamentImageUrl: '/images/tryllegarden/pynt/gran.webp',
       sceneImageUrl: '/images/tryllegarden/scene/skogen-vinter.webp',
@@ -416,7 +476,10 @@ export function buildVinter(jul: FarmSeason): FarmSeason {
       intro: [
         { who: 'gutt',  text: 'Haren vil gjemme seg for reven, men han har glemt hvilket tre som er best!' },
         { who: 'jente', text: 'Han har gitt oss små ledetråder. Se godt på trærne og finn det rette.' },
-        { who: 'gutt',  text: 'Fotsporene går mellom trærne. Hvem har gått her?' },
+        { who: 'gutt',  text: 'Fotsporene går mellom trærne. Hvem har gått her?', choices: [
+          { label: 'Er det reven?', labelEn: 'Is it the fox?', who: 'nisse', reply: 'Nei da, det er mine spor. Reven går mykere på labbene.', replyEn: 'No, those are my tracks. The fox walks softer on his paws.' },
+          { label: 'Er det nissen?', labelEn: 'Is it the nisse?', who: 'nisse', reply: 'Ja, det stemmer. Du er skarp, du!', replyEn: 'Yes, that is right. You are sharp!' },
+        ] },
         { who: 'nisse', text: 'Det er mine spor, de der. Haren er smart, men jeg har sett hvilket tre han liker best.' },
       ],
       task: 'Les ledetråden. Trykk på treet haren vil ha.',
@@ -440,7 +503,7 @@ export function buildVinter(jul: FarmSeason): FarmSeason {
         { text: 'Haren vil ha det tredje høyeste treet.', answer: 'tre5', levels: ['mester'] },
       ],
       hints: [
-        'Se på alle trærne før du velger. Sammenlikn toppene.',
+        'Se på alle trærne før du velger. Sammenlign toppene.',
         'Se hvor mange greiner hvert tre har, og hvor høyt det rekker.',
       ],
       done: 'Det var det rette treet! En tryllekunstner ser forskjeller andre overser.',
@@ -459,6 +522,11 @@ export function buildVinter(jul: FarmSeason): FarmSeason {
       ...inherit(jul, 'porten'),
       nisseX: 88, nisseY: 72, nisseInScene: false, // the winter picture has no painted nisse: the game draws him peeking over an edge here
       title: 'Porten',
+      pokes: [
+        { x: 65, y: 50, r: 12, emoji: '☃️', say: 'Snømannen smiler. Han har lånt kosten til nissen.', sayEn: 'The snowman is smiling. He has borrowed the nisse’s broom.' },
+        { x: 78, y: 36, r: 8, emoji: '✨', say: 'Lykta på stolpen er tent.', sayEn: 'The lantern on the post is lit.' },
+        { x: 22, y: 50, r: 14, emoji: '🚪', say: 'Porten knirker i kulda.', sayEn: 'The gate creaks in the cold.' },
+      ],
       mechanic: 'skygge',
       levels: { smanisse: { rounds: [3] }, laerling: { rounds: [4] }, mester: { rounds: [5] } },
       ornament: '🧹',
@@ -468,7 +536,10 @@ export function buildVinter(jul: FarmSeason): FarmSeason {
       intro: [
         { who: 'jente', text: 'Det er vinterdag på gården! Mange har kledd seg ut og står i porten.' },
         { who: 'gutt',  text: 'Men solen står lavt, så vi ser bare skyggene deres på snøen.' },
-        { who: 'nisse', text: 'Jeg kjente igjen snømannen med én gang. Han har lånt kosten min.' },
+        { who: 'nisse', text: 'Jeg kjente igjen snømannen med én gang. Han har lånt kosten min.', choices: [
+          { label: 'Hvorfor lånte han kosten?', labelEn: 'Why did he borrow the broom?', who: 'nisse', reply: 'Han ville se ut som en ekte feier, sa han. Jeg fikk den ikke tilbake.', replyEn: 'He wanted to look like a real sweeper, he said. I never got it back.' },
+          { label: 'Jeg finner dem!', labelEn: 'I will find them!', who: 'jente', reply: 'Det tror jeg også. Se godt på formene til skyggene.', replyEn: 'I think so too. Look closely at the shapes of the shadows.' },
+        ] },
         { who: 'jente', text: 'Hvem er hvem? Se på skyggen og finn den som kaster den.' },
       ],
       task: 'Se på skyggen. Trykk på den som kaster den.',
@@ -502,30 +573,31 @@ export function buildVinter(jul: FarmSeason): FarmSeason {
       ...inherit(jul, 'sykkelverkstedet'),
       nisseX: 6, nisseY: 70, nisseInScene: false, // the winter picture has no painted nisse: the game draws him peeking over an edge here
       title: 'Sykkelverkstedet',
+      pokes: [
+        { x: 40, y: 20, r: 14, emoji: '❄️', say: 'Det snør utenfor verkstedet.', sayEn: 'It is snowing outside the workshop.' },
+        { x: 38, y: 75, r: 14, emoji: '🛷', say: 'Kjelken venter på å bli reparert.', sayEn: 'The sled is waiting to be mended.' },
+        { x: 55, y: 15, r: 12, emoji: '🚲', say: 'Ring ring! Sykkelen henger på veggen.', sayEn: 'Ring ring! The bicycle hangs on the wall.' },
+      ],
       ornament: '🪛',
       ornamentImageUrl: '/images/tryllegarden/pynt/skrujern.webp',
       sceneImageUrl: '/images/tryllegarden/scene/sykkelverkstedet-vinter.webp',
       sceneAlt: 'Inne i sykkelverkstedet: en sykkel i reparasjonsstativ, en spark, hjul på veggen og en verktøytavle.',
+      mechanic: 'tannhjul',
+      // Number of missing gears per round (the Christmas screwdriver ranges do not apply).
+      levels: { smanisse: { rounds: [1] }, laerling: { rounds: [1, 2] }, mester: { rounds: [2, 3] } },
       intro: [
-        { who: 'gutt',  text: 'Denne kjelken har fått en bøyd meie! Her på verkstedet fikser de både sykler og kjelker.' },
-        { who: 'jente', text: 'Men se på verktøytavla. Nissen har lånt skrujernene og hengt dem hulter til bulter.' },
-        { who: 'nisse', text: 'Jeg skulle bare skru litt. Nå vet jeg ikke hvor noe av det hører hjemme.' },
-        { who: 'gutt',  text: 'Kan du henge dem på rekke, fra det korteste til det lengste? Da får vi fikset kjelken.' },
+        { who: 'gutt',  text: 'Se, en maskin i verkstedet! Den har sveiv, tannhjul og en flosshatt.' },
+        { who: 'jente', text: 'Den skal få en kanin til å titte opp av hatten. Men noen av tannhjulene mangler.' },
+        { who: 'nisse', text: 'Jeg skulle bare smøre litt. Så falt hjulene av, og nå vet jeg ikke hvilke som passer.' },
+        { who: 'gutt',  text: 'Hjulene må gripe i hverandre, så de snurrer sammen. Kan du sette dem på plass?' },
       ],
-      task: 'Trykk på skrujernene i rekkefølge: først det korteste, så det neste, helt til det lengste.',
-      items: [
-        { key: 'skrujern1', label: 'Skrujern', imageUrl: '/images/tryllegarden/verktoy/skrujern-1.webp', size: 137 },
-        { key: 'skrujern2', label: 'Skrujern', imageUrl: '/images/tryllegarden/verktoy/skrujern-2.webp', size: 160 },
-        { key: 'skrujern3', label: 'Skrujern', imageUrl: '/images/tryllegarden/verktoy/skrujern-3.webp', size: 181 },
-        { key: 'skrujern4', label: 'Skrujern', imageUrl: '/images/tryllegarden/verktoy/skrujern-4.webp', size: 204 },
-        { key: 'skrujern5', label: 'Skrujern', imageUrl: '/images/tryllegarden/verktoy/skrujern-5.webp', size: 227 },
-        { key: 'skrujern6', label: 'Skrujern', imageUrl: '/images/tryllegarden/verktoy/skrujern-6.webp', size: 250 },
-      ],
+      task: 'Velg riktig tannhjul til hvert tomme sted. Sveiv så kaninen titter fram.',
+      items: [],
       hints: [
-        'Sammenlign to og to som henger ved siden av hverandre.',
-        'Les beskjeden over verktøyene. Den sier om du skal begynne med det korteste eller det lengste.',
+        'Sveiv først og se hvor hjulene stopper.',
+        'Hjulet må være like stort som mellomrommet.',
       ],
-      done: 'Kjelken er som ny! En tryllekunstner har orden på tingene sine.',
+      done: 'Kaninen titter ut av hatten! Maskinen går som en klokke.',
       traditionShort:
         'Før i tida reparerte folk tingene sine i stedet for å kjøpe nytt. Om vinteren ble kjelker og sparker satt i stand.',
       traditionLong:
@@ -541,13 +613,22 @@ export function buildVinter(jul: FarmSeason): FarmSeason {
       ...inherit(jul, 'honsehuset'),
       nisseX: 50, nisseY: 66, nisseInScene: false, // the winter picture has no painted nisse: the game draws him here
       title: 'Fuglehuset',
+      pokes: [
+        { x: 29, y: 14, r: 10, emoji: '✨', say: 'Lampa varmer hønene.', sayEn: 'The lamp keeps the hens warm.' },
+        { x: 10, y: 32, r: 12, emoji: '🐔', say: 'Bokk, bokk! Hønene koser seg på hylla.', sayEn: 'Cluck, cluck! The hens are cosy on the shelf.' },
+        { x: 56, y: 24, r: 9, emoji: '❄️', say: 'Det har snødd på vinduet.', sayEn: 'Snow has gathered on the window.' },
+        { x: 88, y: 45, r: 10, emoji: '🪜', say: 'Stigen knirker litt.', sayEn: 'The ladder creaks a little.' },
+      ],
       ornament: '🥚',
       ornamentImageUrl: '/images/tryllegarden/honsehus/egg-1.webp',
       sceneImageUrl: '/images/tryllegarden/scene/honsehuset-vinter.webp',
       sceneAlt: 'Inne i fuglehuset: reirkasser med halm og egg, en tent lykt, et vindu mot vinterhimmelen og et trau. Nissen titter fram fra en reirkasse.',
       intro: [
         { who: 'gutt',  text: 'Dette er fuglehuset! Her bor hønene, og en kanin. Det er varmt og godt her inne.' },
-        { who: 'jente', text: 'Og der sitter kakaduen Loco! Han liker ikke kulda, så han bor inne om vinteren. Loco danser når han blir glad.' },
+        { who: 'jente', text: 'Og der sitter kakaduen Loco! Han liker ikke kulda, så han bor inne om vinteren. Loco danser når han blir glad.', choices: [
+          { label: 'Hei, Loco!', labelEn: 'Hello, Loco!', who: 'gutt', reply: 'Loco sier hei tilbake! Se, han vipper med toppfjæra.', replyEn: 'Loco says hello back! Look, he bobs his crest.' },
+          { label: 'Hvorfor danser han?', labelEn: 'Why does he dance?', who: 'gutt', reply: 'Han blir glad når noen er snille mot ham. Og når du teller riktig!', replyEn: 'He gets happy when people are kind to him. And when you count right!' },
+        ] },
         { who: 'gutt',  text: 'Nissen har prøvd å telle hønene og eggene, men han mister alltid tellingen.' },
         { who: 'nisse', text: 'En, to, tre ... og så glemmer jeg det igjen. Det er mange høner, vet du.' },
         { who: 'jente', text: 'Kan du hjelpe ham? Tell riktig, så danser Loco for deg.' },
@@ -580,6 +661,11 @@ export function buildVinter(jul: FarmSeason): FarmSeason {
     // ── 13 Tryllemuseet ────────────────────────────────────────
     {
       ...museum,
+      pokes: [
+        { x: 93, y: 15, r: 8, emoji: '🐦', say: 'Kraaa! Ravnen følger godt med.', sayEn: 'Caw! The raven is watching closely.' },
+        { x: 50, y: 55, r: 12, emoji: '🃏', say: 'Kortene ligger klare til Jan.', sayEn: 'The cards are ready for Jan.' },
+        { x: 7, y: 45, r: 8, emoji: '⚡', say: 'Zzzap! Lampen gnistrer.', sayEn: 'Zzzap! The lamp is sparking.' },
+      ],
       sceneImageUrl: '/images/tryllegarden/scene/tryllemuseet-vinter.webp',
       ornamentImageUrl: '/images/tryllegarden/pynt/spillkort.webp',
       mechanic: 'tankeleser',
@@ -595,7 +681,7 @@ export function buildVinter(jul: FarmSeason): FarmSeason {
         { who: 'nisse', text: 'Jeg spør alltid om det er et ess. Det er det aldri.' },
         { who: 'jan',   text: 'Nå tenker jeg på ett kort. Du kan stille noen få spørsmål, og jeg svarer bare ja eller nei. Finner du kortet?' },
       ],
-      task: 'Jan tenker på ett kort. Still spørsmål, og finn kortet hans!',
+      task: 'Jan tenker på ett kort. Still spørsmål, så finner du kortet hans.',
       hints: [
         'Et godt spørsmål fjerner omtrent halvparten av kortene. Spør heller om farge enn om ett bestemt kort.',
         'Se på kortene som er igjen, og velg spørsmålet som deler dem midt i to.',
@@ -604,7 +690,7 @@ export function buildVinter(jul: FarmSeason): FarmSeason {
       trickNote: 'Kom innom Tryllemuseet søndager kl. 12–15, så viser Jan deg hvordan. Barnas vinterdag er en søndag i februar.',
       trickTitle: 'Nøkkelkortet',
       trickEffect:
-        'En venn velger et kort og legger det tilbake i bunken. Vennen kutter bunken så mange ganger hen vil. Likevel finner du akkurat det kortet!',
+        'En venn velger et kort og legger det tilbake i bunken. Vennen kutter bunken så mange ganger vennen vil. Likevel finner du akkurat det kortet!',
       trickAge: 9,
       trickSlug: 'nokkelkortet',
     },
@@ -615,6 +701,11 @@ export function buildVinter(jul: FarmSeason): FarmSeason {
       bonus: true,
       slot: 14,
       title: 'Akebakken',
+      pokes: [
+        { x: 7, y: 35, r: 12, emoji: '❄️', say: 'Plopp! Snø falt fra grana.', sayEn: 'Plop! Snow fell from the fir.' },
+        { x: 95, y: 45, r: 10, emoji: '🌲', say: 'Granene står stille i snøen.', sayEn: 'The firs stand still in the snow.' },
+        { x: 40, y: 60, r: 16, emoji: '🛷', say: 'Se, kjelkespor ned bakken!', sayEn: 'Look, sled tracks down the hill!' },
+      ],
       mechanic: 'memory',
       icon: '🛷',
       mapX: 7, mapY: 53,
@@ -642,7 +733,7 @@ export function buildVinter(jul: FarmSeason): FarmSeason {
         'Husk hvor du så kortet første gang.',
         'Start øverst i hjørnet og snu ett kort om gangen. Si høyt hva du ser.',
       ],
-      done: 'For et minne! En tryllekunstner husker hvor alt ligger.',
+      done: 'Alle parene er funnet! En tryllekunstner husker hvor alt ligger.',
       traditionShort:
         'Her var det en liten hoppbakke på 20 meter, drevet av den lokale idrettsklubben.',
       traditionLong:
@@ -661,6 +752,11 @@ export function buildVinter(jul: FarmSeason): FarmSeason {
       bonus: true,
       slot: 15,
       title: 'Isdammen',
+      pokes: [
+        { x: 62, y: 27, r: 10, emoji: '🏠', say: 'Det lille huset står stille ved dammen.', sayEn: 'The little house stands quietly by the pond.' },
+        { x: 30, y: 70, r: 18, emoji: '⛸️', say: 'Isen knirker og synger.', sayEn: 'The ice creaks and sings.' },
+        { x: 5, y: 25, r: 12, emoji: '❄️', say: 'Det er rim på trærne.', sayEn: 'There is frost on the trees.' },
+      ],
       mechanic: 'rekkefolge',
       icon: '⛸️',
       mapX: 64, mapY: 12,
@@ -675,7 +771,7 @@ export function buildVinter(jul: FarmSeason): FarmSeason {
         { who: 'nisse', text: 'Jeg har skåret is siden før dere ble født. Men husk: voksne må alltid sjekke at isen holder!' },
         { who: 'gutt',  text: 'Skal vi skjære ut en isblokk sammen? Da må vi gjøre alt i riktig rekkefølge.' },
       ],
-      task: 'Trykk på det som skal skje først. Så det neste, helt til isblokken er på kjelken.',
+      task: 'Trykk på det som skal skje først, så det neste, helt til isblokken er hjemme.',
       items: [
         { key: 'sjekk',  label: 'Sjekk at isen er tykk nok',     emoji: '🔍', order: 1 },
         { key: 'merk',   label: 'Tegn en firkant i isen',        emoji: '✏️', order: 2, from: 'laerling' },
@@ -686,13 +782,13 @@ export function buildVinter(jul: FarmSeason): FarmSeason {
         { key: 'bal',    label: 'Tenn bål på isen',              emoji: '🔥', decoy: true, from: 'mester',
           wrong: 'Bål på isen? Da smelter jo isen! Det hører ikke hjemme her.' },
         { key: 'saks',   label: 'Klipp isen med saks',           emoji: '✂️', decoy: true, from: 'mester',
-          wrong: 'Saks klarer ikke is. Her trenger vi en skikkelig sag!' },
+          wrong: 'En saks klarer ikke å klippe is! Den hører ikke hjemme her.' },
       ],
       hints: [
-        'Før noen skjærer, må man vite at isen er sterk nok.',
-        'Man tegner opp blokken før man sager, og blokken må opp av vannet før den kan dras hjem.',
+        'Før du skjærer, må du være sikker på at isen er sterk nok.',
+        'Tegn opp blokken før du sager, og løft blokken opp av vannet før du drar den hjem.',
       ],
-      done: 'Fin isblokk! En tryllekunstner gjør alltid klart i riktig rekkefølge.',
+      done: 'Fin isblokk! En tryllekunstner sjekker alltid først, og tar ingen sjanser.',
       traditionShort:
         'Isen på dammen må være tykk nok før noen går ut på den. En voksen må alltid sjekke først.',
       traditionLong:
@@ -708,6 +804,7 @@ export function buildVinter(jul: FarmSeason): FarmSeason {
 
   return {
     key: 'vinter',
+    anyPlaces: true, // any 5 / 8 / 10 of the 16 places open the finale (see the page's GOALS)
     title: 'Vinter på Tryllegården',
     subtitle: 'Vinternissens hemmelighet',
     intro:
