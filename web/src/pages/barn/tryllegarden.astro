@@ -915,7 +915,7 @@ const paletteStyle = `--tg-sky:${pal.sky};--tg-ground:${pal.ground};--tg-accent:
       root.querySelector('[data-act="snowman"]')?.addEventListener('click', () => renderSnowman())
       root.querySelector('[data-act="book"]')?.addEventListener('click', () => renderBook())
       root.querySelector('[data-act="crystals"]')?.addEventListener('click', () => renderCrystals())
-      root.querySelector('[data-act="recall"]')?.addEventListener('click', () => renderRecall())
+      root.querySelector('[data-act="recall"]')?.addEventListener('click', () => renderRecallStart())
       root.querySelector('.tg-tree--grow')?.addEventListener('click', () => renderSnowman())
       root.querySelector<HTMLButtonElement>('#tg-savecode')!.addEventListener('click', e => {
         const btn = e.currentTarget as HTMLButtonElement
@@ -934,25 +934,51 @@ const paletteStyle = `--tg-sky:${pal.sky};--tg-ground:${pal.ground};--tg-accent:
     // «Hvor så du?» (winter): a short memory round built from what the child has already done. Up to three
     // questions, either «where did you learn this trick?» or «what did you learn at this place?». No score
     // and no wrong-answer sound; a miss just says what it was.
-    function renderRecall() {
+    function renderRecallStart() {
+      enterScreen('hvor')
+      const enough = season.places.filter(p => mine.done[p.key] && L(p, 'trickTitle')).length >= 3
+      show(`<div class="tg-card">
+        <h1 class="tg-h1" tabindex="-1" data-focus>🔍 ${t('Hvor så du?', 'Where did you see?')}</h1>
+        <p class="tg-lead tg-lead--tight">${t('Hvor godt husker du triksene og stedene? Spill alene, eller to og to. Da bytter dere på å svare med samme nettbrett.', 'How well do you remember the tricks and places? Play alone, or two together. Then you take turns answering on the same tablet.')}</p>
+        <p class="tg-center tg-cs-acts">
+          <button type="button" class="tg-btn" id="tg-one">👤 ${t('Alene', 'Alone')}</button>
+          <button type="button" class="tg-btn" id="tg-two"${enough ? '' : ' disabled'}>👥 ${t('To spillere', 'Two players')}</button>
+        </p>
+        ${enough ? '' : `<p class="tg-note tg-center">${t('To spillere trenger minst tre fullførte steder. Spill noen flere først!', 'Two players need at least three finished places. Play a few more first!')}</p>`}
+        <p class="tg-center"><button type="button" class="tg-btn tg-btn--ghost" id="tg-back">🗺️ ${t('Tilbake til gården', 'Back to the farm')}</button></p>
+      </div>`)
+      root.querySelector('#tg-one')!.addEventListener('click', () => renderRecall(1))
+      root.querySelector('#tg-two')!.addEventListener('click', () => renderRecall(2))
+      root.querySelector('#tg-back')!.addEventListener('click', () => renderMap())
+    }
+    // Two players share the screen and take turns (three questions each); the summary is always friendly.
+    function renderRecall(players: 1 | 2 = 1) {
       enterScreen('hvor')
       const knownPlaces = season.places.filter(p => mine.done[p.key] && L(p, 'trickTitle'))
       const everyPlace = season.places.filter(p => L(p, 'trickTitle'))
-      const rounds = shuffle(knownPlaces).slice(0, 3).map(p => ({ place: p, kind: Math.random() < 0.5 ? 'where' : 'what' as 'where' | 'what' }))
+      const base = shuffle(knownPlaces)
+      const total = !base.length ? 0 : players === 2 ? 6 : Math.min(3, base.length)
+      const rounds = Array.from({ length: total }, (_, k) => ({ place: base[k % base.length], kind: Math.random() < 0.5 ? 'where' : 'what' as 'where' | 'what' }))
+      const score = [0, 0]
       let i = 0
       let right = 0
+      const who = (k: number) => t(`Spiller ${k + 1}`, `Player ${k + 1}`)
       const iconOf = (p: Place) => p.iconImageUrl ? `<img class="tg-recall-icon" src="${esc(p.iconImageUrl)}" alt="">` : `<span aria-hidden="true">${esc(p.icon)}</span>`
       const ask = () => {
         if (i >= rounds.length) {
           const all = right === rounds.length
+          const duel = players === 2
+          const duelText = score[0] === score[1]
+            ? t(`Uavgjort! ${who(0)} og ${who(1)} fikk ${score[0]} hver. Dere er like gode!`, `A draw! ${who(0)} and ${who(1)} got ${score[0]} each. You are equally good!`)
+            : t(`${who(score[0] > score[1] ? 0 : 1)} husket flest (${Math.max(...score)} mot ${Math.min(...score)}). Flott av begge to!`, `${who(score[0] > score[1] ? 0 : 1)} remembered the most (${Math.max(...score)} to ${Math.min(...score)}). Well done, both of you!`)
           show(`<div class="tg-card">
             <h1 class="tg-h1" tabindex="-1" data-focus>🔍 ${t('Hvor så du?', 'Where did you see?')}</h1>
-            <p class="tg-lead">${esc(all ? t(`Du husket alle ${rounds.length}! For en hukommelse!`, `You remembered all ${rounds.length}! What a memory!`) : t(`Du husket ${right} av ${rounds.length}. Å øve gjør mester!`, `You remembered ${right} of ${rounds.length}. Practice makes perfect!`))}</p>
+            <p class="tg-lead">${esc(duel ? duelText : all ? t(`Du husket alle ${rounds.length}! For en hukommelse!`, `You remembered all ${rounds.length}! What a memory!`) : t(`Du husket ${right} av ${rounds.length}. Å øve gjør mester!`, `You remembered ${right} of ${rounds.length}. Practice makes perfect!`))}</p>
             <p class="tg-center"><button type="button" class="tg-btn tg-btn--ghost" id="tg-again">🔁 ${t('Prøv igjen', 'Try again')}</button> <button type="button" class="tg-btn" id="tg-back">🗺️ ${t('Tilbake til gården', 'Back to the farm')}</button></p>
           </div>`)
-          root.querySelector('#tg-again')!.addEventListener('click', () => renderRecall())
+          root.querySelector('#tg-again')!.addEventListener('click', () => renderRecall(players))
           root.querySelector('#tg-back')!.addEventListener('click', () => renderMap())
-          auto(all ? t('Du husket alle!', 'You remembered them all!') : t('Å øve gjør mester!', 'Practice makes perfect!'))
+          auto(duel ? duelText : all ? t('Du husket alle!', 'You remembered them all!') : t('Å øve gjør mester!', 'Practice makes perfect!'))
           return
         }
         const { place, kind } = rounds[i]
@@ -962,7 +988,7 @@ const paletteStyle = `--tg-sky:${pal.sky};--tg-ground:${pal.ground};--tg-accent:
           ? t(`Hvor lærte du «${L(place, 'trickTitle')}»?`, `Where did you learn “${L(place, 'trickTitle')}”?`)
           : t(`Hva lærte du på ${L(place, 'title')}?`, `What did you learn at ${L(place, 'title')}?`)
         show(`<div class="tg-card">
-          <p class="tg-kicker">${t(`Spørsmål ${i + 1} av ${rounds.length}`, `Question ${i + 1} of ${rounds.length}`)}</p>
+          <p class="tg-kicker">${players === 2 ? `${who(i % 2)} · ` : ''}${t(`Spørsmål ${i + 1} av ${rounds.length}`, `Question ${i + 1} of ${rounds.length}`)}</p>
           <div class="tg-head"><h1 class="tg-h1" tabindex="-1" data-focus>${esc(q)}</h1>${sayBtn(q)}</div>
           <div class="tg-recall-opts">${opts.map(o => `<button type="button" class="tg-btn tg-btn--choice tg-recall-opt" data-k="${esc(o.key)}">${kind === 'where' ? `${iconOf(o)} ${esc(L(o, 'title'))}` : esc(L(o, 'trickTitle'))}</button>`).join('')}</div>
           <p class="tg-msg" id="tg-recall-msg" role="status" aria-live="polite"></p>
@@ -973,7 +999,7 @@ const paletteStyle = `--tg-sky:${pal.sky};--tg-ground:${pal.ground};--tg-accent:
           if (answered) return
           answered = true
           const ok = b.dataset.k === place.key
-          if (ok) right++
+          if (ok) { right++; score[i % 2]++ }
           b.classList.add(ok ? 'is-right' : 'is-miss')
           root.querySelector(`.tg-recall-opt[data-k="${place.key}"]`)?.classList.add('is-right')
           const msg = ok ? t('Riktig! Du husker godt.', 'Right! You remember well.')
