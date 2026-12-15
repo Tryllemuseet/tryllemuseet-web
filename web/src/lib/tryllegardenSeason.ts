@@ -199,6 +199,11 @@ export interface FarmSeason {
    * (Christmas). `foundText` is the toast; `tally` is the line on the map, with {n} and {total}.
    */
   seek?: { imageUrl: string; label: string; labelEn?: string; foundText: string; foundTextEn?: string; tally: string; tallyEn?: string }
+  /**
+   * No required places: any N places open the finale (5 / 8 / 10 by level, see `GOALS` in the page), every place looks the same
+   * and `requiredFor` / `bonus` are ignored. Used by the winter pack; the Christmas pack keeps required places and extras.
+   */
+  anyPlaces?: boolean
   /** The nisse with a hand by his mouth, shown on the «Nissen hvisker» button; without one the button has only text. */
   nisseWhisperUrl?: string
   /** Two pictures of the nisse peeking out over an edge (the second is the mirror image); falls back to the Christmas pair. */

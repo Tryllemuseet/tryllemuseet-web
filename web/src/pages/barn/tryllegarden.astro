@@ -207,6 +207,7 @@ const paletteStyle = `--tg-sky:${pal.sky};--tg-ground:${pal.ground};--tg-accent:
     mapImageUrl?: string; mapAlt?: string; treeImageUrl?: string; loftImageUrl?: string; nisseFaceUrl?: string; nissePeekUrls?: [string, string]; childFaceDir?: string
     collectionName: string; collectionNameEn?: string; collectionTop: string; collectionTopUrl?: string
     levelIconUrls?: Partial<Record<Level, string>>
+    anyPlaces?: boolean
     places: Place[]; finaleTitle: string; finaleTitleEn?: string; finale: Line[]
     loftName: string; loftNameEn?: string
     showWords?: string[]; showWordsEn?: string[]
@@ -795,9 +796,17 @@ const paletteStyle = `--tg-sky:${pal.sky};--tg-ground:${pal.ground};--tg-accent:
     const TREE_SLOTS = [[50, 40], [36, 60], [64, 60], [50, 72], [28, 82], [72, 82], [44, 88], [58, 52], [60, 90], [46, 50], [54, 80], [34, 72], [42, 66], [66, 74]]
     // Which places a level must play: the youngest get fewer (`requiredFor` per
     // place; without it every place but the `bonus` ones). The rest are extras.
-    const isRequired = (p: Place, l: Level = level()) => (p.requiredFor ? p.requiredFor.includes(l) : !p.bonus)
-    // The finale opens when every place required on the chosen level has its ornament.
-    const allDone = () => season.places.filter(p => isRequired(p)).every(p => mine.done[p.key])
+    // A season with `anyPlaces` (winter) has no required places: any N places open the finale, N set by level.
+    const GOALS: Record<Level, number> = { smanisse: 5, laerling: 8, mester: 10 }
+    const isRequired = (p: Place, l: Level = level()) => (season.anyPlaces ? true : p.requiredFor ? p.requiredFor.includes(l) : !p.bonus)
+    /** How many places the chosen level must play before the finale opens. */
+    const goalOf = (l: Level = level()) => (season.anyPlaces ? Math.min(GOALS[l], season.places.length) : season.places.filter(p => isRequired(p, l)).length)
+    /** How many of those are done (never more than the goal). */
+    const doneToward = (l: Level = level()) => (season.anyPlaces
+      ? Math.min(season.places.filter(p => mine.done[p.key]).length, goalOf(l))
+      : season.places.filter(p => isRequired(p, l) && mine.done[p.key]).length)
+    // The finale opens when the chosen level's places are done.
+    const allDone = () => doneToward() >= goalOf()
 
     /** The save code with a copy button, filled into `box` (on the map and on the goodnight screen). */
     function fillCodeBox(box: HTMLElement) {
@@ -825,9 +834,9 @@ const paletteStyle = `--tg-sky:${pal.sky};--tg-ground:${pal.ground};--tg-accent:
     function renderMap(celebrate?: string) {
       enterScreen('kart')
       const doneCount = season.places.filter(p => mine.done[p.key]).length
-      const required = season.places.filter(p => isRequired(p))
-      const doneRequired = required.filter(p => mine.done[p.key]).length
-      const hasExtras = required.length < season.places.length
+      const goal = goalOf()
+      const doneRequired = doneToward()
+      const hasExtras = !season.anyPlaces && goal < season.places.length
       const hats = season.places.filter(p => mine.hats.includes(p.key)).length
       const smor = season.places.filter(p => mine.done[p.key]?.smor).length
       const collection = L(season, 'collectionName')
@@ -843,9 +852,9 @@ const paletteStyle = `--tg-sky:${pal.sky};--tg-ground:${pal.ground};--tg-accent:
           : doneCount < season.places.length ? ph(winter ? 'nokBiterPaPlass' : 'nokPyntHengerPaTreet')
           : ph(winter ? 'alleBiterPaPlass' : 'allPyntenHengerNaMangler'))
         : winter
-          ? t(`${doneRequired} av ${required.length} biter er på plass. Samle ${required.length} for å åpne finalen.${doneCount > doneRequired ? ` +${doneCount - doneRequired} ekstra` : ''}`, `${doneRequired} of ${required.length} pieces are in place. Collect ${required.length} to open the finale.${doneCount > doneRequired ? ` +${doneCount - doneRequired} extra` : ''}`)
-          : t(`${doneRequired} av ${required.length} pynt henger på treet.`, `${doneRequired} of ${required.length} ornaments are on the tree.`)
-      const growth = winter ? (mine.finale ? 1 : required.length ? doneRequired / required.length : 0) : 0
+          ? t(`${doneRequired} av ${goal} biter er på plass. Samle ${goal} for å åpne finalen.${doneCount > doneRequired ? ` +${doneCount - doneRequired} ekstra` : ''}`, `${doneRequired} of ${goal} pieces are in place. Collect ${goal} to open the finale.${doneCount > doneRequired ? ` +${doneCount - doneRequired} extra` : ''}`)
+          : t(`${doneRequired} av ${goal} pynt henger på treet.`, `${doneRequired} of ${goal} ornaments are on the tree.`)
+      const growth = winter ? (mine.finale ? 1 : goal ? doneRequired / goal : 0) : 0
       const growFrom = lastGrowth
       lastGrowth = growth
       const where = ph('hvorVilDuGa')
@@ -856,7 +865,7 @@ const paletteStyle = `--tg-sky:${pal.sky};--tg-ground:${pal.ground};--tg-accent:
       show(`<div class="tg-card">
         <div class="tg-head"><h1 class="tg-h1" tabindex="-1" data-focus>${esc(fill('{gard}'))}</h1>${sayBtn([where, status, nextText].filter(Boolean))}</div>
         <p class="tg-lead tg-lead--tight">${esc(where)}</p>
-        <div class="tg-scene tg-map tg-map--${level()}">
+        <div class="tg-scene tg-map tg-map--${level()}${season.anyPlaces ? ' tg-map--any' : ''}">
           ${winter ? '<div class="tg-snow" aria-hidden="true"></div>' : ''}
           ${season.mapImageUrl ? `<img class="tg-backdrop" src="${esc(season.mapImageUrl)}" alt="${esc(season.mapAlt ?? '')}">` : backdropSvg('map')}
           <div class="tg-tree${season.treeImageUrl ? ' tg-tree--img' : ''}${winter && season.treeImageUrl ? ' tg-tree--grow' : ''}" style="--p:${growFrom}" role="img" aria-label="${esc(`${collection}. ${status}`)}">
@@ -877,12 +886,13 @@ const paletteStyle = `--tg-sky:${pal.sky};--tg-ground:${pal.ground};--tg-accent:
           <p class="tg-next-text">${esc(nextText)}</p>
           <button type="button" class="tg-btn tg-btn--ghost" data-place="${esc(next.key)}">👉 ${t('Gå dit', 'Go there')}</button>
         </div>` : ''}
+        ${season.anyPlaces && !allDone() ? `<p class="tg-note tg-center">${t(`Velg selv hvilke ${goal} steder du vil besøke. Du kan gjerne besøke flere.`, `Choose which ${goal} places you want to visit. You are welcome to visit more.`)}</p>` : ''}
         ${hasExtras ? `<p class="tg-note tg-center">${level() === 'smanisse'
           ? t('Besøk stedene som lyser. De små, grå stedene er ekstra – dem kan du ta senere.', 'Visit the places that glow. The small grey places are extras – you can do them later.')
-          : t(`Du trenger ${required.length} av stedene for å nå finalen, men du kan besøke alle. Nissen blir glad for besøk.`, `You need ${required.length} of the places to reach the finale, but you can visit them all. The nisse is happy to see you.`)}</p>` : ''}
+          : t(`Du trenger ${goal} av stedene for å nå finalen, men du kan besøke alle. Nissen blir glad for besøk.`, `You need ${goal} of the places to reach the finale, but you can visit them all. The nisse is happy to see you.`)}</p>` : ''}
         <ul class="tg-tally">
           <li>${HAT} ${season.seek ? esc(t(season.seek.tally, season.seek.tallyEn ?? season.seek.tally).replace('{n}', String(hats)).replace('{total}', String(season.places.length))) : t(`Nisseluer funnet: ${hats} av ${season.places.length}`, `Nisse hats found: ${hats} of ${season.places.length}`)}</li>
-          <li>${pic('smor', 'tg-tally-icon')} ${t(`Smørøyne: ${smor}`, `Butter-eyes: ${smor}`)} <small>${t('(for steder uten hint)', '(for places done without hints)')}</small></li>
+          ${winter ? '' : `<li>${pic('smor', 'tg-tally-icon')} ${t(`Smørøyne: ${smor}`, `Butter-eyes: ${smor}`)} <small>${t('(for steder uten hint)', '(for places done without hints)')}</small></li>`}
         </ul>
         <p class="tg-center"><button type="button" class="tg-btn tg-btn--ghost" id="tg-savecode" aria-expanded="false" aria-controls="tg-codebox">💾 ${t('Lagre fremgang', 'Save progress')}</button></p>
         <div class="tg-fact" id="tg-codebox" hidden></div>
@@ -917,12 +927,12 @@ const paletteStyle = `--tg-sky:${pal.sky};--tg-ground:${pal.ground};--tg-accent:
     /** Winter: the snowman alone and large, with every piece gathered around him (the map would be too crowded). */
     function renderSnowman(celebrate?: string) {
       enterScreen('snomann')
-      const required = season.places.filter(p => isRequired(p))
-      const doneRequired = required.filter(p => mine.done[p.key]).length
+      const goal = goalOf()
+      const doneRequired = doneToward()
       const doneCount = season.places.filter(p => mine.done[p.key]).length
       const status = allDone()
         ? (mine.finale ? ph('snomannenErFerdig') : doneCount < season.places.length ? ph('nokBiterPaPlass') : ph('alleBiterPaPlass'))
-        : t(`${doneRequired} av ${required.length} biter er på plass. Samle ${required.length} for å åpne finalen.${doneCount > doneRequired ? ` +${doneCount - doneRequired} ekstra` : ''}`, `${doneRequired} of ${required.length} pieces are in place. Collect ${required.length} to open the finale.${doneCount > doneRequired ? ` +${doneCount - doneRequired} extra` : ''}`)
+        : t(`${doneRequired} av ${goal} biter er på plass. Samle ${goal} for å åpne finalen.${doneCount > doneRequired ? ` +${doneCount - doneRequired} ekstra` : ''}`, `${doneRequired} of ${goal} pieces are in place. Collect ${goal} to open the finale.${doneCount > doneRequired ? ` +${doneCount - doneRequired} extra` : ''}`)
       const pieces = season.places
         .map((p, i) => ({ p, slot: WINTER_SLOTS[i % WINTER_SLOTS.length] }))
         .filter(o => mine.done[o.p.key])
@@ -1134,7 +1144,7 @@ const paletteStyle = `--tg-sky:${pal.sky};--tg-ground:${pal.ground};--tg-accent:
       show(`<div class="tg-card">
         <h1 class="tg-h1" tabindex="-1" data-focus>${esc(L(place, 'title'))}</h1>
         <div class="tg-talk">${bubble(praise)}</div>
-        ${earned ? `<p class="tg-note">${pic('smor', 'tg-tally-icon')} ${t('Du klarte det uten hint. Nissen la et smørøye i grøten din!', 'You did it without hints. The nisse put a butter-eye in your porridge!')}</p>` : ''}
+        ${earned && !winter ? `<p class="tg-note">${pic('smor', 'tg-tally-icon')} ${t('Du klarte det uten hint. Nissen la et smørøye i grøten din!', 'You did it without hints. The nisse put a butter-eye in your porridge!')}</p>` : ''}
         ${short ? `<details class="tg-craft"><summary>${t('Visste du at …', 'Did you know …')}</summary><p>${esc(short)}</p></details>` : ''}
         ${replayButtons(place, { again: t('Spill en gang til', 'Play once more'), trick: true })}
         ${next ? `<p class="tg-center"><button type="button" class="tg-btn tg-btn--glow" id="tg-nextplace">👉 ${esc(t(`Hva med ${L(next, 'title')}?`, `How about ${L(next, 'title')}?`))}</button></p>` : ''}
@@ -2461,7 +2471,7 @@ const paletteStyle = `--tg-sky:${pal.sky};--tg-ground:${pal.ground};--tg-accent:
           ${place.traditionLinkUrl ? `<p><a href="${esc(place.traditionLinkUrl)}">${esc(place.traditionLinkLabel || t('Les mer', 'Read more'))}</a></p>` : ''}
         </div>
         ${craftHtml}
-        ${noHints ? `<p class="tg-note">${pic('smor', 'tg-tally-icon')} ${t('Du klarte det uten hint. Nissen la et smørøye i grøten din!', 'You did it without hints. The nisse put a butter-eye in your porridge!')}</p>` : ''}
+        ${noHints && !winter ? `<p class="tg-note">${pic('smor', 'tg-tally-icon')} ${t('Du klarte det uten hint. Nissen la et smørøye i grøten din!', 'You did it without hints. The nisse put a butter-eye in your porridge!')}</p>` : ''}
         <p class="tg-center"><button type="button" class="tg-btn" id="tg-next">${t('Hva har nissen lagt igjen? ▶', 'What did the nisse leave? ▶')}</button></p>
       </div>`)
       root.querySelector('#tg-next')!.addEventListener('click', () => showTrick(place, noHints))
@@ -3074,7 +3084,8 @@ const paletteStyle = `--tg-sky:${pal.sky};--tg-ground:${pal.ground};--tg-accent:
   /* The youngest: extras almost fade away (no name), and the places to visit pulse gently. */
   .tg-map--smanisse .tg-spot.is-extra:not(.is-done) { opacity: .35; transform: translate(-50%, -50%) scale(.6); }
   .tg-map--smanisse .tg-spot.is-extra:not(.is-done) .tg-spot-name { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; padding: 0; }
-  .tg-map--smanisse .tg-spot:not(.is-extra):not(.is-done) .tg-spot-icon { animation: tg-spot-pulse 1.8s ease-in-out infinite; }
+  .tg-map--smanisse:not(.tg-map--any) .tg-spot:not(.is-extra):not(.is-done) .tg-spot-icon { animation: tg-spot-pulse 1.8s ease-in-out infinite; }
+  .tg-map--any .tg-spot.is-next:not(.is-done) .tg-spot-icon { animation: tg-spot-pulse 1.8s ease-in-out infinite; }
   @keyframes tg-spot-pulse { 50% { box-shadow: 0 0 0 7px color-mix(in srgb, var(--tg-glow) 55%, transparent), 0 0 22px var(--tg-glow); } }
   .tg-chip:disabled { opacity: .45; cursor: not-allowed; }
   .tg-spot:hover .tg-spot-icon { transform: scale(1.06); }
