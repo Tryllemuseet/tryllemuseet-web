@@ -192,6 +192,8 @@ export interface FarmPlace {
   pokes?: { x: number; y: number; r?: number; emoji: string; say: string; sayEn?: string }[]
 }
 
+export interface SeasonFeatures { snow?: boolean; snowman?: boolean; play?: boolean }
+
 export interface FarmSeason {
   key:         string
   title:       string
@@ -221,6 +223,14 @@ export interface FarmSeason {
    * and `requiredFor` / `bonus` are ignored. Used by the winter pack; the Christmas pack keeps required places and extras.
    */
   anyPlaces?: boolean
+  /**
+   * Optional engine features this season switches on (the page reads them once as `fx`). Left out, a season plays like the
+   * Christmas pack: ornaments on a tree and the butter-eye tally. A new season (summer, autumn) picks what it needs:
+   * `snow` falling snow, frost and a snow wipe; `snowman` a built figure growing with every finished place (its parts are
+   * still the snowman's, see SNOW_PARTS in the page); `play` the extra interactivity (smarter hints, pokes, glow, magic
+   * book, workshop, recall, hat-trick finale).
+   */
+  features?: SeasonFeatures
   /** The nisse with a hand by his mouth, shown on the «Nissen hvisker» button; without one the button has only text. */
   nisseWhisperUrl?: string
   /** Two pictures of the nisse peeking out over an edge (the second is the mirror image); falls back to the Christmas pair. */

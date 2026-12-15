@@ -804,6 +804,7 @@ export function buildVinter(jul: FarmSeason): FarmSeason {
 
   return {
     key: 'vinter',
+    features: { snow: true, snowman: true, play: true },
     anyPlaces: true, // any 5 / 8 / 10 of the 16 places open the finale (see the page's GOALS)
     title: 'Vinter på Tryllegården',
     subtitle: 'Vinternissens hemmelighet',
