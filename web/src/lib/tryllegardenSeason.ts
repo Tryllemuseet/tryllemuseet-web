@@ -654,11 +654,11 @@ const jul: FarmSeason = {
       ],
       task: 'Se hvilken bjelle som ringer først. Trykk på bjellene i samme rekkefølge.',
       items: [
-        { key: 'gull',   label: 'Gullbjella',   imageUrl: '/images/tryllegarden/klokker/gull.webp',   x: 14, y: 72, size: 14 },
-        { key: 'grønn',  label: 'Grønn bjelle', imageUrl: '/images/tryllegarden/klokker/gronn.webp',  x: 30, y: 72, size: 14 },
-        { key: 'rød',    label: 'Rød bjelle',   imageUrl: '/images/tryllegarden/klokker/rod.webp',    x: 64, y: 72, size: 14 },
-        { key: 'sølv',   label: 'Sølvbjella',   imageUrl: '/images/tryllegarden/klokker/solv.webp',   x: 80, y: 72, size: 14, from: 'laerling' },
-        { key: 'kobber', label: 'Kobberbjella', imageUrl: '/images/tryllegarden/klokker/kobber.webp', x: 44, y: 72, size: 14, from: 'mester' },
+        { key: 'gull',   label: 'Gull',         imageUrl: '/images/tryllegarden/klokker/gull.webp',   x: 14, y: 72, size: 14 },
+        { key: 'grønn',  label: 'Grønn', imageUrl: '/images/tryllegarden/klokker/gronn.webp',  x: 30, y: 72, size: 14 },
+        { key: 'rød',    label: 'Rød',   imageUrl: '/images/tryllegarden/klokker/rod.webp',    x: 64, y: 72, size: 14 },
+        { key: 'sølv',   label: 'Sølv',         imageUrl: '/images/tryllegarden/klokker/solv.webp',   x: 80, y: 72, size: 14, from: 'laerling' },
+        { key: 'kobber', label: 'Kobber', imageUrl: '/images/tryllegarden/klokker/kobber.webp', x: 44, y: 72, size: 14, from: 'mester' },
       ],
       levels: {
         smanisse: { rounds: [2, 3] },

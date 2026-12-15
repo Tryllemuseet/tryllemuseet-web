@@ -1362,7 +1362,7 @@ const paletteStyle = `--tg-sky:${pal.sky};--tg-ground:${pal.ground};--tg-accent:
         busy = false
         api.msg(backwards()
           ? ph('dinTurDenneGangenBaklengs')
-          : ph('dinTurTrykkPaFuglene'))
+          : ph('dinTurTrykkISammeRekkefolge'))
       }
       function newRound() {
         seq = []
@@ -1781,7 +1781,7 @@ const paletteStyle = `--tg-sky:${pal.sky};--tg-ground:${pal.ground};--tg-accent:
               if (i !== next) {
                 api.msg(lit[i]
                   ? ph('denLyserAllerede')
-                  : t(`Først lykt nummer ${next + 1}. Én søndag om gangen!`, `Lantern number ${next + 1} first. One Sunday at a time!`))
+                  : (winter ? t(`Først lykt nummer ${next + 1}. Én lykt om gangen!`, `Lantern number ${next + 1} first. One lantern at a time!`) : t(`Først lykt nummer ${next + 1}. Én søndag om gangen!`, `Lantern number ${next + 1} first. One Sunday at a time!`)))
                 return
               }
               lit[i] = true

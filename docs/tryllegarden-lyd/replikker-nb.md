@@ -1,6 +1,6 @@
 # Replikker: jul (nb)
 
-Laget av `scripts/tryllegarden-audio.mjs list`. 279 replikker, 16082 tegn.
+Laget av `scripts/tryllegarden-audio.mjs list`. 279 replikker, 16078 tegn.
 Les teksten ordrett. `id` er filnavnet (se brief.md).
 
 | # | id | Hvem | Hvor | Type | Tekst |
@@ -207,13 +207,13 @@ Les teksten ordrett. `id` er filnavnet (se brief.md).
 | 200 | `1fmpdne` | forteller | Kartet | teller | 8 av 10 pynt henger på treet. |
 | 201 | `0m4jrip` | forteller | Kartet | teller | 9 av 10 pynt henger på treet. |
 | 202 | `18f8gl9` | forteller | Minispill | tilbakemelding | Se der det lyser! |
-| 203 | `1vsfy4p` | forteller | Minispill | tilbakemelding | Den hører ikke hjemme her! |
+| 203 | `1l88x8c` | forteller | Minispill | tilbakemelding | Den tingen hører ikke hjemme her! |
 | 204 | `0jv5duc` | forteller | Minispill | tilbakemelding | Ikke helt ennå. Hva må skje før det? |
 | 205 | `1deu629` | forteller | Minispill | tilbakemelding | Ferdig! Alt i riktig rekkefølge. |
 | 206 | `03gq19p` | forteller | Minispill | tilbakemelding | Riktig! Hva kommer så? |
 | 207 | `1mu9qsw` | forteller | Minispill | tilbakemelding | Se nøye etter! |
-| 208 | `0rsg55w` | forteller | Minispill | tilbakemelding | Din tur! Denne gangen baklengs: den siste fuglen først. |
-| 209 | `1vb88du` | forteller | Minispill | tilbakemelding | Din tur! Trykk på fuglene i samme rekkefølge. |
+| 208 | `05ya18j` | forteller | Minispill | tilbakemelding | Din tur! Denne gangen baklengs: den siste først. |
+| 209 | `0ucv793` | forteller | Minispill | tilbakemelding | Din tur! Trykk i samme rekkefølge. |
 | 210 | `00uh5tk` | forteller | Minispill | tilbakemelding | Oi, det ble ikke helt riktig. Se en gang til! |
 | 211 | `1y1wgna` | forteller | Minispill | tilbakemelding | Du husket alle sammen! |
 | 212 | `03ti2wx` | forteller | Minispill | tilbakemelding | Flott! Én runde til, litt lengre. |
@@ -242,7 +242,7 @@ Les teksten ordrett. `id` er filnavnet (se brief.md).
 | 235 | `1vxbaca` | forteller | Minispill | tilbakemelding | Riktig! Her er en ny skygge. |
 | 236 | `1otuk0w` | forteller | Minispill | tilbakemelding | Ikke den. Se en gang til! |
 | 237 | `0g2b5kp` | forteller | Minispill | tilbakemelding | Hva hører ikke hjemme her? |
-| 238 | `11dnmjr` | forteller | Minispill | tilbakemelding | Riktig! Den hørte ikke hjemme her. |
+| 238 | `1amlsho` | forteller | Minispill | tilbakemelding | Riktig! Den tingen hørte ikke hjemme her. |
 | 239 | `1tvwk72` | forteller | Minispill | tilbakemelding | Du fant alle som ikke hørte hjemme! |
 | 240 | `1sjksnb` | forteller | Minispill | tilbakemelding | Snu to kort om gangen. Finn de som er like. |
 | 241 | `0w1q2hw` | forteller | Minispill | tilbakemelding | Et par! |
