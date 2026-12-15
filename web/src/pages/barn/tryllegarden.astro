@@ -883,7 +883,7 @@ const paletteStyle = `--tg-sky:${pal.sky};--tg-ground:${pal.ground};--tg-accent:
           ${walkAt ? `<span class="tg-walker" style="left:${walkAt.mapX}%;top:${walkAt.mapY}%;--side:${walkAt.mapX > 50 ? -1 : 1}" aria-hidden="true"><img src="/images/tryllegarden/figur/${walkerWho}-hei.webp" alt=""></span>` : ''}
         </div>
         <p class="tg-status">${esc(status)}</p>
-        ${winter ? `<p class="tg-center"><button type="button" class="tg-btn tg-btn--ghost" data-act="snowman">⛄ ${t('Se snømannen', 'See the snowman')}</button> <button type="button" class="tg-btn tg-btn--ghost" data-act="crystals">❄️ ${t('Snøkrystaller', 'Snow crystals')}</button>${Object.keys(mine.done).length ? ` <button type="button" class="tg-btn tg-btn--ghost" data-act="book">📖 ${t('Mine triks', 'My tricks')}</button>` : ''}</p>` : ''}
+        ${winter ? `<p class="tg-center"><button type="button" class="tg-btn tg-btn--ghost" data-act="snowman">⛄ ${t('Se snømannen', 'See the snowman')}</button> <button type="button" class="tg-btn tg-btn--ghost" data-act="crystals">❄️ ${t('Snøkrystaller', 'Snow crystals')}</button>${Object.keys(mine.done).length ? ` <button type="button" class="tg-btn tg-btn--ghost" data-act="recall">🔍 ${t('Hvor så du?', 'Where did you see?')}</button>` : ''}${Object.keys(mine.done).length ? ` <button type="button" class="tg-btn tg-btn--ghost" data-act="book">📖 ${t('Mine triks', 'My tricks')}</button>` : ''}</p>` : ''}
         ${next ? `<div class="tg-next">
           <img class="tg-next-face" src="${esc(season.nisseFaceUrl ?? '/images/tryllegarden/ansikt/nisse.webp')}" alt="" width="56" height="56">
           <p class="tg-next-text">${esc(nextText)}</p>
@@ -915,6 +915,7 @@ const paletteStyle = `--tg-sky:${pal.sky};--tg-ground:${pal.ground};--tg-accent:
       root.querySelector('[data-act="snowman"]')?.addEventListener('click', () => renderSnowman())
       root.querySelector('[data-act="book"]')?.addEventListener('click', () => renderBook())
       root.querySelector('[data-act="crystals"]')?.addEventListener('click', () => renderCrystals())
+      root.querySelector('[data-act="recall"]')?.addEventListener('click', () => renderRecall())
       root.querySelector('.tg-tree--grow')?.addEventListener('click', () => renderSnowman())
       root.querySelector<HTMLButtonElement>('#tg-savecode')!.addEventListener('click', e => {
         const btn = e.currentTarget as HTMLButtonElement
@@ -930,6 +931,68 @@ const paletteStyle = `--tg-sky:${pal.sky};--tg-ground:${pal.ground};--tg-accent:
     }
 
     /** Winter: the snowman alone and large, with every piece gathered around him (the map would be too crowded). */
+    // «Hvor så du?» (winter): a short memory round built from what the child has already done. Up to three
+    // questions, either «where did you learn this trick?» or «what did you learn at this place?». No score
+    // and no wrong-answer sound; a miss just says what it was.
+    function renderRecall() {
+      enterScreen('hvor')
+      const knownPlaces = season.places.filter(p => mine.done[p.key] && L(p, 'trickTitle'))
+      const everyPlace = season.places.filter(p => L(p, 'trickTitle'))
+      const rounds = shuffle(knownPlaces).slice(0, 3).map(p => ({ place: p, kind: Math.random() < 0.5 ? 'where' : 'what' as 'where' | 'what' }))
+      let i = 0
+      let right = 0
+      const iconOf = (p: Place) => p.iconImageUrl ? `<img class="tg-recall-icon" src="${esc(p.iconImageUrl)}" alt="">` : `<span aria-hidden="true">${esc(p.icon)}</span>`
+      const ask = () => {
+        if (i >= rounds.length) {
+          const all = right === rounds.length
+          show(`<div class="tg-card">
+            <h1 class="tg-h1" tabindex="-1" data-focus>🔍 ${t('Hvor så du?', 'Where did you see?')}</h1>
+            <p class="tg-lead">${esc(all ? t(`Du husket alle ${rounds.length}! For en hukommelse!`, `You remembered all ${rounds.length}! What a memory!`) : t(`Du husket ${right} av ${rounds.length}. Å øve gjør mester!`, `You remembered ${right} of ${rounds.length}. Practice makes perfect!`))}</p>
+            <p class="tg-center"><button type="button" class="tg-btn tg-btn--ghost" id="tg-again">🔁 ${t('Prøv igjen', 'Try again')}</button> <button type="button" class="tg-btn" id="tg-back">🗺️ ${t('Tilbake til gården', 'Back to the farm')}</button></p>
+          </div>`)
+          root.querySelector('#tg-again')!.addEventListener('click', () => renderRecall())
+          root.querySelector('#tg-back')!.addEventListener('click', () => renderMap())
+          auto(all ? t('Du husket alle!', 'You remembered them all!') : t('Å øve gjør mester!', 'Practice makes perfect!'))
+          return
+        }
+        const { place, kind } = rounds[i]
+        const wrongs = shuffle(everyPlace.filter(p => p.key !== place.key)).slice(0, 2)
+        const opts = shuffle([place, ...wrongs])
+        const q = kind === 'where'
+          ? t(`Hvor lærte du «${L(place, 'trickTitle')}»?`, `Where did you learn “${L(place, 'trickTitle')}”?`)
+          : t(`Hva lærte du på ${L(place, 'title')}?`, `What did you learn at ${L(place, 'title')}?`)
+        show(`<div class="tg-card">
+          <p class="tg-kicker">${t(`Spørsmål ${i + 1} av ${rounds.length}`, `Question ${i + 1} of ${rounds.length}`)}</p>
+          <div class="tg-head"><h1 class="tg-h1" tabindex="-1" data-focus>${esc(q)}</h1>${sayBtn(q)}</div>
+          <div class="tg-recall-opts">${opts.map(o => `<button type="button" class="tg-btn tg-btn--choice tg-recall-opt" data-k="${esc(o.key)}">${kind === 'where' ? `${iconOf(o)} ${esc(L(o, 'title'))}` : esc(L(o, 'trickTitle'))}</button>`).join('')}</div>
+          <p class="tg-msg" id="tg-recall-msg" role="status" aria-live="polite"></p>
+        </div>`)
+        auto(q)
+        let answered = false
+        root.querySelectorAll<HTMLButtonElement>('.tg-recall-opt').forEach(b => b.addEventListener('click', async () => {
+          if (answered) return
+          answered = true
+          const ok = b.dataset.k === place.key
+          if (ok) right++
+          b.classList.add(ok ? 'is-right' : 'is-miss')
+          root.querySelector(`.tg-recall-opt[data-k="${place.key}"]`)?.classList.add('is-right')
+          const msg = ok ? t('Riktig! Du husker godt.', 'Right! You remember well.')
+            : kind === 'where' ? t(`Nesten! Det var på ${L(place, 'title')}.`, `Almost! It was at ${L(place, 'title')}.`)
+            : t(`Nesten! Det var «${L(place, 'trickTitle')}».`, `Almost! It was “${L(place, 'trickTitle')}”.`)
+          const m = root.querySelector<HTMLElement>('#tg-recall-msg')!
+          m.textContent = msg
+          auto(msg, m)
+          await wait(1800)
+          while (store.read && (speakingEl || synth?.speaking)) await wait(150)
+          if (!m.isConnected) return
+          i++
+          ask()
+        }))
+      }
+      if (!rounds.length) { renderMap(); return }
+      ask()
+    }
+
     // Snøkrystallverkstedet (winter): free drawing that is mirrored six times and reflected, like a snow crystal.
     // No score. «Heng i vinduet» keeps the strokes (not a picture) in the browser, up to six crystals.
     const CRYSTAL_COLOURS = ['#bfe6ff', '#ffffff', '#ffb3d1', '#ffd66b']
@@ -3587,6 +3650,11 @@ const paletteStyle = `--tg-sky:${pal.sky};--tg-ground:${pal.ground};--tg-accent:
   .tg-next-text { margin: 0; flex: 1 1 12rem; font-size: 1.1rem; }
   .tg-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-3); }
   .tg-rest .tg-figs img { max-height: 9rem; width: auto; }
+  .tg-recall-opts { display: grid; gap: var(--space-3); margin: var(--space-4) 0; }
+  .tg-recall-opt { display: flex; align-items: center; justify-content: center; gap: var(--space-3); width: 100%; min-height: 56px; font-size: 1.1rem; }
+  .tg-recall-icon { width: 2.4rem; height: 2.4rem; object-fit: contain; }
+  .tg-recall-opt.is-right { border-color: #2e8b57; background: #e6f6ec; }
+  .tg-recall-opt.is-miss { border-color: #c0793a; background: #fff1e3; }
   .tg-cs { width: 100%; max-width: 380px; display: block; margin: 0 auto; }
   .tg-cs--live { touch-action: none; cursor: crosshair; border-radius: 50%; box-shadow: 0 0 0 4px #fff, var(--shadow-sm); }
   .tg-cs-cols { display: flex; justify-content: center; gap: var(--space-3); margin: var(--space-3) 0; }
