@@ -187,7 +187,7 @@ const paletteStyle = `--tg-sky:${pal.sky};--tg-ground:${pal.ground};--tg-accent:
   interface Place {
     key: string; slot?: number; title: string; titleEn?: string
     mechanic: 'finn' | 'rekkefolge' | 'husk' | 'folg-traden' | 'monster' | 'flett' | 'forandret' | 'tenn' | 'gjett' | 'tell' | 'sorter' | 'skygge' | 'utenfor' | 'memory' | 'speil' | 'tankeleser'
-    clues?: Clue[]; bonus?: boolean; requiredFor?: Level[]
+    clues?: Clue[]; pokes?: { x: number; y: number; r?: number; emoji: string; say: string; sayEn?: string }[]; bonus?: boolean; requiredFor?: Level[]
     icon: string; iconImageUrl?: string; mapX: number; mapY: number; ornament: string; ornamentImageUrl?: string
     backdrop?: string; sceneImageUrl?: string; sceneAlt?: string
     intro: Line[]; task: string; taskEn?: string; items: Item[]
@@ -873,6 +873,7 @@ const paletteStyle = `--tg-sky:${pal.sky};--tg-ground:${pal.ground};--tg-accent:
             ${mapOrnaments}
             ${mine.finale ? `<span class="tg-treetop" aria-hidden="true">${topOf('tg-top-img')}</span>` : ''}
           </div>
+          ${winter ? season.places.filter(p => mine.done[p.key]).map(p => `<span class="tg-glow" style="left:${p.mapX}%;top:${p.mapY}%" aria-hidden="true"></span>`).join('') : ''}
           ${season.places.map(p => `<button type="button" class="tg-spot${mine.done[p.key] ? ' is-done' : ''}${isRequired(p) ? '' : ' is-extra'}${next?.key === p.key ? ' is-next' : ''}" data-place="${esc(p.key)}" style="left:${p.mapX}%;top:${p.mapY}%">
             ${next?.key === p.key ? '<span class="tg-spot-flag" aria-hidden="true">👇</span>' : ''}<span class="tg-spot-icon" aria-hidden="true">${p.iconImageUrl ? `<img src="${esc(p.iconImageUrl)}" alt="">` : esc(p.icon)}</span>
             <span class="tg-spot-name">${esc(L(p, 'title'))}${isRequired(p) ? '' : `<span class="tg-sr">${t(' (ekstra)', ' (extra)')}</span>`}${next?.key === p.key ? `<span class="tg-sr">${t(' (nissen foreslår dette)', ' (the nisse suggests this)')}</span>` : ''}${mine.done[p.key] ? ` <span aria-hidden="true">✓</span><span class="tg-sr">${t(' (ferdig)', ' (done)')}</span>` : ''}</span>
@@ -1172,6 +1173,7 @@ const paletteStyle = `--tg-sky:${pal.sky};--tg-ground:${pal.ground};--tg-accent:
         <div class="tg-scene${SHORT_SCENE.includes(place.mechanic) ? (place.sceneImageUrl ? ' tg-scene--mid' : ' tg-scene--short') : ''}" id="tg-scene">
           ${winter ? '<div class="tg-snow" aria-hidden="true"></div>' : ''}
           ${sceneArt(place)}
+          ${(place.pokes ?? []).map((pk, i) => `<button type="button" class="tg-poke" data-poke="${i}" style="left:${pk.x}%;top:${pk.y}%;width:${pk.r ?? 12}%" aria-label="${t('Noe å trykke på', 'Something to tap')}"></button>`).join('')}
           ${place.nisseX != null && place.nisseY != null ? `<button type="button" class="tg-hat${season.seek ? ' tg-hat--seek' : place.nisseInScene ? ' tg-hat--ghost' : ''}${mine.hats.includes(place.key) ? ' is-found' : ''}" id="tg-hat" style="left:${place.nisseX}%;top:${place.nisseY}%" aria-label="${season.seek ? esc(t(season.seek.label, season.seek.labelEn ?? season.seek.label)) : t('Noe rødt som stikker fram', 'Something red peeking out')}">${season.seek ? `<img src="${esc(season.seek.imageUrl)}" alt="">` : place.nisseInScene ? '' : `<img src="${peekFor(place.key)}" alt="">`}</button>` : ''}
         </div>
         <div id="tg-board"></div>
@@ -1202,6 +1204,20 @@ const paletteStyle = `--tg-sky:${pal.sky};--tg-ground:${pal.ground};--tg-accent:
           while (store.read && (speakingEl || synth?.speaking) && Date.now() - t0 < 10000) await wait(150)
         },
       }
+
+      // Small decorations to tap, with no score and no rules: a puff of something and a line of text.
+      scene.querySelectorAll<HTMLButtonElement>('.tg-poke').forEach(b => b.addEventListener('click', () => {
+        const pk = place.pokes![Number(b.dataset.poke)]
+        const puff = document.createElement('span')
+        puff.className = 'tg-puff'
+        puff.textContent = pk.emoji
+        puff.style.left = b.style.left
+        puff.style.top = b.style.top
+        puff.setAttribute('aria-hidden', 'true')
+        scene.appendChild(puff)
+        setTimeout(() => puff.remove(), 1200)
+        toast(t(pk.say, pk.sayEn ?? pk.say))
+      }))
 
       root.querySelector('#tg-hat')?.addEventListener('click', e => {
         const hat = e.currentTarget as HTMLElement
@@ -2484,6 +2500,7 @@ const paletteStyle = `--tg-sky:${pal.sky};--tg-ground:${pal.ground};--tg-accent:
       const effect = L(place, 'trickEffect')
       const loft = L(season, 'loftName')
       const canReveal = data.secrets && place.hasTrick
+      const words = ((lang === 'en' && season.showWordsEn?.length ? season.showWordsEn : season.showWords) ?? []).map(fill)
       // Advice for the grown-up next to the child (Norwegian only: the texts are not translated).
       const adultsHtml = lang !== 'en' && data.adults?.items.length
         ? `<details class="tg-adults"><summary>🧑‍🤝‍🧑 ${esc(data.adults.heading)}</summary><ul>${data.adults.items.map(i => `<li>${esc(i)}</li>`).join('')}</ul></details>`
@@ -2494,6 +2511,7 @@ const paletteStyle = `--tg-sky:${pal.sky};--tg-ground:${pal.ground};--tg-accent:
         <p class="tg-lead tg-lead--tight">${esc(effect)}</p>
         ${place.trickAge ? `<p class="tg-age">${t(`Passer fra ${place.trickAge} år`, `Suits ages ${place.trickAge} and up`)}</p>` : ''}
         ${place.trickAge && place.trickAge >= 7 && level() === 'smanisse' ? `<p class="tg-note">${t('Dette trikset er litt vanskelig. Be en voksen hjelpe til!', 'This trick is a little tricky. Ask a grown-up to help!')}</p>` : ''}
+        ${winter && words.length ? `<div class="tg-spell"><p class="tg-note">${t('Si trylleordet først:', 'Say the magic word first:')}</p><div class="tg-spell-row">${words.map((w, k) => `<button type="button" class="tg-btn tg-btn--ghost tg-spell-btn" data-word="${k}">✨ ${esc(w)}!</button>`).join('')}</div></div>` : ''}
         <div class="tg-secret" id="tg-secret">
           ${canReveal
             ? `<p class="tg-center"><button type="button" class="tg-btn tg-btn--ghost" id="tg-reveal">🔑 ${t('Vis hemmeligheten', 'Show the secret')}</button></p>`
@@ -2503,22 +2521,42 @@ const paletteStyle = `--tg-sky:${pal.sky};--tg-ground:${pal.ground};--tg-accent:
         <p class="tg-center"><button type="button" class="tg-btn" id="tg-hang">${replay ? `🗺️ ${t('Til kartet', 'To the map')}` : `${ornamentOf(place)} ${winter ? t('Legg biten ved snømannen', 'Put the piece next to the snowman') : t('Heng pynten på treet', 'Hang the ornament on the tree')}`}</button></p>
       </div>`)
       const secret = root.querySelector<HTMLElement>('#tg-secret')!
-      root.querySelector('#tg-reveal')?.addEventListener('click', async e => {
-        const btn = e.currentTarget as HTMLButtonElement
-        btn.disabled = true
-        const res = await ask<{ title: string; html: string; text?: string; videos?: { label: string; embed?: string; url?: string; portrait?: boolean }[] }>({ action: 'trick', place: place.key })
-        if (!res?.html) {
-          btn.disabled = false
-          toast(t('Nissen sover visst. Prøv igjen om litt.', 'The nisse seems to be asleep. Try again in a moment.'))
-          return
-        }
+      root.querySelectorAll<HTMLButtonElement>('.tg-spell-btn').forEach(b => b.addEventListener('click', () => {
+        const word = words[Number(b.dataset.word)]
+        b.classList.remove('is-cast')
+        void b.offsetWidth
+        b.classList.add('is-cast')
+        toast(`✨ ${word}! ✨`)
+        auto(`${word}!`, b)
+      }))
+      type TrickRes = { title: string; html: string; text?: string; videos?: { label: string; embed?: string; url?: string; portrait?: boolean }[] }
+      let cachedTrick: TrickRes | null = null
+      // Shows the secret. In winter it can be closed again with «Klar for publikum» before the screen is turned.
+      const paintSecret = (res: TrickRes) => {
         // Rendered on the server from the museum's own trick document.
         // Videos load only now, after the child asked for the secret.
         const videos = (res.videos ?? []).map(v => v.embed
           ? `<figure class="tg-video${v.portrait ? ' tg-video--portrait' : ''}"><div class="tg-video-wrap"><iframe src="${esc(v.embed)}" title="${esc(v.label || t('Video', 'Video'))}" loading="lazy" allow="fullscreen; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>${v.label ? `<figcaption>${esc(v.label)}</figcaption>` : ''}</figure>`
           : v.url ? `<p><a href="${esc(v.url)}" target="_blank" rel="noopener noreferrer">▶ ${esc(v.label || t('Se video', 'Watch video'))}</a></p>` : '').join('')
-        secret.innerHTML = `<div class="tg-secret-body"><div class="tg-head"><p class="tg-note">🤫 ${t('En tryllekunstner forteller aldri hvordan det gjøres!', 'A magician never tells how it is done!')}</p>${res.text ? sayBtn(res.text) : ''}</div>${videos}${res.html}</div>`
-        secret.querySelector<HTMLElement>('.tg-secret-body')!.scrollIntoView({ block: 'nearest', behavior: 'smooth' })
+        secret.innerHTML = `<div class="tg-secret-body"><div class="tg-head"><p class="tg-note">🤫 ${t('En tryllekunstner forteller aldri hvordan det gjøres!', 'A magician never tells how it is done!')}</p>${res.text ? sayBtn(res.text) : ''}</div>${videos}${res.html}${winter ? `<p class="tg-center"><button type="button" class="tg-btn" id="tg-ready">🎩 ${t('Klar for publikum', 'Ready for the audience')}</button></p>` : ''}</div>`
+        secret.querySelector('#tg-ready')?.addEventListener('click', () => {
+          secret.innerHTML = `<p class="tg-note">🎩 ${t('Hemmeligheten er lukket. Snu skjermen mot publikum, og vis trikset!', 'The secret is closed. Turn the screen to your audience and show the trick!')}</p><p class="tg-center"><button type="button" class="tg-btn tg-btn--ghost" id="tg-reopen">🔑 ${t('Vis hemmeligheten igjen', 'Show the secret again')}</button></p>`
+          secret.querySelector('#tg-reopen')!.addEventListener('click', () => paintSecret(res))
+          secret.scrollIntoView({ block: 'center', behavior: 'smooth' })
+        })
+        secret.querySelector<HTMLElement>('.tg-secret-body')?.scrollIntoView({ block: 'nearest', behavior: 'smooth' })
+      }
+      root.querySelector('#tg-reveal')?.addEventListener('click', async e => {
+        const btn = e.currentTarget as HTMLButtonElement
+        btn.disabled = true
+        const res = cachedTrick ?? await ask<TrickRes>({ action: 'trick', place: place.key })
+        if (!res?.html) {
+          btn.disabled = false
+          toast(t('Nissen sover visst. Prøv igjen om litt.', 'The nisse seems to be asleep. Try again in a moment.'))
+          return
+        }
+        cachedTrick = res
+        paintSecret(res)
       })
       root.querySelector('#tg-hang')!.addEventListener('click', () => {
         if (replay) { backToMap(); return }
@@ -2867,6 +2905,20 @@ const paletteStyle = `--tg-sky:${pal.sky};--tg-ground:${pal.ground};--tg-accent:
   /* Fact and secret cards */
   .tg-fact { background: #fff; border-left: 6px solid var(--tg-glow); border-radius: 14px; padding: var(--space-4); font-size: 1.15rem; line-height: 1.55; }
   .tg-fact > * + * { margin-top: var(--space-2); }
+  /* Winter: small things to tap in the scenes, warm lights on the map, and the magic word on the trick card. */
+  .tg-poke { position: absolute; transform: translate(-50%, -50%); aspect-ratio: 1; padding: 0; border: 0; border-radius: 50%; background: transparent; cursor: pointer; z-index: 2; -webkit-tap-highlight-color: transparent; }
+  .tg-poke:focus-visible { outline: 3px solid var(--tg-glow); }
+  .tg-puff { position: absolute; transform: translate(-50%, -50%); font-size: clamp(1.4rem, 7cqw, 2.4rem); pointer-events: none; z-index: 6; animation: tg-puff 1.1s ease-out forwards; }
+  @keyframes tg-puff { from { opacity: 1; transform: translate(-50%, -50%) scale(.6); } to { opacity: 0; transform: translate(-50%, -200%) scale(1.3); } }
+  .tg-glow { position: absolute; width: 26%; aspect-ratio: 1; transform: translate(-50%, -50%); border-radius: 50%; pointer-events: none; mix-blend-mode: screen;
+    background: radial-gradient(circle, rgba(255, 214, 120, .8) 0%, rgba(255, 190, 80, .38) 38%, rgba(255, 190, 80, 0) 70%); animation: tg-glow 3.4s ease-in-out infinite alternate; }
+  @keyframes tg-glow { from { opacity: .75; } to { opacity: 1; } }
+  .tg-spell { margin: var(--space-3) 0; }
+  .tg-spell-row { display: flex; flex-wrap: wrap; gap: var(--space-2); justify-content: center; }
+  .tg-spell-btn.tg-btn { min-height: 44px; padding: .4rem .9rem; font-size: 1rem; width: auto; }
+  .tg-spell-btn.is-cast { animation: tg-cast .6s ease-out; }
+  @keyframes tg-cast { 0% { box-shadow: 0 0 0 0 rgba(246, 196, 83, .9); transform: scale(1); } 50% { transform: scale(1.08); } 100% { box-shadow: 0 0 0 .8rem rgba(246, 196, 83, 0); transform: scale(1); } }
+  @media (prefers-reduced-motion: reduce) { .tg-puff, .tg-glow, .tg-spell-btn.is-cast { animation: none; } .tg-puff { opacity: 1; } }
   .tg-secret-body { background: #fff8e6; border: 2px dashed var(--tg-glow); border-radius: 14px; padding: var(--space-4); font-size: 1.1rem; line-height: 1.55; animation: tg-pop .3s ease-out; }
   .tg-secret-body > * + * { margin-top: var(--space-3); }
   .tg-age { display: inline-block; font-weight: 700; font-size: .95rem; color: var(--tg-accent2); background: #fff; border-radius: 999px; padding: .2rem .8rem; }

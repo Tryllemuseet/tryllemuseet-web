@@ -43,6 +43,11 @@ export function buildVinter(jul: FarmSeason): FarmSeason {
       ...inherit(jul, 'tunet'),
       nisseX: 45, nisseY: 63, nisseInScene: false, // the winter picture has no painted nisse: the game draws him here
       title: 'Tunet',
+      pokes: [
+        { x: 97, y: 28, r: 10, emoji: '❄️', say: 'Plopp! Det falt snø ned fra grantreet.', sayEn: 'Plop! Snow fell down from the fir tree.' },
+        { x: 40, y: 16, r: 14, emoji: '❄️', say: 'Snøen ligger tykt på taket.', sayEn: 'The snow lies thick on the roof.' },
+        { x: 4, y: 27, r: 9, emoji: '✨', say: 'Treet er dekket av rim som glitrer.', sayEn: 'The tree is covered in sparkling frost.' },
+      ],
       ornament: '❄️',
       ornamentImageUrl: '/images/tryllegarden/pynt/snofnugg.webp',
       backdrop: 'tun',
@@ -84,6 +89,11 @@ export function buildVinter(jul: FarmSeason): FarmSeason {
       ...inherit(jul, 'fjoset'),
       nisseX: 85, nisseY: 64, nisseInScene: false, // the winter picture has no painted nisse: the game draws him peeking over an edge here
       title: 'Fjøset',
+      pokes: [
+        { x: 17, y: 40, r: 16, emoji: '🐄', say: 'Muuu! Kua er glad for besøk.', sayEn: 'Moo! The cow is glad to have a visitor.' },
+        { x: 84, y: 20, r: 12, emoji: '❄️', say: 'Det snør ute. Bra at det er varmt her inne.', sayEn: 'It is snowing outside. Good that it is warm in here.' },
+        { x: 45, y: 20, r: 10, emoji: '✨', say: 'Lykta lyser så varmt.', sayEn: 'The lantern glows so warmly.' },
+      ],
       ornament: '☕',
       ornamentImageUrl: '/images/tryllegarden/pynt/kakao.webp',
       sceneImageUrl: '/images/tryllegarden/scene/fjoset-vinter.webp',
@@ -126,6 +136,10 @@ export function buildVinter(jul: FarmSeason): FarmSeason {
     {
       ...inherit(jul, 'laven'),
       title: 'Låven',
+      pokes: [
+        { x: 65, y: 70, r: 8, emoji: '✨', say: 'Lykta ved døra er tent.', sayEn: 'The lantern by the door is lit.' },
+        { x: 98, y: 35, r: 10, emoji: '❄️', say: 'Plopp! Snø falt ned fra grana.', sayEn: 'Plop! Snow fell down from the fir.' },
+      ],
       ornament: '🐦',
       ornamentImageUrl: '/images/tryllegarden/pynt/fugl-bla.webp',
       backdrop: 'lave',
@@ -168,6 +182,11 @@ export function buildVinter(jul: FarmSeason): FarmSeason {
       ...inherit(jul, 'stallen'),
       nisseX: 22, nisseY: 48, nisseInScene: false, // the winter picture has no painted nisse: the game draws him peeking over an edge here
       title: 'Stallen',
+      pokes: [
+        { x: 55, y: 45, r: 18, emoji: '🐴', say: 'Prrr! Blakken blåser ut i kulda.', sayEn: 'Brrr! Blakken blows out into the cold.' },
+        { x: 25, y: 30, r: 8, emoji: '🔔', say: 'Pling! Bjella klinger.', sayEn: 'Ding! The bell rings.' },
+        { x: 85, y: 25, r: 12, emoji: '❄️', say: 'Det snør over låven.', sayEn: 'It is snowing over the barn.' },
+      ],
       ornament: '🧣',
       ornamentImageUrl: '/images/tryllegarden/pynt/skjerf.webp',
       backdrop: 'stall',
@@ -541,6 +560,12 @@ export function buildVinter(jul: FarmSeason): FarmSeason {
       ...inherit(jul, 'honsehuset'),
       nisseX: 50, nisseY: 66, nisseInScene: false, // the winter picture has no painted nisse: the game draws him here
       title: 'Fuglehuset',
+      pokes: [
+        { x: 29, y: 14, r: 10, emoji: '✨', say: 'Lampa varmer hønene.', sayEn: 'The lamp keeps the hens warm.' },
+        { x: 10, y: 32, r: 12, emoji: '🐔', say: 'Bokk, bokk! Hønene koser seg på hylla.', sayEn: 'Cluck, cluck! The hens are cosy on the shelf.' },
+        { x: 56, y: 24, r: 9, emoji: '❄️', say: 'Det har snødd på vinduet.', sayEn: 'Snow has gathered on the window.' },
+        { x: 88, y: 45, r: 10, emoji: '🪜', say: 'Stigen knirker litt.', sayEn: 'The ladder creaks a little.' },
+      ],
       ornament: '🥚',
       ornamentImageUrl: '/images/tryllegarden/honsehus/egg-1.webp',
       sceneImageUrl: '/images/tryllegarden/scene/honsehuset-vinter.webp',

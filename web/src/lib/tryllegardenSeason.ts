@@ -173,6 +173,11 @@ export interface FarmPlace {
   dancer?: { name: string; imageUrl: string; danceImageUrl?: string; idleImageUrls?: string[]; x: number; y: number; size?: number }
   /** "Make it yourself" instructions shown after the mini-game. Never a trick's method. */
   craft?: FarmCraft
+  /**
+   * Small things in the scene to tap, with no score and no rules (a puff of `emoji` and a line of text).
+   * x, y and r (width) are % of the scene; keep them off the objects the game asks for.
+   */
+  pokes?: { x: number; y: number; r?: number; emoji: string; say: string; sayEn?: string }[]
 }
 
 export interface FarmSeason {
