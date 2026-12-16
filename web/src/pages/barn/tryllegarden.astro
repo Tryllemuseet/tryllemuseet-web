@@ -1592,12 +1592,15 @@ const paletteStyle = `--tg-sky:${pal.sky};--tg-ground:${pal.ground};--tg-accent:
         </div>
         <div id="tg-board"></div>
         <p class="tg-msg" id="tg-msg" role="status" aria-live="polite"></p>
-        <p class="tg-center"><button type="button" class="tg-btn tg-btn--ghost" id="tg-hint">${season.nisseWhisperUrl ? `<img class="tg-hint-img" src="${esc(season.nisseWhisperUrl)}" alt="">` : '🤫'} ${t('Nissen hvisker', 'The nisse whispers')}</button></p>
+        <p class="tg-center"><button type="button" class="tg-btn tg-btn--ghost" id="tg-hint">${season.nisseWhisperUrl ? `<img class="tg-hint-img" src="${esc(season.nisseWhisperUrl)}" alt="">` : '🤫'} ${t('Nissen hvisker', 'The nisse whispers')}</button>${fx.play ? ` <button type="button" class="tg-btn tg-btn--ghost" id="tg-together" hidden>🤝 ${t('La oss gjøre det sammen', 'Let us do it together')}</button>` : ''}</p>
       </div>`)
       const scene = root.querySelector<HTMLElement>('#tg-scene')!
       const board = root.querySelector<HTMLElement>('#tg-board')!
       const msgEl = root.querySelector<HTMLElement>('#tg-msg')!
       const hintBtn = root.querySelector<HTMLButtonElement>('#tg-hint')!
+      // Winter: «La oss gjøre det sammen» appears for a child who is stuck (after the first whisper or the idle nudge). It lights up
+      // the next step and the child does it; it costs nothing, is always free to press again, and never lowers the level.
+      const togetherBtn = root.querySelector<HTMLButtonElement>('#tg-together')
 
       const api: GameApi = {
         msg(text, speakIt = true) {
@@ -1608,6 +1611,7 @@ const paletteStyle = `--tg-sky:${pal.sky};--tg-ground:${pal.ground};--tg-accent:
           if (finished) return
           finished = true
           hintBtn.disabled = true
+          if (togetherBtn) togetherBtn.hidden = true
           finishedThisVisit++
           api.wait(900).then(() => { if (scene.isConnected) (replay ? afterReplay(place, hintStep === 0) : afterGame(place, hintStep === 0)) })
         },
@@ -1662,8 +1666,15 @@ const paletteStyle = `--tg-sky:${pal.sky};--tg-ground:${pal.ground};--tg-accent:
         : place.mechanic === 'tannhjul' ? gameGears(place, board, api)
         : gameFind(place, scene, board, api)
 
+      togetherBtn?.addEventListener('click', () => {
+        if (finished) return
+        game.reveal()
+        api.msg(t('Vi gjør det sammen! Se der det lyser. Trykk på det, så tar vi resten etterpå.', 'We will do it together! Look where it glows. Tap it, and we will do the rest afterwards.'))
+        armNudge()
+      })
       hintBtn.addEventListener('click', () => {
         if (finished) return
+        if (togetherBtn) togetherBtn.hidden = false
         hintStep = Math.min(hintStep + 1, 3)
         armNudge()
         hintBtn.classList.remove('is-nudge')
@@ -1692,7 +1703,8 @@ const paletteStyle = `--tg-sky:${pal.sky};--tg-ground:${pal.ground};--tg-accent:
           if (!scene.isConnected || finished || nudged === hintStep) return
           nudged = hintStep
           hintBtn.classList.add('is-nudge')
-          api.msg(t('Står du fast? Nissen kan hviske et hint.', 'Stuck? The nisse can whisper a hint.'))
+          if (togetherBtn) togetherBtn.hidden = false
+          api.msg(t('Står du fast? Nissen kan hviske et hint, eller vi kan gjøre det sammen.', 'Stuck? The nisse can whisper a hint, or we can do it together.'))
         }, 22000)
       }
       if (fx.play) {
@@ -3572,6 +3584,7 @@ const paletteStyle = `--tg-sky:${pal.sky};--tg-ground:${pal.ground};--tg-accent:
   .tg-lvl-smanisse .tg-thing { width: 16%; font-size: clamp(1.6rem, 7.7cqw, 3.4rem); }
   .tg-lvl-mester .tg-thing { width: 9%; font-size: clamp(.95rem, 3.96cqw, 1.8rem); opacity: .85; }
   .tg-thing.is-found { opacity: 1; background: color-mix(in srgb, var(--tg-glow) 75%, transparent); box-shadow: 0 0 0 3px #fff; cursor: default; }
+  #tg-together[hidden] { display: none; }
   .tg-btn.is-nudge { animation: tg-glow 1s ease-in-out infinite; box-shadow: 0 0 0 4px var(--tg-glow); }
   @media (prefers-reduced-motion: reduce) { .tg-btn.is-nudge { animation: none; } }
   .tg-machine { width: 100%; max-height: 190px; display: block; background: #fff8e6; border-radius: 16px; }
