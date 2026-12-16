@@ -160,6 +160,11 @@ export interface FarmPlace {
   /** Shown instead of the «secret is kept in …» note when the place has no trick method (hasTrick false). */
   trickNote?:     string
   trickNoteEn?:   string
+  /** The nisse's invitation on the map when he suggests this place (winter), and the label of the button that goes there. Without them: «Hva med {stedet}? Nissen har vært innom der.» and «Gå dit». */
+  invite?:        string
+  inviteEn?:      string
+  inviteButton?:  string
+  inviteButtonEn?: string
   /** What the child looks at in «forandret»: «hyllene» (default), «kortene» … */
   lookAt?:        string
   lookAtEn?:      string

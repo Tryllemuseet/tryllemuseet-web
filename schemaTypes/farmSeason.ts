@@ -334,6 +334,10 @@ const place = defineArrayMember({
 
     defineField({ name: 'trickNote', title: 'Beskjed i stedet for hemmeligheten', type: 'text', rows: 2, group: 'trick', description: 'Brukes når stedet ikke har en tryllebeskrivelse (ingen adresse under). For eksempel en invitasjon til å komme til museet.' }),
     defineField({ name: 'trickNoteEn', title: 'Beskjed (engelsk)', type: 'text', rows: 2, group: 'trick' }),
+    defineField({ name: 'invite', title: 'Nissens invitasjon (på kartet)', type: 'string', group: 'game', description: 'Det nissen sier på kartet når han foreslår dette stedet. Tomt: «Hva med …? Nissen har vært innom der.»' }),
+    defineField({ name: 'inviteEn', title: 'Nissens invitasjon (engelsk)', type: 'string', group: 'game' }),
+    defineField({ name: 'inviteButton', title: 'Knapp i invitasjonen', type: 'string', group: 'game', description: 'For eksempel «Følg sporene». Tomt: «Gå dit».' }),
+    defineField({ name: 'inviteButtonEn', title: 'Knapp i invitasjonen (engelsk)', type: 'string', group: 'game' }),
     defineField({ name: 'trickTitle', title: 'Triksets navn', type: 'string', group: 'trick' }),
     defineField({ name: 'trickTitleEn', title: 'Triksets navn (engelsk)', type: 'string', group: 'trick' }),
     defineField({
