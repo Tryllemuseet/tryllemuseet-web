@@ -34,6 +34,26 @@ const NO_TRICK = {
   trickNote: 'Her har nissen ikke noe triks i dag. Se etter triks på de andre stedene på gården.',
 }
 
+/** The nisse's invitation on the map for each place (and the button's label). Texts only: no trick methods. */
+const INVITES: Record<string, [string, string, string, string]> = {
+  tunet: ['Hvem har gått i snøen i natt? Det ligger ting igjen i sporene.', 'Who walked in the snow last night? Things are lying in the tracks.', 'Finn tingene', 'Find the things'],
+  fjoset: ['Noen vil ha varm kakao, men jeg husker ikke rekkefølgen!', 'Someone wants hot cocoa, but I cannot remember the order!', 'Lag kakao', 'Make cocoa'],
+  laven: ['Fuglene lander én etter én. Husker du hvem som kom først?', 'The birds land one by one. Do you remember who came first?', 'Se på fuglene', 'Watch the birds'],
+  stallen: ['En av sløyfene henger i en lang tråd. Hvilken er det?', 'One of the bows hangs on a long thread. Which one?', 'Følg tråden', 'Follow the thread'],
+  bakstehuset: ['Noen har glemt en bit i mønsteret på brettet!', 'Someone left a piece out of the pattern on the tray!', 'Se på brettet', 'Look at the tray'],
+  stua: ['Halve strikkemønsteret er ferdig. Kan du strikke resten?', 'Half the knitting pattern is done. Can you finish it?', 'Strikk ferdig', 'Finish the knitting'],
+  stabburet: ['Her er det noe som ikke hører hjemme i stabburet.', 'Something here does not belong in the pantry.', 'Undersøk hylla', 'Check the shelf'],
+  lyktestien: ['Det er mørkt på stien. Hjelper du meg å tenne lyktene?', 'The path is dark. Will you help me light the lanterns?', 'Tenn lyktene', 'Light the lanterns'],
+  klokketarnet: ['Hørte du melodien min? Kan du ringe den etter?', 'Did you hear my tune? Can you ring it back?', 'Spill med meg', 'Play with me'],
+  skogen: ['Hvor ble det av haren? Jeg har en ledetråd.', 'Where did the hare go? I have a clue.', 'Følg haren', 'Follow the hare'],
+  porten: ['Skyggen min har visst stukket av!', 'My shadow seems to have run away!', 'Finn skyggen', 'Find the shadow'],
+  sykkelverkstedet: ['Jeg sveiver og sveiver. Hvor er kaninen?', 'I crank and crank. Where is the rabbit?', 'Prøv maskinen', 'Try the machine'],
+  honsehuset: ['Loco vil danse. Kan du hjelpe meg å telle først?', 'Loco wants to dance. Can you help me count first?', 'Besøk Loco', 'Visit Loco'],
+  tryllemuseet: ['Jan tenker på et spillekort. Kan du lese tankene hans?', 'Jan is thinking of a playing card. Can you read his mind?', 'Møt Jan', 'Meet Jan'],
+  akebakken: ['Noen har lagt kort fra aketuren med bildesiden ned.', 'Someone laid out cards from the sledding trip face down.', 'Finn parene', 'Find the pairs'],
+  isdammen: ['Isen er tykk nok i dag. Skal vi skjære ut en isblokk?', 'The ice is thick enough today. Shall we cut out a block?', 'Til isdammen', 'To the pond'],
+}
+
 export function buildVinter(jul: FarmSeason): FarmSeason {
   const museum = jul.places.find(p => p.key === 'tryllemuseet')!
 
@@ -850,7 +870,7 @@ export function buildVinter(jul: FarmSeason): FarmSeason {
     loftName: 'Vinterloftet',
     kitSlug: 'vinterens-tryllesekk',
     showWords: ['Hokus pokus', 'Sim sala bim', 'Snipp snapp snute', 'Snø og is og trylleri'],
-    places,
+    places: places.map(p => { const v = INVITES[p.key]; return v ? { ...p, invite: v[0], inviteEn: v[1], inviteButton: v[2], inviteButtonEn: v[3] } : p }),
     finaleTitle: 'Hatten på snømannen',
     finale: [
       { who: 'forteller', text: 'Alle bitene er på plass. Nissen setter hatten på snømannen, og nå står han ferdig på tunet. Nissen smiler fra et vindu.' },

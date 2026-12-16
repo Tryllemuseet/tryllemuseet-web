@@ -197,7 +197,7 @@ const paletteStyle = `--tg-sky:${pal.sky};--tg-ground:${pal.ground};--tg-accent:
     traditionShort: string; traditionShortEn?: string; traditionLong?: string; traditionLongEn?: string
     traditionLinkUrl?: string; traditionLinkLabel?: string
     trickTitle: string; trickTitleEn?: string; trickEffect: string; trickEffectEn?: string; trickAge?: number
-    trickNote?: string; trickNoteEn?: string; lookAt?: string; lookAtEn?: string
+    trickNote?: string; trickNoteEn?: string; invite?: string; inviteEn?: string; inviteButton?: string; inviteButtonEn?: string; lookAt?: string; lookAtEn?: string
     hasTrick: boolean; nisseX?: number; nisseY?: number; nisseInScene?: boolean
     dancer?: { name: string; imageUrl: string; danceImageUrl?: string; idleImageUrls?: string[]; x: number; y: number; size?: number }
     craft?: { title: string; titleEn?: string; needs?: string; needsEn?: string; steps: { text: string; textEn?: string; imageUrl?: string }[] }
@@ -901,7 +901,7 @@ const paletteStyle = `--tg-sky:${pal.sky};--tg-ground:${pal.ground};--tg-accent:
       lastGrowth = growth
       const where = ph('hvorVilDuGa')
       const next = nextSuggestion(walkerAt)
-      const nextText = next ? t(`Hva med ${L(next, 'title')}? Nissen har vært innom der.`, `How about ${L(next, 'title')}? The nisse has been there.`) : ''
+      const nextText = next ? (L(next, 'invite') || t(`Hva med ${L(next, 'title')}? Nissen har vært innom der.`, `How about ${L(next, 'title')}? The nisse has been there.`)) : ''
       const walkAt = season.places.find(p => p.key === walkerAt) ?? season.places[0]
 
       show(`<div class="tg-card">
@@ -927,7 +927,7 @@ const paletteStyle = `--tg-sky:${pal.sky};--tg-ground:${pal.ground};--tg-accent:
         ${next ? `<div class="tg-next">
           <img class="tg-next-face" src="${esc(season.nisseFaceUrl ?? '/images/tryllegarden/ansikt/nisse.webp')}" alt="" width="56" height="56">
           <p class="tg-next-text">${esc(nextText)}</p>
-          <button type="button" class="tg-btn tg-btn--ghost" data-place="${esc(next.key)}">👉 ${t('Gå dit', 'Go there')}</button>
+          <button type="button" class="tg-btn tg-btn--ghost" data-place="${esc(next.key)}">👉 ${esc(L(next, 'inviteButton') || t('Gå dit', 'Go there'))}</button>
         </div>` : ''}
         ${season.anyPlaces && !allDone() ? `<p class="tg-note tg-center">${t(`Velg selv hvilke ${goal} steder du vil besøke. Du kan gjerne besøke flere.`, `Choose which ${goal} places you want to visit. You are welcome to visit more.`)}</p>` : ''}
         ${hasExtras ? `<p class="tg-note tg-center">${level() === 'smanisse'
@@ -1388,7 +1388,7 @@ const paletteStyle = `--tg-sky:${pal.sky};--tg-ground:${pal.ground};--tg-accent:
     }
 
     // ── Et sted: samtale → minispill → visste du at → nissens triks ─
-    interface GameApi { msg: (text: string, speakIt?: boolean) => void; done: () => void; wait: typeof wait }
+    interface GameApi { msg: (text: string, speakIt?: boolean) => void; miss: (text: string, speakIt?: boolean) => void; done: () => void; wait: typeof wait }
     /** Hint step 1 for pick-one games: the nisse crosses out about half of the wrong options that are still lit. */
     function narrowDown(board: HTMLElement, rightKey: string | undefined): string | null {
       const wrongs = [...board.querySelectorAll<HTMLButtonElement>('.tg-guess')].filter(b => b.dataset.k !== rightKey && !b.classList.contains('is-dim'))
@@ -1580,6 +1580,7 @@ const paletteStyle = `--tg-sky:${pal.sky};--tg-ground:${pal.ground};--tg-accent:
       const task = L(place, 'task')
       const hints = (lang === 'en' && place.hintsEn?.length ? place.hintsEn : place.hints ?? []).map(fill)
       let hintStep = 0
+      let misses = 0
       let finished = false
       const replay = !!mine.done[place.key]
 
@@ -1608,6 +1609,28 @@ const paletteStyle = `--tg-sky:${pal.sky};--tg-ground:${pal.ground};--tg-accent:
         msg(text, speakIt = true) {
           msgEl.textContent = text
           if (speakIt) auto(text, msgEl)
+        },
+        // A wrong try. In every season it says what the game wants to say; where `play` is on it also reacts: the scene wobbles a
+        // little, a small puff floats up, and after every third miss the child is offered «La oss gjøre det sammen». No score, nothing stored.
+        miss(text, speakIt = true) {
+          misses++
+          const offer = fx.play && misses % 3 === 0
+          api.msg(offer ? `${text} ${t('Skal vi heller gjøre det sammen?', 'Shall we do it together instead?')}` : text, speakIt)
+          if (!fx.play) return
+          if (!calm) {
+            scene.classList.remove('is-oops')
+            void scene.offsetWidth
+            scene.classList.add('is-oops')
+            const puff = document.createElement('span')
+            puff.className = 'tg-puff'
+            puff.textContent = MISS_PUFFS[misses % MISS_PUFFS.length]
+            puff.style.left = '50%'
+            puff.style.top = '40%'
+            puff.setAttribute('aria-hidden', 'true')
+            scene.appendChild(puff)
+            setTimeout(() => puff.remove(), 1200)
+          }
+          if (offer && togetherBtn) { togetherBtn.hidden = false; hintBtn.classList.add('is-nudge') }
         },
         done() {
           if (finished) return
@@ -1759,6 +1782,9 @@ const paletteStyle = `--tg-sky:${pal.sky};--tg-ground:${pal.ground};--tg-accent:
       }
     }
 
+    /** Small puffs that float up from the scene after a wrong try (winter). */
+    const MISS_PUFFS = ['💫', '🤔', '🌀']
+
     // Minispill 2: riktig rekkefølge.
     function gameOrder(place: Place, board: HTMLElement, api: GameApi): Game {
       const items = forLevel(place.items)
@@ -1779,7 +1805,7 @@ const paletteStyle = `--tg-sky:${pal.sky};--tg-ground:${pal.ground};--tg-accent:
           if (item.decoy) {
             btn.disabled = true
             btn.classList.add('is-out')
-            api.msg(L(item, 'wrong') || ph('denHorerIkkeHjemmeHer'))
+            api.miss(L(item, 'wrong') || ph('denHorerIkkeHjemmeHer'))
             return
           }
           if (item.key !== steps[next].key) {
@@ -1787,7 +1813,7 @@ const paletteStyle = `--tg-sky:${pal.sky};--tg-ground:${pal.ground};--tg-accent:
             btn.classList.remove('is-shake')
             void btn.offsetWidth
             btn.classList.add('is-shake')
-            api.msg(ph('ikkeHeltEnnaHvaMa'))
+            api.miss(ph('ikkeHeltEnnaHvaMa'))
             // The youngest are shown the way after two tries.
             if (level() === 'smanisse' && wrong >= 2) reveal()
             return
@@ -1878,7 +1904,7 @@ const paletteStyle = `--tg-sky:${pal.sky};--tg-ground:${pal.ground};--tg-accent:
           clearHints()
           if (btn.dataset.k !== expected().key) {
             busy = true
-            api.msg(ph('oiDetBleIkkeHelt'))
+            api.miss(ph('oiDetBleIkkeHelt'))
             await wait(1400)
             if (here()) void play()
             return
@@ -1953,7 +1979,7 @@ const paletteStyle = `--tg-sky:${pal.sky};--tg-ground:${pal.ground};--tg-accent:
             board.querySelectorAll('.tg-braid').forEach(b => b.classList.remove('is-lit', 'is-hint'))
             board.querySelector(`.tg-braid[data-i="${i}"]`)!.classList.add('is-lit')
             if (ends[i] !== goal) {
-              api.msg(t(`Den fletta endte ved ${L(things[ends[i]], 'label')}. Prøv en gang til!`, `That braid ended at ${L(things[ends[i]], 'label')}. Try again!`))
+              api.miss(t(`Den fletta endte ved ${L(things[ends[i]], 'label')}. Prøv en gang til!`, `That braid ended at ${L(things[ends[i]], 'label')}. Try again!`))
               return
             }
             locked = true
@@ -2024,7 +2050,7 @@ const paletteStyle = `--tg-sky:${pal.sky};--tg-ground:${pal.ground};--tg-accent:
               btn.classList.remove('is-shake')
               void btn.offsetWidth
               btn.classList.add('is-shake')
-              api.msg(ph('ikkeDenSiMonsteretHoyt'))
+              api.miss(ph('ikkeDenSiMonsteretHoyt'))
               return
             }
             const cell = board.querySelector(`.tg-cell[data-i="${at}"]`)!
@@ -2189,7 +2215,7 @@ const paletteStyle = `--tg-sky:${pal.sky};--tg-ground:${pal.ground};--tg-accent:
       async function guess(n: number) {
         if (phase !== 'guess') return
         if (n !== changed) {
-          api.msg(t(`Nei, ${L(after[n], 'label').toLowerCase()} sto der hele tida. Prøv igjen!`, `No, that was there all along. Try again!`))
+          api.miss(t(`Nei, ${L(after[n], 'label').toLowerCase()} sto der hele tida. Prøv igjen!`, `No, that was there all along. Try again!`))
           return
         }
         phase = 'busy'
@@ -2349,7 +2375,7 @@ const paletteStyle = `--tg-sky:${pal.sky};--tg-ground:${pal.ground};--tg-accent:
             btn.classList.remove('is-shake')
             void btn.offsetWidth
             btn.classList.add('is-shake')
-            api.msg(ph('ikkeDenLesLedetradenEn'))
+            api.miss(ph('ikkeDenLesLedetradenEn'))
             return
           }
           locked = true
@@ -2396,7 +2422,7 @@ const paletteStyle = `--tg-sky:${pal.sky};--tg-ground:${pal.ground};--tg-accent:
             btn.classList.remove('is-shake')
             void btn.offsetWidth
             btn.classList.add('is-shake')
-            api.msg(ph('ikkeDenSeEnGangTil'))
+            api.miss(ph('ikkeDenSeEnGangTil'))
             return
           }
           locked = true
@@ -2525,7 +2551,7 @@ const paletteStyle = `--tg-sky:${pal.sky};--tg-ground:${pal.ground};--tg-accent:
           if (won >= rounds) { api.msg(ph('duLesteJansTanker')); api.done(); return }
           api.msg(ph('duLesteJansTanker'), false)
         } else {
-          api.msg(t(`Nesten! Jan tenkte på ${cardName(secret)}. Prøv igjen!`, `Almost! Jan was thinking of ${cardName(secret)}. Try again!`), false)
+          api.miss(t(`Nesten! Jan tenkte på ${cardName(secret)}. Prøv igjen!`, `Almost! Jan was thinking of ${cardName(secret)}. Try again!`), false)
         }
         await api.wait(2400)
         if (board.isConnected) start()
@@ -2560,7 +2586,7 @@ const paletteStyle = `--tg-sky:${pal.sky};--tg-ground:${pal.ground};--tg-accent:
               btn.classList.remove('is-shake')
               void btn.offsetWidth
               btn.classList.add('is-shake')
-              api.msg(ph('denHorerIkkeHjemmeHer'))
+              api.miss(ph('denHorerIkkeHjemmeHer'))
               return
             }
             locked = true
@@ -2624,7 +2650,7 @@ const paletteStyle = `--tg-sky:${pal.sky};--tg-ground:${pal.ground};--tg-accent:
             busy = false
             return
           }
-          api.msg(ph('ikkeLikeProvIgjen'), false)
+          api.miss(ph('ikkeLikeProvIgjen'), false)
           await api.wait(1100)
           if (!board.isConnected) return
           close(a)
@@ -2820,7 +2846,7 @@ const paletteStyle = `--tg-sky:${pal.sky};--tg-ground:${pal.ground};--tg-accent:
               btn.classList.remove('is-shake')
               void btn.offsetWidth
               btn.classList.add('is-shake')
-              api.msg(ph('ikkeHeltSeEnGang'))
+              api.miss(ph('ikkeHeltSeEnGang'))
               if (hideAfter) show()
               return
             }
@@ -2953,7 +2979,7 @@ const paletteStyle = `--tg-sky:${pal.sky};--tg-ground:${pal.ground};--tg-accent:
         if (sp.r !== slot.r) {
           const g = board.querySelector(`.tg-gslot[data-i="${i}"]`)
           g?.classList.remove('is-shake'); void (g as SVGGElement | null)?.getBoundingClientRect(); g?.classList.add('is-shake')
-          api.msg(sp.r > slot.r ? t('Det hjulet er for stort. Prøv et mindre.', 'That gear is too big. Try a smaller one.') : t('Det hjulet er for lite. Prøv et større.', 'That gear is too small. Try a bigger one.'))
+          api.miss(sp.r > slot.r ? t('Det hjulet er for stort. Prøv et mindre.', 'That gear is too big. Try a smaller one.') : t('Det hjulet er for lite. Prøv et større.', 'That gear is too small. Try a bigger one.'))
           sel = null
           draw()
           return
@@ -3071,7 +3097,7 @@ const paletteStyle = `--tg-sky:${pal.sky};--tg-ground:${pal.ground};--tg-accent:
               btn.classList.remove('is-shake')
               void btn.offsetWidth
               btn.classList.add('is-shake')
-              api.msg(neuter
+              api.miss(neuter
                 ? (backwards() ? ph('finnesDetEtLengreSkrujern') : ph('finnesDetEtKortereSkrujern'))
                 : tool
                 ? (backwards() ? ph('finnesDetEnSomEr') : ph('finnesDetEnSomEr2'))
@@ -3599,6 +3625,9 @@ const paletteStyle = `--tg-sky:${pal.sky};--tg-ground:${pal.ground};--tg-accent:
   .tg-gslot { cursor: pointer; }
   .tg-gslot.is-hint circle:first-child { stroke: var(--tg-glow); stroke-width: 4; }
   .tg-gslot.is-shake { animation: tg-shake .35s; }
+  #tg-scene.is-oops { animation: tg-oops .5s ease-out; }
+  @keyframes tg-oops { 0%, 100% { transform: none; } 20% { transform: translateX(-4px) rotate(-.4deg); } 45% { transform: translateX(4px) rotate(.4deg); } 70% { transform: translateX(-2px); } }
+  @media (prefers-reduced-motion: reduce) { #tg-scene.is-oops { animation: none; } }
   .tg-hat-rabbit { opacity: 0; transition: opacity .6s .3s; }
   .tg-machine.is-done .tg-hat-rabbit { opacity: 1; }
   .tg-spares { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: var(--space-3); margin-top: var(--space-2); }
