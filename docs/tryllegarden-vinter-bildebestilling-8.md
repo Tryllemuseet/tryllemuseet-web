@@ -33,4 +33,4 @@ Alt annet vinterspillet bruker er levert (se bestilling nr. 7). Julepakken er ub
 
 ## Status 16. desember 2026
 
-Ikke levert ennå.
+Levert og lagt inn: alle fire ikonene (`ikon/snomann.webp`, `bok.webp`, `krystall.webp`, `lupe.webp`, 320 × 320 px, frilagt fra grå bakgrunn). De brukes på kartknappene, i overskriftene på «Mine triks», snøkrystallverkstedet og «Hvor så du?», og på «Mine triks»-knappen i finalen. Ingenting gjenstår fra denne bestillingen.
