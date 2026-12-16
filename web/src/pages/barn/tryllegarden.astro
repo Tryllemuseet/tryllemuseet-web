@@ -283,6 +283,8 @@ const paletteStyle = `--tg-sky:${pal.sky};--tg-ground:${pal.ground};--tg-accent:
       s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
 
     /** A small picture from the ornament sheet, as markup. */
+    // Painted button/heading icons (winter art order no. 8). Winter-only screens use them; the emoji stays as the alt-free fallback elsewhere.
+    const ico = (name: 'snomann' | 'bok' | 'krystall' | 'lupe') => `<img class="tg-ico" src="/images/tryllegarden/ikon/${name}.webp" alt="" aria-hidden="true" width="28" height="28">`
     const pic = (name: string, cls: string) => `<img class="${cls}" src="/images/tryllegarden/pynt/${name}.webp" alt="" aria-hidden="true">`
     const ornamentOf = (p: Place) => p.ornamentImageUrl ? `<img class="tg-orn-img" src="${esc(p.ornamentImageUrl)}" alt="">` : esc(p.ornament)
     const topOf = (cls: string) => season.collectionTopUrl ? `<img class="${cls}" src="${esc(season.collectionTopUrl)}" alt="">` : esc(season.collectionTop)
@@ -921,7 +923,7 @@ const paletteStyle = `--tg-sky:${pal.sky};--tg-ground:${pal.ground};--tg-accent:
           ${walkAt ? `<span class="tg-walker" style="left:${walkAt.mapX}%;top:${walkAt.mapY}%;--side:${walkAt.mapX > 50 ? -1 : 1}" aria-hidden="true"><img src="/images/tryllegarden/figur/${walkerWho}-hei.webp" alt=""></span>` : ''}
         </div>
         <p class="tg-status">${esc(status)}</p>
-        ${fx.snowman ? `<p class="tg-center"><button type="button" class="tg-btn tg-btn--ghost" data-act="snowman">⛄ ${t('Se snømannen', 'See the snowman')}</button> <button type="button" class="tg-btn tg-btn--ghost" data-act="crystals">❄️ ${t('Snøkrystaller', 'Snow crystals')}</button>${Object.keys(mine.done).length ? ` <button type="button" class="tg-btn tg-btn--ghost" data-act="recall">🔍 ${t('Hvor så du?', 'Where did you see?')}</button>` : ''}${Object.keys(mine.done).length ? ` <button type="button" class="tg-btn tg-btn--ghost" data-act="book">📖 ${t('Mine triks', 'My tricks')}</button>` : ''}</p>` : ''}
+        ${fx.snowman ? `<p class="tg-center"><button type="button" class="tg-btn tg-btn--ghost" data-act="snowman">${ico('snomann')} ${t('Se snømannen', 'See the snowman')}</button> <button type="button" class="tg-btn tg-btn--ghost" data-act="crystals">${ico('krystall')} ${t('Snøkrystaller', 'Snow crystals')}</button>${Object.keys(mine.done).length ? ` <button type="button" class="tg-btn tg-btn--ghost" data-act="recall">${ico('lupe')} ${t('Hvor så du?', 'Where did you see?')}</button>` : ''}${Object.keys(mine.done).length ? ` <button type="button" class="tg-btn tg-btn--ghost" data-act="book">${ico('bok')} ${t('Mine triks', 'My tricks')}</button>` : ''}</p>` : ''}
         ${next ? `<div class="tg-next">
           <img class="tg-next-face" src="${esc(season.nisseFaceUrl ?? '/images/tryllegarden/ansikt/nisse.webp')}" alt="" width="56" height="56">
           <p class="tg-next-text">${esc(nextText)}</p>
@@ -976,7 +978,7 @@ const paletteStyle = `--tg-sky:${pal.sky};--tg-ground:${pal.ground};--tg-accent:
       enterScreen('hvor')
       const enough = season.places.filter(p => mine.done[p.key] && L(p, 'trickTitle')).length >= 3
       show(`<div class="tg-card">
-        <h1 class="tg-h1" tabindex="-1" data-focus>🔍 ${t('Hvor så du?', 'Where did you see?')}</h1>
+        <h1 class="tg-h1" tabindex="-1" data-focus>${ico('lupe')} ${t('Hvor så du?', 'Where did you see?')}</h1>
         <p class="tg-lead tg-lead--tight">${t('Hvor godt husker du triksene og stedene? Spill alene, eller to og to. Da bytter dere på å svare med samme nettbrett.', 'How well do you remember the tricks and places? Play alone, or two together. Then you take turns answering on the same tablet.')}</p>
         <p class="tg-center tg-cs-acts">
           <button type="button" class="tg-btn" id="tg-one">👤 ${t('Alene', 'Alone')}</button>
@@ -1010,7 +1012,7 @@ const paletteStyle = `--tg-sky:${pal.sky};--tg-ground:${pal.ground};--tg-accent:
             ? t(`Uavgjort! ${who(0)} og ${who(1)} fikk ${score[0]} hver. Dere er like gode!`, `A draw! ${who(0)} and ${who(1)} got ${score[0]} each. You are equally good!`)
             : t(`${who(score[0] > score[1] ? 0 : 1)} husket flest (${Math.max(...score)} mot ${Math.min(...score)}). Flott av begge to!`, `${who(score[0] > score[1] ? 0 : 1)} remembered the most (${Math.max(...score)} to ${Math.min(...score)}). Well done, both of you!`)
           show(`<div class="tg-card">
-            <h1 class="tg-h1" tabindex="-1" data-focus>🔍 ${t('Hvor så du?', 'Where did you see?')}</h1>
+            <h1 class="tg-h1" tabindex="-1" data-focus>${ico('lupe')} ${t('Hvor så du?', 'Where did you see?')}</h1>
             <p class="tg-lead">${esc(duel ? duelText : all ? t(`Du husket alle ${rounds.length}! For en hukommelse!`, `You remembered all ${rounds.length}! What a memory!`) : t(`Du husket ${right} av ${rounds.length}. Å øve gjør mester!`, `You remembered ${right} of ${rounds.length}. Practice makes perfect!`))}</p>
             <p class="tg-center"><button type="button" class="tg-btn tg-btn--ghost" id="tg-again">🔁 ${t('Prøv igjen', 'Try again')}</button> <button type="button" class="tg-btn" id="tg-back">🗺️ ${t('Tilbake til gården', 'Back to the farm')}</button></p>
           </div>`)
@@ -1078,7 +1080,7 @@ const paletteStyle = `--tg-sky:${pal.sky};--tg-ground:${pal.ground};--tg-accent:
       let cr: Crystal = { strokes: [] }
       let colour = 0
       show(`<div class="tg-card">
-        <h1 class="tg-h1" tabindex="-1" data-focus>❄️ ${t('Snøkrystallverkstedet', 'The snow crystal workshop')}</h1>
+        <h1 class="tg-h1" tabindex="-1" data-focus>${ico('krystall')} ${t('Snøkrystallverkstedet', 'The snow crystal workshop')}</h1>
         <p class="tg-lead tg-lead--tight">${t('Tegn med fingeren. Alt du tegner blir speilet, så det blir en snøkrystall. Ingen er like!', 'Draw with your finger. Everything you draw is mirrored, so it becomes a snow crystal. No two are alike!')}</p>
         <div id="tg-cs-wrap"></div>
         <div class="tg-cs-cols" role="group" aria-label="${t('Farge', 'Colour')}">${CRYSTAL_COLOURS.map((c, i) => `<button type="button" class="tg-cs-col" data-col="${i}" style="background:${c}" aria-label="${esc(t(CRYSTAL_NAMES[i][0], CRYSTAL_NAMES[i][1]))}"></button>`).join('')}</div>
@@ -1188,7 +1190,7 @@ const paletteStyle = `--tg-sky:${pal.sky};--tg-ground:${pal.ground};--tg-accent:
       const order = Object.keys(mine.done)
       const sorted = [...learned].sort((a, b) => order.indexOf(b.key) - order.indexOf(a.key))
       show(`<div class="tg-card">
-        <h1 class="tg-h1" tabindex="-1" data-focus>📖 ${t('Mine triks', 'My tricks')}</h1>
+        <h1 class="tg-h1" tabindex="-1" data-focus>${ico('bok')} ${t('Mine triks', 'My tricks')}</h1>
         <p class="tg-lead tg-lead--tight">${esc(learned.length
           ? t(`Du har lært ${learned.length} triks. Øv på dem før du viser dem fram. Trykk på stjernen for å velge favoritter, og merk «Jeg har prøvd» når du har øvd.`, `You have learned ${learned.length} ${learned.length === 1 ? 'trick' : 'tricks'}. Practise them before you show them. Tap the star to pick favourites, and tick «I have tried it» when you have.`)
           : t('Boka er tom ennå. Når du har besøkt et sted, kommer trikset ditt hit.', 'The book is empty for now. When you have visited a place, your trick will appear here.'))}</p>
@@ -3243,7 +3245,7 @@ const paletteStyle = `--tg-sky:${pal.sky};--tg-ground:${pal.ground};--tg-accent:
           ${fx.play ? `<p class="tg-center tg-actions">
             <button type="button" class="tg-btn tg-btn--ghost" id="tg-again">🔁 ${t('Spill showet igjen', 'Play the show again')}</button>
             <button type="button" class="tg-btn tg-btn--ghost" id="tg-other">🎲 ${t('Lag et annet show', 'Make another show')}</button>
-            <button type="button" class="tg-btn tg-btn--ghost" id="tg-tricks">📖 ${t('Mine triks', 'My tricks')}</button>
+            <button type="button" class="tg-btn tg-btn--ghost" id="tg-tricks">${ico('bok')} ${t('Mine triks', 'My tricks')}</button>
             <button type="button" class="tg-btn tg-btn--ghost" id="tg-bye">🌙 ${t('Ferdig for i dag', 'Done for today')}</button>
           </p>` : ''}
           <p class="tg-center"><button type="button" class="tg-btn tg-btn--ghost" id="tg-back">🗺️ ${t('Tilbake til gården', 'Back to the farm')}</button></p>
@@ -3501,6 +3503,8 @@ const paletteStyle = `--tg-sky:${pal.sky};--tg-ground:${pal.ground};--tg-accent:
   .tg-btn:hover { filter: brightness(1.08); }
   .tg-btn:active { transform: translateY(2px); box-shadow: 0 2px 0 color-mix(in srgb, var(--tg-accent) 65%, #000); }
   .tg-btn:disabled { opacity: .55; cursor: default; }
+  .tg-ico { display: inline-block; width: 1.4em; height: 1.4em; vertical-align: -0.3em; object-fit: contain; }
+  .tg-btn .tg-ico { width: 1.7em; height: 1.7em; margin: -0.2em 0.1em -0.2em 0; }
   .tg-btn--ghost { background: #fff; color: var(--tg-accent2); box-shadow: inset 0 0 0 2px var(--tg-accent2); }
   .tg-btn--glow { background: var(--tg-glow); color: var(--ink); box-shadow: 0 4px 0 color-mix(in srgb, var(--tg-glow) 60%, #000), 0 0 24px color-mix(in srgb, var(--tg-glow) 70%, transparent); }
   .tg-say {
