@@ -84,6 +84,7 @@ const NO_ISVISIBLE_ALLOWLIST = {
   signageVideo: 'infoskjerm content — has its own active toggle',
   youtubeSource: 'sync-job config, not visitor-facing content',
   siteNavigation: 'visibility modeled per nested navMainArea/navSubArea item',
+  biographySubmission: 'internal curator proposal under a private ID path, never shown on the site',
 }
 
 // `<file>:<fieldName>` fields confirmed short/technical/character-constrained

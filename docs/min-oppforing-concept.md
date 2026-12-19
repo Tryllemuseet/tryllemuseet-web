@@ -130,6 +130,8 @@ creates these records — a login can never create or change one.
 
 ### `biographySubmission` (private) — "Endringsforslag"
 
+**Update 2026-11:** this type now exists, built for the curator workflow (`docs/kuratorbord-concept.md`), with `origin: "selvbetjening"` reserved for this module. Its fields differ from the table below (per-field `changes[]`, required `sources[]`); adapt this module to it rather than adding a second type.
+
 | Field | Notes |
 |---|---|
 | `kind` | `update` or `new` |
