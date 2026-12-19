@@ -2076,6 +2076,17 @@ export interface BiographyArchiveClip {
   broadcaster?: string
 }
 
+export interface BiographyDirectoryLegend {
+  _id:            string
+  title:          string
+  slug:           string
+  excerpt?:       string
+  physicalOrder?: number
+  stationCount:   number
+  mainImage?:     { asset: { _ref: string; url: string }; alt?: string }
+  words?:         number | null
+}
+
 export interface Biography {
   _id:         string
   name:        string
@@ -2096,6 +2107,10 @@ export interface Biography {
   videos?:     BiographyVideo[]
   links?:      BiographyLink[]
   legendRef?:    { slug: string }
+  // Directory only (getBiographyDirectory): word count of fullBio and the
+  // linked, visible legend with just enough data to decide on reading mode.
+  fullBioWords?: number | null
+  legend?:       BiographyDirectoryLegend | null
   archiveClips?: BiographyArchiveClip[]
   sources?:      BiographySource[]
   lastVerified?: string
@@ -2269,10 +2284,195 @@ export async function getBiographyDirectory(): Promise<Biography[]> {
       tags,
       needsUpdate,
       featured,
+      birthPlace,
       "slug": slug.current,
-      mainImage { asset->{ url }, alt }
+      mainImage { asset->{ _ref, url }, alt },
+      "fullBioWords": length(string::split(pt::text(fullBio), " ")),
+      "legend": *[_type == "legend" && biographyRef._ref == ^._id && isVisible != false][0] {
+        _id, title, "slug": slug.current, excerpt, physicalOrder,
+        "stationCount": count(stations),
+        mainImage { asset->{ _ref, url }, alt },
+        "words": length(string::split(pt::text(content), " "))
+      }
     }
   `)
+}
+
+// ── Hvem er hvem: display names ────────────────────────────────────
+// Most biographies have an empty `artistName`; the stage name is written in
+// parentheses at the end of `name`, e.g. "Bråten, Tore Herman (Tore Torell)".
+
+type BioNames = Pick<Biography, 'name' | 'artistName'>
+
+// Only a parenthesis at the END of `name` is a stage name. A parenthesis in the
+// middle is part of the real name, e.g. "Nordenstam, (Carl Rudolf) Bernadotte"
+// or "Gogstad (Åsum), Nancy Renate" (a maiden name) — those must not become
+// stage names.
+const TRAILING_PAREN_RE = /\(([^()]*)\)\s*\.?\s*$/
+
+/**
+ * Stage name: `artistName` if set, otherwise the text inside the LAST
+ * parentheses of `name` when they close the name (trimmed of «», and a
+ * trailing "." or " -"), else null.
+ *   getStageName({ name: 'Bråten, Tore Herman (Tore Torell)' })       // 'Tore Torell'
+ *   getStageName({ name: 'Westlund, Oscar. («2 Calostro»)' })         // '2 Calostro'
+ *   getStageName({ name: 'Aune, Tormod (Lurifax -)' })                // 'Lurifax'
+ *   getStageName({ name: 'Nordenstam, Carl', artistName: 'Prof. N' }) // 'Prof. N'
+ *   getStageName({ name: 'Nordenstam, (Carl Rudolf) Bernadotte' })    // null
+ */
+export function getStageName(bio: BioNames): string | null {
+  const own = bio.artistName?.trim()
+  if (own) return own
+  const m = bio.name.match(TRAILING_PAREN_RE)
+  if (!m) return null
+  const cleaned = m[1]
+    .replace(/[«»]/g, '')
+    .trim()
+    .replace(/(\s+-|\.)$/, '')
+    .trim()
+  return cleaned || null
+}
+
+/** True when the stage name had to be read out of `name` (artistName empty). */
+export function usesParenthesisStageName(bio: BioNames): boolean {
+  return !bio.artistName?.trim() && TRAILING_PAREN_RE.test(bio.name) && getStageName(bio) !== null
+}
+
+/**
+ * `name` without the trailing stage-name parenthesis, for the alphabetical list.
+ *   getListName({ name: 'Bråten, Tore Herman (Tore Torell)' })       // 'Bråten, Tore Herman'
+ *   getListName({ name: 'Hurwitz (Isak Axel) Zakken (Ben Hur)' })    // 'Hurwitz (Isak Axel) Zakken'
+ *   getListName({ name: 'Nordenstam, (Carl Rudolf) Bernadotte' })    // unchanged
+ */
+export function getListName(bio: Pick<Biography, 'name'>): string {
+  return bio.name.replace(TRAILING_PAREN_RE, '').trim()
+}
+
+/**
+ * "First Last" from "Last, First". Names without a comma are returned as is;
+ * anything after a second comma stays at the end.
+ *   getCivilName({ name: 'Bråten, Tore Herman (Tore Torell)' })      // 'Tore Herman Bråten'
+ *   getCivilName({ name: 'Feldvoss, Jenny, f. Johansen (Solli)' })   // 'Jenny Feldvoss, f. Johansen'
+ *   getCivilName({ name: 'Hurwitz (Isak Axel) Zakken (Ben Hur)' })   // 'Hurwitz (Isak Axel) Zakken'
+ */
+export function getCivilName(bio: Pick<Biography, 'name'>): string {
+  const list = getListName(bio)
+  const i = list.indexOf(',')
+  if (i === -1) return list
+  const last = list.slice(0, i).trim()
+  const rest = list.slice(i + 1).trim()
+  if (!rest) return last
+  const j = rest.indexOf(',')
+  if (j === -1) return `${rest} ${last}`
+  return `${rest.slice(0, j).trim()} ${last}${rest.slice(j)}`
+}
+
+// ── Hvem er hvem: reading mode ─────────────────────────────────────
+/** A biography without a linked article qualifies for reading mode at this many words in `fullBio`. */
+export const LONG_BIO_MIN_WORDS = 200
+/** Reading speed used for the «N min lesing» labels. */
+export const WORDS_PER_MINUTE = 200
+
+export interface HvemReadingInfo {
+  /** 'article' = linked fordypning legend, 'bio' = long fullBio, null = no reading mode */
+  kind:     'article' | 'bio' | null
+  minutes:  number
+  /** Document id whose Portable Text is fetched for reading mode (legend or biography) */
+  textId:   string | null
+  /** Set when the linked legend is an exhibition article: link instead of inlining */
+  exhibitionHref: string | null
+}
+
+export function readingMinutes(words: number): number {
+  return Math.max(1, Math.round(words / WORDS_PER_MINUTE))
+}
+
+export function getReadingInfo(bio: Biography): HvemReadingInfo {
+  const none: HvemReadingInfo = { kind: null, minutes: 0, textId: null, exhibitionHref: null }
+  const legend = bio.legend
+  let exhibitionHref: string | null = null
+  if (legend) {
+    // Same routing rule as everywhere else (see featuredItemHref()).
+    const href = featuredItemHref({ _type: 'legend', ...legend, stationCount: legend.stationCount ?? 0 } as FeaturedLegendItem)
+    if (href.startsWith('/utstillingen/')) {
+      exhibitionHref = href
+    } else if ((legend.words ?? 0) > 0) {
+      return { kind: 'article', minutes: readingMinutes(legend.words!), textId: legend._id, exhibitionHref: null }
+    }
+  }
+  if ((bio.fullBioWords ?? 0) >= LONG_BIO_MIN_WORDS) {
+    return { kind: 'bio', minutes: readingMinutes(bio.fullBioWords!), textId: bio._id, exhibitionHref }
+  }
+  return { ...none, exhibitionHref }
+}
+
+export interface HvemLongText {
+  /** Rendered text with ids on h2/h3 and a drop-cap class on the first paragraph */
+  html:    string
+  toc:     { id: string; text: string }[]
+  sources: string[]
+}
+
+const blockText = (b: any): string =>
+  (b?.children ?? []).map((c: any) => c.text ?? '').join('').trim()
+
+/**
+ * Prepare Portable Text for the Hvem er hvem reading panel (server side):
+ *  - skips a leading h2/h3 that repeats one of `skipTitles` (the panel already shows it)
+ *  - adds id="tekst-{slug}-{n}" to real h2/h3 blocks and returns them as a TOC
+ *    (paragraphs that merely look like headings are deliberately NOT guessed)
+ *  - adds class="dropcap" to the first paragraph only if it starts with a letter
+ */
+export function prepareLongText(blocks: any[] | undefined | null, slug: string, skipTitles: string[] = []): HvemLongText {
+  let list = [...(blocks ?? [])]
+  const norm = (t: string) => t.trim().toLowerCase()
+  const first = list[0]
+  if (first?._type === 'block' && (first.style === 'h2' || first.style === 'h3')
+      && skipTitles.some(t => t && norm(t) === norm(blockText(first)))) {
+    list = list.slice(1)
+  }
+  const toc = list
+    .filter(b => b?._type === 'block' && (b.style === 'h2' || b.style === 'h3'))
+    .map((b, i) => ({ id: `tekst-${slug}-${i + 1}`, text: blockText(b) }))
+    .filter(h => h.text)
+  let html = portableTextToHtml(list)
+  // toHTML renders headings as bare <h2>/<h3>; number them in document order.
+  let n = 0
+  const headingTexts = list.filter(b => b?._type === 'block' && (b.style === 'h2' || b.style === 'h3'))
+  html = html.replace(/<(h[23])>/g, (_m, tag) => {
+    n++
+    return headingTexts[n - 1] && blockText(headingTexts[n - 1]) ? `<${tag} id="tekst-${slug}-${n}">` : `<${tag}>`
+  })
+  const firstPara = list.find(b => b?._type === 'block' && (!b.style || b.style === 'normal') && !b.listItem)
+  if (firstPara && /^[A-Za-zÆØÅæøåÄÖäö]/.test(blockText(firstPara))) {
+    html = html.replace('<p>', '<p class="dropcap">')
+  }
+  return { html, toc, sources: [] }
+}
+
+/**
+ * Portable Text for reading mode, fetched only for the people that qualify.
+ * `ids` are the document ids from HvemReadingInfo.textId (legend id for
+ * articles, biography id for long biographies). Result is keyed by id.
+ */
+export async function getHvemErHvemLongTexts(ids: string[]): Promise<Record<string, { blocks: any[]; sources: string[] }>> {
+  if (!ids.length) return {}
+  const rows: { _id: string; _type: string; blocks?: any[]; sources?: { t?: string }[] }[] = await sanityClient.fetch(`
+    *[_id in $ids && (_type == "legend" || _type == "biography")] {
+      _id, _type,
+      "blocks": select(
+        _type == "legend" => content[]{ ..., markDefs[]{ ..., "reference": reference->{ "slug": slug.current } } },
+        fullBio[]{ ..., markDefs[]{ ..., "reference": reference->{ "slug": slug.current } } }
+      ),
+      "sources": select(
+        _type == "legend" => sources[]{ "t": coalesce(label, sourceRef->title) },
+        sources[]->{ "t": title }
+      )
+    }
+  `, { ids })
+  const out: Record<string, { blocks: any[]; sources: string[] }> = {}
+  for (const r of rows) out[r._id] = { blocks: r.blocks ?? [], sources: (r.sources ?? []).map(x => x?.t ?? '').filter(Boolean) }
+  return out
 }
 
 // ── Typer og spørring: Magiens Hvem er Hvem (sideinnledning) ──────
