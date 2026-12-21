@@ -756,7 +756,7 @@ export function buildVinter(jul: FarmSeason): FarmSeason {
         { key: 'lue',    label: 'Ta på lue og votter',     emoji: '🧤', imageUrl: '/images/tryllegarden/kort/ake-lue.webp' },
         { key: 'kjelke', label: 'Finn kjelken din',        emoji: '🛷', imageUrl: '/images/tryllegarden/kort/ake-kjelke.webp' },
         { key: 'opp',    label: 'Dra kjelken opp bakken',  emoji: '⛰️', imageUrl: '/images/tryllegarden/kort/ake-opp.webp' },
-        { key: 'skyv',   label: 'Skyv fra og ake nedover', emoji: '💨', imageUrl: '/images/tryllegarden/kort/ake-skyv.webp' },
+        { key: 'skyv',   label: 'Skyv fra og ak nedover', emoji: '💨', imageUrl: '/images/tryllegarden/kort/ake-skyv.webp' },
         { key: 'sett',   label: 'Sett deg godt til rette', emoji: '🪑', imageUrl: '/images/tryllegarden/kort/ake-sett.webp', from: 'laerling' },
         { key: 'brems',  label: 'Brems med føttene nederst', emoji: '🦶', imageUrl: '/images/tryllegarden/kort/ake-brems.webp', from: 'mester' },
       ],
@@ -840,7 +840,7 @@ export function buildVinter(jul: FarmSeason): FarmSeason {
     title: 'Vinter på Tryllegården',
     subtitle: 'Vinternissens hemmelighet',
     intro:
-      'På {gard} (Årvoll gård?) er det vinter. Det ligger snø på tunet, dammen har frosset, og noen har lagt igjen votter og spor overalt. {jente} og {gutt} tror det bor en nisse her: en liten, gammel mann i grå vadmelsklær, med langt skjegg og rød topplue. Og de tror at han kan trylle! Midt på tunet står en snømann som ikke er ferdig. For hvert sted du hjelper nissen, kommer det en ny bit til snømannen. Når alt er på plass, får han hatt!',
+      'Det er vinter på Årvoll gård. Her kaller vi den {gard}! Det ligger snø på tunet, dammen har frosset, og noen har lagt igjen votter og spor overalt. {jente} og {gutt} tror det bor en nisse her: en liten, gammel mann i grå vadmelsklær, med langt skjegg og rød topplue. Og de tror at han kan trylle! Midt på tunet står en snømann som ikke er ferdig. For hvert sted du hjelper nissen, kommer det en ny bit til snømannen. Når alt er på plass, får han hatt!',
     heroImageUrl: '/images/tryllegarden/vinter-laven.webp',
     heroAlt: 'To tryllebarn i vinterklær står på tunet foran den røde låven. Den ene holder en flosshatt med en hvit kanin i, den andre tryller med en stav.',
     mapImageUrl: '/images/tryllegarden/kart-vinter.webp',

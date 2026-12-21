@@ -584,7 +584,7 @@ const paletteStyle = `--tg-sky:${pal.sky};--tg-ground:${pal.ground};--tg-accent:
             <span>${esc(LEVEL_NAMES[l].age)}</span>
           </button>`).join('')}
         </div>
-        <p class="tg-note">${t('Du kan bytte når som helst. Ingen kan tape her.', 'You can change at any time. Nobody can lose here.')}</p>
+        <p class="tg-note">${fx.play ? t('Du kan bytte nivå når du er på kartet. Ingen kan tape her.', 'You can change level when you are on the map. Nobody can lose here.') : t('Du kan bytte når som helst. Ingen kan tape her.', 'You can change at any time. Nobody can lose here.')}</p>
         <p class="tg-center"><button type="button" class="tg-link" id="tg-havecode" aria-expanded="false" aria-controls="tg-codeform">${t('Har du en lagrekode fra før?', 'Do you have a save code?')}</button></p>
         <form class="tg-codeform" id="tg-codeform" hidden>
           <label for="tg-code">${t('Skriv inn lagrekoden din', 'Type your save code')}</label>
@@ -731,7 +731,7 @@ const paletteStyle = `--tg-sky:${pal.sky};--tg-ground:${pal.ground};--tg-accent:
           : doneCount < season.places.length ? ph(fx.snowman ? 'nokBiterPaPlass' : 'nokPyntHengerPaTreet')
           : ph(fx.snowman ? 'alleBiterPaPlass' : 'allPyntenHengerNaMangler'))
         : fx.snowman
-          ? t(`${doneRequired} av ${goal} steder er besøkt. Besøk ${goal} for å åpne finalen.${doneCount > doneRequired ? ` +${doneCount - doneRequired} ekstra` : ''}${snowEarned() > snowPlaced().length ? ' Du har biter å sette på snømannen!' : ''}`, `${doneRequired} of ${goal} places visited. Visit ${goal} to open the finale.${doneCount > doneRequired ? ` +${doneCount - doneRequired} extra` : ''}${snowEarned() > snowPlaced().length ? ' You have parts to put on the snowman!' : ''}`)
+          ? t(`${fx.play ? `Du har hjulpet nissen på ${doneRequired} av ${goal} steder.` : `${doneRequired} av ${goal} steder er besøkt.`} Besøk ${goal} for å åpne finalen.${doneCount > doneRequired ? ` +${doneCount - doneRequired} ekstra` : ''}${snowEarned() > snowPlaced().length ? ' Du har biter å sette på snømannen!' : ''}`, `${doneRequired} of ${goal} places visited. Visit ${goal} to open the finale.${doneCount > doneRequired ? ` +${doneCount - doneRequired} extra` : ''}${snowEarned() > snowPlaced().length ? ' You have parts to put on the snowman!' : ''}`)
           : t(`${doneRequired} av ${goal} pynt henger på treet.`, `${doneRequired} of ${goal} ornaments are on the tree.`)
       const growth = fx.snowman ? (mine.finale ? 1 : goal ? doneRequired / goal : 0) : 0
       const growFrom = lastGrowth
@@ -1029,7 +1029,7 @@ const paletteStyle = `--tg-sky:${pal.sky};--tg-ground:${pal.ground};--tg-accent:
       show(`<div class="tg-card">
         <h1 class="tg-h1" tabindex="-1" data-focus>${ico('bok')} ${t('Mine triks', 'My tricks')}</h1>
         <p class="tg-lead tg-lead--tight">${esc(learned.length
-          ? t(`Du har lært ${learned.length} triks. Øv på dem før du viser dem fram. Trykk på stjernen for å velge favoritter, og merk «Jeg har prøvd» når du har øvd.`, `You have learned ${learned.length} ${learned.length === 1 ? 'trick' : 'tricks'}. Practise them before you show them. Tap the star to pick favourites, and tick «I have tried it» when you have.`)
+          ? t(`Du har samlet ${learned.length} triks. Hvilket vil du øve på? Øv på dem før du viser dem fram. Trykk på stjernen for å velge favoritter, og merk «Jeg har prøvd» når du har øvd.`, `You have learned ${learned.length} ${learned.length === 1 ? 'trick' : 'tricks'}. Practise them before you show them. Tap the star to pick favourites, and tick «I have tried it» when you have.`)
           : t('Boka er tom ennå. Når du har besøkt et sted, kommer trikset ditt hit.', 'The book is empty for now. When you have visited a place, your trick will appear here.'))}</p>
         <ul class="tg-book">${sorted.map(p => `<li class="tg-book-row">
           <span class="tg-book-orn" aria-hidden="true">${ornamentOf(p)}</span>
@@ -1662,7 +1662,7 @@ const paletteStyle = `--tg-sky:${pal.sky};--tg-ground:${pal.ground};--tg-accent:
         const videos = (res.videos ?? []).map(v => v.embed
           ? `<figure class="tg-video${v.portrait ? ' tg-video--portrait' : ''}"><div class="tg-video-wrap"><iframe src="${esc(v.embed)}" title="${esc(v.label || t('Video', 'Video'))}" loading="lazy" allow="fullscreen; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>${v.label ? `<figcaption>${esc(v.label)}</figcaption>` : ''}</figure>`
           : v.url ? `<p><a href="${esc(v.url)}" target="_blank" rel="noopener noreferrer">▶ ${esc(v.label || t('Se video', 'Watch video'))}</a></p>` : '').join('')
-        secret.innerHTML = `<div class="tg-secret-body"><div class="tg-head"><p class="tg-note">🤫 ${t('En tryllekunstner forteller aldri hvordan det gjøres!', 'A magician never tells how it is done!')}</p>${res.text ? sayBtn(res.text) : ''}</div>${videos}${res.html}${fx.play ? `<p class="tg-center"><button type="button" class="tg-btn" id="tg-ready">🎩 ${t('Klar for publikum', 'Ready for the audience')}</button></p>` : ''}</div>`
+        secret.innerHTML = `<div class="tg-secret-body"><div class="tg-head"><p class="tg-note">🤫 ${fx.play ? t('Du kan øve sammen med en voksen du stoler på. Når du viser trikset, får publikum lure litt!', 'You can practise with a grown-up you trust. When you show the trick, let the audience wonder a little!') : t('En tryllekunstner forteller aldri hvordan det gjøres!', 'A magician never tells how it is done!')}</p>${res.text ? sayBtn(res.text) : ''}</div>${videos}${res.html}${fx.play ? `<p class="tg-center"><button type="button" class="tg-btn" id="tg-ready">🎩 ${t('Klar for publikum', 'Ready for the audience')}</button></p>` : ''}</div>`
         secret.querySelector('#tg-ready')?.addEventListener('click', () => {
           secret.innerHTML = `<p class="tg-note">🎩 ${t('Hemmeligheten er lukket. Snu skjermen mot publikum, og vis trikset!', 'The secret is closed. Turn the screen to your audience and show the trick!')}</p><p class="tg-center"><button type="button" class="tg-btn tg-btn--ghost" id="tg-reopen">🔑 ${t('Vis hemmeligheten igjen', 'Show the secret again')}</button></p>`
           secret.querySelector('#tg-reopen')!.addEventListener('click', () => paintSecret(res))
@@ -1670,18 +1670,31 @@ const paletteStyle = `--tg-sky:${pal.sky};--tg-ground:${pal.ground};--tg-accent:
         })
         secret.querySelector<HTMLElement>('.tg-secret-body')?.scrollIntoView({ block: 'nearest', behavior: 'smooth' })
       }
-      root.querySelector('#tg-reveal')?.addEventListener('click', async e => {
-        const btn = e.currentTarget as HTMLButtonElement
-        btn.disabled = true
-        const res = cachedTrick ?? await ask<TrickRes>({ action: 'trick', place: place.key })
+      // Opening the secret: one request at a time, and a late answer never lands on another screen.
+      let opening = false
+      const openSecret = async () => {
+        if (opening) return
+        if (cachedTrick) { paintSecret(cachedTrick); return }
+        opening = true
+        const btn = root.querySelector<HTMLButtonElement>('#tg-reveal')
+        if (btn) btn.disabled = true
+        const res = await ask<TrickRes>({ action: 'trick', place: place.key })
+        opening = false
+        if (!secret.isConnected) return // the child has moved on
         if (!res?.html) {
-          btn.disabled = false
-          toast(t('Nissen sover visst. Prøv igjen om litt.', 'The nisse seems to be asleep. Try again in a moment.'))
+          const saved = !!mine.done[place.key]
+          secret.innerHTML = `<div class="tg-note" role="alert"><p>${saved
+            ? t('Jeg fikk ikke åpnet trikset. Du har det fortsatt i Mine triks.', 'I could not open the trick. You still have it in My tricks.')
+            : t('Jeg fikk ikke åpnet trikset akkurat nå.', 'I could not open the trick just now.')}</p>
+            <p class="tg-center tg-actions"><button type="button" class="tg-btn" id="tg-retry">${t('Prøv igjen', 'Try again')}</button>${saved && fx.play ? ` <button type="button" class="tg-btn tg-btn--ghost" id="tg-totricks">${t('Til Mine triks', 'To My tricks')}</button>` : ''}</p></div>`
+          secret.querySelector('#tg-retry')!.addEventListener('click', () => { void openSecret() })
+          secret.querySelector('#tg-totricks')?.addEventListener('click', () => renderBook())
           return
         }
         cachedTrick = res
         paintSecret(res)
-      })
+      }
+      root.querySelector('#tg-reveal')?.addEventListener('click', () => { void openSecret() })
       root.querySelector('#tg-hang')!.addEventListener('click', () => {
         if (replay) { backToMap(); return }
         // A golden butter-eye, once earned, is kept on replays.
@@ -1739,7 +1752,11 @@ const paletteStyle = `--tg-sky:${pal.sky};--tg-ground:${pal.ground};--tg-accent:
           const res = await ask<{ url: string; code: string }>({ action: 'finale' })
           if (!res?.url) {
             btn.disabled = false
-            toast(t('Nissen finner ikke nøkkelen. Prøv igjen om litt.', 'The nisse cannot find the key. Try again in a moment.'))
+            // The key is kept: nothing is lost, the child can try again or go on to the tricks.
+            root.querySelector('#tg-key-err')?.remove()
+            btn.closest('p')!.insertAdjacentHTML('afterend', `<div id="tg-key-err" class="tg-note" role="alert"><p>${t('Nissen finner ikke nøkkelen akkurat nå. Du har den fortsatt.', 'The nisse cannot find the key just now. You still have it.')}</p>${fx.play ? `<p class="tg-center"><button type="button" class="tg-btn tg-btn--ghost" id="tg-keytricks">${t('Til Mine triks', 'To My tricks')}</button></p>` : ''}</div>`)
+            root.querySelector('#tg-keytricks')?.addEventListener('click', () => renderBook())
+            btn.textContent = t('Prøv igjen', 'Try again')
             return
           }
           root.querySelector('#tg-key')!.innerHTML = `
