@@ -1,12 +1,36 @@
 ---
 // src/pages/tryllehistorie/magiens-hvem-er-hvem.astro
 import BaseLayout from '../../layouts/BaseLayout.astro'
-import { getBiographyDirectory, getHvemErHvemPage, formatLifespan, portableTextToHtml } from '../../lib/sanity'
+import {
+  getBiographyDirectory, getHvemErHvemPage, getHvemErHvemLongTexts,
+  formatLifespan, portableTextToHtml, urlFor,
+  getStageName, getListName, getCivilName, getReadingInfo, prepareLongText,
+  type Biography, type HvemLongText,
+} from '../../lib/sanity'
 
 const [biographies, page] = await Promise.all([getBiographyDirectory(), getHvemErHvemPage()])
 
-// Grupper alfabetisk
-const grouped: Record<string, typeof biographies> = {}
+// ── Reading mode: which people qualify, and their texts (server side) ──
+const infos = new Map(biographies.map(b => [b._id, getReadingInfo(b)]))
+const textIds = [...new Set([...infos.values()].map(i => i.textId).filter((x): x is string => !!x))]
+const rawTexts = await getHvemErHvemLongTexts(textIds)
+
+const longTexts = new Map<string, HvemLongText>()   // keyed by biography slug
+for (const bio of biographies) {
+  const info = infos.get(bio._id)!
+  if (!info.kind || !info.textId) continue
+  const raw = rawTexts[info.textId]
+  const stage = getStageName(bio)
+  // Leading h2/h3 that repeats the title is skipped: the panel already shows it (article only).
+  const skip = info.kind === 'article' ? [bio.legend?.title ?? '', stage ?? ''] : []
+  const lt = prepareLongText(raw?.blocks, bio.slug, skip)
+  lt.sources = raw?.sources ?? []
+  if (lt.html) longTexts.set(bio.slug, lt)
+}
+const readingOf = (bio: Biography) => (longTexts.has(bio.slug) ? infos.get(bio._id)! : null)
+
+// ── Grouping (same rule as before: first letter of `name`) ──────────
+const grouped: Record<string, Biography[]> = {}
 for (const bio of biographies) {
   const letter = bio.name.charAt(0).toUpperCase()
   if (!grouped[letter]) grouped[letter] = []
@@ -16,25 +40,68 @@ const letters = Object.keys(grouped).sort()
 const total = biographies.length
 const heroIngress = page.hero.ingress.replace('{{antall}}', String(total))
 const kildeNoticeHtml = portableTextToHtml(page.kildeNotice)
+
+// ── Data for the spotlight panel (read by the script, desktop only) ──
+const profileHref = (slug: string) => `/tryllehistorie/magiens-hvem-er-hvem/${slug}`
+const panelData = biographies.map(bio => {
+  const stage = getStageName(bio)
+  const civil = getCivilName(bio)
+  const headline = stage ?? civil
+  const r = readingOf(bio)
+  const info = infos.get(bio._id)!
+  const img = bio.legend?.mainImage?.asset ? bio.legend.mainImage : bio.mainImage?.asset ? bio.mainImage : null
+  const life = formatLifespan(bio.birthDate, bio.deathDate, bio.years)
+  return {
+    slug: bio.slug,
+    h: headline,
+    c: stage ? civil : '',
+    m: [life, bio.birthPlace].filter(Boolean).join(' · '),
+    img: img ? urlFor(img).width(320).format('webp').url() : '',
+    alt: img?.alt ?? '',
+    f: bio.featured ? 1 : 0,
+    k: r?.kind ?? '',
+    n: r?.minutes ?? 0,
+    tt: r ? (r.kind === 'article' ? bio.legend!.title : headline) : '',
+    ex: r?.kind === 'article' ? (bio.legend?.excerpt ?? '') : '',
+    exh: info.exhibitionHref ?? '',
+    open: profileHref(bio.slug),
+    art: r?.kind === 'article' ? `/tryllehistorie/fordypninger/${bio.legend!.slug}` : profileHref(bio.slug),
+  }
+})
+const panelJson = JSON.stringify(panelData).replace(/</g, '\\u003c')
 ---
 
 <BaseLayout
   title="Magiens Hvem er Hvem — Tryllemuseet"
   description={`Biografisk oversikt over ${total} norske tryllekunstnere. Basert på Terje Nordheims «Magiens Hvem er Hvem».`}
 >
+<div class="hvem" id="hvem-root">
+  <!-- Decide the layout before first paint (no flash); the module script below takes over. -->
+  <script is:inline>if (matchMedia('(min-width: 1024px)').matches) document.getElementById('hvem-root').classList.add('stage-on')</script>
 
   <!-- HERO ──────────────────────────────────────────────────────── -->
   <section class="bio-hero">
-    <div class="container">
-      <p class="section-label">{page.hero.label}</p>
-      <h1 class="display-title bio-title">{page.hero.heading}</h1>
-      <p class="bio-sub">
-        {heroIngress}
-      </p>
+    <div class="container hero-grid">
+      <div class="hero-text">
+        <p class="section-label">{page.hero.label}</p>
+        <h1 class="display-title bio-title">{page.hero.heading}</h1>
+        <p class="bio-sub">{heroIngress}</p>
+      </div>
+      <div class="hero-search" id="hero-search">
+        <label class="hero-search-label" for="bio-search-hero">Søk på navn, kunstnernavn eller pseudonym</label>
+        <div class="search-field search-field--hero">
+          <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <circle cx="9" cy="9" r="6" stroke="currentColor" stroke-width="1.8"/>
+            <path d="M13.5 13.5L17 17" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+          <input type="search" id="bio-search-hero" placeholder="F.eks. Arnardo, Torell …" autocomplete="off" autocorrect="off" spellcheck="false" />
+          <button type="button" class="search-clear" data-clear aria-label="Tøm søk" hidden>✕</button>
+        </div>
+      </div>
     </div>
   </section>
 
-  <!-- STICKY SØKEFELT + KILDE-NOTICE ─────────────────────────────── -->
+  <!-- STICKY SØKEFELT (mobil/nettbrett) ──────────────────────────── -->
   <div class="search-bar-wrap" id="search-bar">
     <div class="container search-bar-inner">
       <div class="search-field">
@@ -51,10 +118,9 @@ const kildeNoticeHtml = portableTextToHtml(page.kildeNotice)
           autocorrect="off"
           spellcheck="false"
         />
-        <button class="search-clear" id="search-clear" aria-label="Tøm søk" hidden>✕</button>
+        <button type="button" class="search-clear" id="search-clear" data-clear aria-label="Tøm søk" hidden>✕</button>
       </div>
 
-      <!-- Alfabetnavigasjon -->
       <nav class="alpha-nav" aria-label="Hopp til bokstav">
         {letters.map(l => (
           <a href={`#letter-${l}`} class="alpha-link" data-letter={l}>{l}</a>
@@ -77,141 +143,487 @@ const kildeNoticeHtml = portableTextToHtml(page.kildeNotice)
     <p>Prøv et annet navn, eller <a href="/kontakt">kontakt oss</a> om du savner noen.</p>
   </div>
 
-  <!-- BIOGRAFILISTE ─────────────────────────────────────────────── -->
-  <main class="container bio-list" id="bio-list">
-    {letters.map(letter => (
-      <section class="letter-section" id={`letter-${letter}`} data-letter={letter}>
-        <h2 class="letter-heading" aria-label={`Bokstav ${letter}`}>{letter}</h2>
-        <div class="bio-grid">
-          {grouped[letter].map((bio: import('../../lib/sanity').Biography) => (
-            <article
-              class="bio-card"
-              data-name={bio.name.toLowerCase()}
-              data-artist={bio.artistName?.toLowerCase() ?? ''}
-              data-aliases={(bio.aliases ?? []).join(' ').toLowerCase()}
-            >
-              <a href={`/tryllehistorie/magiens-hvem-er-hvem/${bio.slug}`} class="bio-card-link">
+  <!-- SCENEN: liste + spotlight ─────────────────────────────────── -->
+  <div class="container stage" id="stage">
 
-                {bio.mainImage?.asset?.url ? (
-                  <div class="bio-thumb">
-                    <img
-                      src={bio.mainImage.asset.url}
-                      alt={bio.mainImage.alt ?? bio.name}
-                      loading="lazy"
-                    />
-                  </div>
-                ) : (
-                  <div class="bio-thumb bio-thumb--placeholder" aria-hidden="true">
-                    🎩
-                  </div>
-                )}
-
-                <div class="bio-info">
-                  <h3 class="bio-name">{bio.name}</h3>
-                  {bio.artistName && bio.artistName !== bio.name && (
-                    <p class="bio-artist">«{bio.artistName}»</p>
-                  )}
-                  {formatLifespan(bio.birthDate, bio.deathDate, bio.years) && (
-                    <p class="bio-years">{formatLifespan(bio.birthDate, bio.deathDate, bio.years)}</p>
-                  )}
-                  {bio.shortBio && (
-                    <p class="bio-excerpt">{bio.shortBio}</p>
-                  )}
-                  {bio.tags && bio.tags.length > 0 && (
-                    <div class="bio-tags">
-                      {bio.tags.slice(0,3).map((tag: string) => (
-                        <span class="bio-tag">{tag}</span>
-                      ))}
-                    </div>
-                  )}
-                </div>
-
-                <span class="bio-arrow" aria-hidden="true">→</span>
-              </a>
-            </article>
-          ))}
+    <div class="list-col" id="list-col">
+      <div class="list-tools">
+        <div class="chips" role="group" aria-label="Vis">
+          <button type="button" class="chip" data-filter="all" aria-pressed="true">Alle</button>
+          <button type="button" class="chip" data-filter="long" aria-pressed="false">
+            <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 5.5C8.5 4.3 6.2 4 3 4v10.5c3.2 0 5.5.3 7 1.5m0-10.5c1.5-1.2 3.8-1.5 7-1.5v10.5c-3.2 0-5.5.3-7 1.5m0-10.5V16" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            Med lengre tekst
+          </button>
         </div>
-      </section>
-    ))}
-  </main>
+        <nav class="alpha-rail" aria-label="Hopp til bokstav i listen">
+          {letters.map(l => (
+            <a href={`#letter-${l}`} class="alpha-link" data-letter={l}>{l}</a>
+          ))}
+        </nav>
+      </div>
+
+      <div class="list-scroll" id="bio-list">
+        {letters.map(letter => (
+          <section class="letter-section" id={`letter-${letter}`} data-letter={letter}>
+            <h2 class="letter-heading" aria-label={`Bokstav ${letter}`}>{letter}</h2>
+            <ul class="bio-grid">
+              {grouped[letter].map((bio: Biography) => {
+                const stage = getStageName(bio)
+                const life = formatLifespan(bio.birthDate, bio.deathDate, bio.years)
+                const r = readingOf(bio)
+                return (
+                  <li
+                    class="bio-card"
+                    data-slug={bio.slug}
+                    data-name={bio.name.toLowerCase()}
+                    data-artist={bio.artistName?.toLowerCase() ?? ''}
+                    data-aliases={(bio.aliases ?? []).join(' ').toLowerCase()}
+                    data-long={r ? '1' : '0'}
+                  >
+                    <a href={profileHref(bio.slug)} class="bio-card-link" data-slug={bio.slug}>
+                      {bio.mainImage?.asset?.url ? (
+                        <div class="bio-thumb">
+                          <img src={urlFor(bio.mainImage).width(104).height(104).fit('crop').format('webp').url()} alt="" width="52" height="52" loading="lazy" decoding="async" />
+                        </div>
+                      ) : (
+                        <div class="bio-thumb bio-thumb--placeholder" aria-hidden="true">🎩</div>
+                      )}
+
+                      <div class="bio-info">
+                        <h3 class="bio-name">{getListName(bio)}</h3>
+                        {stage && <p class="bio-artist">«{stage}»</p>}
+                        {life && <p class="bio-years bio-years--inline">{life}</p>}
+                        {bio.shortBio && <p class="bio-excerpt">{bio.shortBio}</p>}
+                        {bio.tags && bio.tags.length > 0 && (
+                          <div class="bio-tags">
+                            {bio.tags.slice(0, 3).map((tag: string) => (<span class="bio-tag">{tag}</span>))}
+                          </div>
+                        )}
+                      </div>
+
+                      <div class="row-side">
+                        {life && <span class="row-years">{life}</span>}
+                        {r && (
+                          <span class="row-badge">
+                            <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 5.5C8.5 4.3 6.2 4 3 4v10.5c3.2 0 5.5.3 7 1.5m0-10.5c1.5-1.2 3.8-1.5 7-1.5v10.5c-3.2 0-5.5.3-7 1.5m0-10.5V16" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                            {r.minutes} min<span class="sr-only"> lesing</span>
+                          </span>
+                        )}
+                      </div>
+
+                      <span class="bio-arrow" aria-hidden="true">→</span>
+                    </a>
+                  </li>
+                )
+              })}
+            </ul>
+          </section>
+        ))}
+      </div>
+    </div>
+
+    <!-- SPOTLIGHT-PANEL (kun desktop, styres av scriptet) ─────────── -->
+    <section class="panel" id="panel" data-mode="short" aria-label="Valgt person">
+      <header class="panel-head">
+        <div class="portrait" id="p-portrait">
+          <img id="p-img" alt="" hidden />
+          <span class="monogram" id="p-mono" aria-hidden="true" hidden></span>
+        </div>
+        <div class="head-text" aria-live="polite">
+          <p class="head-meta" id="p-meta"></p>
+          <h2 class="head-name" id="p-name"></h2>
+          <p class="head-civil" id="p-civil" hidden></p>
+        </div>
+      </header>
+
+      <div class="tabs" role="tablist" aria-label="Visning">
+        <button type="button" class="tab" role="tab" id="tab-short" aria-controls="pane-short" aria-selected="true" tabindex="0">Kort fortalt</button>
+        <button type="button" class="tab" role="tab" id="tab-read" aria-controls="pane-read" aria-selected="false" tabindex="-1" hidden></button>
+      </div>
+      <div class="progress" id="p-progress" hidden><div class="progress-fill" id="p-fill"></div></div>
+
+      <div class="pane pane-short" id="pane-short" role="tabpanel" aria-labelledby="tab-short">
+        <p class="short-text" id="p-short" aria-live="polite"></p>
+
+        <div class="teaser" id="p-teaser" hidden>
+          <p class="teaser-kicker" id="p-teaser-kicker"></p>
+          <p class="teaser-title" id="p-teaser-title"></p>
+          <p class="teaser-excerpt" id="p-teaser-excerpt" hidden></p>
+          <button type="button" class="btn btn-burgundy" id="p-teaser-btn"></button>
+        </div>
+
+        <p class="exh-link" id="p-exh" hidden><a id="p-exh-a" href="/utstillingen">Se utstillingsteksten →</a></p>
+
+        <div class="pane-actions">
+          <button type="button" class="round" id="p-prev" aria-label="Forrige"><span aria-hidden="true">‹</span></button>
+          <a class="btn btn-gold" id="p-open" href="/tryllehistorie/magiens-hvem-er-hvem">Åpne profilsiden →</a>
+          <button type="button" class="round" id="p-next" aria-label="Neste"><span aria-hidden="true">›</span></button>
+        </div>
+      </div>
+
+      <div class="pane pane-read" id="pane-read" role="tabpanel" aria-labelledby="tab-read" hidden>
+        <div class="read-scroll" id="read-scroll" tabindex="0" aria-label="Teksten">
+          <div class="read-inner" id="read-inner"></div>
+        </div>
+        <div class="read-foot">
+          <a id="read-open" href="/tryllehistorie/magiens-hvem-er-hvem">Åpne som egen side ↗</a>
+          <span class="read-status" id="read-status"></span>
+        </div>
+      </div>
+    </section>
+  </div>
 
   <!-- TILBAKE TIL TOPP ───────────────────────────────────────────── -->
   <div class="container back-top">
     <a href="#search-bar">↑ Tilbake til topp</a>
   </div>
 
+  <!-- Spotlight data and long texts, rendered server side. Only people with reading mode have a template. -->
+  <script type="application/json" id="hvem-data" is:inline set:html={panelJson} />
+  {biographies.filter(b => longTexts.has(b.slug)).map(bio => {
+    const lt = longTexts.get(bio.slug)!
+    const r = infos.get(bio._id)!
+    const title = r.kind === 'article' ? bio.legend!.title : (getStageName(bio) ?? getCivilName(bio))
+    return (
+      <template id={`lesetekst-${bio.slug}`}>
+        <p class="lt-kicker">{r.kind === 'article' ? 'Artikkel' : 'Biografi'}</p>
+        <h3 class="lt-title">{title}</h3>
+        {lt.toc.length > 0 && (
+          <nav class="lt-toc" aria-label="Innhold i teksten">
+            <span class="lt-toc-label">I teksten:</span>
+            {lt.toc.map(h => (<a href={`#${h.id}`}>{h.text}</a>))}
+          </nav>
+        )}
+        <div class="lt-text" set:html={lt.html} />
+        {lt.sources.length > 0 && <p class="lt-sources">Kilde: {lt.sources.join('; ')}</p>}
+      </template>
+    )
+  })}
+</div>
 </BaseLayout>
 
 <script>
-  const searchInput  = document.getElementById('bio-search') as HTMLInputElement
-  const searchClear  = document.getElementById('search-clear') as HTMLButtonElement
-  const noResults    = document.getElementById('no-results') as HTMLElement
+  interface PanelPerson {
+    slug: string; h: string; c: string; m: string; img: string; alt: string; f: number
+    k: '' | 'article' | 'bio'; n: number; tt: string; ex: string; exh: string; open: string; art: string
+  }
+
+  const root = document.getElementById('hvem-root') as HTMLElement
+  const stage = document.getElementById('stage') as HTMLElement
+  const listScroll = document.getElementById('bio-list') as HTMLElement
+  const panel = document.getElementById('panel') as HTMLElement
+  const noResults = document.getElementById('no-results') as HTMLElement
   const noResultsTerm = document.getElementById('no-results-term') as HTMLElement
-  const cards        = document.querySelectorAll<HTMLElement>('.bio-card')
-  const sections     = document.querySelectorAll<HTMLElement>('.letter-section')
-  const alphaLinks   = document.querySelectorAll<HTMLElement>('.alpha-link')
+  const searchInputs = [...document.querySelectorAll<HTMLInputElement>('#bio-search, #bio-search-hero')]
+  const clearButtons = [...document.querySelectorAll<HTMLButtonElement>('[data-clear]')]
+  const cards = [...document.querySelectorAll<HTMLElement>('.bio-card')]
+  const sections = [...document.querySelectorAll<HTMLElement>('.letter-section')]
+  const alphaLinks = [...document.querySelectorAll<HTMLAnchorElement>('.alpha-link')]
+  const chips = [...document.querySelectorAll<HTMLButtonElement>('.chip')]
 
-  function search(query: string) {
+  const people: PanelPerson[] = JSON.parse(document.getElementById('hvem-data')!.textContent || '[]')
+  const bySlug = new Map(people.map(p => [p.slug, p]))
+  const order = cards.map(c => c.dataset.slug!)
+  const cardBySlug = new Map(cards.map(c => [c.dataset.slug!, c]))
+
+  const desktop = matchMedia('(min-width: 1024px)')
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)')
+
+  let query = ''
+  let filter: 'all' | 'long' = 'all'
+  let selected: string | null = null
+  let mode: 'short' | 'read' = 'short'
+
+  /* ── Search + filter (same matching as before: name, artistName, aliases) ── */
+  function applyFilter() {
     const q = query.trim().toLowerCase()
-    searchClear.hidden = q.length === 0
-
-    let totalVisible = 0
-
+    let visible = 0
     cards.forEach(card => {
-      const name    = card.dataset.name    ?? ''
-      const artist  = card.dataset.artist  ?? ''
-      const aliases = card.dataset.aliases ?? ''
-      const match   = !q || name.includes(q) || artist.includes(q) || aliases.includes(q)
-      card.hidden  = !match
-      if (match) totalVisible++
+      const match = (!q || (card.dataset.name ?? '').includes(q) || (card.dataset.artist ?? '').includes(q) || (card.dataset.aliases ?? '').includes(q))
+        && (filter === 'all' || card.dataset.long === '1')
+      card.hidden = !match
+      if (match) visible++
     })
-
-    // Show/hide letter sections
-    sections.forEach(section => {
-      const visibleCards = section.querySelectorAll<HTMLElement>('.bio-card:not([hidden])')
-      section.hidden = visibleCards.length === 0
+    sections.forEach(s => { s.hidden = !s.querySelector('.bio-card:not([hidden])') })
+    alphaLinks.forEach(l => {
+      const section = document.getElementById(`letter-${l.dataset.letter}`)
+      l.classList.toggle('alpha-link--hidden', !!section?.hidden)
+      if (section?.hidden) l.setAttribute('aria-disabled', 'true'); else l.removeAttribute('aria-disabled')
     })
-
-    // No results message
-    if (totalVisible === 0 && q) {
+    clearButtons.forEach(b => { b.hidden = q.length === 0 })
+    if (visible === 0 && (q || filter === 'long')) {
       noResults.hidden = false
-      noResultsTerm.textContent = `"${query}"`
+      noResultsTerm.textContent = q ? `"${query.trim()}"` : '«Med lengre tekst»'
     } else {
       noResults.hidden = true
     }
-
-    // Update alpha nav active state
-    alphaLinks.forEach(link => {
-      const letter = link.dataset.letter ?? ''
-      const section = document.getElementById(`letter-${letter}`)
-      link.classList.toggle('alpha-link--hidden', !!section?.hidden)
-    })
+    updateStepButtons()
   }
 
-  searchInput?.addEventListener('input', e => {
-    search((e.target as HTMLInputElement).value)
+  searchInputs.forEach(input => input.addEventListener('input', () => {
+    query = input.value
+    searchInputs.forEach(o => { if (o !== input) o.value = query })
+    applyFilter()
+  }))
+  clearButtons.forEach(btn => btn.addEventListener('click', () => {
+    query = ''
+    searchInputs.forEach(i => { i.value = '' })
+    applyFilter()
+    ;(desktop.matches ? searchInputs[1] : searchInputs[0]).focus()
+  }))
+  chips.forEach(chip => chip.addEventListener('click', () => {
+    filter = chip.dataset.filter as 'all' | 'long'
+    chips.forEach(c => c.setAttribute('aria-pressed', String(c === chip)))
+    applyFilter()
+  }))
+
+  /* ── Panel ────────────────────────────────────────────────────── */
+  const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T
+  const pImg = $<HTMLImageElement>('p-img'), pMono = $('p-mono'), pMeta = $('p-meta'), pName = $('p-name'), pCivil = $('p-civil')
+  const pShort = $('p-short'), pTeaser = $('p-teaser'), pTeaserKicker = $('p-teaser-kicker'), pTeaserTitle = $('p-teaser-title')
+  const pTeaserExcerpt = $('p-teaser-excerpt'), pTeaserBtn = $<HTMLButtonElement>('p-teaser-btn')
+  const pExh = $('p-exh'), pExhA = $<HTMLAnchorElement>('p-exh-a'), pOpen = $<HTMLAnchorElement>('p-open')
+  const pPrev = $<HTMLButtonElement>('p-prev'), pNext = $<HTMLButtonElement>('p-next')
+  const tabShort = $<HTMLButtonElement>('tab-short'), tabRead = $<HTMLButtonElement>('tab-read')
+  const paneShort = $('pane-short'), paneRead = $('pane-read')
+  const readScroll = $('read-scroll'), readInner = $('read-inner'), readOpen = $<HTMLAnchorElement>('read-open'), readStatus = $('read-status')
+  const progress = $('p-progress'), progressFill = $('p-fill')
+
+  const kindLabel = (p: PanelPerson) => `${p.k === 'article' ? 'Artikkel' : 'Biografi'} · ${p.n} min lesing`
+
+  function playFade() {
+    if (reducedMotion.matches) return
+    panel.classList.remove('panel--fade')
+    void panel.offsetWidth
+    panel.classList.add('panel--fade')
+  }
+
+  function renderPerson(p: PanelPerson) {
+    // Portrait: legend image → biography image → monogram (decided server side in `img`)
+    if (p.img) {
+      pImg.src = p.img
+      pImg.alt = p.alt || p.h
+      pImg.hidden = false
+      pMono.hidden = true
+    } else {
+      pImg.hidden = true
+      pImg.removeAttribute('src')
+      pMono.textContent = p.h.charAt(0).toUpperCase()
+      pMono.hidden = false
+    }
+    pMeta.textContent = p.m
+    pMeta.hidden = !p.m
+    pName.textContent = p.h
+    pCivil.textContent = p.c
+    pCivil.hidden = !p.c
+
+    const card = cardBySlug.get(p.slug)
+    const short = card?.querySelector('.bio-excerpt')?.textContent?.trim()
+    pShort.textContent = short || 'Kortbiografi kommer.'
+
+    if (p.k) {
+      pTeaser.hidden = false
+      pTeaserKicker.textContent = kindLabel(p)
+      pTeaserTitle.textContent = p.tt
+      pTeaserExcerpt.textContent = p.ex
+      pTeaserExcerpt.hidden = !p.ex
+      pTeaserBtn.textContent = p.k === 'article' ? 'Les artikkelen her →' : 'Les hele biografien her →'
+      tabRead.textContent = kindLabel(p)
+      tabRead.hidden = false
+    } else {
+      pTeaser.hidden = true
+      tabRead.hidden = true
+    }
+    pExh.hidden = !p.exh
+    if (p.exh) pExhA.href = p.exh
+    pOpen.href = p.open
+    readOpen.href = p.art
+  }
+
+  function setMode(next: 'short' | 'read', focusTab = false) {
+    const p = selected ? bySlug.get(selected) : null
+    if (next === 'read' && !(p && p.k)) next = 'short'
+    mode = next
+    panel.dataset.mode = mode
+    stage.classList.toggle('is-reading', mode === 'read')
+    tabShort.setAttribute('aria-selected', String(mode === 'short'))
+    tabShort.tabIndex = mode === 'short' ? 0 : -1
+    tabRead.setAttribute('aria-selected', String(mode === 'read'))
+    tabRead.tabIndex = mode === 'read' ? 0 : -1
+    paneShort.hidden = mode !== 'short'
+    paneRead.hidden = mode !== 'read'
+    progress.hidden = mode !== 'read'
+    readInner.replaceChildren()
+    if (mode === 'read' && p) {
+      const tpl = document.getElementById(`lesetekst-${p.slug}`) as HTMLTemplateElement | null
+      if (tpl) readInner.appendChild(tpl.content.cloneNode(true))
+      readScroll.style.scrollBehavior = 'auto'
+      readScroll.scrollTop = 0
+      readScroll.style.scrollBehavior = ''
+      updateProgress()
+      playFade()
+    }
+    if (focusTab) (mode === 'read' ? tabRead : tabShort).focus()
+    syncUrl()
+  }
+
+  function updateProgress() {
+    const p = selected ? bySlug.get(selected) : null
+    const max = readScroll.scrollHeight - readScroll.clientHeight
+    const pct = max <= 0 ? 100 : Math.min(100, Math.max(0, (readScroll.scrollTop / max) * 100))
+    progressFill.style.width = `${pct}%`
+    readStatus.textContent = pct >= 98 ? 'Ferdig lest' : `Lest ${Math.round(pct)} % · ${p?.n ?? 0} min totalt`
+  }
+  readScroll.addEventListener('scroll', updateProgress, { passive: true })
+
+  function syncUrl() {
+    if (!desktop.matches || !selected) return
+    const url = new URL(location.href)
+    url.search = ''
+    url.searchParams.set('vis', selected)
+    if (mode === 'read') url.searchParams.set('les', '1')
+    url.hash = ''
+    history.replaceState(null, '', url)
+  }
+
+  function scrollRowIntoView(slug: string) {
+    const card = cardBySlug.get(slug)
+    if (!card || card.hidden || !desktop.matches) return
+    // Scroll the list container only — never the window.
+    const head = listScroll.querySelector<HTMLElement>('.letter-heading')?.offsetHeight ?? 0
+    const rel = card.getBoundingClientRect().top - listScroll.getBoundingClientRect().top + listScroll.scrollTop
+    if (rel < listScroll.scrollTop + head || rel + card.offsetHeight > listScroll.scrollTop + listScroll.clientHeight) {
+      listScroll.scrollTo({ top: Math.max(0, rel - head - 8), behavior: reducedMotion.matches ? 'auto' : 'smooth' })
+    }
+  }
+
+  function select(slug: string, opts: { read?: boolean; fade?: boolean } = {}) {
+    const p = bySlug.get(slug)
+    if (!p) return
+    selected = slug
+    cards.forEach(c => {
+      const link = c.querySelector('a')!
+      const isSel = c.dataset.slug === slug
+      c.classList.toggle('is-selected', isSel)
+      if (isSel) link.setAttribute('aria-current', 'true'); else link.removeAttribute('aria-current')
+    })
+    renderPerson(p)
+    setMode(opts.read && p.k ? 'read' : 'short')
+    if (opts.fade !== false) playFade()
+    scrollRowIntoView(slug)
+    updateStepButtons()
+  }
+
+  /* Step through the currently visible (filtered) list */
+  function neighbour(dir: 1 | -1): string | null {
+    if (!selected) return null
+    let i = order.indexOf(selected)
+    while (true) {
+      i += dir
+      if (i < 0 || i >= order.length) return null
+      if (!cardBySlug.get(order[i])!.hidden) return order[i]
+    }
+  }
+  function updateStepButtons() {
+    pPrev.disabled = !neighbour(-1)
+    pNext.disabled = !neighbour(1)
+  }
+  pPrev.addEventListener('click', () => { const s = neighbour(-1); if (s) select(s) })
+  pNext.addEventListener('click', () => { const s = neighbour(1); if (s) select(s) })
+
+  /* ── Tabs: arrow keys, Esc ───────────────────────────────────── */
+  pTeaserBtn.addEventListener('click', () => { setMode('read'); readScroll.focus({ preventScroll: true }) })
+  tabShort.addEventListener('click', () => setMode('short'))
+  tabRead.addEventListener('click', () => setMode('read'))
+  panel.addEventListener('keydown', e => {
+    const tabs = [tabShort, tabRead].filter(t => !t.hidden)
+    if ((e.target as HTMLElement).getAttribute('role') === 'tab' && ['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(e.key)) {
+      e.preventDefault()
+      const i = tabs.indexOf(e.target as HTMLButtonElement)
+      const next = e.key === 'Home' ? 0 : e.key === 'End' ? tabs.length - 1 : (i + (e.key === 'ArrowRight' ? 1 : -1) + tabs.length) % tabs.length
+      tabs[next].focus()
+      tabs[next].click()
+    }
+  })
+  // Esc leaves reading mode from anywhere on the page (desktop only)
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && mode === 'read' && desktop.matches && !e.defaultPrevented) {
+      e.preventDefault()
+      setMode('short', panel.contains(document.activeElement))
+    }
   })
 
-  searchClear?.addEventListener('click', () => {
-    searchInput.value = ''
-    search('')
-    searchInput.focus()
+  /* Table-of-contents pills scroll the text container, not the window */
+  readInner.addEventListener('click', e => {
+    const a = (e.target as HTMLElement).closest<HTMLAnchorElement>('.lt-toc a')
+    if (!a) return
+    e.preventDefault()
+    const target = readInner.querySelector<HTMLElement>(a.getAttribute('href')!)
+    if (!target) return
+    const top = target.getBoundingClientRect().top - readScroll.getBoundingClientRect().top + readScroll.scrollTop - 16
+    readScroll.scrollTo({ top, behavior: reducedMotion.matches ? 'auto' : 'smooth' })
+    target.tabIndex = -1
+    target.focus({ preventScroll: true })
   })
 
-  // Sticky search bar behaviour
+  /* ── List clicks + A–Z rail (desktop only; mobile keeps plain links) ── */
+  cards.forEach(card => card.querySelector('a')!.addEventListener('click', e => {
+    if (!desktop.matches || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return
+    e.preventDefault()
+    select(card.dataset.slug!)
+  }))
+  document.querySelectorAll<HTMLAnchorElement>('.alpha-rail .alpha-link').forEach(link => link.addEventListener('click', e => {
+    if (!desktop.matches) return
+    e.preventDefault()
+    const section = document.getElementById(`letter-${link.dataset.letter}`)
+    if (!section || section.hidden) return
+    const top = section.getBoundingClientRect().top - listScroll.getBoundingClientRect().top + listScroll.scrollTop
+    listScroll.scrollTo({ top, behavior: reducedMotion.matches ? 'auto' : 'smooth' })
+  }))
+
+  /* ── Breakpoint handling ─────────────────────────────────────── */
+  function enable() {
+    root.classList.add('stage-on')
+    if (selected) { select(selected, { read: mode === 'read', fade: false }); return }
+    const params = new URLSearchParams(location.search)
+    const wanted = params.get('vis')
+    const start = (wanted && bySlug.has(wanted)) ? wanted : (people.find(p => p.f)?.slug ?? people[0]?.slug)
+    if (start) select(start, { read: params.get('les') === '1', fade: false })
+  }
+  function disable() {
+    root.classList.remove('stage-on')
+    stage.classList.remove('is-reading')
+    if (filter !== 'all') {
+      filter = 'all'
+      chips.forEach(c => c.setAttribute('aria-pressed', String(c.dataset.filter === 'all')))
+      applyFilter()
+    }
+  }
+  const onChange = () => (desktop.matches ? enable() : disable())
+  desktop.addEventListener('change', onChange)
+  applyFilter()
+  onChange()
+
+  /* ── Sticky search bar (mobile) ──────────────────────────────── */
   const searchBar = document.getElementById('search-bar')
-  const heroEl    = document.querySelector('.bio-hero')
-
+  const heroEl = document.querySelector('.bio-hero')
   if (searchBar && heroEl) {
-    const observer = new IntersectionObserver(
+    new IntersectionObserver(
       ([entry]) => searchBar.classList.toggle('search-bar-wrap--stuck', !entry.isIntersecting),
       { threshold: 0 }
-    )
-    observer.observe(heroEl)
+    ).observe(heroEl)
   }
 </script>
 
 <style>
+  /* ── Utility ───────────────────────────────────────────────────── */
+  .hvem [hidden] { display: none !important; }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .hvem a:focus-visible, .hvem button:focus-visible, .hvem input:focus-visible, .hvem [tabindex]:focus-visible {
+    outline: 2px solid var(--gold-dark);
+    outline-offset: 2px;
+  }
+
   /* ── HERO ──────────────────────────────────────────────────────── */
   .bio-hero {
     background: var(--burgundy-dk);
@@ -219,11 +631,21 @@ const kildeNoticeHtml = portableTextToHtml(page.kildeNotice)
     border-bottom: 2px solid var(--gold-dark);
     color: var(--cream);
   }
-
   .bio-title { font-size: clamp(1.8rem, 5vw, 3rem); color: var(--cream); margin: 0.5rem 0 0.75rem; }
-  .bio-sub   { font-family: var(--font-ui); font-size: 1rem; opacity: 0.8; }
+  .bio-sub   { font-family: var(--font-ui); font-size: 1rem; opacity: 0.85; }
+  .hero-search { display: none; }
 
-  /* ── STICKY SØKEFELT ───────────────────────────────────────────── */
+  .stage-on .bio-hero {
+    background:
+      radial-gradient(ellipse 60% 90% at 50% -10%, rgba(212,168,67,.22), transparent 70%),
+      var(--burgundy-dk);
+  }
+  .stage-on .hero-grid { display: grid; grid-template-columns: 1.2fr 1fr; gap: 3rem; align-items: end; }
+  .stage-on .bio-title { font-size: clamp(2rem, 4vw, 3.25rem); }
+  .stage-on .hero-search { display: block; }
+  .hero-search-label { display: block; font-family: var(--font-ui); font-size: 0.9rem; font-weight: 600; letter-spacing: 0.02em; margin-bottom: 0.5rem; color: var(--cream); }
+
+  /* ── SØKEFELT ──────────────────────────────────────────────────── */
   .search-bar-wrap {
     position: sticky;
     top: var(--header-h);
@@ -232,274 +654,307 @@ const kildeNoticeHtml = portableTextToHtml(page.kildeNotice)
     border-bottom: 1px solid var(--cream-dark);
     transition: box-shadow 200ms ease;
   }
-
-  .search-bar-wrap--stuck {
-    box-shadow: 0 4px 20px rgba(26,18,8,0.12);
-  }
-
-  .search-bar-inner {
-    display: flex;
-    flex-direction: column;
-    gap: 0.75rem;
-    padding-top: 0.75rem;
-    padding-bottom: 0.75rem;
-  }
+  .stage-on .search-bar-wrap { display: none; }
+  .search-bar-wrap--stuck { box-shadow: 0 4px 20px rgba(26,18,8,0.12); }
+  .search-bar-inner { display: flex; flex-direction: column; gap: 0.75rem; padding-top: 0.75rem; padding-bottom: 0.75rem; }
 
   .search-field {
-    display: flex;
-    align-items: center;
-    gap: 0.6rem;
+    display: flex; align-items: center; gap: 0.6rem;
     background: var(--cream);
     border: 1.5px solid var(--cream-dark);
     border-radius: 6px;
     padding: 0.55rem 0.9rem;
-    transition: border-color 180ms ease;
+    transition: border-color 180ms ease, box-shadow 180ms ease;
   }
-
-  .search-field:focus-within {
-    border-color: var(--gold);
-    box-shadow: 0 0 0 3px rgba(212,168,67,0.15);
+  .search-field:focus-within { border-color: var(--gold); box-shadow: 0 0 0 3px rgba(212,168,67,0.15); }
+  .search-field svg { width: 18px; height: 18px; color: #6B5D4A; flex-shrink: 0; }
+  .search-field input {
+    flex: 1; min-width: 0; border: none; background: transparent;
+    font-family: var(--font-ui); font-size: 1rem; color: var(--ink); outline: none;
   }
-
-  .search-field svg {
-    width: 18px; height: 18px;
-    color: var(--grey);
-    flex-shrink: 0;
-  }
-
-  #bio-search {
-    flex: 1;
-    border: none;
-    background: transparent;
-    font-family: var(--font-ui);
-    font-size: 1rem;
-    color: var(--ink);
-    outline: none;
-  }
-
-  #bio-search::placeholder { color: var(--grey); }
-
-  .search-clear {
-    font-size: 0.8rem;
-    color: var(--grey);
-    padding: 0.1rem 0.3rem;
-    border-radius: 3px;
-    transition: color 180ms;
-    cursor: pointer;
-  }
+  .search-field input::placeholder { color: #6B5D4A; }
+  .search-clear { font-size: 0.85rem; color: #6B5D4A; min-width: 44px; min-height: 44px; margin: -0.6rem -0.4rem; border-radius: 3px; cursor: pointer; }
   .search-clear:hover { color: var(--ink); }
 
+  .search-field--hero {
+    height: 52px;
+    padding: 0 0.5rem 0 1rem;
+    border-color: var(--gold);
+    box-shadow: 0 0 0 3px rgba(212,168,67,.35);
+  }
+  .search-field--hero:focus-within { box-shadow: 0 0 0 4px rgba(212,168,67,.6); }
+  .search-field--hero input { font-size: 1.1rem; }
+  .search-field--hero .search-clear { margin: 0; }
+
   /* ── ALFABETNAVIGASJON ─────────────────────────────────────────── */
-  .alpha-nav {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.2rem;
-  }
-
+  .alpha-nav, .alpha-rail { display: flex; flex-wrap: wrap; gap: 0.2rem; }
+  .alpha-rail { display: none; }
   .alpha-link {
-    font-family: var(--font-display);
-    font-size: 0.8rem;
-    font-weight: 600;
-    color: var(--burgundy);
-    padding: 0.25rem 0.45rem;
-    border-radius: 3px;
-    transition: background 150ms, color 150ms;
-    text-decoration: none;
+    font-family: var(--font-display); font-size: 0.8rem; font-weight: 600;
+    color: var(--burgundy); padding: 0.25rem 0.45rem; border-radius: 3px;
+    transition: background 150ms, color 150ms; text-decoration: none;
   }
-
   .alpha-link:hover { background: var(--burgundy); color: white; }
-  .alpha-link--hidden { opacity: 0.25; pointer-events: none; }
+  .alpha-link--hidden { color: #7A6B57; pointer-events: none; }
 
   /* ── KILDE-NOTICE ──────────────────────────────────────────────── */
   .source-notice {
-    display: flex;
-    gap: 0.9rem;
-    align-items: flex-start;
-    background: #FFF9E0;
-    border: 1px solid #E8C840;
-    border-radius: 6px;
-    padding: 1rem 1.25rem;
-    margin: 1.5rem 0;
-    font-family: var(--font-ui);
-    font-size: 0.875rem;
-    color: var(--ink-mid);
-    line-height: 1.6;
+    display: flex; gap: 0.9rem; align-items: flex-start;
+    background: #FFF9E0; border: 1px solid #E8C840; border-radius: 6px;
+    padding: 1rem 1.25rem; margin: 1.5rem 0;
+    font-family: var(--font-ui); font-size: 0.875rem; color: var(--ink-mid); line-height: 1.6;
   }
-
-  .notice-icon {
-    font-size: 1.1rem;
-    color: #C47A00;
-    flex-shrink: 0;
-    margin-top: 0.1rem;
-  }
-
-  .source-notice a { color: var(--burgundy); text-decoration: underline; }
-  .source-notice a:hover { color: var(--gold-dark); }
+  .notice-icon { font-size: 1.1rem; color: #8A5400; flex-shrink: 0; margin-top: 0.1rem; }
+  .source-notice :global(a) { color: var(--burgundy); text-decoration: underline; }
+  .source-notice :global(a:hover) { color: var(--gold-dark); }
 
   /* ── INGEN TREFF ───────────────────────────────────────────────── */
-  .no-results {
-    padding: 2rem 0;
-    font-family: var(--font-ui);
-    color: var(--ink-mid);
-    text-align: center;
-  }
-
+  .no-results { padding: 2rem 0; font-family: var(--font-ui); color: var(--ink-mid); text-align: center; }
   .no-results a { color: var(--burgundy); text-decoration: underline; }
 
-  /* ── BIOGRAFILISTE ─────────────────────────────────────────────── */
-  .bio-list { padding-bottom: 5rem; }
-
+  /* ── LISTE (mobil/nettbrett: som før) ──────────────────────────── */
+  .stage { padding-bottom: 2rem; }
+  .list-tools { display: contents; }
+  .chips { display: none; }
   .letter-section { margin-bottom: 2.5rem; }
-
   .letter-heading {
-    font-family: var(--font-display);
-    font-size: 1.5rem;
-    color: var(--burgundy);
-    border-bottom: 2px solid var(--gold-dark);
-    padding-bottom: 0.3rem;
-    margin-bottom: 1rem;
-    letter-spacing: 0.08em;
-    scroll-margin-top: calc(var(--header-h) + 120px);
+    font-family: var(--font-display); font-size: 1.5rem; color: var(--burgundy);
+    border-bottom: 2px solid var(--gold-dark); padding-bottom: 0.3rem; margin-bottom: 1rem;
+    letter-spacing: 0.08em; scroll-margin-top: calc(var(--header-h) + 120px);
   }
-
   .bio-grid {
-    display: flex;
-    flex-direction: column;
-    gap: 1px;
-    background: var(--cream-dark);
-    border: 1px solid var(--cream-dark);
-    border-radius: 6px;
-    overflow: hidden;
+    list-style: none; margin: 0; padding: 0;
+    display: flex; flex-direction: column; gap: 1px;
+    background: var(--cream-dark); border: 1px solid var(--cream-dark); border-radius: 6px; overflow: hidden;
   }
-
   .bio-card { background: white; }
   .bio-card:hover { background: var(--cream); }
-
   .bio-card-link {
-    display: flex;
-    align-items: center;
-    gap: 1rem;
-    padding: 0.9rem 1.25rem;
-    text-decoration: none;
-    color: var(--ink);
-    transition: background 150ms;
+    display: flex; align-items: center; gap: 1rem; padding: 0.9rem 1.25rem;
+    text-decoration: none; color: var(--ink); transition: background 150ms; min-height: 44px;
   }
-
-  /* Thumbnail */
-  .bio-thumb {
-    width: 52px;
-    height: 52px;
-    flex-shrink: 0;
-    border-radius: 4px;
-    overflow: hidden;
-    background: var(--cream-dark);
-  }
-
-  .bio-thumb img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-  }
-
-  .bio-thumb--placeholder {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 1.4rem;
-    color: var(--grey);
-  }
-
-  /* Info */
+  .bio-thumb { width: 52px; height: 52px; flex-shrink: 0; border-radius: 4px; overflow: hidden; background: var(--cream-dark); }
+  .bio-thumb img { width: 100%; height: 100%; object-fit: cover; }
+  .bio-thumb--placeholder { display: flex; align-items: center; justify-content: center; font-size: 1.4rem; color: #6B5D4A; }
   .bio-info { flex: 1; min-width: 0; }
-
   .bio-name {
-    font-family: var(--font-display);
-    font-size: 0.95rem;
-    color: var(--burgundy);
-    letter-spacing: 0.02em;
-    margin-bottom: 0.1rem;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
+    font-family: var(--font-display); font-size: 0.95rem; color: var(--burgundy);
+    letter-spacing: 0.02em; margin-bottom: 0.1rem;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
   }
-
-  .bio-artist {
-    font-family: var(--font-ui);
-    font-size: 0.75rem;
-    color: var(--gold-dark);
-    font-style: italic;
-    margin-bottom: 0.1rem;
-  }
-
-  .bio-years {
-    font-family: var(--font-ui);
-    font-size: 0.75rem;
-    color: var(--grey);
-    margin-bottom: 0.2rem;
-  }
-
+  .bio-artist { font-family: var(--font-ui); font-size: 0.8rem; color: var(--gold-dark); font-style: italic; margin-bottom: 0.1rem; }
+  .bio-years { font-family: var(--font-ui); font-size: 0.8rem; color: #6B5D4A; margin-bottom: 0.2rem; }
   .bio-excerpt {
-    font-family: var(--font-ui);
-    font-size: 0.8rem;
-    color: var(--ink-mid);
-    line-height: 1.45;
-    display: -webkit-box;
-    -webkit-line-clamp: 2;
-    -webkit-box-orient: vertical;
-    overflow: hidden;
+    font-family: var(--font-ui); font-size: 0.8rem; color: var(--ink-mid); line-height: 1.45;
+    display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
   }
-
-  .bio-tags {
-    display: flex;
-    gap: 0.3rem;
-    margin-top: 0.3rem;
-    flex-wrap: wrap;
-  }
-
+  .bio-tags { display: flex; gap: 0.3rem; margin-top: 0.3rem; flex-wrap: wrap; }
   .bio-tag {
-    font-family: var(--font-ui);
-    font-size: 0.65rem;
-    font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    background: var(--cream-dark);
-    color: var(--ink-mid);
-    padding: 0.1rem 0.4rem;
-    border-radius: 2px;
+    font-family: var(--font-ui); font-size: 0.65rem; font-weight: 600; text-transform: uppercase;
+    letter-spacing: 0.08em; background: var(--cream-dark); color: var(--ink-mid); padding: 0.1rem 0.4rem; border-radius: 2px;
   }
-
-  .bio-arrow {
-    color: var(--gold-dark);
-    font-size: 1rem;
-    transition: transform 150ms;
-    flex-shrink: 0;
-  }
-
+  .bio-arrow { color: var(--gold-dark); font-size: 1rem; transition: transform 150ms; flex-shrink: 0; }
   .bio-card:hover .bio-arrow { transform: translateX(3px); }
+  .row-side { display: none; }
+
+  .panel { display: none; }
 
   /* ── TILBAKE TIL TOPP ──────────────────────────────────────────── */
-  .back-top {
-    text-align: center;
-    padding: 1rem 0 3rem;
-    font-family: var(--font-ui);
-    font-size: 0.875rem;
-  }
-
+  .back-top { text-align: center; padding: 1rem 0 3rem; font-family: var(--font-ui); font-size: 0.875rem; }
   .back-top a {
-    color: var(--grey);
-    text-decoration: none;
-    border: 1px solid var(--cream-dark);
-    padding: 0.4rem 1rem;
-    border-radius: var(--radius);
-    transition: color 150ms, border-color 150ms;
+    display: inline-block; color: #6B5D4A; text-decoration: none; border: 1px solid var(--cream-dark);
+    padding: 0.6rem 1rem; border-radius: var(--radius); transition: color 150ms, border-color 150ms;
   }
-
   .back-top a:hover { color: var(--burgundy); border-color: var(--gold); }
 
-  /* ── RESPONSIVE ────────────────────────────────────────────────── */
   @media (max-width: 600px) {
     .bio-excerpt { display: none; }
     .bio-thumb   { width: 40px; height: 40px; }
     .bio-tags    { display: none; }
+  }
+
+  /* ══ SCENEN (desktop ≥ 1024 px, slås på av scriptet) ═══════════════ */
+  .stage-on .stage { display: flex; gap: 32px; align-items: flex-start; padding-bottom: 3rem; }
+
+  /* Left column */
+  .stage-on .list-col {
+    flex: 0 0 380px; width: 380px; min-width: 0;
+    transition: flex-basis 300ms ease, width 300ms ease;
+    position: sticky; top: calc(var(--header-h) + 16px);
+    height: calc(100vh - var(--header-h) - 120px); min-height: 420px;
+    display: flex; flex-direction: column;
+    background: white; border: 1px solid var(--cream-dark); border-radius: 8px; overflow: hidden;
+  }
+  .stage-on .stage.is-reading .list-col { flex-basis: 300px; width: 300px; }
+  .stage-on .list-tools { display: block; flex: 0 0 auto; padding: 0.75rem 0.75rem 0.5rem; border-bottom: 1px solid var(--cream-dark); background: white; }
+  .stage-on .chips { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 0.6rem; }
+  .chip {
+    display: inline-flex; align-items: center; gap: 0.4rem; min-height: 44px; padding: 0 1rem;
+    border-radius: 999px; border: 1.5px solid var(--cream-dark); background: white; color: var(--ink-mid);
+    font-family: var(--font-ui); font-size: 0.875rem; font-weight: 600; cursor: pointer;
+    transition: background 160ms, border-color 160ms, color 160ms;
+  }
+  .chip svg { width: 18px; height: 18px; }
+  .chip:hover { border-color: var(--gold-dark); }
+  .chip[aria-pressed='true'] { background: var(--burgundy); border-color: var(--burgundy); color: var(--cream); }
+  .stage-on .alpha-rail { display: flex; gap: 0; }
+  .stage-on .alpha-rail .alpha-link { min-width: 28px; min-height: 28px; display: inline-flex; align-items: center; justify-content: center; padding: 0; }
+
+  .stage-on .list-scroll { flex: 1 1 auto; min-height: 0; overflow-y: auto; position: relative; scroll-behavior: auto; }
+  .stage-on .letter-section { margin: 0; }
+  .stage-on .letter-heading {
+    position: sticky; top: 0; z-index: 2; margin: 0; padding: 0.35rem 1rem;
+    font-size: 1rem; color: var(--gold-dark); background: var(--cream);
+    border-bottom: 1px solid var(--cream-dark); scroll-margin-top: 0;
+  }
+  .stage-on .bio-grid { border: none; border-radius: 0; background: transparent; gap: 0; }
+  .stage-on .bio-card { background: white; border-bottom: 1px solid var(--cream-dark); }
+  .stage-on .bio-card:last-child { border-bottom: none; }
+  .stage-on .bio-card-link { padding: 0.65rem 1rem; gap: 0.75rem; min-height: 56px; transition: background 160ms, padding-left 160ms; }
+  .stage-on .bio-card:hover, .stage-on .bio-card-link:hover { background: var(--cream-dark); }
+  .stage-on .bio-card-link:hover { padding-left: calc(1rem + 4px); }
+  .stage-on .bio-card.is-selected .bio-card-link { background: var(--cream-dark); box-shadow: inset 4px 0 0 var(--burgundy); }
+  .stage-on .bio-thumb, .stage-on .bio-excerpt, .stage-on .bio-tags, .stage-on .bio-arrow, .stage-on .bio-years--inline { display: none; }
+  .stage-on .bio-name { font-family: var(--font-ui); font-size: 1rem; font-weight: 600; color: var(--ink); letter-spacing: 0; margin: 0; }
+  .stage-on .bio-artist { margin: 0; color: var(--burgundy); }
+  .stage-on .row-side { display: flex; flex-direction: column; align-items: flex-end; gap: 0.2rem; flex-shrink: 0; }
+  .stage-on .row-years { font-family: var(--font-ui); font-size: 0.8rem; color: #6B5D4A; white-space: nowrap; }
+  .row-badge {
+    display: inline-flex; align-items: center; gap: 0.25rem; padding: 0.05rem 0.45rem;
+    border-radius: 999px; background: #F7EDD3; color: #7A5A12; border: 1px solid var(--gold);
+    font-family: var(--font-ui); font-size: 0.72rem; font-weight: 700; white-space: nowrap;
+  }
+  .row-badge svg { width: 12px; height: 12px; }
+
+  /* Right column: panel */
+  .stage-on .panel {
+    display: block; flex: 1 1 0; min-width: 0;
+    position: sticky; top: calc(var(--header-h) + 16px);
+    border: 1px solid var(--gold-dark); border-radius: 12px; overflow: hidden;
+    box-shadow: 0 8px 32px rgba(26,18,8,.18); background: var(--burgundy-dk); color: var(--cream);
+  }
+  .panel--fade .panel-head, .panel--fade .pane { animation: panel-in 360ms ease both; }
+  @keyframes panel-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
+  /* Head */
+  .panel-head {
+    display: flex; align-items: center; gap: 28px; padding: 32px 36px 28px;
+    background: radial-gradient(circle at 18% 50%, rgba(212,168,67,.28), transparent 55%), var(--burgundy-dk);
+  }
+  .portrait {
+    flex: 0 0 150px; width: 150px; height: 150px; border-radius: 50%; overflow: hidden;
+    background: var(--burgundy); display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 0 0 3px var(--burgundy-dk), 0 0 0 5px var(--gold), 0 0 0 9px var(--burgundy-dk), 0 0 0 11px var(--gold-dark);
+    margin: 11px;
+  }
+  .portrait img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .monogram { font-family: var(--font-display); font-size: 4rem; color: var(--gold); line-height: 1; }
+  .head-text { min-width: 0; }
+  .head-meta { font-family: var(--font-ui); font-size: 0.8rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--gold); margin: 0 0 0.4rem; }
+  .head-name { font-family: var(--font-display); font-size: 40px; line-height: 1.15; color: var(--cream); margin: 0; overflow-wrap: anywhere; }
+  .head-civil { font-family: var(--font-body); font-style: italic; font-size: 1.1rem; color: var(--cream); opacity: .85; margin: 0.4rem 0 0; }
+
+  .panel[data-mode='read'] .panel-head { padding: 20px 36px; gap: 22px; }
+  .panel[data-mode='read'] .portrait {
+    flex-basis: 104px; width: 104px; height: 138px; border-radius: 3px; background: var(--cream);
+    padding: 6px; transform: rotate(-2deg); margin: 0; box-shadow: 0 6px 18px rgba(0,0,0,.45);
+  }
+  .panel[data-mode='read'] .portrait img { border-radius: 1px; }
+  .panel[data-mode='read'] .monogram { color: var(--burgundy); }
+  .panel[data-mode='read'] .head-name { font-size: 30px; }
+
+  /* Tabs */
+  .tabs { display: flex; gap: 6px; padding: 0 36px; background: var(--burgundy-dk); }
+  .tab {
+    min-height: 48px; padding: 0 1.25rem; border-radius: 8px 8px 0 0;
+    font-family: var(--font-ui); font-size: 0.95rem; font-weight: 600; cursor: pointer;
+    background: rgba(255,255,255,.08); color: var(--cream); border: 1px solid rgba(212,168,67,.35); border-bottom: none;
+  }
+  .tab:hover { background: rgba(255,255,255,.16); }
+  .tab[aria-selected='true'] { background: var(--burgundy-dk); color: var(--gold); border-color: var(--gold-dark); position: relative; top: 1px; }
+  .panel[data-mode='read'] .tab[aria-selected='true'] { background: #fff; color: var(--burgundy); }
+  .tab:focus-visible { outline-color: var(--gold); }
+  .panel[data-mode='read'] .tabs { border-bottom: none; }
+
+  .progress { height: 3px; background: var(--cream-dark); }
+  .progress-fill { height: 100%; width: 0; background: var(--gold); }
+
+  /* Short pane */
+  .pane-short { padding: 28px 36px 32px; background: var(--burgundy-dk); border-top: 1px solid var(--gold-dark); }
+  .short-text { font-family: var(--font-body); font-size: 18px; line-height: 1.7; margin: 0 0 1.5rem; color: var(--cream); }
+  .teaser { background: var(--cream); color: var(--ink); border-radius: 8px; padding: 1.25rem 1.5rem; margin-bottom: 1.25rem; }
+  .teaser-kicker { font-family: var(--font-ui); font-size: 0.75rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #7A5A12; margin: 0 0 0.3rem; }
+  .teaser-title { font-family: var(--font-display); font-size: 1.25rem; color: var(--burgundy); margin: 0 0 0.4rem; line-height: 1.3; }
+  .teaser-excerpt { font-style: italic; margin: 0 0 0.9rem; color: var(--ink-mid); }
+  .teaser-title + .btn { margin-top: 0.5rem; }
+  .exh-link { margin: 0 0 1.25rem; font-family: var(--font-ui); }
+  .exh-link a { color: var(--gold); font-weight: 600; text-decoration: underline; }
+  .pane-actions { display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 1.5rem;
+    border-radius: 6px; font-family: var(--font-ui); font-weight: 700; font-size: 1rem; text-decoration: none; cursor: pointer; border: none;
+    transition: background 160ms, transform 160ms;
+  }
+  .btn-gold { background: var(--gold); color: var(--burgundy-dk); }
+  .btn-gold:hover { background: var(--gold-light); }
+  .btn-burgundy { background: var(--burgundy); color: var(--cream); }
+  .btn-burgundy:hover { background: var(--burgundy-dk); }
+  .round {
+    width: 48px; height: 48px; border-radius: 50%; border: 1.5px solid var(--gold); background: transparent;
+    color: var(--gold); font-size: 1.8rem; line-height: 1; cursor: pointer; display: inline-flex; align-items: center; justify-content: center;
+  }
+  .round:hover:not(:disabled) { background: rgba(212,168,67,.18); }
+  .round:disabled { opacity: .4; cursor: default; }
+  .pane-actions .round:last-child { margin-left: auto; }
+  .pane-actions .btn { }
+
+  /* Reading mode */
+  .pane-read { background: #fff; color: var(--ink); border-top: 1px solid var(--gold-dark); }
+  .read-scroll { height: calc(100vh - var(--header-h) - 300px); min-height: 480px; overflow-y: auto; position: relative; scroll-behavior: smooth; }
+  .read-inner { max-width: 680px; margin: 0 auto; padding: 36px 40px 48px; }
+  .read-foot {
+    display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap;
+    padding: 0.5rem 1.5rem; min-height: 56px; background: var(--cream); border-top: 1px solid var(--cream-dark);
+    font-family: var(--font-ui); font-size: 0.9rem;
+  }
+  .read-foot a { color: var(--burgundy); font-weight: 600; text-decoration: underline; display: inline-flex; align-items: center; min-height: 44px; }
+  .read-status { color: #6B5D4A; }
+
+  .read-inner :global(.lt-kicker) { font-family: var(--font-ui); font-size: 0.8rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: #7A5A12; margin: 0 0 0.5rem; }
+  .read-inner :global(.lt-title) { font-family: var(--font-display); font-size: 32px; line-height: 1.2; color: var(--burgundy); margin: 0 0 1.25rem; }
+  .read-inner :global(.lt-toc) { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; padding-bottom: 1.25rem; margin-bottom: 1.75rem; border-bottom: 2px solid var(--cream-dark); }
+  .read-inner :global(.lt-toc-label) { font-family: var(--font-ui); font-weight: 700; font-size: 0.9rem; color: var(--ink-mid); }
+  .read-inner :global(.lt-toc a) {
+    display: inline-flex; align-items: center; min-height: 44px; padding: 0 0.9rem; border-radius: 999px;
+    background: var(--cream); border: 1px solid var(--cream-dark); color: var(--burgundy);
+    font-family: var(--font-ui); font-size: 0.875rem; font-weight: 600; text-decoration: none;
+  }
+  .read-inner :global(.lt-toc a:hover) { border-color: var(--gold-dark); background: var(--cream-dark); }
+  .read-inner :global(.lt-text) { font-family: var(--font-body); font-size: 18px; line-height: 1.75; color: var(--ink); }
+  .read-inner :global(.lt-text p) { margin: 0 0 20px; }
+  .read-inner :global(.lt-text p.dropcap::first-letter) {
+    font-family: var(--font-display); font-size: 68px; line-height: .85; color: var(--burgundy);
+    float: left; padding: 0.08em 0.1em 0 0;
+  }
+  .read-inner :global(.lt-text h2), .read-inner :global(.lt-text h3) {
+    font-family: var(--font-display); font-size: 23px; line-height: 1.3; color: var(--burgundy);
+    margin: 2rem 0 0.75rem; scroll-margin-top: 16px;
+  }
+  .read-inner :global(.lt-text blockquote) {
+    text-align: center; font-style: italic; font-size: 19px; margin: 1.75rem 0; padding: 1rem 0;
+    border-top: 1px solid var(--gold); border-bottom: 1px solid var(--gold);
+  }
+  .read-inner :global(.lt-text a) { color: var(--burgundy); text-decoration: underline; }
+  .read-inner :global(.lt-text ul), .read-inner :global(.lt-text ol) { margin: 0 0 20px; padding-left: 1.4rem; }
+  .read-inner :global(.lt-text figure) { margin: 1.5rem 0; }
+  .read-inner :global(.lt-text img) { max-width: 100%; height: auto; border-radius: 4px; }
+  .read-inner :global(.lt-text figcaption) { font-family: var(--font-ui); font-size: 0.85rem; color: #6B5D4A; margin-top: 0.4rem; }
+  .read-inner :global(.lt-sources) { font-family: var(--font-ui); font-size: 0.9rem; color: #6B5D4A; margin: 2rem 0 0; padding-top: 1rem; border-top: 1px solid var(--cream-dark); }
+
+  @media (prefers-reduced-motion: reduce) {
+    .stage-on .list-col { transition: none; }
+    .panel--fade .panel-head, .panel--fade .pane { animation: none; }
+    .read-scroll { scroll-behavior: auto; }
+    .bio-card-link, .chip, .btn { transition: none; }
   }
 </style>
