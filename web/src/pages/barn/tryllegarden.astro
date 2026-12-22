@@ -1473,6 +1473,13 @@ const paletteStyle = `--tg-sky:${pal.sky};--tg-ground:${pal.ground};--tg-accent:
           hintBtn.disabled = true
           if (togetherBtn) togetherBtn.hidden = true
           finishedThisVisit++
+          // Winter: the place counts the moment the task is solved, so leaving before the gift loses nothing.
+          // The gift stays openable from the replay screen. A golden butter-eye is kept once earned.
+          if (fx.play && !replay && !mine.done[place.key]) {
+            mine.done[place.key] = { smor: hintStep === 0, n: 1 }
+            save()
+            if (Object.keys(mine.done).length === 1) askPersist()
+          }
           api.wait(900).then(() => { if (scene.isConnected) (replay ? afterReplay(place, hintStep === 0) : afterGame(place, hintStep === 0)) })
         },
         // Waits the given time, and (when reading aloud) until the line being read is finished, so the next message does not cut it off.
@@ -1831,6 +1838,9 @@ const paletteStyle = `--tg-sky:${pal.sky};--tg-ground:${pal.ground};--tg-accent:
           }))
         }
         const step4 = () => {
+          // The key is earned when «Bravo!» shows, whichever way the child goes on (key or practise).
+          mine.finale = true
+          save()
           const learned = season.places.filter(p => mine.done[p.key] && L(p, 'trickTitle') && p.hasTrick)
           const msg = t(`Takk for hjelpa! Nå har jeg tryllet for noen for første gang. Vil du vise noen et triks selv? Men husk: En tryllekunstner forteller aldri hvordan det gjøres. Nøkkelen til ${loft} er din.`, `Thank you for the help! Now I have done magic for someone for the first time. Would you like to show someone a trick yourself? But remember: a magician never tells how it is done. The key to ${loft} is yours.`)
           draw(`<h1 class="tg-h1" tabindex="-1" data-focus>${t('Bravo!', 'Bravo!')}</h1>
