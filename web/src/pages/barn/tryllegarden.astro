@@ -283,6 +283,8 @@ const paletteStyle = `--tg-sky:${pal.sky};--tg-ground:${pal.ground};--tg-accent:
       const wasLocked = levelLocked()
       const prev = screenKey
       screenKey = key
+      // A message about the previous scene must not follow the child into the next one.
+      if (key !== prev) { clearTimeout(toastTimer); toastEl.classList.remove('is-on') }
       if (key === 'start' || key === 'kart' || key === 'finale') levelBoost = null
       if (fx.snow && !calm && prev !== 'start' && key !== 'start' && (prev === 'kart') !== (key === 'kart')) snowWipe()
       section.classList.toggle('tg-voice-off', !voiceOn())
@@ -686,6 +688,8 @@ const paletteStyle = `--tg-sky:${pal.sky};--tg-ground:${pal.ground};--tg-accent:
       : season.places.filter(p => isRequired(p, l) && mine.done[p.key]).length)
     // The finale opens when the chosen level's places are done.
     const allDone = () => doneToward() >= goalOf()
+    // Winter: the loft stays open for the season once earned, also when a higher level asks for more places.
+    const finaleOpen = () => allDone() || (fx.play && !!mine.finale)
 
     /** The save code with a copy button, filled into `box` (on the map and on the goodnight screen). */
     function fillCodeBox(box: HTMLElement) {
@@ -726,7 +730,9 @@ const paletteStyle = `--tg-sky:${pal.sky};--tg-ground:${pal.ground};--tg-accent:
         .join('')
       // In winter the pieces are not drawn on the map (too crowded): they are on the snowman's own screen.
       const mapOrnaments = fx.snowman ? '' : ornaments
-      const status = allDone()
+      const status = fx.play && mine.finale && !allDone()
+        ? t(`Du har jo nøkkelen min! Vil du prøve ${goal - doneRequired} ${goal - doneRequired === 1 ? 'sted' : 'steder'} til?`, `You already have my key! Want to try ${goal - doneRequired} more ${goal - doneRequired === 1 ? 'place' : 'places'}?`)
+        : allDone()
         ? (mine.finale ? ph(fx.snowman ? 'snomannenErFerdig' : 'stjernaLyserPaToppen')
           : doneCount < season.places.length ? ph(fx.snowman ? 'nokBiterPaPlass' : 'nokPyntHengerPaTreet')
           : ph(fx.snowman ? 'alleBiterPaPlass' : 'allPyntenHengerNaMangler'))
@@ -776,7 +782,7 @@ const paletteStyle = `--tg-sky:${pal.sky};--tg-ground:${pal.ground};--tg-accent:
         </ul>
         <p class="tg-center"><button type="button" class="tg-btn tg-btn--ghost" id="tg-savecode" aria-expanded="false" aria-controls="tg-codebox">💾 ${t('Lagre fremgang', 'Save progress')}</button></p>
         <div class="tg-fact" id="tg-codebox" hidden></div>
-        ${allDone() ? `<p class="tg-center"><button type="button" class="tg-btn tg-btn--glow" data-act="finale">${topOf('tg-btn-icon')} ${esc(mine.finale ? L(season, 'loftName') : L(season, 'finaleTitle'))}</button></p>` : ''}
+        ${finaleOpen() ? `<p class="tg-center"><button type="button" class="tg-btn tg-btn--glow" data-act="finale">${topOf('tg-btn-icon')} ${esc(mine.finale ? L(season, 'loftName') : L(season, 'finaleTitle'))}</button></p>` : ''}
       </div>`)
       if (fx.snowman) {
         const grow = root.querySelector<HTMLElement>('.tg-tree--grow')
@@ -1125,7 +1131,9 @@ const paletteStyle = `--tg-sky:${pal.sky};--tg-ground:${pal.ground};--tg-accent:
       const placed = snowPlaced()
       const left = earned - placed.length
       const title = t('Snømannen', 'The snowman')
-      const gate = allDone()
+      const gate = fx.play && mine.finale && !allDone()
+        ? t(`Du har jo nøkkelen min! Vil du prøve ${goalOf() - doneRequired} ${goalOf() - doneRequired === 1 ? 'sted' : 'steder'} til?`, `You already have my key! Want to try ${goalOf() - doneRequired} more ${goalOf() - doneRequired === 1 ? 'place' : 'places'}?`)
+        : allDone()
         ? (mine.finale ? ph('snomannenErFerdig') : doneCount < season.places.length ? ph('nokBiterPaPlass') : ph('alleBiterPaPlass'))
         : t(`${doneRequired} av ${goal} steder er besøkt. Besøk ${goal} for å åpne finalen.`, `${doneRequired} of ${goal} places visited. Visit ${goal} to open the finale.`)
       const build = !earned
@@ -1151,7 +1159,7 @@ const paletteStyle = `--tg-sky:${pal.sky};--tg-ground:${pal.ground};--tg-accent:
         <p class="tg-center tg-actions">
           ${placed.length ? `<button type="button" class="tg-btn tg-btn--ghost" id="tg-savepic">🖼️ ${t('Lagre bilde', 'Save picture')}</button>` : ''}
           <button type="button" class="tg-btn" id="tg-back">🗺️ ${t('Tilbake til gården', 'Back to the farm')}</button>
-          ${allDone() ? `<button type="button" class="tg-btn tg-btn--glow" data-act="finale">${topOf('tg-btn-icon')} ${esc(mine.finale ? L(season, 'loftName') : L(season, 'finaleTitle'))}</button>` : ''}
+          ${finaleOpen() ? `<button type="button" class="tg-btn tg-btn--glow" data-act="finale">${topOf('tg-btn-icon')} ${esc(mine.finale ? L(season, 'loftName') : L(season, 'finaleTitle'))}</button>` : ''}
         </p>
       </div>`)
       root.querySelector('#tg-back')!.addEventListener('click', () => renderMap())
@@ -1256,6 +1264,11 @@ const paletteStyle = `--tg-sky:${pal.sky};--tg-ground:${pal.ground};--tg-accent:
       const fresh = open.filter(p => !visitedNow.includes(p.key) && p.key !== after)
       const pool = fresh.length ? fresh : open.filter(p => p.key !== after && p.key !== walkerAt)
       const list = pool.length ? pool : open
+      // Winter, youngest level: suggest the tricks that suit the smallest children first (lowest age).
+      if (fx.play && level() === 'smanisse') {
+        const byAge = [...list].sort((a, b) => (a.trickAge ?? 99) - (b.trickAge ?? 99))
+        if (byAge[0] && (byAge[0].trickAge ?? 99) <= 6) return byAge[0]
+      }
       return list.find(isRequired) ?? list[0] ?? null
     }
     /** Walk the child figure across the map to the place, then go in. Straight in when motion is reduced. */

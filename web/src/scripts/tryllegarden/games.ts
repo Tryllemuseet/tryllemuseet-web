@@ -1090,10 +1090,22 @@ export function createGames(ctx: GameCtx) {
       const marks = shuffle(CELLS).slice(0, answerTotal)
       scene.insertAdjacentHTML('beforeend', marks.map(([x, y], n) => {
         const it = n < eggCount ? pick(eggs) : pick(hens)
-        const wide = it.key.startsWith('hone') ? 17 : 7
-        return `<img class="tg-countitem" src="${esc(it.imageUrl ?? '')}" alt="" style="left:${x + (Math.random() * 4 - 2)}%;top:${y + (Math.random() * 4 - 2)}%;width:${wide}%">`
+        const wide = it.key.startsWith('hone') ? 17 : fx.play ? 9 : 7
+        return `<img class="tg-countitem${fx.play && !it.key.startsWith('hone') ? ' tg-countitem--tap' : ''}" src="${esc(it.imageUrl ?? '')}" alt="" style="left:${x + (Math.random() * 4 - 2)}%;top:${y + (Math.random() * 4 - 2)}%;width:${wide}%">`
       }).join(''))
       if (hideAfter) timer = window.setTimeout(clear, hideAfter)
+      // Winter: tapping an egg marks it and says its number («én, to, tre»), so a small child can count one by one.
+      if (fx.play) {
+        let counted = 0
+        const WORDS = [t('én', 'one'), t('to', 'two'), t('tre', 'three'), t('fire', 'four'), t('fem', 'five'), t('seks', 'six'), t('sju', 'seven'), t('åtte', 'eight'), t('ni', 'nine'), t('ti', 'ten')]
+        scene.querySelectorAll<HTMLImageElement>('.tg-countitem--tap').forEach(img => img.addEventListener('click', () => {
+          if (img.classList.contains('is-counted') || locked) return
+          img.classList.add('is-counted')
+          counted++
+          img.insertAdjacentHTML('afterend', `<span class="tg-countnum" style="left:${img.style.left};top:${img.style.top}">${counted}</span>`)
+          api.msg(WORDS[counted - 1] ?? String(counted), false)
+        }))
+      }
     }
     let eggCount = 0
     let henCount = 0
@@ -1105,7 +1117,7 @@ export function createGames(ctx: GameCtx) {
       answerTotal = eggCount + henCount
       kind = henCount && Math.random() < 0.5 ? 'hone' : 'egg'
       answer = kind === 'egg' ? eggCount : henCount
-      const q = kind === 'egg' ? t('Hvor mange egg er det?', 'How many eggs are there?') : t('Hvor mange høner er det?', 'How many hens are there?')
+      const q = kind === 'egg' ? (fx.play ? t('Hvor mange store egg har nissen tryllet fram?', 'How many big eggs has the nisse conjured up?') : t('Hvor mange egg er det?', 'How many eggs are there?')) : t('Hvor mange høner er det?', 'How many hens are there?')
       const top = Math.min(10, Math.max(biggest, answer) + 1)
       board.innerHTML = `
         <div class="tg-clue" id="tg-clue"><p>${esc(q)}</p>${sayBtn(q)}</div>
