@@ -24,6 +24,9 @@ function youtubeEmbedUrl(url: string): string | null {
 }
 const embedUrl    = c.videoUrl ? youtubeEmbedUrl(c.videoUrl) : null
 const embedUrlAlt = c.videoUrlAlt ? youtubeEmbedUrl(c.videoUrlAlt) : null
+// Bare YouTube kan spilles av her på siden. Andre lenker (f.eks. NRK TV) vises som knapp.
+const altIsNrk    = /^https?:\/\/(?:[^/]+\.)?nrk\.no\//.test(c.videoUrlAlt ?? '')
+const altLinkText = altIsNrk ? 'Se opptaket hos NRK' : 'Se alternativt opptak'
 
 const broadcasterLabels: Record<string, string> = {
   nrk: 'NRK', tv2: 'TV 2', filmavisen: 'Filmavisen', annet: 'Annet', ukjent: 'Ukjent'
@@ -113,6 +116,14 @@ const magicianLinks = c.magician?.links ?? []
         <AnimateIn>
         <section class="detail-section">
           <a href={c.videoUrl} class="video-link" target="_blank" rel="noopener">▶ Se opptaket ↗</a>
+        </section>
+        </AnimateIn>
+      )}
+
+      {!embedUrlAlt && c.videoUrlAlt && (
+        <AnimateIn>
+        <section class="detail-section">
+          <a href={c.videoUrlAlt} class="video-link" target="_blank" rel="noopener">▶ {altLinkText} ↗</a>
         </section>
         </AnimateIn>
       )}
