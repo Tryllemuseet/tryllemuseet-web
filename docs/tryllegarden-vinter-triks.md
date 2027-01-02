@@ -37,11 +37,11 @@ The *task* is the mini-game inside the game. The *trick* is what the child does 
 
 ## Not verified
 
-None of the tricks has been tried with real props or with children, and the texts are not yet reviewed by the museum. The kit is still hidden (`isVisible: false`).
+None of the tricks has been tried with real props or with children, and the texts are not yet reviewed by the museum. The kit is visible (`isVisible: true`, checked 2 January 2027); the winter season itself is only open through the preview link until `activeSeason` is switched.
 
 ## Tasks (oppgaver) in the game
 
-The task is the mini-game inside the game. Four winter places use the newer mechanics (added 12 December 2026); the others keep the mechanics shared with the Christmas pack. Level sets the difficulty (Smånisse / Tryllelærling / Tryllemester).
+The task is the mini-game inside the game. The places in bold use mechanics made for winter; the others keep the mechanics shared with the Christmas pack. Level sets the difficulty (Smånisse / Tryllelærling / Tryllemester).
 
 | Place | Mechanic | Task |
 |---|---|---|
@@ -56,10 +56,10 @@ The task is the mini-game inside the game. Four winter places use the newer mech
 | Klokketårnet | husk | Repeat the order of the bells |
 | Skogen | gjett | Read the clue, tap the tree the hare wants |
 | Porten | **skygge** | Tap the costume that casts the shadow (3, 4 or 6 choices) |
-| Sykkelverkstedet | sorter | Hang the spanners from shortest to longest |
-| Fuglehuset | tell | Count hens and eggs |
-| Tryllemuseet | forandret | Which card did Jan swap |
+| Sykkelverkstedet | **tannhjul** | Put the missing gears in the rabbit machine and crank it |
+| Fuglehuset | tell | Count the big eggs or the big hens (Smånisse: eggs only) |
+| Tryllemuseet | **tankeleser** | Ask Jan yes/no questions and find the card he is thinking of |
 | Årvollia | **memory** | Find the pairs (4, 5 or 6 pairs, using the sledding cards) |
-| Isdammen | monster | Which figure goes in the empty place |
+| Isdammen | rekkefolge | Put the steps of cutting an ice block in order |
 
 Not built: sound recognition, mental rotation, reaction tests, "balance the scale" and "connect the path" (see the proposal in the session; they need new art, audio or interfaces).

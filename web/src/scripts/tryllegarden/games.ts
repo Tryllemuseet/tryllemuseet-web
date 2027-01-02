@@ -59,7 +59,7 @@ export function createGames(ctx: GameCtx) {
         const next = items.find(i => !found.has(i.key))
         if (!next) return null
         const name = L(next, 'label')
-        if (step === 1) return t(`Prøv å finne ${name.toLowerCase()}. Det mangler ennå.`, `Try to find the ${name.toLowerCase()}. It is still missing.`)
+        if (step === 1) return t(`Du har ikke funnet ${name.toLowerCase()} ennå. Hvor kan det være?`, `You have not found the ${name.toLowerCase()} yet. Where could it be?`)
         const x = next.x ?? 50, y = next.y ?? 50
         const side = x < 34 ? t('til venstre', 'on the left') : x > 66 ? t('til høyre', 'on the right') : t('i midten', 'in the middle')
         const height = y < 40 ? t('oppe', 'high up') : y > 70 ? t('nede', 'low down') : ''
@@ -253,7 +253,7 @@ export function createGames(ctx: GameCtx) {
         btn.addEventListener('click', async () => {
           if (locked) return
           const i = Number(btn.dataset.i)
-          board.querySelectorAll('.tg-braid').forEach(b => b.classList.remove('is-lit', 'is-hint'))
+          board.querySelectorAll('.tg-braid, .tg-bow').forEach(b => b.classList.remove('is-lit', 'is-hint'))
           board.querySelector(`.tg-braid[data-i="${i}"]`)!.classList.add('is-lit')
           if (ends[i] !== goal) {
             api.miss(t(`Den fletta endte ved ${L(things[ends[i]], 'label')}. Prøv en gang til!`, `That braid ended at ${L(things[ends[i]], 'label')}. Try again!`))
@@ -277,6 +277,8 @@ export function createGames(ctx: GameCtx) {
       reveal() {
         const i = ends.indexOf(goal)
         board.querySelector(`.tg-braid[data-i="${i}"]`)?.classList.add('is-hint')
+        // «Trykk på det som lyser»: the bow is what can be tapped, so it glows too.
+        if (fx.play) board.querySelector(`.tg-bow[data-i="${i}"]`)?.classList.add('is-hint')
       },
     }
   }
@@ -621,6 +623,14 @@ export function createGames(ctx: GameCtx) {
         const i = reach.length === 1 ? lit.indexOf(false) : solution()[0]
         if (i != null && i >= 0) scene.querySelector(`.tg-lantern[data-i="${i}"]`)?.classList.add('is-hint')
       },
+      // The youngest light one lantern at a time; the place's own hints are about lanterns that change each other.
+      hint(step) {
+        if (reach.length > 1 || lit.every(Boolean)) return null
+        const n = lit.indexOf(false) + 1
+        return step === 1
+          ? t('Se på tallene under lyktene. Begynn med det minste.', 'Look at the numbers under the lanterns. Start with the smallest.')
+          : t(`Nå er det lykt nummer ${n} sin tur.`, `Now it is the turn of lantern number ${n}.`)
+      },
     }
   }
 
@@ -640,7 +650,8 @@ export function createGames(ctx: GameCtx) {
     function show() {
       const text = L(pool[round], 'text')
       clueEl.innerHTML = `<p>${esc(text)}</p>${sayBtn(text)}`
-      board.querySelectorAll('.is-right, .is-hint').forEach(b => b.classList.remove('is-right', 'is-hint'))
+      // Crossed-out options are for this round only: one of them may be the next answer.
+      board.querySelectorAll('.is-right, .is-hint, .is-dim').forEach(b => b.classList.remove('is-right', 'is-hint', 'is-dim'))
       locked = false
       api.msg(text)
     }
@@ -688,7 +699,8 @@ export function createGames(ctx: GameCtx) {
     function show() {
       shadowEl.classList.remove('is-lit')
       shadowEl.innerHTML = itemArt(order[round])
-      board.querySelectorAll('.is-right, .is-hint').forEach(b => b.classList.remove('is-right', 'is-hint'))
+      // Crossed-out options are for this round only: one of them may be the next answer.
+      board.querySelectorAll('.is-right, .is-hint, .is-dim').forEach(b => b.classList.remove('is-right', 'is-hint', 'is-dim'))
       locked = false
       api.msg(ph('hvemKasterDenneSkyggen'))
     }
@@ -1044,7 +1056,7 @@ export function createGames(ctx: GameCtx) {
     let locked = false
     let timer = 0
 
-    const clear = () => scene.querySelectorAll('.tg-countitem').forEach(e => e.remove())
+    const clear = () => scene.querySelectorAll('.tg-countitem, .tg-countnum').forEach(e => e.remove())
     // A friend in the scene (Loco the cockatoo) who dances at every right answer.
     const friend = place.dancer
     scene.querySelector('.tg-dancer')?.remove()
@@ -1090,10 +1102,22 @@ export function createGames(ctx: GameCtx) {
       const marks = shuffle(CELLS).slice(0, answerTotal)
       scene.insertAdjacentHTML('beforeend', marks.map(([x, y], n) => {
         const it = n < eggCount ? pick(eggs) : pick(hens)
-        const wide = it.key.startsWith('hone') ? 17 : 7
-        return `<img class="tg-countitem" src="${esc(it.imageUrl ?? '')}" alt="" style="left:${x + (Math.random() * 4 - 2)}%;top:${y + (Math.random() * 4 - 2)}%;width:${wide}%">`
+        const wide = it.key.startsWith('hone') ? 17 : fx.play ? 9 : 7
+        return `<img class="tg-countitem${fx.play && !it.key.startsWith('hone') ? ' tg-countitem--tap' : ''}" src="${esc(it.imageUrl ?? '')}" alt="" style="left:${x + (Math.random() * 4 - 2)}%;top:${y + (Math.random() * 4 - 2)}%;width:${wide}%">`
       }).join(''))
       if (hideAfter) timer = window.setTimeout(clear, hideAfter)
+      // Winter: tapping an egg marks it and says its number («én, to, tre»), so a small child can count one by one.
+      if (fx.play) {
+        let counted = 0
+        const WORDS = [t('én', 'one'), t('to', 'two'), t('tre', 'three'), t('fire', 'four'), t('fem', 'five'), t('seks', 'six'), t('sju', 'seven'), t('åtte', 'eight'), t('ni', 'nine'), t('ti', 'ten')]
+        scene.querySelectorAll<HTMLImageElement>('.tg-countitem--tap').forEach(img => img.addEventListener('click', () => {
+          if (img.classList.contains('is-counted') || locked) return
+          img.classList.add('is-counted')
+          counted++
+          img.insertAdjacentHTML('afterend', `<span class="tg-countnum" style="left:${img.style.left};top:${img.style.top}">${counted}</span>`)
+          api.msg(WORDS[counted - 1] ?? String(counted), false)
+        }))
+      }
     }
     let eggCount = 0
     let henCount = 0
@@ -1105,7 +1129,7 @@ export function createGames(ctx: GameCtx) {
       answerTotal = eggCount + henCount
       kind = henCount && Math.random() < 0.5 ? 'hone' : 'egg'
       answer = kind === 'egg' ? eggCount : henCount
-      const q = kind === 'egg' ? t('Hvor mange egg er det?', 'How many eggs are there?') : t('Hvor mange høner er det?', 'How many hens are there?')
+      const q = kind === 'egg' ? (fx.play ? t('Hvor mange store egg har nissen tryllet fram?', 'How many big eggs has the nisse conjured up?') : t('Hvor mange egg er det?', 'How many eggs are there?')) : (fx.play ? t('Hvor mange store høner har nissen tryllet fram?', 'How many big hens has the nisse conjured up?') : t('Hvor mange høner er det?', 'How many hens are there?'))
       const top = Math.min(10, Math.max(biggest, answer) + 1)
       board.innerHTML = `
         <div class="tg-clue" id="tg-clue"><p>${esc(q)}</p>${sayBtn(q)}</div>
@@ -1151,6 +1175,10 @@ export function createGames(ctx: GameCtx) {
       },
       // Cross out about half of the wrong numbers.
       hint(step) {
+        // The youngest see everything all the time, so there is no «Vis en gang til» to point at.
+        if (step === 2 && !hideAfter) return kind === 'egg'
+          ? t('Trykk på de store eggene, ett og ett. Da teller vi sammen.', 'Tap the big eggs one by one. Then we count together.')
+          : t('Pek på de store hønene, én og én, og tell høyt.', 'Point at the big hens one by one and count aloud.')
         if (step !== 1) return null
         const wrongs = [...board.querySelectorAll<HTMLButtonElement>('.tg-num')].filter(b => b.dataset.n !== String(answer) && !b.classList.contains('is-dim'))
         if (wrongs.length < 2) return null
