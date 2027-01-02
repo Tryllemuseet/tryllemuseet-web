@@ -1,0 +1,4752 @@
+{
+  "season": "vinter",
+  "lang": "nb",
+  "names": {
+    "jente": "Tiril",
+    "gutt": "Trym",
+    "gard": "Tryllegården"
+  },
+  "lines": [
+    {
+      "id": "1we8a69",
+      "n": 1,
+      "who": "forteller",
+      "text": "Det er vinter på Årvoll gård. Her kaller vi den Tryllegården! Det ligger snø på tunet, dammen har frosset, og noen har lagt igjen votter og spor overalt. Tiril og Trym tror det bor en nisse her: en liten, gammel mann i grå vadmelsklær, med langt skjegg og rød topplue. Og de tror at han kan trylle! Midt på tunet står en snømann som ikke er ferdig. For hvert sted du hjelper nissen, kommer det en ny bit til snømannen. Når alt er på plass, får han hatt!",
+      "where": "Startsiden",
+      "kind": "intro",
+      "before": ""
+    },
+    {
+      "id": "01sy29l",
+      "n": 2,
+      "who": "forteller",
+      "text": "Hvor skal vi gå?",
+      "where": "Kartet",
+      "kind": "tilbakemelding",
+      "before": "Det er vinter på Årvoll gård. Her kaller vi den Tryllegården! Det ligger snø på tunet, dammen har frosset, og noen har lagt igjen votter og spor overalt. Tiril og Trym tror det bor en nisse her: en liten, gammel mann i grå vadmelsklær, med langt skjegg og rød topplue. Og de tror at han kan trylle! Midt på tunet står en snømann som ikke er ferdig. For hvert sted du hjelper nissen, kommer det en ny bit til snømannen. Når alt er på plass, får han hatt!"
+    },
+    {
+      "id": "11bv4h8",
+      "n": 3,
+      "who": "forteller",
+      "text": "Nok steder er besøkt! Nå mangler bare hatten.",
+      "where": "Kartet",
+      "kind": "tilbakemelding",
+      "before": "Hvor skal vi gå?"
+    },
+    {
+      "id": "1hchq1t",
+      "n": 4,
+      "who": "forteller",
+      "text": "Alle stedene er besøkt! Nå mangler bare hatten.",
+      "where": "Kartet",
+      "kind": "tilbakemelding",
+      "before": "Nok steder er besøkt! Nå mangler bare hatten."
+    },
+    {
+      "id": "07qs6iw",
+      "n": 5,
+      "who": "forteller",
+      "text": "Snømannen er ferdig, med hatt og det hele!",
+      "where": "Kartet",
+      "kind": "tilbakemelding",
+      "before": "Alle stedene er besøkt! Nå mangler bare hatten."
+    },
+    {
+      "id": "1w5db8q",
+      "n": 6,
+      "who": "forteller",
+      "text": "Du har hjulpet nissen på 0 av 5 steder. Besøk 5 for å åpne finalen.",
+      "where": "Kartet",
+      "kind": "teller",
+      "before": "Snømannen er ferdig, med hatt og det hele!"
+    },
+    {
+      "id": "0x6ch3f",
+      "n": 7,
+      "who": "forteller",
+      "text": "Du har hjulpet nissen på 1 av 5 steder. Besøk 5 for å åpne finalen.",
+      "where": "Kartet",
+      "kind": "teller",
+      "before": "Du har hjulpet nissen på 0 av 5 steder. Besøk 5 for å åpne finalen."
+    },
+    {
+      "id": "1w630y8",
+      "n": 8,
+      "who": "forteller",
+      "text": "Du har hjulpet nissen på 2 av 5 steder. Besøk 5 for å åpne finalen.",
+      "where": "Kartet",
+      "kind": "teller",
+      "before": "Du har hjulpet nissen på 1 av 5 steder. Besøk 5 for å åpne finalen."
+    },
+    {
+      "id": "0x6owg1",
+      "n": 9,
+      "who": "forteller",
+      "text": "Du har hjulpet nissen på 3 av 5 steder. Besøk 5 for å åpne finalen.",
+      "where": "Kartet",
+      "kind": "teller",
+      "before": "Du har hjulpet nissen på 2 av 5 steder. Besøk 5 for å åpne finalen."
+    },
+    {
+      "id": "159zdr2",
+      "n": 10,
+      "who": "forteller",
+      "text": "Du har hjulpet nissen på 4 av 5 steder. Besøk 5 for å åpne finalen.",
+      "where": "Kartet",
+      "kind": "teller",
+      "before": "Du har hjulpet nissen på 3 av 5 steder. Besøk 5 for å åpne finalen."
+    },
+    {
+      "id": "1ye1yii",
+      "n": 11,
+      "who": "forteller",
+      "text": "Du har hjulpet nissen på 0 av 8 steder. Besøk 8 for å åpne finalen.",
+      "where": "Kartet",
+      "kind": "teller",
+      "before": "Du har hjulpet nissen på 4 av 5 steder. Besøk 5 for å åpne finalen."
+    },
+    {
+      "id": "1bft6hv",
+      "n": 12,
+      "who": "forteller",
+      "text": "Du har hjulpet nissen på 1 av 8 steder. Besøk 8 for å åpne finalen.",
+      "where": "Kartet",
+      "kind": "teller",
+      "before": "Du har hjulpet nissen på 0 av 8 steder. Besøk 8 for å åpne finalen."
+    },
+    {
+      "id": "0vxn7q0",
+      "n": 13,
+      "who": "forteller",
+      "text": "Du har hjulpet nissen på 2 av 8 steder. Besøk 8 for å åpne finalen.",
+      "where": "Kartet",
+      "kind": "teller",
+      "before": "Du har hjulpet nissen på 1 av 8 steder. Besøk 8 for å åpne finalen."
+    },
+    {
+      "id": "0z8bvsh",
+      "n": 14,
+      "who": "forteller",
+      "text": "Du har hjulpet nissen på 3 av 8 steder. Besøk 8 for å åpne finalen.",
+      "where": "Kartet",
+      "kind": "teller",
+      "before": "Du har hjulpet nissen på 2 av 8 steder. Besøk 8 for å åpne finalen."
+    },
+    {
+      "id": "0a2328u",
+      "n": 15,
+      "who": "forteller",
+      "text": "Du har hjulpet nissen på 4 av 8 steder. Besøk 8 for å åpne finalen.",
+      "where": "Kartet",
+      "kind": "teller",
+      "before": "Du har hjulpet nissen på 3 av 8 steder. Besøk 8 for å åpne finalen."
+    },
+    {
+      "id": "1609vx3",
+      "n": 16,
+      "who": "forteller",
+      "text": "Du har hjulpet nissen på 5 av 8 steder. Besøk 8 for å åpne finalen.",
+      "where": "Kartet",
+      "kind": "teller",
+      "before": "Du har hjulpet nissen på 4 av 8 steder. Besøk 8 for å åpne finalen."
+    },
+    {
+      "id": "1s3g80c",
+      "n": 17,
+      "who": "forteller",
+      "text": "Du har hjulpet nissen på 6 av 8 steder. Besøk 8 for å åpne finalen.",
+      "where": "Kartet",
+      "kind": "teller",
+      "before": "Du har hjulpet nissen på 5 av 8 steder. Besøk 8 for å åpne finalen."
+    },
+    {
+      "id": "1q4ovxh",
+      "n": 18,
+      "who": "forteller",
+      "text": "Du har hjulpet nissen på 7 av 8 steder. Besøk 8 for å åpne finalen.",
+      "where": "Kartet",
+      "kind": "teller",
+      "before": "Du har hjulpet nissen på 6 av 8 steder. Besøk 8 for å åpne finalen."
+    },
+    {
+      "id": "0fwrhis",
+      "n": 19,
+      "who": "forteller",
+      "text": "Du har hjulpet nissen på 0 av 10 steder. Besøk 10 for å åpne finalen.",
+      "where": "Kartet",
+      "kind": "teller",
+      "before": "Du har hjulpet nissen på 7 av 8 steder. Besøk 8 for å åpne finalen."
+    },
+    {
+      "id": "09znb0h",
+      "n": 20,
+      "who": "forteller",
+      "text": "Du har hjulpet nissen på 1 av 10 steder. Besøk 10 for å åpne finalen.",
+      "where": "Kartet",
+      "kind": "teller",
+      "before": "Du har hjulpet nissen på 0 av 10 steder. Besøk 10 for å åpne finalen."
+    },
+    {
+      "id": "1fgcfcy",
+      "n": 21,
+      "who": "forteller",
+      "text": "Du har hjulpet nissen på 2 av 10 steder. Besøk 10 for å åpne finalen.",
+      "where": "Kartet",
+      "kind": "teller",
+      "before": "Du har hjulpet nissen på 1 av 10 steder. Besøk 10 for å åpne finalen."
+    },
+    {
+      "id": "1igds67",
+      "n": 22,
+      "who": "forteller",
+      "text": "Du har hjulpet nissen på 3 av 10 steder. Besøk 10 for å åpne finalen.",
+      "where": "Kartet",
+      "kind": "teller",
+      "before": "Du har hjulpet nissen på 2 av 10 steder. Besøk 10 for å åpne finalen."
+    },
+    {
+      "id": "1vzzd9k",
+      "n": 23,
+      "who": "forteller",
+      "text": "Du har hjulpet nissen på 4 av 10 steder. Besøk 10 for å åpne finalen.",
+      "where": "Kartet",
+      "kind": "teller",
+      "before": "Du har hjulpet nissen på 3 av 10 steder. Besøk 10 for å åpne finalen."
+    },
+    {
+      "id": "052z0p1",
+      "n": 24,
+      "who": "forteller",
+      "text": "Du har hjulpet nissen på 5 av 10 steder. Besøk 10 for å åpne finalen.",
+      "where": "Kartet",
+      "kind": "teller",
+      "before": "Du har hjulpet nissen på 4 av 10 steder. Besøk 10 for å åpne finalen."
+    },
+    {
+      "id": "1ajfv1y",
+      "n": 25,
+      "who": "forteller",
+      "text": "Du har hjulpet nissen på 6 av 10 steder. Besøk 10 for å åpne finalen.",
+      "where": "Kartet",
+      "kind": "teller",
+      "before": "Du har hjulpet nissen på 5 av 10 steder. Besøk 10 for å åpne finalen."
+    },
+    {
+      "id": "194kqo3",
+      "n": 26,
+      "who": "forteller",
+      "text": "Du har hjulpet nissen på 7 av 10 steder. Besøk 10 for å åpne finalen.",
+      "where": "Kartet",
+      "kind": "teller",
+      "before": "Du har hjulpet nissen på 6 av 10 steder. Besøk 10 for å åpne finalen."
+    },
+    {
+      "id": "0l1oqm4",
+      "n": 27,
+      "who": "forteller",
+      "text": "Du har hjulpet nissen på 8 av 10 steder. Besøk 10 for å åpne finalen.",
+      "where": "Kartet",
+      "kind": "teller",
+      "before": "Du har hjulpet nissen på 7 av 10 steder. Besøk 10 for å åpne finalen."
+    },
+    {
+      "id": "1ws5ckp",
+      "n": 28,
+      "who": "forteller",
+      "text": "Du har hjulpet nissen på 9 av 10 steder. Besøk 10 for å åpne finalen.",
+      "where": "Kartet",
+      "kind": "teller",
+      "before": "Du har hjulpet nissen på 8 av 10 steder. Besøk 10 for å åpne finalen."
+    },
+    {
+      "id": "0krzxyj",
+      "n": 29,
+      "who": "forteller",
+      "text": "Du har jo nøkkelen min! Vil du prøve 1 sted til?",
+      "where": "Kartet",
+      "kind": "teller",
+      "before": "Du har hjulpet nissen på 9 av 10 steder. Besøk 10 for å åpne finalen."
+    },
+    {
+      "id": "08gyn2v",
+      "n": 30,
+      "who": "forteller",
+      "text": "Du har jo nøkkelen min! Vil du prøve 2 steder til?",
+      "where": "Kartet",
+      "kind": "teller",
+      "before": "Du har jo nøkkelen min! Vil du prøve 1 sted til?"
+    },
+    {
+      "id": "1fh32r4",
+      "n": 31,
+      "who": "forteller",
+      "text": "Du har jo nøkkelen min! Vil du prøve 3 steder til?",
+      "where": "Kartet",
+      "kind": "teller",
+      "before": "Du har jo nøkkelen min! Vil du prøve 2 steder til?"
+    },
+    {
+      "id": "0ink49t",
+      "n": 32,
+      "who": "forteller",
+      "text": "Du har jo nøkkelen min! Vil du prøve 4 steder til?",
+      "where": "Kartet",
+      "kind": "teller",
+      "before": "Du har jo nøkkelen min! Vil du prøve 3 steder til?"
+    },
+    {
+      "id": "0fagyde",
+      "n": 33,
+      "who": "forteller",
+      "text": "Du har jo nøkkelen min! Vil du prøve 5 steder til?",
+      "where": "Kartet",
+      "kind": "teller",
+      "before": "Du har jo nøkkelen min! Vil du prøve 4 steder til?"
+    },
+    {
+      "id": "1a2ndzf",
+      "n": 34,
+      "who": "forteller",
+      "text": "Du har biter å sette på snømannen!",
+      "where": "Kartet",
+      "kind": "status",
+      "before": "Du har jo nøkkelen min! Vil du prøve 5 steder til?"
+    },
+    {
+      "id": "1wx802z",
+      "n": 35,
+      "who": "nisse",
+      "text": "Hvem har gått i snøen i natt? Det ligger ting igjen i sporene.",
+      "where": "Kartet: Tunet",
+      "kind": "invitasjon",
+      "before": "Du har biter å sette på snømannen!"
+    },
+    {
+      "id": "1go3xux",
+      "n": 36,
+      "who": "nisse",
+      "text": "Noen vil ha varm kakao, men jeg husker ikke rekkefølgen!",
+      "where": "Kartet: Fjøset",
+      "kind": "invitasjon",
+      "before": "Hvem har gått i snøen i natt? Det ligger ting igjen i sporene."
+    },
+    {
+      "id": "1v3wmje",
+      "n": 37,
+      "who": "nisse",
+      "text": "Fuglene lander én etter én. Husker du hvem som kom først?",
+      "where": "Kartet: Låven",
+      "kind": "invitasjon",
+      "before": "Noen vil ha varm kakao, men jeg husker ikke rekkefølgen!"
+    },
+    {
+      "id": "1c0ym9l",
+      "n": 38,
+      "who": "nisse",
+      "text": "En av sløyfene henger i en lang tråd. Hvilken er det?",
+      "where": "Kartet: Stallen",
+      "kind": "invitasjon",
+      "before": "Fuglene lander én etter én. Husker du hvem som kom først?"
+    },
+    {
+      "id": "1rqzlcu",
+      "n": 39,
+      "who": "nisse",
+      "text": "Noen har glemt en bit i mønsteret på brettet!",
+      "where": "Kartet: Bakstehuset",
+      "kind": "invitasjon",
+      "before": "En av sløyfene henger i en lang tråd. Hvilken er det?"
+    },
+    {
+      "id": "1vktp1q",
+      "n": 40,
+      "who": "nisse",
+      "text": "Halve strikkemønsteret er ferdig. Kan du strikke resten?",
+      "where": "Kartet: Stua",
+      "kind": "invitasjon",
+      "before": "Noen har glemt en bit i mønsteret på brettet!"
+    },
+    {
+      "id": "0wbp1ud",
+      "n": 41,
+      "who": "nisse",
+      "text": "Her er det noe som ikke hører hjemme i stabburet.",
+      "where": "Kartet: Stabburet",
+      "kind": "invitasjon",
+      "before": "Halve strikkemønsteret er ferdig. Kan du strikke resten?"
+    },
+    {
+      "id": "1ng80wb",
+      "n": 42,
+      "who": "nisse",
+      "text": "Det er mørkt på stien. Hjelper du meg å tenne lyktene?",
+      "where": "Kartet: Lyktestien",
+      "kind": "invitasjon",
+      "before": "Her er det noe som ikke hører hjemme i stabburet."
+    },
+    {
+      "id": "17qp6e3",
+      "n": 43,
+      "who": "nisse",
+      "text": "Hørte du melodien min? Kan du ringe den etter?",
+      "where": "Kartet: Klokketårnet",
+      "kind": "invitasjon",
+      "before": "Det er mørkt på stien. Hjelper du meg å tenne lyktene?"
+    },
+    {
+      "id": "0h2l21f",
+      "n": 44,
+      "who": "nisse",
+      "text": "Hvor ble det av haren? Jeg har en ledetråd.",
+      "where": "Kartet: Skogen",
+      "kind": "invitasjon",
+      "before": "Hørte du melodien min? Kan du ringe den etter?"
+    },
+    {
+      "id": "0gkwhaw",
+      "n": 45,
+      "who": "nisse",
+      "text": "Skyggen min har visst stukket av!",
+      "where": "Kartet: Porten",
+      "kind": "invitasjon",
+      "before": "Hvor ble det av haren? Jeg har en ledetråd."
+    },
+    {
+      "id": "0qx8qxw",
+      "n": 46,
+      "who": "nisse",
+      "text": "Jeg sveiver og sveiver. Hvor er kaninen?",
+      "where": "Kartet: Sykkelverkstedet",
+      "kind": "invitasjon",
+      "before": "Skyggen min har visst stukket av!"
+    },
+    {
+      "id": "1opd3gx",
+      "n": 47,
+      "who": "nisse",
+      "text": "Loco vil danse. Kan du hjelpe meg å telle først?",
+      "where": "Kartet: Fuglehuset",
+      "kind": "invitasjon",
+      "before": "Jeg sveiver og sveiver. Hvor er kaninen?"
+    },
+    {
+      "id": "0r1e9ld",
+      "n": 48,
+      "who": "nisse",
+      "text": "Jan tenker på et spillekort. Kan du lese tankene hans?",
+      "where": "Kartet: Tryllemuseet",
+      "kind": "invitasjon",
+      "before": "Loco vil danse. Kan du hjelpe meg å telle først?"
+    },
+    {
+      "id": "18kfgr8",
+      "n": 49,
+      "who": "nisse",
+      "text": "Noen har lagt kort fra aketuren med bildesiden ned.",
+      "where": "Kartet: Akebakken",
+      "kind": "invitasjon",
+      "before": "Jan tenker på et spillekort. Kan du lese tankene hans?"
+    },
+    {
+      "id": "1wqypak",
+      "n": 50,
+      "who": "nisse",
+      "text": "Isen er tykk nok i dag. Skal vi skjære ut en isblokk?",
+      "where": "Kartet: Isdammen",
+      "kind": "invitasjon",
+      "before": "Noen har lagt kort fra aketuren med bildesiden ned."
+    },
+    {
+      "id": "17ia35m",
+      "n": 51,
+      "who": "forteller",
+      "text": "Skal vi heller gjøre det sammen?",
+      "where": "Alle spill",
+      "kind": "tilbakemelding",
+      "before": "Isen er tykk nok i dag. Skal vi skjære ut en isblokk?"
+    },
+    {
+      "id": "16z6ftk",
+      "n": 52,
+      "who": "forteller",
+      "text": "Vi gjør det sammen! Se der det lyser. Trykk på det, så tar vi resten etterpå.",
+      "where": "Alle spill",
+      "kind": "hjelp",
+      "before": "Skal vi heller gjøre det sammen?"
+    },
+    {
+      "id": "12ntfy2",
+      "n": 53,
+      "who": "forteller",
+      "text": "Står du fast? Nissen kan hviske et hint, eller vi kan gjøre det sammen.",
+      "where": "Alle spill",
+      "kind": "hjelp",
+      "before": "Vi gjør det sammen! Se der det lyser. Trykk på det, så tar vi resten etterpå."
+    },
+    {
+      "id": "1m7z6uc",
+      "n": 54,
+      "who": "nisse",
+      "text": "Nissen har strøket over noen som ikke passer.",
+      "where": "Alle spill",
+      "kind": "hint 1",
+      "before": "Står du fast? Nissen kan hviske et hint, eller vi kan gjøre det sammen."
+    },
+    {
+      "id": "18f8gl9",
+      "n": 55,
+      "who": "forteller",
+      "text": "Se der det lyser!",
+      "where": "Alle spill",
+      "kind": "hjelp",
+      "before": "Nissen har strøket over noen som ikke passer."
+    },
+    {
+      "id": "15py6iw",
+      "n": 56,
+      "who": "jente",
+      "text": "Velkommen tilbake! Her er det alltid noe nytt å se hvis du ser nøye etter.",
+      "where": "Når barnet spiller et sted igjen",
+      "kind": "samtale",
+      "before": "Se der det lyser!"
+    },
+    {
+      "id": "09s27dt",
+      "n": 57,
+      "who": "gutt",
+      "text": "Nissen har vært her igjen. Han har flyttet litt på tingene!",
+      "where": "Når barnet spiller et sted igjen",
+      "kind": "samtale",
+      "before": "Velkommen tilbake! Her er det alltid noe nytt å se hvis du ser nøye etter."
+    },
+    {
+      "id": "0pmu68b",
+      "n": 58,
+      "who": "jente",
+      "text": "Én gang til? Du er blitt en ekte tryllekunstner!",
+      "where": "Når barnet spiller et sted igjen",
+      "kind": "samtale",
+      "before": "Nissen har vært her igjen. Han har flyttet litt på tingene!"
+    },
+    {
+      "id": "1iu8nts",
+      "n": 59,
+      "who": "gutt",
+      "text": "Flott! Det gikk enda bedre denne gangen.",
+      "where": "Når barnet spiller et sted igjen",
+      "kind": "samtale",
+      "before": "Én gang til? Du er blitt en ekte tryllekunstner!"
+    },
+    {
+      "id": "1lqgcv1",
+      "n": 60,
+      "who": "jente",
+      "text": "Det gikk som en lek!",
+      "where": "Når barnet spiller et sted igjen",
+      "kind": "samtale",
+      "before": "Flott! Det gikk enda bedre denne gangen."
+    },
+    {
+      "id": "1icdeyj",
+      "n": 61,
+      "who": "gutt",
+      "text": "Så flink du er! Nissen klapper i det skjulte.",
+      "where": "Når barnet spiller et sted igjen",
+      "kind": "samtale",
+      "before": "Det gikk som en lek!"
+    },
+    {
+      "id": "18o75tr",
+      "n": 62,
+      "who": "jente",
+      "text": "Se, Trym! Det har kommet masse snø i natt.",
+      "where": "Tunet",
+      "kind": "samtale",
+      "before": "Så flink du er! Nissen klapper i det skjulte."
+    },
+    {
+      "id": "1tbjok9",
+      "n": 63,
+      "who": "gutt",
+      "text": "Og noen har gått over tunet. Små fotspor, og tingene ligger igjen i snøen!",
+      "where": "Tunet",
+      "kind": "samtale",
+      "before": "Se, Trym! Det har kommet masse snø i natt."
+    },
+    {
+      "id": "0xsd4jk",
+      "n": 64,
+      "who": "gutt",
+      "text": "Vent! Se på de tre snøballene ved trappa. Den lille der blunket! Så du det? Trykk på en av dem.",
+      "where": "Tunet",
+      "kind": "samtale",
+      "before": "Og noen har gått over tunet. Små fotspor, og tingene ligger igjen i snøen!"
+    },
+    {
+      "id": "0lwccnl",
+      "n": 65,
+      "who": "jente",
+      "text": "Se! Den blunket til deg! Snøballene her er nok ikke helt vanlige.",
+      "where": "Tunet",
+      "kind": "svar når barnet velger «⚪ Den lille»",
+      "before": "Vent! Se på de tre snøballene ved trappa. Den lille der blunket! Så du det? Trykk på en av dem."
+    },
+    {
+      "id": "1ocazsl",
+      "n": 66,
+      "who": "jente",
+      "text": "Atsjo! Den nøs, og snøen føk! Den må ha blitt forkjølet.",
+      "where": "Tunet",
+      "kind": "svar når barnet velger «⚪ Den i midten»",
+      "before": "Se! Den blunket til deg! Snøballene her er nok ikke helt vanlige."
+    },
+    {
+      "id": "1g8t62s",
+      "n": 67,
+      "who": "jente",
+      "text": "Den ristet litt på seg. Kanskje den ler av oss?",
+      "where": "Tunet",
+      "kind": "svar når barnet velger «⚪ Den store»",
+      "before": "Atsjo! Den nøs, og snøen føk! Den må ha blitt forkjølet."
+    },
+    {
+      "id": "0lq8ho9",
+      "n": 68,
+      "who": "jente",
+      "text": "Jeg tror det er nissen. Hjelper du oss å finne det han har mistet?",
+      "where": "Tunet",
+      "kind": "samtale",
+      "before": "Den ristet litt på seg. Kanskje den ler av oss?"
+    },
+    {
+      "id": "10u5nsc",
+      "n": 69,
+      "who": "gutt",
+      "text": "Fint! Da leter vi sammen.",
+      "where": "Tunet",
+      "kind": "svar når barnet velger «Ja, jeg hjelper til!»",
+      "before": "Jeg tror det er nissen. Hjelper du oss å finne det han har mistet?"
+    },
+    {
+      "id": "004r50n",
+      "n": 70,
+      "who": "gutt",
+      "text": "Votten, og kanskje mye mer. Se godt etter i snøen!",
+      "where": "Tunet",
+      "kind": "svar når barnet velger «Hva har han mistet?»",
+      "before": "Fint! Da leter vi sammen."
+    },
+    {
+      "id": "02r5azu",
+      "n": 71,
+      "who": "nisse",
+      "text": "Votten min ligger vel et sted i snøen, og kanskje mer til. Snøen sluker alt, den.",
+      "where": "Tunet",
+      "kind": "samtale",
+      "before": "Votten, og kanskje mye mer. Se godt etter i snøen!"
+    },
+    {
+      "id": "070oqhv",
+      "n": 72,
+      "who": "gutt",
+      "text": "Skal vi følge sporene, eller se oss rundt først?",
+      "where": "Tunet",
+      "kind": "samtale",
+      "before": "Votten min ligger vel et sted i snøen, og kanskje mer til. Snøen sluker alt, den."
+    },
+    {
+      "id": "0iwbehk",
+      "n": 73,
+      "who": "jente",
+      "text": "Sporene går nedover i snøen. Det ligger noe i dem!",
+      "where": "Tunet",
+      "kind": "svar når barnet velger «👣 Følg sporene»",
+      "before": "Skal vi følge sporene, eller se oss rundt først?"
+    },
+    {
+      "id": "1j4js08",
+      "n": 74,
+      "who": "jente",
+      "text": "Bra! Se godt etter, både ved den røde veggen og langs gjerdet.",
+      "where": "Tunet",
+      "kind": "svar når barnet velger «👀 Se deg rundt»",
+      "before": "Sporene går nedover i snøen. Det ligger noe i dem!"
+    },
+    {
+      "id": "07le64m",
+      "n": 75,
+      "who": "forteller",
+      "text": "Finn alle tingene nissen har mistet i snøen.",
+      "where": "Tunet",
+      "kind": "oppgave",
+      "before": "Bra! Se godt etter, både ved den røde veggen og langs gjerdet."
+    },
+    {
+      "id": "0lm0q9r",
+      "n": 76,
+      "who": "forteller",
+      "text": "Du fant alt!",
+      "where": "Tunet",
+      "kind": "tilbakemelding",
+      "before": "Finn alle tingene nissen har mistet i snøen."
+    },
+    {
+      "id": "0lycdgn",
+      "n": 77,
+      "who": "forteller",
+      "text": "Fotsporene!",
+      "where": "Tunet",
+      "kind": "funnet",
+      "before": "Du fant alt!"
+    },
+    {
+      "id": "1pcx6y0",
+      "n": 78,
+      "who": "nisse",
+      "text": "Du har ikke funnet fotsporene ennå. Hvor vil du lete?",
+      "where": "Tunet",
+      "kind": "hint 1",
+      "before": "Fotsporene!"
+    },
+    {
+      "id": "03kyed6",
+      "n": 79,
+      "who": "nisse",
+      "text": "Se nede til venstre etter fotsporene.",
+      "where": "Tunet",
+      "kind": "hint 2",
+      "before": "Du har ikke funnet fotsporene ennå. Hvor vil du lete?"
+    },
+    {
+      "id": "179xr0y",
+      "n": 80,
+      "who": "forteller",
+      "text": "Votten!",
+      "where": "Tunet",
+      "kind": "funnet",
+      "before": "Se nede til venstre etter fotsporene."
+    },
+    {
+      "id": "0aomm0b",
+      "n": 81,
+      "who": "nisse",
+      "text": "Du har ikke funnet votten ennå. Hvor vil du lete?",
+      "where": "Tunet",
+      "kind": "hint 1",
+      "before": "Votten!"
+    },
+    {
+      "id": "1iuut4e",
+      "n": 82,
+      "who": "nisse",
+      "text": "Se nede til høyre etter votten.",
+      "where": "Tunet",
+      "kind": "hint 2",
+      "before": "Du har ikke funnet votten ennå. Hvor vil du lete?"
+    },
+    {
+      "id": "0c8q51y",
+      "n": 83,
+      "who": "forteller",
+      "text": "Kjelken!",
+      "where": "Tunet",
+      "kind": "funnet",
+      "before": "Se nede til høyre etter votten."
+    },
+    {
+      "id": "1eskd67",
+      "n": 84,
+      "who": "nisse",
+      "text": "Du har ikke funnet kjelken ennå. Hvor vil du lete?",
+      "where": "Tunet",
+      "kind": "hint 1",
+      "before": "Kjelken!"
+    },
+    {
+      "id": "1cvtg0f",
+      "n": 85,
+      "who": "nisse",
+      "text": "Se i midten etter kjelken.",
+      "where": "Tunet",
+      "kind": "hint 2",
+      "before": "Du har ikke funnet kjelken ennå. Hvor vil du lete?"
+    },
+    {
+      "id": "0zey6hs",
+      "n": 86,
+      "who": "forteller",
+      "text": "Skjerfet!",
+      "where": "Tunet",
+      "kind": "funnet",
+      "before": "Se i midten etter kjelken."
+    },
+    {
+      "id": "0j8z6b9",
+      "n": 87,
+      "who": "nisse",
+      "text": "Du har ikke funnet skjerfet ennå. Hvor vil du lete?",
+      "where": "Tunet",
+      "kind": "hint 1",
+      "before": "Skjerfet!"
+    },
+    {
+      "id": "00fgje9",
+      "n": 88,
+      "who": "nisse",
+      "text": "Se til venstre etter skjerfet.",
+      "where": "Tunet",
+      "kind": "hint 2",
+      "before": "Du har ikke funnet skjerfet ennå. Hvor vil du lete?"
+    },
+    {
+      "id": "0rvn8gx",
+      "n": 89,
+      "who": "forteller",
+      "text": "Lykta!",
+      "where": "Tunet",
+      "kind": "funnet",
+      "before": "Se til venstre etter skjerfet."
+    },
+    {
+      "id": "0d58t1i",
+      "n": 90,
+      "who": "nisse",
+      "text": "Du har ikke funnet lykta ennå. Hvor vil du lete?",
+      "where": "Tunet",
+      "kind": "hint 1",
+      "before": "Lykta!"
+    },
+    {
+      "id": "0fz116j",
+      "n": 91,
+      "who": "nisse",
+      "text": "Se nede til høyre etter lykta.",
+      "where": "Tunet",
+      "kind": "hint 2",
+      "before": "Du har ikke funnet lykta ennå. Hvor vil du lete?"
+    },
+    {
+      "id": "1mwlwt9",
+      "n": 92,
+      "who": "forteller",
+      "text": "Skiene!",
+      "where": "Tunet",
+      "kind": "funnet",
+      "before": "Se nede til høyre etter lykta."
+    },
+    {
+      "id": "0untk26",
+      "n": 93,
+      "who": "nisse",
+      "text": "Du har ikke funnet skiene ennå. Hvor vil du lete?",
+      "where": "Tunet",
+      "kind": "hint 1",
+      "before": "Skiene!"
+    },
+    {
+      "id": "16qgo80",
+      "n": 94,
+      "who": "nisse",
+      "text": "Se nede i midten etter skiene.",
+      "where": "Tunet",
+      "kind": "hint 2",
+      "before": "Du har ikke funnet skiene ennå. Hvor vil du lete?"
+    },
+    {
+      "id": "0liz8rc",
+      "n": 95,
+      "who": "forteller",
+      "text": "Gulrota!",
+      "where": "Tunet",
+      "kind": "funnet",
+      "before": "Se nede i midten etter skiene."
+    },
+    {
+      "id": "066kkf5",
+      "n": 96,
+      "who": "nisse",
+      "text": "Du har ikke funnet gulrota ennå. Hvor vil du lete?",
+      "where": "Tunet",
+      "kind": "hint 1",
+      "before": "Gulrota!"
+    },
+    {
+      "id": "12ztjc1",
+      "n": 97,
+      "who": "nisse",
+      "text": "Se nede til venstre etter gulrota.",
+      "where": "Tunet",
+      "kind": "hint 2",
+      "before": "Du har ikke funnet gulrota ennå. Hvor vil du lete?"
+    },
+    {
+      "id": "0x3g85n",
+      "n": 98,
+      "who": "forteller",
+      "text": "1 igjen.",
+      "where": "Tunet",
+      "kind": "tilbakemelding",
+      "before": "Se nede til venstre etter gulrota."
+    },
+    {
+      "id": "1bojwds",
+      "n": 99,
+      "who": "forteller",
+      "text": "2 igjen.",
+      "where": "Tunet",
+      "kind": "tilbakemelding",
+      "before": "1 igjen."
+    },
+    {
+      "id": "0vvcnv5",
+      "n": 100,
+      "who": "forteller",
+      "text": "3 igjen.",
+      "where": "Tunet",
+      "kind": "tilbakemelding",
+      "before": "2 igjen."
+    },
+    {
+      "id": "1wu5bge",
+      "n": 101,
+      "who": "forteller",
+      "text": "4 igjen.",
+      "where": "Tunet",
+      "kind": "tilbakemelding",
+      "before": "3 igjen."
+    },
+    {
+      "id": "15amlbb",
+      "n": 102,
+      "who": "forteller",
+      "text": "5 igjen.",
+      "where": "Tunet",
+      "kind": "tilbakemelding",
+      "before": "4 igjen."
+    },
+    {
+      "id": "1fulido",
+      "n": 103,
+      "who": "forteller",
+      "text": "6 igjen.",
+      "where": "Tunet",
+      "kind": "tilbakemelding",
+      "before": "5 igjen."
+    },
+    {
+      "id": "1su70yu",
+      "n": 104,
+      "who": "jente",
+      "text": "Bra sett! En tryllekunstner må se det ingen andre ser.",
+      "where": "Tunet",
+      "kind": "ferdig",
+      "pose": "jubler",
+      "before": "6 igjen."
+    },
+    {
+      "id": "19t81xh",
+      "n": 105,
+      "who": "forteller",
+      "text": "Visste du at …",
+      "where": "Tunet",
+      "kind": "tradisjon",
+      "before": "Bra sett! En tryllekunstner må se det ingen andre ser."
+    },
+    {
+      "id": "1lx7fpk",
+      "n": 106,
+      "who": "forteller",
+      "text": "Nissen er gårdens vokter hele året, ikke bare til jul. Han passer på dyra, også om vinteren.",
+      "where": "Tunet",
+      "kind": "tradisjon",
+      "before": "Visste du at …"
+    },
+    {
+      "id": "0b92zoo",
+      "n": 107,
+      "who": "forteller",
+      "text": "I gamle dager trodde folk at nissen holdt øye med gården i all slags vær. Var det kaldt og mørkt, tenkte man at han fulgte ekstra godt med.",
+      "where": "Tunet",
+      "kind": "tradisjon (lang)",
+      "before": "Nissen er gårdens vokter hele året, ikke bare til jul. Han passer på dyra, også om vinteren."
+    },
+    {
+      "id": "0m2smig",
+      "n": 108,
+      "who": "forteller",
+      "text": "Se farger med fingrene",
+      "where": "Tunet",
+      "kind": "triks: tittel",
+      "before": "I gamle dager trodde folk at nissen holdt øye med gården i all slags vær. Var det kaldt og mørkt, tenkte man at han fulgte ekstra godt med."
+    },
+    {
+      "id": "09f5chs",
+      "n": 109,
+      "who": "forteller",
+      "text": "En venn velger en fargestift i hemmelighet. Du kjenner bare på den med fingrene og røper hvilken farge det er!",
+      "where": "Tunet",
+      "kind": "triks: effekt",
+      "before": "Se farger med fingrene"
+    },
+    {
+      "id": "039cjvr",
+      "n": 110,
+      "who": "gutt",
+      "text": "Brrr, så kaldt det er ute! Alle dyra trenger noe varmt.",
+      "where": "Fjøset",
+      "kind": "samtale",
+      "before": "En venn velger en fargestift i hemmelighet. Du kjenner bare på den med fingrene og røper hvilken farge det er!"
+    },
+    {
+      "id": "1dvs8jv",
+      "n": 111,
+      "who": "jente",
+      "text": "Nissen vil ha varm kakao etter morgenstellet. Skal vi lage den til ham?",
+      "where": "Fjøset",
+      "kind": "samtale",
+      "before": "Brrr, så kaldt det er ute! Alle dyra trenger noe varmt."
+    },
+    {
+      "id": "0yncosj",
+      "n": 112,
+      "who": "gutt",
+      "text": "Det blir godt! Men først må vi få alt riktig, steg for steg.",
+      "where": "Fjøset",
+      "kind": "svar når barnet velger «Ja, vi lager kakao!»",
+      "before": "Nissen vil ha varm kakao etter morgenstellet. Skal vi lage den til ham?"
+    },
+    {
+      "id": "08wam3l",
+      "n": 113,
+      "who": "gutt",
+      "text": "Det har han, før alle andre. Nå fortjener han noe varmt.",
+      "where": "Fjøset",
+      "kind": "svar når barnet velger «Har nissen gjort morgenstellet?»",
+      "before": "Det blir godt! Men først må vi få alt riktig, steg for steg."
+    },
+    {
+      "id": "0kii4xw",
+      "n": 114,
+      "who": "nisse",
+      "text": "Kakao, sier du? Det sier jeg ikke nei til. Jeg har passet dyra her siden før bestefar ble født.",
+      "where": "Fjøset",
+      "kind": "samtale",
+      "before": "Det har han, før alle andre. Nå fortjener han noe varmt."
+    },
+    {
+      "id": "1160elg",
+      "n": 115,
+      "who": "gutt",
+      "text": "Da må vi gjøre alt i riktig rekkefølge. Kan du hjelpe oss?",
+      "where": "Fjøset",
+      "kind": "samtale",
+      "before": "Kakao, sier du? Det sier jeg ikke nei til. Jeg har passet dyra her siden før bestefar ble født."
+    },
+    {
+      "id": "03wtbos",
+      "n": 116,
+      "who": "forteller",
+      "text": "Trykk på det som skal skje først, så det neste, helt til kakaoen er ferdig.",
+      "where": "Fjøset",
+      "kind": "oppgave",
+      "before": "Da må vi gjøre alt i riktig rekkefølge. Kan du hjelpe oss?"
+    },
+    {
+      "id": "065bs4i",
+      "n": 117,
+      "who": "nisse",
+      "text": "Ingenting er på plass ennå. Hva skal skje aller først?",
+      "where": "Fjøset",
+      "kind": "hint 1",
+      "before": "Trykk på det som skal skje først, så det neste, helt til kakaoen er ferdig."
+    },
+    {
+      "id": "18nuxuk",
+      "n": 118,
+      "who": "gutt",
+      "text": "En snøball i kakaoen? Nei, da blir den jo kald! Den hører ikke hjemme her.",
+      "where": "Fjøset",
+      "kind": "feil svar",
+      "before": "Ingenting er på plass ennå. Hva skal skje aller først?"
+    },
+    {
+      "id": "15wev5r",
+      "n": 119,
+      "who": "gutt",
+      "text": "Salt i kakaoen? Fy da! Det hører ikke hjemme her.",
+      "where": "Fjøset",
+      "kind": "feil svar",
+      "before": "En snøball i kakaoen? Nei, da blir den jo kald! Den hører ikke hjemme her."
+    },
+    {
+      "id": "0zz1p97",
+      "n": 120,
+      "who": "nisse",
+      "text": "Nummer 1 er «hell melk i kjelen».",
+      "where": "Fjøset",
+      "kind": "hint 2",
+      "before": "Salt i kakaoen? Fy da! Det hører ikke hjemme her."
+    },
+    {
+      "id": "18q1dxh",
+      "n": 121,
+      "who": "nisse",
+      "text": "1 er på plass. Hva kommer som nummer 2?",
+      "where": "Fjøset",
+      "kind": "hint 1",
+      "before": "Nummer 1 er «hell melk i kjelen»."
+    },
+    {
+      "id": "0nthwmv",
+      "n": 122,
+      "who": "nisse",
+      "text": "Nummer 2 er «hell den varme drikken i koppen».",
+      "where": "Fjøset",
+      "kind": "hint 2",
+      "before": "1 er på plass. Hva kommer som nummer 2?"
+    },
+    {
+      "id": "1as6a1t",
+      "n": 123,
+      "who": "nisse",
+      "text": "2 er på plass. Hva kommer som nummer 3?",
+      "where": "Fjøset",
+      "kind": "hint 1",
+      "before": "Nummer 2 er «hell den varme drikken i koppen»."
+    },
+    {
+      "id": "0la7dye",
+      "n": 124,
+      "who": "nisse",
+      "text": "Nummer 3 er «bær koppen ut til nissen».",
+      "where": "Fjøset",
+      "kind": "hint 2",
+      "before": "2 er på plass. Hva kommer som nummer 3?"
+    },
+    {
+      "id": "11osffw",
+      "n": 125,
+      "who": "nisse",
+      "text": "Nummer 2 er «varm melken sakte».",
+      "where": "Fjøset",
+      "kind": "hint 2",
+      "before": "Nummer 3 er «bær koppen ut til nissen»."
+    },
+    {
+      "id": "03kw9p9",
+      "n": 126,
+      "who": "nisse",
+      "text": "Nummer 3 er «rør inn kakaopulver».",
+      "where": "Fjøset",
+      "kind": "hint 2",
+      "before": "Nummer 2 er «varm melken sakte»."
+    },
+    {
+      "id": "0fvf4k5",
+      "n": 127,
+      "who": "nisse",
+      "text": "3 er på plass. Hva kommer som nummer 4?",
+      "where": "Fjøset",
+      "kind": "hint 1",
+      "before": "Nummer 3 er «rør inn kakaopulver»."
+    },
+    {
+      "id": "0cyxeol",
+      "n": 128,
+      "who": "nisse",
+      "text": "Nummer 4 er «hell den varme drikken i koppen».",
+      "where": "Fjøset",
+      "kind": "hint 2",
+      "before": "3 er på plass. Hva kommer som nummer 4?"
+    },
+    {
+      "id": "173a78h",
+      "n": 129,
+      "who": "nisse",
+      "text": "4 er på plass. Hva kommer som nummer 5?",
+      "where": "Fjøset",
+      "kind": "hint 1",
+      "before": "Nummer 4 er «hell den varme drikken i koppen»."
+    },
+    {
+      "id": "0o0u57k",
+      "n": 130,
+      "who": "nisse",
+      "text": "Nummer 5 er «bær koppen ut til nissen».",
+      "where": "Fjøset",
+      "kind": "hint 2",
+      "before": "4 er på plass. Hva kommer som nummer 5?"
+    },
+    {
+      "id": "1yz37ve",
+      "n": 131,
+      "who": "nisse",
+      "text": "Nummer 5 er «legg en skje krem på toppen».",
+      "where": "Fjøset",
+      "kind": "hint 2",
+      "before": "Nummer 5 er «bær koppen ut til nissen»."
+    },
+    {
+      "id": "1rf2aad",
+      "n": 132,
+      "who": "nisse",
+      "text": "5 er på plass. Hva kommer som nummer 6?",
+      "where": "Fjøset",
+      "kind": "hint 1",
+      "before": "Nummer 5 er «legg en skje krem på toppen»."
+    },
+    {
+      "id": "0cwdg6r",
+      "n": 133,
+      "who": "nisse",
+      "text": "Nummer 6 er «bær koppen ut til nissen».",
+      "where": "Fjøset",
+      "kind": "hint 2",
+      "before": "5 er på plass. Hva kommer som nummer 6?"
+    },
+    {
+      "id": "1l88x8c",
+      "n": 134,
+      "who": "forteller",
+      "text": "Den tingen hører ikke hjemme her!",
+      "where": "Fjøset",
+      "kind": "tilbakemelding",
+      "before": "Nummer 6 er «bær koppen ut til nissen»."
+    },
+    {
+      "id": "0jv5duc",
+      "n": 135,
+      "who": "forteller",
+      "text": "Ikke helt ennå. Hva må skje før det?",
+      "where": "Fjøset",
+      "kind": "tilbakemelding",
+      "before": "Den tingen hører ikke hjemme her!"
+    },
+    {
+      "id": "1deu629",
+      "n": 136,
+      "who": "forteller",
+      "text": "Ferdig! Alt i riktig rekkefølge.",
+      "where": "Fjøset",
+      "kind": "tilbakemelding",
+      "before": "Ikke helt ennå. Hva må skje før det?"
+    },
+    {
+      "id": "0039yio",
+      "n": 137,
+      "who": "jente",
+      "text": "Nydelig kakao! En tryllekunstner gjør alltid klart i riktig rekkefølge.",
+      "where": "Fjøset",
+      "kind": "ferdig",
+      "pose": "jubler",
+      "before": "Ferdig! Alt i riktig rekkefølge."
+    },
+    {
+      "id": "00ihxqx",
+      "n": 138,
+      "who": "forteller",
+      "text": "Varm drikke etter en lang dag ute i kulda er koselig. Det gjelder både for barn og voksne.",
+      "where": "Fjøset",
+      "kind": "tradisjon",
+      "before": "Nydelig kakao! En tryllekunstner gjør alltid klart i riktig rekkefølge."
+    },
+    {
+      "id": "1t9ulwj",
+      "n": 139,
+      "who": "forteller",
+      "text": "På Årvoll gård er det kafé i fjøset, og der kan du ofte få noe godt å spise på kalde dager.",
+      "where": "Fjøset",
+      "kind": "tradisjon (lang)",
+      "before": "Varm drikke etter en lang dag ute i kulda er koselig. Det gjelder både for barn og voksne."
+    },
+    {
+      "id": "0sdvy2q",
+      "n": 140,
+      "who": "forteller",
+      "text": "Den svevende pappkoppen",
+      "where": "Fjøset",
+      "kind": "triks: tittel",
+      "before": "På Årvoll gård er det kafé i fjøset, og der kan du ofte få noe godt å spise på kalde dager."
+    },
+    {
+      "id": "1bs2qlg",
+      "n": 141,
+      "who": "forteller",
+      "text": "Du holder en pappkopp mellom hendene, og den svever fritt i luften!",
+      "where": "Fjøset",
+      "kind": "triks: effekt",
+      "before": "Den svevende pappkoppen"
+    },
+    {
+      "id": "05psxmt",
+      "n": 142,
+      "who": "jente",
+      "text": "Hysj! Det kommer fugler til fuglebrettet.",
+      "where": "Låven",
+      "kind": "samtale",
+      "before": "Du holder en pappkopp mellom hendene, og den svever fritt i luften!"
+    },
+    {
+      "id": "1hfie0q",
+      "n": 143,
+      "who": "gutt",
+      "text": "De trenger mat om vinteren, når alt er dekket av snø. De lander én og én.",
+      "where": "Låven",
+      "kind": "samtale",
+      "before": "Hysj! Det kommer fugler til fuglebrettet."
+    },
+    {
+      "id": "12ehtau",
+      "n": 144,
+      "who": "nisse",
+      "text": "Jeg strør frø hver morgen. Fuglene kjenner meg og tør å komme helt nær.",
+      "where": "Låven",
+      "kind": "samtale",
+      "before": "De trenger mat om vinteren, når alt er dekket av snø. De lander én og én."
+    },
+    {
+      "id": "0lr9sbz",
+      "n": 145,
+      "who": "jente",
+      "text": "Klarer du å huske rekkefølgen?",
+      "where": "Låven",
+      "kind": "samtale",
+      "before": "Jeg strør frø hver morgen. Fuglene kjenner meg og tør å komme helt nær."
+    },
+    {
+      "id": "0ae6kwl",
+      "n": 146,
+      "who": "forteller",
+      "text": "Se hvem som lander først. Trykk på fuglene i samme rekkefølge.",
+      "where": "Låven",
+      "kind": "oppgave",
+      "before": "Klarer du å huske rekkefølgen?"
+    },
+    {
+      "id": "0fkzyxv",
+      "n": 147,
+      "who": "nisse",
+      "text": "Si navnene høyt mens fuglene lander. Da er det lettere å huske.",
+      "where": "Låven",
+      "kind": "hint 1",
+      "before": "Se hvem som lander først. Trykk på fuglene i samme rekkefølge."
+    },
+    {
+      "id": "1pt241u",
+      "n": 148,
+      "who": "nisse",
+      "text": "Trykk på «Vis en gang til» og følg med på den første fuglen.",
+      "where": "Låven",
+      "kind": "hint 2",
+      "before": "Si navnene høyt mens fuglene lander. Da er det lettere å huske."
+    },
+    {
+      "id": "1mu9qsw",
+      "n": 149,
+      "who": "forteller",
+      "text": "Se nøye etter!",
+      "where": "Låven",
+      "kind": "tilbakemelding",
+      "before": "Trykk på «Vis en gang til» og følg med på den første fuglen."
+    },
+    {
+      "id": "0ucv793",
+      "n": 150,
+      "who": "forteller",
+      "text": "Din tur! Trykk i samme rekkefølge.",
+      "where": "Låven",
+      "kind": "tilbakemelding",
+      "before": "Se nøye etter!"
+    },
+    {
+      "id": "05ya18j",
+      "n": 151,
+      "who": "forteller",
+      "text": "Din tur! Denne gangen baklengs: den siste først.",
+      "where": "Låven",
+      "kind": "tilbakemelding",
+      "before": "Din tur! Trykk i samme rekkefølge."
+    },
+    {
+      "id": "00uh5tk",
+      "n": 152,
+      "who": "forteller",
+      "text": "Oi, det ble ikke helt riktig. Se en gang til!",
+      "where": "Låven",
+      "kind": "tilbakemelding",
+      "before": "Din tur! Denne gangen baklengs: den siste først."
+    },
+    {
+      "id": "03ti2wx",
+      "n": 153,
+      "who": "forteller",
+      "text": "Flott! Én runde til, litt lengre.",
+      "where": "Låven",
+      "kind": "tilbakemelding",
+      "before": "Oi, det ble ikke helt riktig. Se en gang til!"
+    },
+    {
+      "id": "1y1wgna",
+      "n": 154,
+      "who": "forteller",
+      "text": "Du husket alle sammen!",
+      "where": "Låven",
+      "kind": "tilbakemelding",
+      "before": "Flott! Én runde til, litt lengre."
+    },
+    {
+      "id": "173ejt9",
+      "n": 155,
+      "who": "jente",
+      "text": "Flott! Du holdt styr på alle fuglene. En tryllekunstner husker rekkefølgen.",
+      "where": "Låven",
+      "kind": "ferdig",
+      "pose": "jubler",
+      "before": "Du husket alle sammen!"
+    },
+    {
+      "id": "07iwjlk",
+      "n": 156,
+      "who": "forteller",
+      "text": "Mange setter ut frø og talg til småfuglene om vinteren. Da klarer de seg bedre i kulda.",
+      "where": "Låven",
+      "kind": "tradisjon",
+      "before": "Flott! Du holdt styr på alle fuglene. En tryllekunstner husker rekkefølgen."
+    },
+    {
+      "id": "159xohl",
+      "n": 157,
+      "who": "forteller",
+      "text": "Fuglene som blir igjen i Norge om vinteren, finner lite mat under snøen. Et fuglebrett med solsikkefrø og meiseboller gjør stor forskjell.",
+      "where": "Låven",
+      "kind": "tradisjon (lang)",
+      "before": "Mange setter ut frø og talg til småfuglene om vinteren. Da klarer de seg bedre i kulda."
+    },
+    {
+      "id": "19ehzi7",
+      "n": 158,
+      "who": "forteller",
+      "text": "Snøfnugget som blir helt",
+      "where": "Låven",
+      "kind": "triks: tittel",
+      "before": "Fuglene som blir igjen i Norge om vinteren, finner lite mat under snøen. Et fuglebrett med solsikkefrø og meiseboller gjør stor forskjell."
+    },
+    {
+      "id": "03xe0g2",
+      "n": 159,
+      "who": "forteller",
+      "text": "Du river et papirsnøfnugg i småbiter. Du blåser på bitene, og snøfnugget er helt igjen!",
+      "where": "Låven",
+      "kind": "triks: effekt",
+      "before": "Snøfnugget som blir helt"
+    },
+    {
+      "id": "1nqfjgs",
+      "n": 160,
+      "who": "gutt",
+      "text": "Her er det varmt og godt for Blakken! Men noen har hengt klær til tørk i stallen.",
+      "where": "Stallen",
+      "kind": "samtale",
+      "before": "Du river et papirsnøfnugg i småbiter. Du blåser på bitene, og snøfnugget er helt igjen!"
+    },
+    {
+      "id": "0xcoeii",
+      "n": 161,
+      "who": "jente",
+      "text": "Det er nissen. Han har knyttet en tråd til hver ting, så han finner dem igjen.",
+      "where": "Stallen",
+      "kind": "samtale",
+      "before": "Her er det varmt og godt for Blakken! Men noen har hengt klær til tørk i stallen."
+    },
+    {
+      "id": "0mn5ywh",
+      "n": 162,
+      "who": "nisse",
+      "text": "Jeg knytter tråd på tingene mine, ellers glemmer jeg hvor jeg la dem. Det er alderen, det.",
+      "where": "Stallen",
+      "kind": "samtale",
+      "before": "Det er nissen. Han har knyttet en tråd til hver ting, så han finner dem igjen."
+    },
+    {
+      "id": "10oihsx",
+      "n": 163,
+      "who": "nisse",
+      "text": "Gammel nok til å ha glemt det. Følg trådene, så blir du ikke like glemsom som meg!",
+      "where": "Stallen",
+      "kind": "svar når barnet velger «Hvor gammel er du?»",
+      "before": "Jeg knytter tråd på tingene mine, ellers glemmer jeg hvor jeg la dem. Det er alderen, det."
+    },
+    {
+      "id": "0kgu7cj",
+      "n": 164,
+      "who": "gutt",
+      "text": "Bra! Hold øynene på tråden hele veien.",
+      "where": "Stallen",
+      "kind": "svar når barnet velger «Jeg følger trådene!»",
+      "before": "Gammel nok til å ha glemt det. Følg trådene, så blir du ikke like glemsom som meg!"
+    },
+    {
+      "id": "1ohlpv9",
+      "n": 165,
+      "who": "gutt",
+      "text": "Men trådene går i kryss og krok. Kan du følge dem med øynene?",
+      "where": "Stallen",
+      "kind": "samtale",
+      "before": "Bra! Hold øynene på tråden hele veien."
+    },
+    {
+      "id": "0auj1h1",
+      "n": 166,
+      "who": "forteller",
+      "text": "Følg tråden fra sløyfa og helt ned. Trykk på riktig sløyfe.",
+      "where": "Stallen",
+      "kind": "oppgave",
+      "before": "Men trådene går i kryss og krok. Kan du følge dem med øynene?"
+    },
+    {
+      "id": "1c7xjp3",
+      "n": 167,
+      "who": "forteller",
+      "text": "Riktig! Én tråd til.",
+      "where": "Stallen",
+      "kind": "tilbakemelding",
+      "before": "Følg tråden fra sløyfa og helt ned. Trykk på riktig sløyfe."
+    },
+    {
+      "id": "0w1v2jv",
+      "n": 168,
+      "who": "forteller",
+      "text": "Riktig! Du fulgte alle trådene.",
+      "where": "Stallen",
+      "kind": "tilbakemelding",
+      "before": "Riktig! Én tråd til."
+    },
+    {
+      "id": "032j8eo",
+      "n": 169,
+      "who": "nisse",
+      "text": "Start nederst ved tingen, og følg tråden oppover i stedet.",
+      "where": "Stallen",
+      "kind": "hint 1",
+      "before": "Riktig! Du fulgte alle trådene."
+    },
+    {
+      "id": "0g9ddou",
+      "n": 170,
+      "who": "nisse",
+      "text": "Følg med fingeren på skjermen, sakte, gjennom alle kryssene.",
+      "where": "Stallen",
+      "kind": "hint 2",
+      "before": "Start nederst ved tingen, og følg tråden oppover i stedet."
+    },
+    {
+      "id": "1quy3ab",
+      "n": 171,
+      "who": "forteller",
+      "text": "Hvilken sløyfe har tråden som ender ved lua?",
+      "where": "Stallen",
+      "kind": "oppgave",
+      "before": "Følg med fingeren på skjermen, sakte, gjennom alle kryssene."
+    },
+    {
+      "id": "181s3f7",
+      "n": 172,
+      "who": "forteller",
+      "text": "Den tråden endte ved lua. Prøv en gang til!",
+      "where": "Stallen",
+      "kind": "tilbakemelding",
+      "before": "Hvilken sløyfe har tråden som ender ved lua?"
+    },
+    {
+      "id": "1ld9il9",
+      "n": 173,
+      "who": "forteller",
+      "text": "Hvilken sløyfe har tråden som ender ved votten?",
+      "where": "Stallen",
+      "kind": "oppgave",
+      "before": "Den tråden endte ved lua. Prøv en gang til!"
+    },
+    {
+      "id": "02a2zar",
+      "n": 174,
+      "who": "forteller",
+      "text": "Den tråden endte ved votten. Prøv en gang til!",
+      "where": "Stallen",
+      "kind": "tilbakemelding",
+      "before": "Hvilken sløyfe har tråden som ender ved votten?"
+    },
+    {
+      "id": "1u5llp7",
+      "n": 175,
+      "who": "forteller",
+      "text": "Hvilken sløyfe har tråden som ender ved skjerfet?",
+      "where": "Stallen",
+      "kind": "oppgave",
+      "before": "Den tråden endte ved votten. Prøv en gang til!"
+    },
+    {
+      "id": "0w0d8xh",
+      "n": 176,
+      "who": "forteller",
+      "text": "Den tråden endte ved skjerfet. Prøv en gang til!",
+      "where": "Stallen",
+      "kind": "tilbakemelding",
+      "before": "Hvilken sløyfe har tråden som ender ved skjerfet?"
+    },
+    {
+      "id": "0my4bd8",
+      "n": 177,
+      "who": "forteller",
+      "text": "Hvilken sløyfe har tråden som ender ved sokken?",
+      "where": "Stallen",
+      "kind": "oppgave",
+      "before": "Den tråden endte ved skjerfet. Prøv en gang til!"
+    },
+    {
+      "id": "0q3hwxe",
+      "n": 178,
+      "who": "forteller",
+      "text": "Den tråden endte ved sokken. Prøv en gang til!",
+      "where": "Stallen",
+      "kind": "tilbakemelding",
+      "before": "Hvilken sløyfe har tråden som ender ved sokken?"
+    },
+    {
+      "id": "177v5k9",
+      "n": 179,
+      "who": "forteller",
+      "text": "Hvilken sløyfe har tråden som ender ved garnnøstet?",
+      "where": "Stallen",
+      "kind": "oppgave",
+      "before": "Den tråden endte ved sokken. Prøv en gang til!"
+    },
+    {
+      "id": "1bw8j2r",
+      "n": 180,
+      "who": "forteller",
+      "text": "Den tråden endte ved garnnøstet. Prøv en gang til!",
+      "where": "Stallen",
+      "kind": "tilbakemelding",
+      "before": "Hvilken sløyfe har tråden som ender ved garnnøstet?"
+    },
+    {
+      "id": "1xrh0uk",
+      "n": 181,
+      "who": "forteller",
+      "text": "Hvilken sløyfe har tråden som ender ved støvelen?",
+      "where": "Stallen",
+      "kind": "oppgave",
+      "before": "Den tråden endte ved garnnøstet. Prøv en gang til!"
+    },
+    {
+      "id": "1p76gd2",
+      "n": 182,
+      "who": "forteller",
+      "text": "Den tråden endte ved støvelen. Prøv en gang til!",
+      "where": "Stallen",
+      "kind": "tilbakemelding",
+      "before": "Hvilken sløyfe har tråden som ender ved støvelen?"
+    },
+    {
+      "id": "1wz9nyd",
+      "n": 183,
+      "who": "jente",
+      "text": "Du mistet ikke tråden! En tryllekunstner følger med på én ting, selv når mye skjer.",
+      "where": "Stallen",
+      "kind": "ferdig",
+      "pose": "jubler",
+      "before": "Den tråden endte ved støvelen. Prøv en gang til!"
+    },
+    {
+      "id": "05x6dyd",
+      "n": 184,
+      "who": "forteller",
+      "text": "Hester må ha en varm, tørr stall og masse høy om vinteren. Før i tida trakk de også sleder over snøen.",
+      "where": "Stallen",
+      "kind": "tradisjon",
+      "before": "Du mistet ikke tråden! En tryllekunstner følger med på én ting, selv når mye skjer."
+    },
+    {
+      "id": "0vhz0nv",
+      "n": 185,
+      "who": "forteller",
+      "text": "Før bilene kom, var hesten viktig hele vinteren. Den trakk ved og varer på slede, og folk passet godt på den.",
+      "where": "Stallen",
+      "kind": "tradisjon (lang)",
+      "before": "Hester må ha en varm, tørr stall og masse høy om vinteren. Før i tida trakk de også sleder over snøen."
+    },
+    {
+      "id": "09wmy0o",
+      "n": 186,
+      "who": "forteller",
+      "text": "Tankeleser-votten",
+      "where": "Stallen",
+      "kind": "triks: tittel",
+      "before": "Før bilene kom, var hesten viktig hele vinteren. Den trakk ved og varer på slede, og folk passet godt på den."
+    },
+    {
+      "id": "14zy9ge",
+      "n": 187,
+      "who": "forteller",
+      "text": "Fem votter ligger på rekke. En venn peker på noen av dem, og til slutt er det bare én vott igjen. Du sier at du har lest tankene til vennen!",
+      "where": "Stallen",
+      "kind": "triks: effekt",
+      "before": "Tankeleser-votten"
+    },
+    {
+      "id": "0ojrrms",
+      "n": 188,
+      "who": "jente",
+      "text": "Mmm, det lukter nystekt! Her bakes det i dag.",
+      "where": "Bakstehuset",
+      "kind": "samtale",
+      "before": "Fem votter ligger på rekke. En venn peker på noen av dem, og til slutt er det bare én vott igjen. Du sier at du har lest tankene til vennen!"
+    },
+    {
+      "id": "1iph9tf",
+      "n": 189,
+      "who": "gutt",
+      "text": "Vafler, lapper og boller skal ligge i mønster i kurven. Men nissen har smakt på noen!",
+      "where": "Bakstehuset",
+      "kind": "samtale",
+      "before": "Mmm, det lukter nystekt! Her bakes det i dag."
+    },
+    {
+      "id": "1tmrtgq",
+      "n": 190,
+      "who": "nisse",
+      "text": "Jeg smakte bare på én. Eller to. Skjegget mitt luktet så godt av lefse.",
+      "where": "Bakstehuset",
+      "kind": "samtale",
+      "before": "Vafler, lapper og boller skal ligge i mønster i kurven. Men nissen har smakt på noen!"
+    },
+    {
+      "id": "1eee70v",
+      "n": 191,
+      "who": "jente",
+      "text": "Ser du hva som mangler?",
+      "where": "Bakstehuset",
+      "kind": "samtale",
+      "before": "Jeg smakte bare på én. Eller to. Skjegget mitt luktet så godt av lefse."
+    },
+    {
+      "id": "0yvr43l",
+      "n": 192,
+      "who": "forteller",
+      "text": "Se på mønsteret. Trykk på det som skal ligge i den tomme plassen.",
+      "where": "Bakstehuset",
+      "kind": "oppgave",
+      "before": "Ser du hva som mangler?"
+    },
+    {
+      "id": "1cwlnj1",
+      "n": 193,
+      "who": "nisse",
+      "text": "Si navnene høyt, som en regle. Da hører du mønsteret.",
+      "where": "Bakstehuset",
+      "kind": "hint 1",
+      "before": "Se på mønsteret. Trykk på det som skal ligge i den tomme plassen."
+    },
+    {
+      "id": "0ka71cy",
+      "n": 194,
+      "who": "nisse",
+      "text": "Se på de første i raden. Mønsteret begynner på nytt etter dem.",
+      "where": "Bakstehuset",
+      "kind": "hint 2",
+      "before": "Si navnene høyt, som en regle. Da hører du mønsteret."
+    },
+    {
+      "id": "0bz9gdq",
+      "n": 195,
+      "who": "forteller",
+      "text": "Ikke den. Si mønsteret høyt fra starten!",
+      "where": "Bakstehuset",
+      "kind": "tilbakemelding",
+      "before": "Se på de første i raden. Mønsteret begynner på nytt etter dem."
+    },
+    {
+      "id": "09tasjf",
+      "n": 196,
+      "who": "forteller",
+      "text": "Riktig! En ny rad.",
+      "where": "Bakstehuset",
+      "kind": "tilbakemelding",
+      "before": "Ikke den. Si mønsteret høyt fra starten!"
+    },
+    {
+      "id": "0v9qdek",
+      "n": 197,
+      "who": "forteller",
+      "text": "Alle kakene er på plass!",
+      "where": "Bakstehuset",
+      "kind": "tilbakemelding",
+      "before": "Riktig! En ny rad."
+    },
+    {
+      "id": "0e7owbx",
+      "n": 198,
+      "who": "jente",
+      "text": "Alt er på plass! En tryllekunstner ser mønsteret før alle andre.",
+      "where": "Bakstehuset",
+      "kind": "ferdig",
+      "pose": "jubler",
+      "before": "Alle kakene er på plass!"
+    },
+    {
+      "id": "1uebjyn",
+      "n": 199,
+      "who": "forteller",
+      "text": "I februar spiser mange fastelavnsboller med krem. Barna kler seg ut og slår katta ut av tønna.",
+      "where": "Bakstehuset",
+      "kind": "tradisjon",
+      "before": "Alt er på plass! En tryllekunstner ser mønsteret før alle andre."
+    },
+    {
+      "id": "0ul0g9j",
+      "n": 200,
+      "who": "forteller",
+      "text": "Vafler og lapper er hverdagsmat som alle liker. Lefse er flatbrød av potet som mange koser seg med, og skolebrød er en bolle med vaniljekrem og kokos.",
+      "where": "Bakstehuset",
+      "kind": "tradisjon (lang)",
+      "before": "I februar spiser mange fastelavnsboller med krem. Barna kler seg ut og slår katta ut av tønna."
+    },
+    {
+      "id": "1ltwpk9",
+      "n": 201,
+      "who": "forteller",
+      "text": "Kjeksen som vet svaret",
+      "where": "Bakstehuset",
+      "kind": "triks: tittel",
+      "before": "Vafler og lapper er hverdagsmat som alle liker. Lefse er flatbrød av potet som mange koser seg med, og skolebrød er en bolle med vaniljekrem og kokos."
+    },
+    {
+      "id": "012e6qe",
+      "n": 202,
+      "who": "forteller",
+      "text": "En venn tenker på et hemmelig tall og regner litt i hodet. Så løfter du på en kjeks. Under den ligger en lapp – med svaret!",
+      "where": "Bakstehuset",
+      "kind": "triks: effekt",
+      "before": "Kjeksen som vet svaret"
+    },
+    {
+      "id": "1fga1vm",
+      "n": 203,
+      "who": "gutt",
+      "text": "I stua sitter de og strikker varme luer og votter. Se, et mønster med ruter!",
+      "where": "Stua",
+      "kind": "samtale",
+      "before": "En venn tenker på et hemmelig tall og regner litt i hodet. Så løfter du på en kjeks. Under den ligger en lapp – med svaret!"
+    },
+    {
+      "id": "1dwhlbf",
+      "n": 204,
+      "who": "jente",
+      "text": "Nissen har begynt på en lue, men han rakk bare halve mønsteret.",
+      "where": "Stua",
+      "kind": "samtale",
+      "before": "I stua sitter de og strikker varme luer og votter. Se, et mønster med ruter!"
+    },
+    {
+      "id": "0h83e62",
+      "n": 205,
+      "who": "nisse",
+      "text": "Strikking er ikke min sterkeste side. Skjegget kommer stadig i veien.",
+      "where": "Stua",
+      "kind": "samtale",
+      "before": "Nissen har begynt på en lue, men han rakk bare halve mønsteret."
+    },
+    {
+      "id": "0gd16e4",
+      "n": 206,
+      "who": "nisse",
+      "text": "Takk, snille deg. Da slipper jeg å strikke skjegget fast i luen.",
+      "where": "Stua",
+      "kind": "svar når barnet velger «Jeg hjelper deg!»",
+      "before": "Strikking er ikke min sterkeste side. Skjegget kommer stadig i veien."
+    },
+    {
+      "id": "0d2e5xi",
+      "n": 207,
+      "who": "jente",
+      "text": "En varm lue med blå og hvite ruter. Den må bli lik på begge sider!",
+      "where": "Stua",
+      "kind": "svar når barnet velger «Hva slags lue blir det?»",
+      "before": "Takk, snille deg. Da slipper jeg å strikke skjegget fast i luen."
+    },
+    {
+      "id": "03m4ka0",
+      "n": 208,
+      "who": "gutt",
+      "text": "Den andre halvdelen skal strikkes speilvendt, som om du holder et speil ved midten. Kan du strikke den?",
+      "where": "Stua",
+      "kind": "samtale",
+      "before": "En varm lue med blå og hvite ruter. Den må bli lik på begge sider!"
+    },
+    {
+      "id": "0tapmdk",
+      "n": 209,
+      "who": "forteller",
+      "text": "Halve mønsteret er strikket. Trykk på rutene til høyre så de blir speilvendt av dem til venstre.",
+      "where": "Stua",
+      "kind": "oppgave",
+      "before": "Den andre halvdelen skal strikkes speilvendt, som om du holder et speil ved midten. Kan du strikke den?"
+    },
+    {
+      "id": "09ys18n",
+      "n": 210,
+      "who": "nisse",
+      "text": "Én rute stemmer ikke ennå.",
+      "where": "Stua",
+      "kind": "hint 1",
+      "before": "Halve mønsteret er strikket. Trykk på rutene til høyre så de blir speilvendt av dem til venstre."
+    },
+    {
+      "id": "034ml2k",
+      "n": 211,
+      "who": "nisse",
+      "text": "2 ruter stemmer ikke ennå.",
+      "where": "Stua",
+      "kind": "hint 1",
+      "before": "Én rute stemmer ikke ennå."
+    },
+    {
+      "id": "066bgit",
+      "n": 212,
+      "who": "nisse",
+      "text": "3 ruter stemmer ikke ennå.",
+      "where": "Stua",
+      "kind": "hint 1",
+      "before": "2 ruter stemmer ikke ennå."
+    },
+    {
+      "id": "1tsnf5i",
+      "n": 213,
+      "who": "nisse",
+      "text": "4 ruter stemmer ikke ennå.",
+      "where": "Stua",
+      "kind": "hint 1",
+      "before": "3 ruter stemmer ikke ennå."
+    },
+    {
+      "id": "1iqn5bz",
+      "n": 214,
+      "who": "nisse",
+      "text": "5 ruter stemmer ikke ennå.",
+      "where": "Stua",
+      "kind": "hint 1",
+      "before": "4 ruter stemmer ikke ennå."
+    },
+    {
+      "id": "08o0lk8",
+      "n": 215,
+      "who": "nisse",
+      "text": "6 ruter stemmer ikke ennå.",
+      "where": "Stua",
+      "kind": "hint 1",
+      "before": "5 ruter stemmer ikke ennå."
+    },
+    {
+      "id": "0x9adk1",
+      "n": 216,
+      "who": "nisse",
+      "text": "7 ruter stemmer ikke ennå.",
+      "where": "Stua",
+      "kind": "hint 1",
+      "before": "6 ruter stemmer ikke ennå."
+    },
+    {
+      "id": "1lz2qde",
+      "n": 217,
+      "who": "nisse",
+      "text": "8 ruter stemmer ikke ennå.",
+      "where": "Stua",
+      "kind": "hint 1",
+      "before": "7 ruter stemmer ikke ennå."
+    },
+    {
+      "id": "0gfdinv",
+      "n": 218,
+      "who": "nisse",
+      "text": "9 ruter stemmer ikke ennå.",
+      "where": "Stua",
+      "kind": "hint 1",
+      "before": "8 ruter stemmer ikke ennå."
+    },
+    {
+      "id": "0vtd1vz",
+      "n": 219,
+      "who": "nisse",
+      "text": "10 ruter stemmer ikke ennå.",
+      "where": "Stua",
+      "kind": "hint 1",
+      "before": "9 ruter stemmer ikke ennå."
+    },
+    {
+      "id": "1mqbhvq",
+      "n": 220,
+      "who": "nisse",
+      "text": "11 ruter stemmer ikke ennå.",
+      "where": "Stua",
+      "kind": "hint 1",
+      "before": "10 ruter stemmer ikke ennå."
+    },
+    {
+      "id": "0liwz75",
+      "n": 221,
+      "who": "nisse",
+      "text": "12 ruter stemmer ikke ennå.",
+      "where": "Stua",
+      "kind": "hint 1",
+      "before": "11 ruter stemmer ikke ennå."
+    },
+    {
+      "id": "0djqkqg",
+      "n": 222,
+      "who": "nisse",
+      "text": "13 ruter stemmer ikke ennå.",
+      "where": "Stua",
+      "kind": "hint 1",
+      "before": "12 ruter stemmer ikke ennå."
+    },
+    {
+      "id": "05l3vo9",
+      "n": 223,
+      "who": "nisse",
+      "text": "Se nøye på rad 1 ovenfra.",
+      "where": "Stua",
+      "kind": "hint 2",
+      "before": "13 ruter stemmer ikke ennå."
+    },
+    {
+      "id": "05gxsyy",
+      "n": 224,
+      "who": "nisse",
+      "text": "Se nøye på rad 2 ovenfra.",
+      "where": "Stua",
+      "kind": "hint 2",
+      "before": "Se nøye på rad 1 ovenfra."
+    },
+    {
+      "id": "0zpc3s3",
+      "n": 225,
+      "who": "nisse",
+      "text": "Se nøye på rad 3 ovenfra.",
+      "where": "Stua",
+      "kind": "hint 2",
+      "before": "Se nøye på rad 2 ovenfra."
+    },
+    {
+      "id": "0oh01ng",
+      "n": 226,
+      "who": "nisse",
+      "text": "Se nøye på rad 4 ovenfra.",
+      "where": "Stua",
+      "kind": "hint 2",
+      "before": "Se nøye på rad 3 ovenfra."
+    },
+    {
+      "id": "1sx4w8t",
+      "n": 227,
+      "who": "nisse",
+      "text": "Se nøye på rad 5 ovenfra.",
+      "where": "Stua",
+      "kind": "hint 2",
+      "before": "Se nøye på rad 4 ovenfra."
+    },
+    {
+      "id": "1x391jy",
+      "n": 228,
+      "who": "nisse",
+      "text": "Se nøye på rad 6 ovenfra.",
+      "where": "Stua",
+      "kind": "hint 2",
+      "before": "Se nøye på rad 5 ovenfra."
+    },
+    {
+      "id": "1adv511",
+      "n": 229,
+      "who": "forteller",
+      "text": "Tegn den andre halvdelen speilvendt, som i et speil.",
+      "where": "Stua",
+      "kind": "tilbakemelding",
+      "before": "Se nøye på rad 6 ovenfra."
+    },
+    {
+      "id": "1hqbrcm",
+      "n": 230,
+      "who": "forteller",
+      "text": "Speilvendt, helt riktig! Nå en litt større.",
+      "where": "Stua",
+      "kind": "tilbakemelding",
+      "before": "Tegn den andre halvdelen speilvendt, som i et speil."
+    },
+    {
+      "id": "1cmplk9",
+      "n": 231,
+      "who": "forteller",
+      "text": "Speilvendt, helt riktig!",
+      "where": "Stua",
+      "kind": "tilbakemelding",
+      "before": "Speilvendt, helt riktig! Nå en litt større."
+    },
+    {
+      "id": "0nhf2mr",
+      "n": 232,
+      "who": "jente",
+      "text": "For et fint mønster! En tryllekunstner har tålmodige fingre.",
+      "where": "Stua",
+      "kind": "ferdig",
+      "pose": "jubler",
+      "before": "Speilvendt, helt riktig!"
+    },
+    {
+      "id": "0bs5xnz",
+      "n": 233,
+      "who": "forteller",
+      "text": "Å strikke er en gammel måte å lage varme klær på. Norske strikkemønstre er kjent over hele verden.",
+      "where": "Stua",
+      "kind": "tradisjon",
+      "before": "For et fint mønster! En tryllekunstner har tålmodige fingre."
+    },
+    {
+      "id": "1tfo857",
+      "n": 234,
+      "who": "forteller",
+      "text": "Før i tida strikket folk det meste av klærne selv. Luer, votter og gensere holdt dem varme om vinteren. På Tryllegården kan du finne Strikkeloftet.",
+      "where": "Stua",
+      "kind": "tradisjon (lang)",
+      "before": "Å strikke er en gammel måte å lage varme klær på. Norske strikkemønstre er kjent over hele verden."
+    },
+    {
+      "id": "0dzi069",
+      "n": 235,
+      "who": "forteller",
+      "text": "Knuten som forsvinner",
+      "where": "Stua",
+      "kind": "triks: tittel",
+      "before": "Før i tida strikket folk det meste av klærne selv. Luer, votter og gensere holdt dem varme om vinteren. På Tryllegården kan du finne Strikkeloftet."
+    },
+    {
+      "id": "01gpmb5",
+      "n": 236,
+      "who": "forteller",
+      "text": "Du lager en knute på et garn og viser den fram. Så blåser du på knuten og drar i endene, og knuten er borte!",
+      "where": "Stua",
+      "kind": "triks: effekt",
+      "before": "Knuten som forsvinner"
+    },
+    {
+      "id": "006aftl",
+      "n": 237,
+      "who": "jente",
+      "text": "Her på stabburet står maten som skal vare hele vinteren.",
+      "where": "Stabburet",
+      "kind": "samtale",
+      "before": "Du lager en knute på et garn og viser den fram. Så blåser du på knuten og drar i endene, og knuten er borte!"
+    },
+    {
+      "id": "0sg3xwe",
+      "n": 238,
+      "who": "gutt",
+      "text": "Men noen har satt noe på feil sted! Nissen pleier å stikke innom og rote med ting.",
+      "where": "Stabburet",
+      "kind": "samtale",
+      "before": "Her på stabburet står maten som skal vare hele vinteren."
+    },
+    {
+      "id": "15tq5cb",
+      "n": 239,
+      "who": "nisse",
+      "text": "Hi hi! Det er bare for å holde dere våkne.",
+      "where": "Stabburet",
+      "kind": "samtale",
+      "before": "Men noen har satt noe på feil sted! Nissen pleier å stikke innom og rote med ting."
+    },
+    {
+      "id": "08n4og7",
+      "n": 240,
+      "who": "jente",
+      "text": "Se på tingene, og finn den som ikke hører hjemme i stabburet.",
+      "where": "Stabburet",
+      "kind": "samtale",
+      "before": "Hi hi! Det er bare for å holde dere våkne."
+    },
+    {
+      "id": "0qkd67k",
+      "n": 241,
+      "who": "forteller",
+      "text": "Én av tingene hører ikke hjemme i stabburet. Trykk på den.",
+      "where": "Stabburet",
+      "kind": "oppgave",
+      "before": "Se på tingene, og finn den som ikke hører hjemme i stabburet."
+    },
+    {
+      "id": "194fndu",
+      "n": 242,
+      "who": "nisse",
+      "text": "Maten står i stabburet. Hva er ikke mat?",
+      "where": "Stabburet",
+      "kind": "hint 2",
+      "before": "Én av tingene hører ikke hjemme i stabburet. Trykk på den."
+    },
+    {
+      "id": "0g2b5kp",
+      "n": 243,
+      "who": "forteller",
+      "text": "Hva hører ikke hjemme her?",
+      "where": "Stabburet",
+      "kind": "tilbakemelding",
+      "before": "Maten står i stabburet. Hva er ikke mat?"
+    },
+    {
+      "id": "1tvwk72",
+      "n": 244,
+      "who": "forteller",
+      "text": "Du fant alle som ikke hørte hjemme!",
+      "where": "Stabburet",
+      "kind": "tilbakemelding",
+      "before": "Hva hører ikke hjemme her?"
+    },
+    {
+      "id": "0tyda9x",
+      "n": 245,
+      "who": "jente",
+      "text": "Godt sett! En tryllekunstner legger merke til det som ikke passer inn.",
+      "where": "Stabburet",
+      "kind": "ferdig",
+      "pose": "jubler",
+      "before": "Du fant alle som ikke hørte hjemme!"
+    },
+    {
+      "id": "0djw05w",
+      "n": 246,
+      "who": "forteller",
+      "text": "På stabburet oppbevarte gården maten gjennom vinteren. Huset står på stolper, så musene ikke kommer seg inn.",
+      "where": "Stabburet",
+      "kind": "tradisjon",
+      "before": "Godt sett! En tryllekunstner legger merke til det som ikke passer inn."
+    },
+    {
+      "id": "15bpcec",
+      "n": 247,
+      "who": "forteller",
+      "text": "Sylte, saft, tørket frukt og kornvarer ble lagret her. Maten måtte vare til våren, så ingenting fikk gå til spille.",
+      "where": "Stabburet",
+      "kind": "tradisjon (lang)",
+      "before": "På stabburet oppbevarte gården maten gjennom vinteren. Huset står på stolper, så musene ikke kommer seg inn."
+    },
+    {
+      "id": "07aacnz",
+      "n": 248,
+      "who": "forteller",
+      "text": "Bananen som skjærer seg selv",
+      "where": "Stabburet",
+      "kind": "triks: tittel",
+      "before": "Sylte, saft, tørket frukt og kornvarer ble lagret her. Maten måtte vare til våren, så ingenting fikk gå til spille."
+    },
+    {
+      "id": "0spanig",
+      "n": 249,
+      "who": "forteller",
+      "text": "En venn skreller en banan, og den faller ut av skallet i ferdige, jevne skiver. Du har bare skåret den i luften med en usynlig kniv! Øv på dette trikset sammen med en voksen.",
+      "where": "Stabburet",
+      "kind": "triks: effekt",
+      "before": "Bananen som skjærer seg selv"
+    },
+    {
+      "id": "1f56u9d",
+      "n": 250,
+      "who": "gutt",
+      "text": "Om vinteren blir det mørkt tidlig. Da tenner vi lyktene langs stien.",
+      "where": "Lyktestien",
+      "kind": "samtale",
+      "before": "En venn skreller en banan, og den faller ut av skallet i ferdige, jevne skiver. Du har bare skåret den i luften med en usynlig kniv! Øv på dette trikset sammen med en voksen."
+    },
+    {
+      "id": "077lyxi",
+      "n": 251,
+      "who": "jente",
+      "text": "Men nissen har tullet med dem. Noen lykter henger sammen!",
+      "where": "Lyktestien",
+      "kind": "samtale",
+      "before": "Om vinteren blir det mørkt tidlig. Da tenner vi lyktene langs stien."
+    },
+    {
+      "id": "10xkipk",
+      "n": 252,
+      "who": "nisse",
+      "text": "Det var ikke meg. Vel, kanskje litt meg.",
+      "where": "Lyktestien",
+      "kind": "samtale",
+      "before": "Men nissen har tullet med dem. Noen lykter henger sammen!"
+    },
+    {
+      "id": "1gsjyr3",
+      "n": 253,
+      "who": "gutt",
+      "text": "Klarer du å få alle til å lyse samtidig?",
+      "where": "Lyktestien",
+      "kind": "samtale",
+      "before": "Det var ikke meg. Vel, kanskje litt meg."
+    },
+    {
+      "id": "0lqnyb3",
+      "n": 254,
+      "who": "forteller",
+      "text": "Trykk på lyktene til alle lyser.",
+      "where": "Lyktestien",
+      "kind": "oppgave",
+      "before": "Klarer du å få alle til å lyse samtidig?"
+    },
+    {
+      "id": "0bmg1uh",
+      "n": 255,
+      "who": "nisse",
+      "text": "Se på tallene under lyktene. Begynn med det minste.",
+      "where": "Lyktestien",
+      "kind": "hint 1",
+      "before": "Trykk på lyktene til alle lyser."
+    },
+    {
+      "id": "0a4cqcq",
+      "n": 256,
+      "who": "nisse",
+      "text": "Trykk på én lykt og se nøye etter hvilke som forandrer seg.",
+      "where": "Lyktestien",
+      "kind": "hint 1",
+      "before": "Se på tallene under lyktene. Begynn med det minste."
+    },
+    {
+      "id": "0ad7ny3",
+      "n": 257,
+      "who": "nisse",
+      "text": "Noen ganger må du slukke en lykt for å få tent en annen.",
+      "where": "Lyktestien",
+      "kind": "hint 2",
+      "before": "Trykk på én lykt og se nøye etter hvilke som forandrer seg."
+    },
+    {
+      "id": "1v3u5nf",
+      "n": 258,
+      "who": "forteller",
+      "text": "Først lykt nummer 1. Én lykt om gangen!",
+      "where": "Lyktestien",
+      "kind": "tilbakemelding",
+      "before": "Noen ganger må du slukke en lykt for å få tent en annen."
+    },
+    {
+      "id": "15y8vfa",
+      "n": 259,
+      "who": "forteller",
+      "text": "Først lykt nummer 2. Én lykt om gangen!",
+      "where": "Lyktestien",
+      "kind": "tilbakemelding",
+      "before": "Først lykt nummer 1. Én lykt om gangen!"
+    },
+    {
+      "id": "07daz2t",
+      "n": 260,
+      "who": "forteller",
+      "text": "Først lykt nummer 3. Én lykt om gangen!",
+      "where": "Lyktestien",
+      "kind": "tilbakemelding",
+      "before": "Først lykt nummer 2. Én lykt om gangen!"
+    },
+    {
+      "id": "1rmlts8",
+      "n": 261,
+      "who": "nisse",
+      "text": "Nå er det lykt nummer 1 sin tur.",
+      "where": "Lyktestien",
+      "kind": "hint 2",
+      "before": "Først lykt nummer 3. Én lykt om gangen!"
+    },
+    {
+      "id": "1vwg8nj",
+      "n": 262,
+      "who": "nisse",
+      "text": "Nå er det lykt nummer 2 sin tur.",
+      "where": "Lyktestien",
+      "kind": "hint 2",
+      "before": "Nå er det lykt nummer 1 sin tur."
+    },
+    {
+      "id": "0wo0mqy",
+      "n": 263,
+      "who": "nisse",
+      "text": "Nå er det lykt nummer 3 sin tur.",
+      "where": "Lyktestien",
+      "kind": "hint 2",
+      "before": "Nå er det lykt nummer 2 sin tur."
+    },
+    {
+      "id": "0o95pah",
+      "n": 264,
+      "who": "nisse",
+      "text": "Nå er det lykt nummer 4 sin tur.",
+      "where": "Lyktestien",
+      "kind": "hint 2",
+      "before": "Nå er det lykt nummer 3 sin tur."
+    },
+    {
+      "id": "0f23ubn",
+      "n": 265,
+      "who": "forteller",
+      "text": "Den lyser allerede.",
+      "where": "Lyktestien",
+      "kind": "tilbakemelding",
+      "before": "Nå er det lykt nummer 4 sin tur."
+    },
+    {
+      "id": "1ilrrct",
+      "n": 266,
+      "who": "forteller",
+      "text": "Alle lyser! Nissen tuller til lyktene en gang til.",
+      "where": "Lyktestien",
+      "kind": "tilbakemelding",
+      "before": "Den lyser allerede."
+    },
+    {
+      "id": "1e6gom7",
+      "n": 267,
+      "who": "forteller",
+      "text": "Alle lyktene lyser!",
+      "where": "Lyktestien",
+      "kind": "tilbakemelding",
+      "before": "Alle lyser! Nissen tuller til lyktene en gang til."
+    },
+    {
+      "id": "009dxt5",
+      "n": 268,
+      "who": "jente",
+      "text": "Nå lyser hele stien! En tryllekunstner tenker ett steg fram.",
+      "where": "Lyktestien",
+      "kind": "ferdig",
+      "pose": "jubler",
+      "before": "Alle lyktene lyser!"
+    },
+    {
+      "id": "19nepgw",
+      "n": 269,
+      "who": "forteller",
+      "text": "Om vinteren er det mørkt i mange timer. Lykter og lys gjør det trygt og hyggelig å gå ute.",
+      "where": "Lyktestien",
+      "kind": "tradisjon",
+      "before": "Nå lyser hele stien! En tryllekunstner tenker ett steg fram."
+    },
+    {
+      "id": "1psrgjt",
+      "n": 270,
+      "who": "forteller",
+      "text": "I Norge er det lite dagslys i desember og januar. Derfor setter mange ut lykter og lyskjeder, så mørketida blir koseligere.",
+      "where": "Lyktestien",
+      "kind": "tradisjon (lang)",
+      "before": "Om vinteren er det mørkt i mange timer. Lykter og lys gjør det trygt og hyggelig å gå ute."
+    },
+    {
+      "id": "112eck0",
+      "n": 271,
+      "who": "forteller",
+      "text": "Kulene i papirkoppene",
+      "where": "Lyktestien",
+      "kind": "triks: tittel",
+      "before": "I Norge er det lite dagslys i desember og januar. Derfor setter mange ut lykter og lyskjeder, så mørketida blir koseligere."
+    },
+    {
+      "id": "0msm6as",
+      "n": 272,
+      "who": "forteller",
+      "text": "Du legger en liten kule på en kopp og setter to kopper oppå. Du banker på toppen, og kula ligger på bordet, rett gjennom bunnen!",
+      "where": "Lyktestien",
+      "kind": "triks: effekt",
+      "before": "Kulene i papirkoppene"
+    },
+    {
+      "id": "0l5ypvw",
+      "n": 273,
+      "who": "jente",
+      "text": "Hører du det? Noen har ringt med bjellene i klokketårnet!",
+      "where": "Klokketårnet",
+      "kind": "samtale",
+      "before": "Du legger en liten kule på en kopp og setter to kopper oppå. Du banker på toppen, og kula ligger på bordet, rett gjennom bunnen!"
+    },
+    {
+      "id": "1iend3u",
+      "n": 274,
+      "who": "gutt",
+      "text": "Det er sledebjellene, de fra sledeturene. Nissen øver i hemmelighet.",
+      "where": "Klokketårnet",
+      "kind": "samtale",
+      "before": "Hører du det? Noen har ringt med bjellene i klokketårnet!"
+    },
+    {
+      "id": "00j5vfn",
+      "n": 275,
+      "who": "nisse",
+      "text": "Ikke si det til noen! Jeg øver til neste sledetur.",
+      "where": "Klokketårnet",
+      "kind": "samtale",
+      "before": "Det er sledebjellene, de fra sledeturene. Nissen øver i hemmelighet."
+    },
+    {
+      "id": "1kz05x3",
+      "n": 276,
+      "who": "jente",
+      "text": "Klarer du å huske hvilken bjelle som ringte først, og hvilken som kom etterpå?",
+      "where": "Klokketårnet",
+      "kind": "samtale",
+      "before": "Ikke si det til noen! Jeg øver til neste sledetur."
+    },
+    {
+      "id": "06ya7du",
+      "n": 277,
+      "who": "forteller",
+      "text": "Se hvilken bjelle som ringer først. Trykk på bjellene i samme rekkefølge.",
+      "where": "Klokketårnet",
+      "kind": "oppgave",
+      "before": "Klarer du å huske hvilken bjelle som ringte først, og hvilken som kom etterpå?"
+    },
+    {
+      "id": "0xa86bu",
+      "n": 278,
+      "who": "nisse",
+      "text": "Si fargene høyt mens bjellene ringer: gull, grønn, rød …",
+      "where": "Klokketårnet",
+      "kind": "hint 1",
+      "before": "Se hvilken bjelle som ringer først. Trykk på bjellene i samme rekkefølge."
+    },
+    {
+      "id": "0cfh0m7",
+      "n": 279,
+      "who": "nisse",
+      "text": "Trykk på «Vis en gang til» og følg med på den første bjella.",
+      "where": "Klokketårnet",
+      "kind": "hint 2",
+      "before": "Si fargene høyt mens bjellene ringer: gull, grønn, rød …"
+    },
+    {
+      "id": "1nidd1y",
+      "n": 280,
+      "who": "jente",
+      "text": "For en hukommelse! En tryllekunstner husker rekkefølgen, selv når mye skjer.",
+      "where": "Klokketårnet",
+      "kind": "ferdig",
+      "pose": "jubler",
+      "before": "Trykk på «Vis en gang til» og følg med på den første bjella."
+    },
+    {
+      "id": "0mpvu73",
+      "n": 281,
+      "who": "forteller",
+      "text": "Før i tida hadde hester bjeller på selen når de trakk sleden. Da hørte alle at du kom, selv i snøfokk.",
+      "where": "Klokketårnet",
+      "kind": "tradisjon",
+      "before": "For en hukommelse! En tryllekunstner husker rekkefølgen, selv når mye skjer."
+    },
+    {
+      "id": "1g6givi",
+      "n": 282,
+      "who": "forteller",
+      "text": "Bjellene lød over snøen og varslet at noen var på vei. Sledeturer var en hyggelig måte å komme seg fram om vinteren.",
+      "where": "Klokketårnet",
+      "kind": "tradisjon (lang)",
+      "before": "Før i tida hadde hester bjeller på selen når de trakk sleden. Da hørte alle at du kom, selv i snøfokk."
+    },
+    {
+      "id": "1hbrf3u",
+      "n": 283,
+      "who": "forteller",
+      "text": "Tommelen som faller av",
+      "where": "Klokketårnet",
+      "kind": "triks: tittel",
+      "before": "Bjellene lød over snøen og varslet at noen var på vei. Sledeturer var en hyggelig måte å komme seg fram om vinteren."
+    },
+    {
+      "id": "19t8e51",
+      "n": 284,
+      "who": "forteller",
+      "text": "Du drar av deg tommelen og setter den på plass igjen!",
+      "where": "Klokketårnet",
+      "kind": "triks: effekt",
+      "before": "Tommelen som faller av"
+    },
+    {
+      "id": "06z6icv",
+      "n": 285,
+      "who": "gutt",
+      "text": "Haren vil gjemme seg for reven, men han har glemt hvilket tre som er best!",
+      "where": "Skogen",
+      "kind": "samtale",
+      "before": "Du drar av deg tommelen og setter den på plass igjen!"
+    },
+    {
+      "id": "01y11i3",
+      "n": 286,
+      "who": "jente",
+      "text": "Han har gitt oss små ledetråder. Se godt på trærne og finn det rette.",
+      "where": "Skogen",
+      "kind": "samtale",
+      "before": "Haren vil gjemme seg for reven, men han har glemt hvilket tre som er best!"
+    },
+    {
+      "id": "1w4tq2a",
+      "n": 287,
+      "who": "gutt",
+      "text": "Fotsporene går mellom trærne. Hvem har gått her?",
+      "where": "Skogen",
+      "kind": "samtale",
+      "before": "Han har gitt oss små ledetråder. Se godt på trærne og finn det rette."
+    },
+    {
+      "id": "0r7pp28",
+      "n": 288,
+      "who": "nisse",
+      "text": "Nei da, det er mine spor. Reven går mykere på labbene.",
+      "where": "Skogen",
+      "kind": "svar når barnet velger «Er det reven?»",
+      "before": "Fotsporene går mellom trærne. Hvem har gått her?"
+    },
+    {
+      "id": "06frudz",
+      "n": 289,
+      "who": "nisse",
+      "text": "Ja, det stemmer. Du er skarp, du!",
+      "where": "Skogen",
+      "kind": "svar når barnet velger «Er det nissen?»",
+      "before": "Nei da, det er mine spor. Reven går mykere på labbene."
+    },
+    {
+      "id": "182vu5b",
+      "n": 290,
+      "who": "nisse",
+      "text": "Det er mine spor, de der. Haren er smart, men jeg har sett hvilket tre han liker best.",
+      "where": "Skogen",
+      "kind": "samtale",
+      "before": "Ja, det stemmer. Du er skarp, du!"
+    },
+    {
+      "id": "02rez7z",
+      "n": 291,
+      "who": "forteller",
+      "text": "Les ledetråden. Trykk på treet haren vil ha.",
+      "where": "Skogen",
+      "kind": "oppgave",
+      "before": "Det er mine spor, de der. Haren er smart, men jeg har sett hvilket tre han liker best."
+    },
+    {
+      "id": "12z1aee",
+      "n": 292,
+      "who": "nisse",
+      "text": "Se hvor mange greiner hvert tre har, og hvor høyt det rekker.",
+      "where": "Skogen",
+      "kind": "hint 2",
+      "before": "Les ledetråden. Trykk på treet haren vil ha."
+    },
+    {
+      "id": "0sittlx",
+      "n": 293,
+      "who": "forteller",
+      "text": "Haren vil gjemme seg under det høyeste treet.",
+      "where": "Skogen",
+      "kind": "gåte",
+      "before": "Se hvor mange greiner hvert tre har, og hvor høyt det rekker."
+    },
+    {
+      "id": "1t1jutx",
+      "n": 294,
+      "who": "forteller",
+      "text": "Haren vil gjemme seg under det laveste treet.",
+      "where": "Skogen",
+      "kind": "gåte",
+      "before": "Haren vil gjemme seg under det høyeste treet."
+    },
+    {
+      "id": "143c3vz",
+      "n": 295,
+      "who": "forteller",
+      "text": "Haren vil ha treet med færrest greiner.",
+      "where": "Skogen",
+      "kind": "gåte",
+      "before": "Haren vil gjemme seg under det laveste treet."
+    },
+    {
+      "id": "03l1l3z",
+      "n": 296,
+      "who": "forteller",
+      "text": "Haren vil ha et tre som er høyt og tett.",
+      "where": "Skogen",
+      "kind": "gåte",
+      "before": "Haren vil ha treet med færrest greiner."
+    },
+    {
+      "id": "07rfwhv",
+      "n": 297,
+      "who": "forteller",
+      "text": "Haren vil ha et lavt og tett tre.",
+      "where": "Skogen",
+      "kind": "gåte",
+      "before": "Haren vil ha et tre som er høyt og tett."
+    },
+    {
+      "id": "0cgjix0",
+      "n": 298,
+      "who": "forteller",
+      "text": "Haren vil ha treet som er midt imellom i høyde, og tett.",
+      "where": "Skogen",
+      "kind": "gåte",
+      "before": "Haren vil ha et lavt og tett tre."
+    },
+    {
+      "id": "1gxr5r8",
+      "n": 299,
+      "who": "forteller",
+      "text": "Haren vil ha det nest høyeste treet.",
+      "where": "Skogen",
+      "kind": "gåte",
+      "before": "Haren vil ha treet som er midt imellom i høyde, og tett."
+    },
+    {
+      "id": "1ub2btg",
+      "n": 300,
+      "who": "forteller",
+      "text": "Haren vil ha det tredje høyeste treet.",
+      "where": "Skogen",
+      "kind": "gåte",
+      "before": "Haren vil ha det nest høyeste treet."
+    },
+    {
+      "id": "1hrti40",
+      "n": 301,
+      "who": "forteller",
+      "text": "Ikke den. Les ledetråden en gang til!",
+      "where": "Skogen",
+      "kind": "tilbakemelding",
+      "before": "Haren vil ha det tredje høyeste treet."
+    },
+    {
+      "id": "17yfcyc",
+      "n": 302,
+      "who": "forteller",
+      "text": "Riktig! Du fant dem alle.",
+      "where": "Skogen",
+      "kind": "tilbakemelding",
+      "before": "Ikke den. Les ledetråden en gang til!"
+    },
+    {
+      "id": "0mxbgn9",
+      "n": 303,
+      "who": "jente",
+      "text": "Det var det rette treet! En tryllekunstner ser forskjeller andre overser.",
+      "where": "Skogen",
+      "kind": "ferdig",
+      "pose": "jubler",
+      "before": "Riktig! Du fant dem alle."
+    },
+    {
+      "id": "0owtyuz",
+      "n": 304,
+      "who": "forteller",
+      "text": "Dyra i skogen setter spor i snøen. Er du god til å se, kan du lese hvem som har gått forbi.",
+      "where": "Skogen",
+      "kind": "tradisjon",
+      "before": "Det var det rette treet! En tryllekunstner ser forskjeller andre overser."
+    },
+    {
+      "id": "0v68vy0",
+      "n": 305,
+      "who": "forteller",
+      "text": "Harer, rev og rådyr går gjerne samme vei hver natt. Spor i nysnø forteller hvem som har vært på tur.",
+      "where": "Skogen",
+      "kind": "tradisjon (lang)",
+      "before": "Dyra i skogen setter spor i snøen. Er du god til å se, kan du lese hvem som har gått forbi."
+    },
+    {
+      "id": "01vxlwt",
+      "n": 306,
+      "who": "forteller",
+      "text": "Den magnetiske blyanten",
+      "where": "Skogen",
+      "kind": "triks: tittel",
+      "before": "Harer, rev og rådyr går gjerne samme vei hver natt. Spor i nysnø forteller hvem som har vært på tur."
+    },
+    {
+      "id": "1xhcn0w",
+      "n": 307,
+      "who": "forteller",
+      "text": "Du legger en blyant i hånden og retter ut fingrene. Blyanten blir hengende fast, som om hånden din er en magnet!",
+      "where": "Skogen",
+      "kind": "triks: effekt",
+      "before": "Den magnetiske blyanten"
+    },
+    {
+      "id": "06c2a0g",
+      "n": 308,
+      "who": "jente",
+      "text": "Det er vinterdag på gården! Mange har kledd seg ut og står i porten.",
+      "where": "Porten",
+      "kind": "samtale",
+      "before": "Du legger en blyant i hånden og retter ut fingrene. Blyanten blir hengende fast, som om hånden din er en magnet!"
+    },
+    {
+      "id": "0fbcdeb",
+      "n": 309,
+      "who": "gutt",
+      "text": "Men solen står lavt, så vi ser bare skyggene deres på snøen.",
+      "where": "Porten",
+      "kind": "samtale",
+      "before": "Det er vinterdag på gården! Mange har kledd seg ut og står i porten."
+    },
+    {
+      "id": "0hfl30w",
+      "n": 310,
+      "who": "nisse",
+      "text": "Jeg kjente igjen snømannen med én gang. Han har lånt kosten min.",
+      "where": "Porten",
+      "kind": "samtale",
+      "before": "Men solen står lavt, så vi ser bare skyggene deres på snøen."
+    },
+    {
+      "id": "1dxxce6",
+      "n": 311,
+      "who": "nisse",
+      "text": "Han ville se ut som en ekte feier, sa han. Jeg fikk den ikke tilbake.",
+      "where": "Porten",
+      "kind": "svar når barnet velger «Hvorfor lånte han kosten?»",
+      "before": "Jeg kjente igjen snømannen med én gang. Han har lånt kosten min."
+    },
+    {
+      "id": "0wkia38",
+      "n": 312,
+      "who": "jente",
+      "text": "Det tror jeg også. Se godt på formene til skyggene.",
+      "where": "Porten",
+      "kind": "svar når barnet velger «Jeg finner dem!»",
+      "before": "Han ville se ut som en ekte feier, sa han. Jeg fikk den ikke tilbake."
+    },
+    {
+      "id": "1vzezmm",
+      "n": 313,
+      "who": "jente",
+      "text": "Hvem er hvem? Se på skyggen og finn den som kaster den.",
+      "where": "Porten",
+      "kind": "samtale",
+      "before": "Det tror jeg også. Se godt på formene til skyggene."
+    },
+    {
+      "id": "0y3c3xn",
+      "n": 314,
+      "who": "forteller",
+      "text": "Se på skyggen. Trykk på den som kaster den.",
+      "where": "Porten",
+      "kind": "oppgave",
+      "before": "Hvem er hvem? Se på skyggen og finn den som kaster den."
+    },
+    {
+      "id": "1rqdvp1",
+      "n": 315,
+      "who": "nisse",
+      "text": "Prøv å se for deg hvem som har lange ski, flosshatt eller en gulrot som nese.",
+      "where": "Porten",
+      "kind": "hint 2",
+      "before": "Se på skyggen. Trykk på den som kaster den."
+    },
+    {
+      "id": "1s9vgl4",
+      "n": 316,
+      "who": "forteller",
+      "text": "Hvem kaster denne skyggen?",
+      "where": "Porten",
+      "kind": "tilbakemelding",
+      "before": "Prøv å se for deg hvem som har lange ski, flosshatt eller en gulrot som nese."
+    },
+    {
+      "id": "1otuk0w",
+      "n": 317,
+      "who": "forteller",
+      "text": "Ikke den. Se en gang til!",
+      "where": "Porten",
+      "kind": "tilbakemelding",
+      "before": "Hvem kaster denne skyggen?"
+    },
+    {
+      "id": "1pa2nv9",
+      "n": 318,
+      "who": "forteller",
+      "text": "Riktig! Du kjente alle skyggene.",
+      "where": "Porten",
+      "kind": "tilbakemelding",
+      "before": "Ikke den. Se en gang til!"
+    },
+    {
+      "id": "0qqu9ry",
+      "n": 319,
+      "who": "jente",
+      "text": "Du kjente skyggene! En tryllekunstner skjønner hvem som gjemmer seg.",
+      "where": "Porten",
+      "kind": "ferdig",
+      "pose": "jubler",
+      "before": "Riktig! Du kjente alle skyggene."
+    },
+    {
+      "id": "16hmrtv",
+      "n": 320,
+      "who": "forteller",
+      "text": "Barnas vinterdag på Årvoll gård er en søndag i februar. Da er det trylleshow, sjakkturnering og pølser på bålet.",
+      "where": "Porten",
+      "kind": "tradisjon",
+      "before": "Du kjente skyggene! En tryllekunstner skjønner hvem som gjemmer seg."
+    },
+    {
+      "id": "1gjzd3b",
+      "n": 321,
+      "who": "forteller",
+      "text": "Det kan være rebusløp, kortverksted og en liten hoppbakke der du kan teste «Ta sjansen». Tryllemuseet er åpent hele dagen.",
+      "where": "Porten",
+      "kind": "tradisjon (lang)",
+      "before": "Barnas vinterdag på Årvoll gård er en søndag i februar. Da er det trylleshow, sjakkturnering og pølser på bålet."
+    },
+    {
+      "id": "1c9hz3d",
+      "n": 322,
+      "who": "forteller",
+      "text": "Mynten bak øret",
+      "where": "Porten",
+      "kind": "triks: tittel",
+      "before": "Det kan være rebusløp, kortverksted og en liten hoppbakke der du kan teste «Ta sjansen». Tryllemuseet er åpent hele dagen."
+    },
+    {
+      "id": "14k4thp",
+      "n": 323,
+      "who": "forteller",
+      "text": "Du får en mynt til å forsvinne fra hånda – og finner den igjen bak øret til en venn!",
+      "where": "Porten",
+      "kind": "triks: effekt",
+      "before": "Mynten bak øret"
+    },
+    {
+      "id": "197n88q",
+      "n": 324,
+      "who": "gutt",
+      "text": "Se, en maskin i verkstedet! Den har sveiv, tannhjul og en flosshatt.",
+      "where": "Sykkelverkstedet",
+      "kind": "samtale",
+      "before": "Du får en mynt til å forsvinne fra hånda – og finner den igjen bak øret til en venn!"
+    },
+    {
+      "id": "1lmzdg3",
+      "n": 325,
+      "who": "jente",
+      "text": "Den skal få en kanin til å titte opp av hatten. Men noen av tannhjulene mangler.",
+      "where": "Sykkelverkstedet",
+      "kind": "samtale",
+      "before": "Se, en maskin i verkstedet! Den har sveiv, tannhjul og en flosshatt."
+    },
+    {
+      "id": "1dr5jeu",
+      "n": 326,
+      "who": "nisse",
+      "text": "Jeg skulle bare smøre litt. Så falt hjulene av, og nå vet jeg ikke hvilke som passer.",
+      "where": "Sykkelverkstedet",
+      "kind": "samtale",
+      "before": "Den skal få en kanin til å titte opp av hatten. Men noen av tannhjulene mangler."
+    },
+    {
+      "id": "13jn21f",
+      "n": 327,
+      "who": "gutt",
+      "text": "Hjulene må gripe i hverandre, så de snurrer sammen. Kan du sette dem på plass?",
+      "where": "Sykkelverkstedet",
+      "kind": "samtale",
+      "before": "Jeg skulle bare smøre litt. Så falt hjulene av, og nå vet jeg ikke hvilke som passer."
+    },
+    {
+      "id": "0k4bge4",
+      "n": 328,
+      "who": "forteller",
+      "text": "Velg riktig tannhjul til hvert tomme sted. Sveiv så kaninen titter fram.",
+      "where": "Sykkelverkstedet",
+      "kind": "oppgave",
+      "before": "Hjulene må gripe i hverandre, så de snurrer sammen. Kan du sette dem på plass?"
+    },
+    {
+      "id": "1hkcxjo",
+      "n": 329,
+      "who": "forteller",
+      "text": "Her mangler det hjul i maskinen. Sveiv og se hvor hjulene stopper!",
+      "where": "Sykkelverkstedet",
+      "kind": "oppgave",
+      "before": "Velg riktig tannhjul til hvert tomme sted. Sveiv så kaninen titter fram."
+    },
+    {
+      "id": "123ta5u",
+      "n": 330,
+      "who": "forteller",
+      "text": "Trykk på det tomme stedet der hjulet skal sitte.",
+      "where": "Sykkelverkstedet",
+      "kind": "tilbakemelding",
+      "before": "Her mangler det hjul i maskinen. Sveiv og se hvor hjulene stopper!"
+    },
+    {
+      "id": "1ay75ym",
+      "n": 331,
+      "who": "forteller",
+      "text": "Velg først et tannhjul nederst.",
+      "where": "Sykkelverkstedet",
+      "kind": "tilbakemelding",
+      "before": "Trykk på det tomme stedet der hjulet skal sitte."
+    },
+    {
+      "id": "039pc3m",
+      "n": 332,
+      "who": "forteller",
+      "text": "Det hjulet er for stort. Prøv et mindre.",
+      "where": "Sykkelverkstedet",
+      "kind": "tilbakemelding",
+      "before": "Velg først et tannhjul nederst."
+    },
+    {
+      "id": "1hl3f0b",
+      "n": 333,
+      "who": "forteller",
+      "text": "Det hjulet er for lite. Prøv et større.",
+      "where": "Sykkelverkstedet",
+      "kind": "tilbakemelding",
+      "before": "Det hjulet er for stort. Prøv et mindre."
+    },
+    {
+      "id": "0i91lan",
+      "n": 334,
+      "who": "forteller",
+      "text": "Det passet! Er det flere hull?",
+      "where": "Sykkelverkstedet",
+      "kind": "tilbakemelding",
+      "before": "Det hjulet er for lite. Prøv et større."
+    },
+    {
+      "id": "076ixbd",
+      "n": 335,
+      "who": "forteller",
+      "text": "Nå er kjeden hel. Sveiv!",
+      "where": "Sykkelverkstedet",
+      "kind": "tilbakemelding",
+      "before": "Det passet! Er det flere hull?"
+    },
+    {
+      "id": "1pt054f",
+      "n": 336,
+      "who": "forteller",
+      "text": "Hjulene stopper her. Det mangler et hjul i mellomrommet!",
+      "where": "Sykkelverkstedet",
+      "kind": "tilbakemelding",
+      "before": "Nå er kjeden hel. Sveiv!"
+    },
+    {
+      "id": "1f48f8f",
+      "n": 337,
+      "who": "forteller",
+      "text": "Alle hjulene går rundt! Se, kaninen titter fram!",
+      "where": "Sykkelverkstedet",
+      "kind": "tilbakemelding",
+      "before": "Hjulene stopper her. Det mangler et hjul i mellomrommet!"
+    },
+    {
+      "id": "0rspcri",
+      "n": 338,
+      "who": "forteller",
+      "text": "Kaninmaskinen virker! Ferdig!",
+      "where": "Sykkelverkstedet",
+      "kind": "tilbakemelding",
+      "before": "Alle hjulene går rundt! Se, kaninen titter fram!"
+    },
+    {
+      "id": "1py61us",
+      "n": 339,
+      "who": "nisse",
+      "text": "Se på det første mellomrommet. Hvilket hjul fyller det akkurat?",
+      "where": "Sykkelverkstedet",
+      "kind": "hint 1",
+      "before": "Kaninmaskinen virker! Ferdig!"
+    },
+    {
+      "id": "0aygj8k",
+      "n": 340,
+      "who": "nisse",
+      "text": "Sveiv først og se hvor hjulene stopper.",
+      "where": "Sykkelverkstedet",
+      "kind": "hint 1",
+      "before": "Se på det første mellomrommet. Hvilket hjul fyller det akkurat?"
+    },
+    {
+      "id": "17cs06y",
+      "n": 341,
+      "who": "nisse",
+      "text": "Hjulet må være like stort som mellomrommet.",
+      "where": "Sykkelverkstedet",
+      "kind": "hint 2",
+      "before": "Sveiv først og se hvor hjulene stopper."
+    },
+    {
+      "id": "0a23sap",
+      "n": 342,
+      "who": "jente",
+      "text": "Kaninen titter ut av hatten! Maskinen går som en klokke.",
+      "where": "Sykkelverkstedet",
+      "kind": "ferdig",
+      "pose": "jubler",
+      "before": "Hjulet må være like stort som mellomrommet."
+    },
+    {
+      "id": "0su6wnp",
+      "n": 343,
+      "who": "forteller",
+      "text": "Før i tida reparerte folk tingene sine i stedet for å kjøpe nytt. Om vinteren ble kjelker og sparker satt i stand.",
+      "where": "Sykkelverkstedet",
+      "kind": "tradisjon",
+      "before": "Kaninen titter ut av hatten! Maskinen går som en klokke."
+    },
+    {
+      "id": "18iengv",
+      "n": 344,
+      "who": "forteller",
+      "text": "Med en kjelke eller en spark kunne barna ake i bakkene hele vinteren. Den som tok godt vare på kjelken sin, kunne bruke den i mange år.",
+      "where": "Sykkelverkstedet",
+      "kind": "tradisjon (lang)",
+      "before": "Før i tida reparerte folk tingene sine i stedet for å kjøpe nytt. Om vinteren ble kjelker og sparker satt i stand."
+    },
+    {
+      "id": "185xedf",
+      "n": 345,
+      "who": "forteller",
+      "text": "Perlen som klatrer",
+      "where": "Sykkelverkstedet",
+      "kind": "triks: tittel",
+      "before": "Med en kjelke eller en spark kunne barna ake i bakkene hele vinteren. Den som tok godt vare på kjelken sin, kunne bruke den i mange år."
+    },
+    {
+      "id": "0g2gp7a",
+      "n": 346,
+      "who": "forteller",
+      "text": "En perle sitter på en strikk. Du slipper strikken sakte, og perlen klatrer oppover helt av seg selv!",
+      "where": "Sykkelverkstedet",
+      "kind": "triks: effekt",
+      "before": "Perlen som klatrer"
+    },
+    {
+      "id": "02678oe",
+      "n": 347,
+      "who": "gutt",
+      "text": "Dette er fuglehuset! Her bor hønene, og en kanin. Det er varmt og godt her inne.",
+      "where": "Fuglehuset",
+      "kind": "samtale",
+      "before": "En perle sitter på en strikk. Du slipper strikken sakte, og perlen klatrer oppover helt av seg selv!"
+    },
+    {
+      "id": "0swsabi",
+      "n": 348,
+      "who": "jente",
+      "text": "Og der sitter kakaduen Loco! Han liker ikke kulda, så han bor inne om vinteren. Loco danser når han blir glad.",
+      "where": "Fuglehuset",
+      "kind": "samtale",
+      "before": "Dette er fuglehuset! Her bor hønene, og en kanin. Det er varmt og godt her inne."
+    },
+    {
+      "id": "1o3xbf9",
+      "n": 349,
+      "who": "gutt",
+      "text": "Loco sier hei tilbake! Se, han vipper med toppfjæra.",
+      "where": "Fuglehuset",
+      "kind": "svar når barnet velger «Hei, Loco!»",
+      "before": "Og der sitter kakaduen Loco! Han liker ikke kulda, så han bor inne om vinteren. Loco danser når han blir glad."
+    },
+    {
+      "id": "1ex4rsz",
+      "n": 350,
+      "who": "gutt",
+      "text": "Han blir glad når noen er snille mot ham. Og når du teller riktig!",
+      "where": "Fuglehuset",
+      "kind": "svar når barnet velger «Hvorfor danser han?»",
+      "before": "Loco sier hei tilbake! Se, han vipper med toppfjæra."
+    },
+    {
+      "id": "1xsufh7",
+      "n": 351,
+      "who": "gutt",
+      "text": "Nissen har prøvd å telle hønene og eggene, men han mister alltid tellingen.",
+      "where": "Fuglehuset",
+      "kind": "samtale",
+      "before": "Han blir glad når noen er snille mot ham. Og når du teller riktig!"
+    },
+    {
+      "id": "1vdgakc",
+      "n": 352,
+      "who": "nisse",
+      "text": "Én, to, tre … og så glemmer jeg det igjen. Det er mange høner, vet du.",
+      "where": "Fuglehuset",
+      "kind": "samtale",
+      "before": "Nissen har prøvd å telle hønene og eggene, men han mister alltid tellingen."
+    },
+    {
+      "id": "1iwktb7",
+      "n": 353,
+      "who": "jente",
+      "text": "Kan du hjelpe ham? Tell riktig, så danser Loco for deg.",
+      "where": "Fuglehuset",
+      "kind": "samtale",
+      "before": "Én, to, tre … og så glemmer jeg det igjen. Det er mange høner, vet du."
+    },
+    {
+      "id": "0fblt4r",
+      "n": 354,
+      "who": "forteller",
+      "text": "Se godt etter. Tell, og trykk på riktig tall.",
+      "where": "Fuglehuset",
+      "kind": "oppgave",
+      "before": "Kan du hjelpe ham? Tell riktig, så danser Loco for deg."
+    },
+    {
+      "id": "0zg3l4e",
+      "n": 355,
+      "who": "forteller",
+      "text": "Hvor mange store egg har nissen tryllet fram?",
+      "where": "Fuglehuset",
+      "kind": "oppgave",
+      "before": "Se godt etter. Tell, og trykk på riktig tall."
+    },
+    {
+      "id": "1c1hz6a",
+      "n": 356,
+      "who": "forteller",
+      "text": "Hvor mange store høner har nissen tryllet fram?",
+      "where": "Fuglehuset",
+      "kind": "oppgave",
+      "before": "Hvor mange store egg har nissen tryllet fram?"
+    },
+    {
+      "id": "081mbx2",
+      "n": 357,
+      "who": "nisse",
+      "text": "Nissen har strøket over noen tall som ikke stemmer.",
+      "where": "Fuglehuset",
+      "kind": "hint 1",
+      "before": "Hvor mange store høner har nissen tryllet fram?"
+    },
+    {
+      "id": "05u04o7",
+      "n": 358,
+      "who": "nisse",
+      "text": "Trykk på de store eggene, ett og ett. Da teller vi sammen.",
+      "where": "Fuglehuset",
+      "kind": "hint 2",
+      "before": "Nissen har strøket over noen tall som ikke stemmer."
+    },
+    {
+      "id": "1c6ttd8",
+      "n": 359,
+      "who": "nisse",
+      "text": "Pek på de store hønene, én og én, og tell høyt.",
+      "where": "Fuglehuset",
+      "kind": "hint 2",
+      "before": "Trykk på de store eggene, ett og ett. Da teller vi sammen."
+    },
+    {
+      "id": "08gruur",
+      "n": 360,
+      "who": "nisse",
+      "text": "Trykk på «Vis en gang til» og tell enda en gang, litt saktere.",
+      "where": "Fuglehuset",
+      "kind": "hint 2",
+      "before": "Pek på de store hønene, én og én, og tell høyt."
+    },
+    {
+      "id": "0d5xawk",
+      "n": 361,
+      "who": "forteller",
+      "text": "én",
+      "where": "Fuglehuset",
+      "kind": "telling",
+      "before": "Trykk på «Vis en gang til» og tell enda en gang, litt saktere."
+    },
+    {
+      "id": "049wway",
+      "n": 362,
+      "who": "forteller",
+      "text": "to",
+      "where": "Fuglehuset",
+      "kind": "telling",
+      "before": "én"
+    },
+    {
+      "id": "0cf9fqc",
+      "n": 363,
+      "who": "forteller",
+      "text": "tre",
+      "where": "Fuglehuset",
+      "kind": "telling",
+      "before": "to"
+    },
+    {
+      "id": "0k2ffln",
+      "n": 364,
+      "who": "forteller",
+      "text": "fire",
+      "where": "Fuglehuset",
+      "kind": "telling",
+      "before": "tre"
+    },
+    {
+      "id": "1059079",
+      "n": 365,
+      "who": "forteller",
+      "text": "fem",
+      "where": "Fuglehuset",
+      "kind": "telling",
+      "before": "fire"
+    },
+    {
+      "id": "1scea1d",
+      "n": 366,
+      "who": "forteller",
+      "text": "seks",
+      "where": "Fuglehuset",
+      "kind": "telling",
+      "before": "fem"
+    },
+    {
+      "id": "1c62nod",
+      "n": 367,
+      "who": "forteller",
+      "text": "sju",
+      "where": "Fuglehuset",
+      "kind": "telling",
+      "before": "seks"
+    },
+    {
+      "id": "0umkiox",
+      "n": 368,
+      "who": "forteller",
+      "text": "åtte",
+      "where": "Fuglehuset",
+      "kind": "telling",
+      "before": "sju"
+    },
+    {
+      "id": "0cj25pq",
+      "n": 369,
+      "who": "forteller",
+      "text": "ni",
+      "where": "Fuglehuset",
+      "kind": "telling",
+      "before": "åtte"
+    },
+    {
+      "id": "1haiztx",
+      "n": 370,
+      "who": "forteller",
+      "text": "Riktig! Du telte alt. Se, Loco danser!",
+      "where": "Fuglehuset",
+      "kind": "tilbakemelding",
+      "before": "ni"
+    },
+    {
+      "id": "015j6iz",
+      "n": 371,
+      "who": "forteller",
+      "text": "Ikke helt. Se en gang til og tell sakte!",
+      "where": "Fuglehuset",
+      "kind": "tilbakemelding",
+      "before": "Riktig! Du telte alt. Se, Loco danser!"
+    },
+    {
+      "id": "1cmoeq6",
+      "n": 372,
+      "who": "jente",
+      "text": "Du teller som en ekte regnemester! En tryllekunstner har god oversikt.",
+      "where": "Fuglehuset",
+      "kind": "ferdig",
+      "pose": "jubler",
+      "before": "Ikke helt. Se en gang til og tell sakte!"
+    },
+    {
+      "id": "1pf1t6x",
+      "n": 373,
+      "who": "forteller",
+      "text": "Om vinteren trenger fuglene og dyra ekstra varme og ekstra mat. Hønene legger færre egg når det er mørkt.",
+      "where": "Fuglehuset",
+      "kind": "tradisjon",
+      "before": "Du teller som en ekte regnemester! En tryllekunstner har god oversikt."
+    },
+    {
+      "id": "1vqonl3",
+      "n": 374,
+      "who": "forteller",
+      "text": "Høner liker lys og varme. Mange bønder satte på en lampe i hønsehuset om vinteren, så hønene ikke frøs.",
+      "where": "Fuglehuset",
+      "kind": "tradisjon (lang)",
+      "before": "Om vinteren trenger fuglene og dyra ekstra varme og ekstra mat. Hønene legger færre egg når det er mørkt."
+    },
+    {
+      "id": "0kvrp72",
+      "n": 375,
+      "who": "forteller",
+      "text": "Pepperet som rømmer",
+      "where": "Fuglehuset",
+      "kind": "triks: tittel",
+      "before": "Høner liker lys og varme. Mange bønder satte på en lampe i hønsehuset om vinteren, så hønene ikke frøs."
+    },
+    {
+      "id": "0pkswkq",
+      "n": 376,
+      "who": "forteller",
+      "text": "Pepper flyter på vannet i en tallerken. Du stikker fingeren i, og alt pepperet flykter mot kanten!",
+      "where": "Fuglehuset",
+      "kind": "triks: effekt",
+      "before": "Pepperet som rømmer"
+    },
+    {
+      "id": "0zrvc4i",
+      "n": 377,
+      "who": "jente",
+      "text": "Bak låven, under låvebrua, ligger Tryllemuseet! Der bor tryllekunsten hele året, også om vinteren.",
+      "where": "Tryllemuseet",
+      "kind": "samtale",
+      "before": "Pepper flyter på vannet i en tallerken. Du stikker fingeren i, og alt pepperet flykter mot kanten!"
+    },
+    {
+      "id": "10sa372",
+      "n": 378,
+      "who": "jan",
+      "text": "Hei, jeg heter Jan, og jeg er tryllekunstner her. I dag skal du bli tankeleser.",
+      "where": "Tryllemuseet",
+      "kind": "samtale",
+      "before": "Bak låven, under låvebrua, ligger Tryllemuseet! Der bor tryllekunsten hele året, også om vinteren."
+    },
+    {
+      "id": "0hta54l",
+      "n": 379,
+      "who": "gutt",
+      "text": "Kan man lese tanker?!",
+      "where": "Tryllemuseet",
+      "kind": "samtale",
+      "before": "Hei, jeg heter Jan, og jeg er tryllekunstner her. I dag skal du bli tankeleser."
+    },
+    {
+      "id": "1fdyvol",
+      "n": 380,
+      "who": "jan",
+      "text": "Nesten. En tankeleser trenger ikke magi. Han stiller smarte spørsmål og tenker godt etter.",
+      "where": "Tryllemuseet",
+      "kind": "samtale",
+      "before": "Kan man lese tanker?!"
+    },
+    {
+      "id": "1vils9d",
+      "n": 381,
+      "who": "nisse",
+      "text": "Jeg spør alltid om det er et ess. Det er det aldri.",
+      "where": "Tryllemuseet",
+      "kind": "samtale",
+      "before": "Nesten. En tankeleser trenger ikke magi. Han stiller smarte spørsmål og tenker godt etter."
+    },
+    {
+      "id": "0k6ufxl",
+      "n": 382,
+      "who": "jan",
+      "text": "Nå tenker jeg på ett kort. Du kan stille noen få spørsmål, og jeg svarer bare ja eller nei. Finner du kortet?",
+      "where": "Tryllemuseet",
+      "kind": "samtale",
+      "before": "Jeg spør alltid om det er et ess. Det er det aldri."
+    },
+    {
+      "id": "19fbwrl",
+      "n": 383,
+      "who": "forteller",
+      "text": "Jan tenker på ett kort. Still spørsmål, så finner du kortet hans.",
+      "where": "Tryllemuseet",
+      "kind": "oppgave",
+      "before": "Nå tenker jeg på ett kort. Du kan stille noen få spørsmål, og jeg svarer bare ja eller nei. Finner du kortet?"
+    },
+    {
+      "id": "1xza52v",
+      "n": 384,
+      "who": "nisse",
+      "text": "Et godt spørsmål fjerner omtrent halvparten av kortene. Spør heller om farge enn om ett bestemt kort.",
+      "where": "Tryllemuseet",
+      "kind": "hint 1",
+      "before": "Jan tenker på ett kort. Still spørsmål, så finner du kortet hans."
+    },
+    {
+      "id": "0s6el55",
+      "n": 385,
+      "who": "nisse",
+      "text": "Se på kortene som er igjen, og velg spørsmålet som deler dem midt i to.",
+      "where": "Tryllemuseet",
+      "kind": "hint 2",
+      "before": "Et godt spørsmål fjerner omtrent halvparten av kortene. Spør heller om farge enn om ett bestemt kort."
+    },
+    {
+      "id": "17qre4q",
+      "n": 386,
+      "who": "forteller",
+      "text": "Jan tenker på ett kort. Still spørsmål, så finner du det!",
+      "where": "Tryllemuseet",
+      "kind": "tilbakemelding",
+      "before": "Se på kortene som er igjen, og velg spørsmålet som deler dem midt i to."
+    },
+    {
+      "id": "08z3qnm",
+      "n": 387,
+      "who": "forteller",
+      "text": "Jan tenker på et nytt kort.",
+      "where": "Tryllemuseet",
+      "kind": "tilbakemelding",
+      "before": "Jan tenker på ett kort. Still spørsmål, så finner du det!"
+    },
+    {
+      "id": "1ucxs7n",
+      "n": 388,
+      "who": "forteller",
+      "text": "Jan sier: ja!",
+      "where": "Tryllemuseet",
+      "kind": "tilbakemelding",
+      "before": "Jan tenker på et nytt kort."
+    },
+    {
+      "id": "1pb6l1z",
+      "n": 389,
+      "who": "forteller",
+      "text": "Jan sier: nei.",
+      "where": "Tryllemuseet",
+      "kind": "tilbakemelding",
+      "before": "Jan sier: ja!"
+    },
+    {
+      "id": "0lpuakr",
+      "n": 390,
+      "who": "forteller",
+      "text": "Du har brukt opp spørsmålene. Gjett på ett av kortene som er igjen!",
+      "where": "Tryllemuseet",
+      "kind": "tilbakemelding",
+      "before": "Jan sier: nei."
+    },
+    {
+      "id": "0dov4e0",
+      "n": 391,
+      "who": "forteller",
+      "text": "Riktig! Du leste Jans tanker!",
+      "where": "Tryllemuseet",
+      "kind": "tilbakemelding",
+      "before": "Du har brukt opp spørsmålene. Gjett på ett av kortene som er igjen!"
+    },
+    {
+      "id": "12fb989",
+      "n": 392,
+      "who": "jente",
+      "text": "Du leste tankene hans! En tankeleser spør smart og lytter godt.",
+      "where": "Tryllemuseet",
+      "kind": "ferdig",
+      "pose": "jubler",
+      "before": "Riktig! Du leste Jans tanker!"
+    },
+    {
+      "id": "1r8fe8c",
+      "n": 393,
+      "who": "forteller",
+      "text": "Tryllemuseet ligger på Årvoll gård, på baksiden av låven. Der samles tryllekunstens historie, og der kan du møte ekte tryllekunstnere.",
+      "where": "Tryllemuseet",
+      "kind": "tradisjon",
+      "before": "Du leste tankene hans! En tankeleser spør smart og lytter godt."
+    },
+    {
+      "id": "0qlgaws",
+      "n": 394,
+      "who": "forteller",
+      "text": "Tryllegården er laget ut fra Årvoll gård i Oslo, der Tryllemuseet holder til. Museet er åpent søndager kl. 12–15, og inngangen er gratis.",
+      "where": "Tryllemuseet",
+      "kind": "tradisjon (lang)",
+      "before": "Tryllemuseet ligger på Årvoll gård, på baksiden av låven. Der samles tryllekunstens historie, og der kan du møte ekte tryllekunstnere."
+    },
+    {
+      "id": "04ox9dr",
+      "n": 395,
+      "who": "forteller",
+      "text": "Nøkkelkortet",
+      "where": "Tryllemuseet",
+      "kind": "triks: tittel",
+      "before": "Tryllegården er laget ut fra Årvoll gård i Oslo, der Tryllemuseet holder til. Museet er åpent søndager kl. 12–15, og inngangen er gratis."
+    },
+    {
+      "id": "1w7j4wy",
+      "n": 396,
+      "who": "forteller",
+      "text": "En venn velger et kort og legger det tilbake i bunken. Vennen kutter bunken så mange ganger vennen vil. Likevel finner du akkurat det kortet!",
+      "where": "Tryllemuseet",
+      "kind": "triks: effekt",
+      "before": "Nøkkelkortet"
+    },
+    {
+      "id": "1xxxaww",
+      "n": 397,
+      "who": "jente",
+      "text": "Her er akebakken! Før var det en hoppbakke her.",
+      "where": "Akebakken",
+      "kind": "samtale",
+      "before": "En venn velger et kort og legger det tilbake i bunken. Vennen kutter bunken så mange ganger vennen vil. Likevel finner du akkurat det kortet!"
+    },
+    {
+      "id": "11q19tk",
+      "n": 398,
+      "who": "gutt",
+      "text": "Nå er det akebakke, og alle på gården kommer hit for å ake.",
+      "where": "Akebakken",
+      "kind": "samtale",
+      "before": "Her er akebakken! Før var det en hoppbakke her."
+    },
+    {
+      "id": "17a0f1f",
+      "n": 399,
+      "who": "nisse",
+      "text": "Jeg bodde her lenge før hoppbakken kom. Den gang gikk det bare sauer i bakken.",
+      "where": "Akebakken",
+      "kind": "samtale",
+      "before": "Nå er det akebakke, og alle på gården kommer hit for å ake."
+    },
+    {
+      "id": "0qngjm2",
+      "n": 400,
+      "who": "jente",
+      "text": "Se, noen har lagt ut kort fra aketuren med bildesiden ned. Kan du finne parene?",
+      "where": "Akebakken",
+      "kind": "samtale",
+      "before": "Jeg bodde her lenge før hoppbakken kom. Den gang gikk det bare sauer i bakken."
+    },
+    {
+      "id": "0cblgun",
+      "n": 401,
+      "who": "forteller",
+      "text": "Snu to kort om gangen. Finn alle parene som er like.",
+      "where": "Akebakken",
+      "kind": "oppgave",
+      "before": "Se, noen har lagt ut kort fra aketuren med bildesiden ned. Kan du finne parene?"
+    },
+    {
+      "id": "0pymqpg",
+      "n": 402,
+      "who": "nisse",
+      "text": "Det er ett par igjen.",
+      "where": "Akebakken",
+      "kind": "hint",
+      "before": "Snu to kort om gangen. Finn alle parene som er like."
+    },
+    {
+      "id": "1afgzb5",
+      "n": 403,
+      "who": "nisse",
+      "text": "Start øverst i hjørnet og snu ett kort om gangen. Si høyt hva du ser.",
+      "where": "Akebakken",
+      "kind": "hint 2",
+      "before": "Det er ett par igjen."
+    },
+    {
+      "id": "0kga16h",
+      "n": 404,
+      "who": "nisse",
+      "text": "Det er 2 par igjen. Husk hvor du har sett dem.",
+      "where": "Akebakken",
+      "kind": "hint",
+      "before": "Start øverst i hjørnet og snu ett kort om gangen. Si høyt hva du ser."
+    },
+    {
+      "id": "0fuucgu",
+      "n": 405,
+      "who": "nisse",
+      "text": "Det er 3 par igjen. Husk hvor du har sett dem.",
+      "where": "Akebakken",
+      "kind": "hint",
+      "before": "Det er 2 par igjen. Husk hvor du har sett dem."
+    },
+    {
+      "id": "0qjba83",
+      "n": 406,
+      "who": "nisse",
+      "text": "Det er 4 par igjen. Husk hvor du har sett dem.",
+      "where": "Akebakken",
+      "kind": "hint",
+      "before": "Det er 3 par igjen. Husk hvor du har sett dem."
+    },
+    {
+      "id": "009ku7c",
+      "n": 407,
+      "who": "nisse",
+      "text": "Det er 5 par igjen. Husk hvor du har sett dem.",
+      "where": "Akebakken",
+      "kind": "hint",
+      "before": "Det er 4 par igjen. Husk hvor du har sett dem."
+    },
+    {
+      "id": "0kf8pml",
+      "n": 408,
+      "who": "nisse",
+      "text": "Det er 6 par igjen. Husk hvor du har sett dem.",
+      "where": "Akebakken",
+      "kind": "hint",
+      "before": "Det er 5 par igjen. Husk hvor du har sett dem."
+    },
+    {
+      "id": "1sjksnb",
+      "n": 409,
+      "who": "forteller",
+      "text": "Snu to kort om gangen. Finn de som er like.",
+      "where": "Akebakken",
+      "kind": "tilbakemelding",
+      "before": "Det er 6 par igjen. Husk hvor du har sett dem."
+    },
+    {
+      "id": "1wgs3v1",
+      "n": 410,
+      "who": "forteller",
+      "text": "Du fant alle parene!",
+      "where": "Akebakken",
+      "kind": "tilbakemelding",
+      "before": "Snu to kort om gangen. Finn de som er like."
+    },
+    {
+      "id": "0iwfwj1",
+      "n": 411,
+      "who": "jente",
+      "text": "Alle parene er funnet! En tryllekunstner husker hvor alt ligger.",
+      "where": "Akebakken",
+      "kind": "ferdig",
+      "pose": "jubler",
+      "before": "Du fant alle parene!"
+    },
+    {
+      "id": "01kztga",
+      "n": 412,
+      "who": "forteller",
+      "text": "Her var det en liten hoppbakke på 20 meter, drevet av den lokale idrettsklubben.",
+      "where": "Akebakken",
+      "kind": "tradisjon",
+      "before": "Alle parene er funnet! En tryllekunstner husker hvor alt ligger."
+    },
+    {
+      "id": "16qzybx",
+      "n": 413,
+      "who": "forteller",
+      "text": "Hoppbakken er revet, men bakken er der fortsatt. Om vinteren brukes den til aking, og om sommeren øver paraglidere der.",
+      "where": "Akebakken",
+      "kind": "tradisjon (lang)",
+      "before": "Her var det en liten hoppbakke på 20 meter, drevet av den lokale idrettsklubben."
+    },
+    {
+      "id": "0jzzf4o",
+      "n": 414,
+      "who": "forteller",
+      "text": "Skiløypa",
+      "where": "Akebakken",
+      "kind": "triks: tittel",
+      "before": "Hoppbakken er revet, men bakken er der fortsatt. Om vinteren brukes den til aking, og om sommeren øver paraglidere der."
+    },
+    {
+      "id": "079gfrc",
+      "n": 415,
+      "who": "forteller",
+      "text": "Du viser tre skiløyper av papir og klipper langs midten av hver. Én blir til to, én blir lenger, og én blir til to som henger sammen!",
+      "where": "Akebakken",
+      "kind": "triks: effekt",
+      "before": "Skiløypa"
+    },
+    {
+      "id": "0aj3f4b",
+      "n": 416,
+      "who": "gutt",
+      "text": "Bak gården ligger Isdammen. Når det er kaldt nok, fryser den til tykk is.",
+      "where": "Isdammen",
+      "kind": "samtale",
+      "before": "Du viser tre skiløyper av papir og klipper langs midten av hver. Én blir til to, én blir lenger, og én blir til to som henger sammen!"
+    },
+    {
+      "id": "0ulncbe",
+      "n": 417,
+      "who": "jente",
+      "text": "Før i tida skar folk ut store isblokker her. Isen ble lagret og brukt til å holde maten kald.",
+      "where": "Isdammen",
+      "kind": "samtale",
+      "before": "Bak gården ligger Isdammen. Når det er kaldt nok, fryser den til tykk is."
+    },
+    {
+      "id": "1e23ost",
+      "n": 418,
+      "who": "nisse",
+      "text": "Jeg har skåret is siden før dere ble født. Men husk: voksne må alltid sjekke at isen holder!",
+      "where": "Isdammen",
+      "kind": "samtale",
+      "before": "Før i tida skar folk ut store isblokker her. Isen ble lagret og brukt til å holde maten kald."
+    },
+    {
+      "id": "161lawd",
+      "n": 419,
+      "who": "gutt",
+      "text": "Skal vi skjære ut en isblokk sammen? Da må vi gjøre alt i riktig rekkefølge.",
+      "where": "Isdammen",
+      "kind": "samtale",
+      "before": "Jeg har skåret is siden før dere ble født. Men husk: voksne må alltid sjekke at isen holder!"
+    },
+    {
+      "id": "1ufrznn",
+      "n": 420,
+      "who": "forteller",
+      "text": "Trykk på det som skal skje først, så det neste, helt til isblokken er hjemme.",
+      "where": "Isdammen",
+      "kind": "oppgave",
+      "before": "Skal vi skjære ut en isblokk sammen? Da må vi gjøre alt i riktig rekkefølge."
+    },
+    {
+      "id": "17jdm1a",
+      "n": 421,
+      "who": "gutt",
+      "text": "Bål på isen? Da smelter jo isen! Det hører ikke hjemme her.",
+      "where": "Isdammen",
+      "kind": "feil svar",
+      "before": "Trykk på det som skal skje først, så det neste, helt til isblokken er hjemme."
+    },
+    {
+      "id": "04sz2m5",
+      "n": 422,
+      "who": "gutt",
+      "text": "En saks klarer ikke å klippe is! Den hører ikke hjemme her.",
+      "where": "Isdammen",
+      "kind": "feil svar",
+      "before": "Bål på isen? Da smelter jo isen! Det hører ikke hjemme her."
+    },
+    {
+      "id": "04xxygd",
+      "n": 423,
+      "who": "nisse",
+      "text": "Nummer 1 er «sjekk at isen er tykk nok».",
+      "where": "Isdammen",
+      "kind": "hint 2",
+      "before": "En saks klarer ikke å klippe is! Den hører ikke hjemme her."
+    },
+    {
+      "id": "1vs29eh",
+      "n": 424,
+      "who": "nisse",
+      "text": "Nummer 2 er «sag langs linjene».",
+      "where": "Isdammen",
+      "kind": "hint 2",
+      "before": "Nummer 1 er «sjekk at isen er tykk nok»."
+    },
+    {
+      "id": "18q5yza",
+      "n": 425,
+      "who": "nisse",
+      "text": "Nummer 3 er «løft blokken opp med isklo».",
+      "where": "Isdammen",
+      "kind": "hint 2",
+      "before": "Nummer 2 er «sag langs linjene»."
+    },
+    {
+      "id": "19b3gev",
+      "n": 426,
+      "who": "nisse",
+      "text": "Nummer 4 er «dra blokken hjem».",
+      "where": "Isdammen",
+      "kind": "hint 2",
+      "before": "Nummer 3 er «løft blokken opp med isklo»."
+    },
+    {
+      "id": "1kw6t3k",
+      "n": 427,
+      "who": "nisse",
+      "text": "Nummer 2 er «tegn en firkant i isen».",
+      "where": "Isdammen",
+      "kind": "hint 2",
+      "before": "Nummer 4 er «dra blokken hjem»."
+    },
+    {
+      "id": "1e6fs52",
+      "n": 428,
+      "who": "nisse",
+      "text": "Nummer 3 er «sag langs linjene».",
+      "where": "Isdammen",
+      "kind": "hint 2",
+      "before": "Nummer 2 er «tegn en firkant i isen»."
+    },
+    {
+      "id": "105djuh",
+      "n": 429,
+      "who": "nisse",
+      "text": "Nummer 4 er «løft blokken opp med isklo».",
+      "where": "Isdammen",
+      "kind": "hint 2",
+      "before": "Nummer 3 er «sag langs linjene»."
+    },
+    {
+      "id": "03ahm66",
+      "n": 430,
+      "who": "nisse",
+      "text": "Nummer 5 er «dra blokken hjem».",
+      "where": "Isdammen",
+      "kind": "hint 2",
+      "before": "Nummer 4 er «løft blokken opp med isklo»."
+    },
+    {
+      "id": "0o9mnab",
+      "n": 431,
+      "who": "nisse",
+      "text": "Nummer 5 er «legg blokken på kjelken».",
+      "where": "Isdammen",
+      "kind": "hint 2",
+      "before": "Nummer 5 er «dra blokken hjem»."
+    },
+    {
+      "id": "0z8recl",
+      "n": 432,
+      "who": "nisse",
+      "text": "Nummer 6 er «dra blokken hjem».",
+      "where": "Isdammen",
+      "kind": "hint 2",
+      "before": "Nummer 5 er «legg blokken på kjelken»."
+    },
+    {
+      "id": "0c2dkn7",
+      "n": 433,
+      "who": "jente",
+      "text": "Fin isblokk! En tryllekunstner sjekker alltid først, og tar ingen sjanser.",
+      "where": "Isdammen",
+      "kind": "ferdig",
+      "pose": "jubler",
+      "before": "Nummer 6 er «dra blokken hjem»."
+    },
+    {
+      "id": "0gouva5",
+      "n": 434,
+      "who": "forteller",
+      "text": "Isen på dammen må være tykk nok før noen går ut på den. En voksen må alltid sjekke først.",
+      "where": "Isdammen",
+      "kind": "tradisjon",
+      "before": "Fin isblokk! En tryllekunstner sjekker alltid først, og tar ingen sjanser."
+    },
+    {
+      "id": "0qdd2uv",
+      "n": 435,
+      "who": "forteller",
+      "text": "Før kjøleskapet kom, skar voksne ut isblokker om vinteren. Blokkene ble lagret under sagflis i et ishus. Der holdt isen seg til langt ut på sommeren, og den ble brukt til å holde maten kald.",
+      "where": "Isdammen",
+      "kind": "tradisjon (lang)",
+      "before": "Isen på dammen må være tykk nok før noen går ut på den. En voksen må alltid sjekke først."
+    },
+    {
+      "id": "0bltv01",
+      "n": 436,
+      "who": "forteller",
+      "text": "Isbiten i snora",
+      "where": "Isdammen",
+      "kind": "triks: tittel",
+      "before": "Før kjøleskapet kom, skar voksne ut isblokker om vinteren. Blokkene ble lagret under sagflis i et ishus. Der holdt isen seg til langt ut på sommeren, og den ble brukt til å holde maten kald."
+    },
+    {
+      "id": "077oe6i",
+      "n": 437,
+      "who": "forteller",
+      "text": "En isbit flyter i et glass vann. Du legger en snor over den, venter litt, og så løfter du isbiten opp i snora!",
+      "where": "Isdammen",
+      "kind": "triks: effekt",
+      "before": "Isbiten i snora"
+    },
+    {
+      "id": "1ik2omp",
+      "n": 438,
+      "who": "forteller",
+      "text": "Du får en bit til snømannen for hvert sted du besøker.",
+      "where": "Snømannen",
+      "kind": "forklaring",
+      "before": "En isbit flyter i et glass vann. Du legger en snor over den, venter litt, og så løfter du isbiten opp i snora!"
+    },
+    {
+      "id": "1ta50gh",
+      "n": 439,
+      "who": "forteller",
+      "text": "Trykk på en bit for å sette den på. Trykk igjen for å ta den av.",
+      "where": "Snømannen",
+      "kind": "forklaring",
+      "before": "Du får en bit til snømannen for hvert sted du besøker."
+    },
+    {
+      "id": "0f0xfvm",
+      "n": 440,
+      "who": "forteller",
+      "text": "Alle bitene du har, er satt på. Besøk flere steder for å få flere!",
+      "where": "Snømannen",
+      "kind": "forklaring",
+      "before": "Trykk på en bit for å sette den på. Trykk igjen for å ta den av."
+    },
+    {
+      "id": "049or9k",
+      "n": 441,
+      "who": "snomann",
+      "text": "Nå står jeg støtt!",
+      "where": "Snømannen",
+      "kind": "bit settes på",
+      "before": "Alle bitene du har, er satt på. Besøk flere steder for å få flere!"
+    },
+    {
+      "id": "1c3s01h",
+      "n": 442,
+      "who": "snomann",
+      "text": "Å, jeg vokser!",
+      "where": "Snømannen",
+      "kind": "bit settes på",
+      "before": "Nå står jeg støtt!"
+    },
+    {
+      "id": "17ue4ps",
+      "n": 443,
+      "who": "snomann",
+      "text": "Hei! Her oppe er utsikten fin.",
+      "where": "Snømannen",
+      "kind": "bit settes på",
+      "before": "Å, jeg vokser!"
+    },
+    {
+      "id": "02za0ph",
+      "n": 444,
+      "who": "snomann",
+      "text": "Nå ser jeg deg!",
+      "where": "Snømannen",
+      "kind": "bit settes på",
+      "before": "Hei! Her oppe er utsikten fin."
+    },
+    {
+      "id": "0zraqqv",
+      "n": 445,
+      "who": "snomann",
+      "text": "Mmm, jeg kjenner duften av snø.",
+      "where": "Snømannen",
+      "kind": "bit settes på",
+      "before": "Nå ser jeg deg!"
+    },
+    {
+      "id": "1a18hki",
+      "n": 446,
+      "who": "snomann",
+      "text": "Nå kan jeg smile til deg!",
+      "where": "Snømannen",
+      "kind": "bit settes på",
+      "before": "Mmm, jeg kjenner duften av snø."
+    },
+    {
+      "id": "00204gp",
+      "n": 447,
+      "who": "snomann",
+      "text": "Så fine knapper!",
+      "where": "Snømannen",
+      "kind": "bit settes på",
+      "before": "Nå kan jeg smile til deg!"
+    },
+    {
+      "id": "1t9b38u",
+      "n": 448,
+      "who": "snomann",
+      "text": "Så varmt og godt!",
+      "where": "Snømannen",
+      "kind": "bit settes på",
+      "before": "Så fine knapper!"
+    },
+    {
+      "id": "19w2pg7",
+      "n": 449,
+      "who": "snomann",
+      "text": "Endelig kan jeg vinke!",
+      "where": "Snømannen",
+      "kind": "bit settes på",
+      "before": "Så varmt og godt!"
+    },
+    {
+      "id": "0wro9hg",
+      "n": 450,
+      "who": "snomann",
+      "text": "Nå fryser jeg ikke på fingrene.",
+      "where": "Snømannen",
+      "kind": "bit settes på",
+      "before": "Endelig kan jeg vinke!"
+    },
+    {
+      "id": "1o6715h",
+      "n": 451,
+      "who": "snomann",
+      "text": "Nå hører jeg alt! Også deg.",
+      "where": "Snømannen",
+      "kind": "bit settes på",
+      "before": "Nå fryser jeg ikke på fingrene."
+    },
+    {
+      "id": "013j11f",
+      "n": 452,
+      "who": "snomann",
+      "text": "En kost! Jeg skal feie vei for deg.",
+      "where": "Snømannen",
+      "kind": "bit settes på",
+      "before": "Nå hører jeg alt! Også deg."
+    },
+    {
+      "id": "165nxky",
+      "n": 453,
+      "who": "snomann",
+      "text": "Hei, vennen! Du får sitte hos meg.",
+      "where": "Snømannen",
+      "kind": "bit settes på",
+      "before": "En kost! Jeg skal feie vei for deg."
+    },
+    {
+      "id": "1wl81i3",
+      "n": 454,
+      "who": "snomann",
+      "text": "Nå blir det lyst, selv om kvelden.",
+      "where": "Snømannen",
+      "kind": "bit settes på",
+      "before": "Hei, vennen! Du får sitte hos meg."
+    },
+    {
+      "id": "1dyrmiu",
+      "n": 455,
+      "who": "snomann",
+      "text": "Det snør rundt meg. Så vakkert!",
+      "where": "Snømannen",
+      "kind": "bit settes på",
+      "before": "Nå blir det lyst, selv om kvelden."
+    },
+    {
+      "id": "1ooo6mi",
+      "n": 456,
+      "who": "snomann",
+      "text": "Jeg føler meg som en tryllekunstner!",
+      "where": "Snømannen",
+      "kind": "bit settes på",
+      "before": "Det snør rundt meg. Så vakkert!"
+    },
+    {
+      "id": "1ukq9q1",
+      "n": 457,
+      "who": "forteller",
+      "text": "Du kan sette på 1 bit til.",
+      "where": "Snømannen",
+      "kind": "teller",
+      "before": "Jeg føler meg som en tryllekunstner!"
+    },
+    {
+      "id": "1il7mur",
+      "n": 458,
+      "who": "forteller",
+      "text": "Du kan sette på 2 biter til.",
+      "where": "Snømannen",
+      "kind": "teller",
+      "before": "Du kan sette på 1 bit til."
+    },
+    {
+      "id": "1chp9cy",
+      "n": 459,
+      "who": "forteller",
+      "text": "Du kan sette på 3 biter til.",
+      "where": "Snømannen",
+      "kind": "teller",
+      "before": "Du kan sette på 2 biter til."
+    },
+    {
+      "id": "08sc1wp",
+      "n": 460,
+      "who": "forteller",
+      "text": "Du kan sette på 4 biter til.",
+      "where": "Snømannen",
+      "kind": "teller",
+      "before": "Du kan sette på 3 biter til."
+    },
+    {
+      "id": "199ag8w",
+      "n": 461,
+      "who": "forteller",
+      "text": "Du kan sette på 5 biter til.",
+      "where": "Snømannen",
+      "kind": "teller",
+      "before": "Du kan sette på 4 biter til."
+    },
+    {
+      "id": "0erk8r3",
+      "n": 462,
+      "who": "forteller",
+      "text": "Du kan sette på 6 biter til.",
+      "where": "Snømannen",
+      "kind": "teller",
+      "before": "Du kan sette på 5 biter til."
+    },
+    {
+      "id": "1pnettq",
+      "n": 463,
+      "who": "forteller",
+      "text": "Du kan sette på 7 biter til.",
+      "where": "Snømannen",
+      "kind": "teller",
+      "before": "Du kan sette på 6 biter til."
+    },
+    {
+      "id": "01jxgs5",
+      "n": 464,
+      "who": "forteller",
+      "text": "Du kan sette på 8 biter til.",
+      "where": "Snømannen",
+      "kind": "teller",
+      "before": "Du kan sette på 7 biter til."
+    },
+    {
+      "id": "1a93c9o",
+      "n": 465,
+      "who": "forteller",
+      "text": "Du kan sette på 9 biter til.",
+      "where": "Snømannen",
+      "kind": "teller",
+      "before": "Du kan sette på 8 biter til."
+    },
+    {
+      "id": "0x8fooy",
+      "n": 466,
+      "who": "forteller",
+      "text": "Du kan sette på 10 biter til.",
+      "where": "Snømannen",
+      "kind": "teller",
+      "before": "Du kan sette på 9 biter til."
+    },
+    {
+      "id": "06we9hv",
+      "n": 467,
+      "who": "forteller",
+      "text": "Du kan sette på 11 biter til.",
+      "where": "Snømannen",
+      "kind": "teller",
+      "before": "Du kan sette på 10 biter til."
+    },
+    {
+      "id": "1am54es",
+      "n": 468,
+      "who": "forteller",
+      "text": "Du kan sette på 12 biter til.",
+      "where": "Snømannen",
+      "kind": "teller",
+      "before": "Du kan sette på 11 biter til."
+    },
+    {
+      "id": "1sufotp",
+      "n": 469,
+      "who": "forteller",
+      "text": "Du kan sette på 13 biter til.",
+      "where": "Snømannen",
+      "kind": "teller",
+      "before": "Du kan sette på 12 biter til."
+    },
+    {
+      "id": "0ea607y",
+      "n": 470,
+      "who": "forteller",
+      "text": "Du kan sette på 14 biter til.",
+      "where": "Snømannen",
+      "kind": "teller",
+      "before": "Du kan sette på 13 biter til."
+    },
+    {
+      "id": "1m9g033",
+      "n": 471,
+      "who": "forteller",
+      "text": "Du kan sette på 15 biter til.",
+      "where": "Snømannen",
+      "kind": "teller",
+      "before": "Du kan sette på 14 biter til."
+    },
+    {
+      "id": "0flv6n4",
+      "n": 472,
+      "who": "forteller",
+      "text": "Du kan sette på 16 biter til.",
+      "where": "Snømannen",
+      "kind": "teller",
+      "before": "Du kan sette på 15 biter til."
+    },
+    {
+      "id": "0ykayvf",
+      "n": 473,
+      "who": "forteller",
+      "text": "Lyktene trenger litt hvile",
+      "where": "Hvileskjermen",
+      "kind": "overskrift",
+      "before": "Du kan sette på 16 biter til."
+    },
+    {
+      "id": "0ybizlh",
+      "n": 474,
+      "who": "forteller",
+      "text": "Nå har du hjulpet til en god stund. Takk! Nissen gjesper og kryper under teppet. Vil du ta en pause, eller spille litt til?",
+      "where": "Hvileskjermen",
+      "kind": "hvile",
+      "before": "Lyktene trenger litt hvile"
+    },
+    {
+      "id": "0x13jii",
+      "n": 475,
+      "who": "forteller",
+      "text": "Ha det og takk for hjelpen!",
+      "where": "Hvileskjermen",
+      "kind": "overskrift",
+      "before": "Nå har du hjulpet til en god stund. Takk! Nissen gjesper og kryper under teppet. Vil du ta en pause, eller spille litt til?"
+    },
+    {
+      "id": "1c8ilda",
+      "n": 476,
+      "who": "forteller",
+      "text": "Fremgangen din ligger trygt i denne nettleseren. Kom gjerne tilbake i morgen: nissen har alltid noe nytt på gården. Vil du fortsette på en annen mobil eller PC, kan du lagre koden her først.",
+      "where": "Hvileskjermen",
+      "kind": "hvile",
+      "before": "Ha det og takk for hjelpen!"
+    },
+    {
+      "id": "02sni34",
+      "n": 477,
+      "who": "forteller",
+      "text": "Hvor lærte du …",
+      "where": "Hvor så du?",
+      "kind": "spørsmål, første del",
+      "before": "Fremgangen din ligger trygt i denne nettleseren. Kom gjerne tilbake i morgen: nissen har alltid noe nytt på gården. Vil du fortsette på en annen mobil eller PC, kan du lagre koden her først."
+    },
+    {
+      "id": "1o7sbtf",
+      "n": 478,
+      "who": "forteller",
+      "text": "Hva lærte du på …",
+      "where": "Hvor så du?",
+      "kind": "spørsmål, første del",
+      "before": "Hvor lærte du …"
+    },
+    {
+      "id": "17k759z",
+      "n": 479,
+      "who": "forteller",
+      "text": "Riktig! Du husker godt.",
+      "where": "Hvor så du?",
+      "kind": "tilbakemelding",
+      "before": "Hva lærte du på …"
+    },
+    {
+      "id": "0e0n4l6",
+      "n": 480,
+      "who": "forteller",
+      "text": "Nesten! Det var på …",
+      "where": "Hvor så du?",
+      "kind": "tilbakemelding, første del",
+      "before": "Riktig! Du husker godt."
+    },
+    {
+      "id": "0xnxlmj",
+      "n": 481,
+      "who": "forteller",
+      "text": "Nesten! Det var …",
+      "where": "Hvor så du?",
+      "kind": "tilbakemelding, første del",
+      "before": "Nesten! Det var på …"
+    },
+    {
+      "id": "0owgc81",
+      "n": 482,
+      "who": "forteller",
+      "text": "Du husket alle!",
+      "where": "Hvor så du?",
+      "kind": "tilbakemelding",
+      "before": "Nesten! Det var …"
+    },
+    {
+      "id": "01b7jtv",
+      "n": 483,
+      "who": "forteller",
+      "text": "Å øve gjør mester!",
+      "where": "Hvor så du?",
+      "kind": "tilbakemelding",
+      "before": "Du husket alle!"
+    },
+    {
+      "id": "07w8hpq",
+      "n": 484,
+      "who": "forteller",
+      "text": "Uavgjort! Dere er like gode!",
+      "where": "Hvor så du?",
+      "kind": "tilbakemelding",
+      "before": "Å øve gjør mester!"
+    },
+    {
+      "id": "05qzm4p",
+      "n": 485,
+      "who": "forteller",
+      "text": "Spiller 1 husket flest. Flott av begge to!",
+      "where": "Hvor så du?",
+      "kind": "tilbakemelding",
+      "before": "Uavgjort! Dere er like gode!"
+    },
+    {
+      "id": "120m98m",
+      "n": 486,
+      "who": "forteller",
+      "text": "Spiller 2 husket flest. Flott av begge to!",
+      "where": "Hvor så du?",
+      "kind": "tilbakemelding",
+      "before": "Spiller 1 husket flest. Flott av begge to!"
+    },
+    {
+      "id": "0hcpz53",
+      "n": 487,
+      "who": "forteller",
+      "text": "Tunet",
+      "where": "Hvor så du?",
+      "kind": "stedets navn, etter «Hva lærte du på …»",
+      "before": "Spiller 2 husket flest. Flott av begge to!"
+    },
+    {
+      "id": "1ycnozb",
+      "n": 488,
+      "who": "forteller",
+      "text": "Fjøset",
+      "where": "Hvor så du?",
+      "kind": "stedets navn, etter «Hva lærte du på …»",
+      "before": "Tunet"
+    },
+    {
+      "id": "1g7z7dh",
+      "n": 489,
+      "who": "forteller",
+      "text": "Låven",
+      "where": "Hvor så du?",
+      "kind": "stedets navn, etter «Hva lærte du på …»",
+      "before": "Fjøset"
+    },
+    {
+      "id": "05wigw4",
+      "n": 490,
+      "who": "forteller",
+      "text": "Stallen",
+      "where": "Hvor så du?",
+      "kind": "stedets navn, etter «Hva lærte du på …»",
+      "before": "Låven"
+    },
+    {
+      "id": "13cy5xg",
+      "n": 491,
+      "who": "forteller",
+      "text": "Bakstehuset",
+      "where": "Hvor så du?",
+      "kind": "stedets navn, etter «Hva lærte du på …»",
+      "before": "Stallen"
+    },
+    {
+      "id": "044cove",
+      "n": 492,
+      "who": "forteller",
+      "text": "Stua",
+      "where": "Hvor så du?",
+      "kind": "stedets navn, etter «Hva lærte du på …»",
+      "before": "Bakstehuset"
+    },
+    {
+      "id": "1iao9td",
+      "n": 493,
+      "who": "forteller",
+      "text": "Stabburet",
+      "where": "Hvor så du?",
+      "kind": "stedets navn, etter «Hva lærte du på …»",
+      "before": "Stua"
+    },
+    {
+      "id": "0pv0hlv",
+      "n": 494,
+      "who": "forteller",
+      "text": "Lyktestien",
+      "where": "Hvor så du?",
+      "kind": "stedets navn, etter «Hva lærte du på …»",
+      "before": "Stabburet"
+    },
+    {
+      "id": "0x7cd9c",
+      "n": 495,
+      "who": "forteller",
+      "text": "Klokketårnet",
+      "where": "Hvor så du?",
+      "kind": "stedets navn, etter «Hva lærte du på …»",
+      "before": "Lyktestien"
+    },
+    {
+      "id": "0kxrxqc",
+      "n": 496,
+      "who": "forteller",
+      "text": "Skogen",
+      "where": "Hvor så du?",
+      "kind": "stedets navn, etter «Hva lærte du på …»",
+      "before": "Klokketårnet"
+    },
+    {
+      "id": "1pt0563",
+      "n": 497,
+      "who": "forteller",
+      "text": "Porten",
+      "where": "Hvor så du?",
+      "kind": "stedets navn, etter «Hva lærte du på …»",
+      "before": "Skogen"
+    },
+    {
+      "id": "0qdn07d",
+      "n": 498,
+      "who": "forteller",
+      "text": "Sykkelverkstedet",
+      "where": "Hvor så du?",
+      "kind": "stedets navn, etter «Hva lærte du på …»",
+      "before": "Porten"
+    },
+    {
+      "id": "1f58a61",
+      "n": 499,
+      "who": "forteller",
+      "text": "Fuglehuset",
+      "where": "Hvor så du?",
+      "kind": "stedets navn, etter «Hva lærte du på …»",
+      "before": "Sykkelverkstedet"
+    },
+    {
+      "id": "15kdr4g",
+      "n": 500,
+      "who": "forteller",
+      "text": "Tryllemuseet",
+      "where": "Hvor så du?",
+      "kind": "stedets navn, etter «Hva lærte du på …»",
+      "before": "Fuglehuset"
+    },
+    {
+      "id": "0b0esj2",
+      "n": 501,
+      "who": "forteller",
+      "text": "Akebakken",
+      "where": "Hvor så du?",
+      "kind": "stedets navn, etter «Hva lærte du på …»",
+      "before": "Tryllemuseet"
+    },
+    {
+      "id": "070dlux",
+      "n": 502,
+      "who": "forteller",
+      "text": "Isdammen",
+      "where": "Hvor så du?",
+      "kind": "stedets navn, etter «Hva lærte du på …»",
+      "before": "Akebakken"
+    },
+    {
+      "id": "01cvud5",
+      "n": 503,
+      "who": "forteller",
+      "text": "Alle bitene er på plass. Nissen setter hatten på snømannen, og nå står han ferdig på tunet. Nissen smiler fra et vindu.",
+      "where": "Finalen",
+      "kind": "samtale",
+      "before": "Isdammen"
+    },
+    {
+      "id": "02005vk",
+      "n": 504,
+      "who": "nisse",
+      "text": "Pent gjort, alle sammen. En gammel nisse kjenner god trolldom når han ser den.",
+      "where": "Finalen",
+      "kind": "samtale",
+      "before": "Alle bitene er på plass. Nissen setter hatten på snømannen, og nå står han ferdig på tunet. Nissen smiler fra et vindu."
+    },
+    {
+      "id": "1hwtl62",
+      "n": 505,
+      "who": "jente",
+      "text": "I kveld holder vi vinterforestilling – for alle som bor på Tryllegården!",
+      "where": "Finalen",
+      "kind": "samtale",
+      "before": "Pent gjort, alle sammen. En gammel nisse kjenner god trolldom når han ser den."
+    },
+    {
+      "id": "0vfoqt4",
+      "n": 506,
+      "who": "gutt",
+      "text": "Og du bestemmer hva vi skal vise.",
+      "where": "Finalen",
+      "kind": "samtale",
+      "before": "I kveld holder vi vinterforestilling – for alle som bor på Tryllegården!"
+    },
+    {
+      "id": "1l366nq",
+      "n": 507,
+      "who": "forteller",
+      "text": "Lyktene dempes. Kua, hesten, sauene og katten sitter helt stille.",
+      "where": "Vinterforestillingen",
+      "kind": "samtale",
+      "before": "Og du bestemmer hva vi skal vise."
+    },
+    {
+      "id": "1uzi9qx",
+      "n": 508,
+      "who": "jente",
+      "text": "Mine damer og herrer, kuer og sauer!",
+      "where": "Vinterforestillingen",
+      "kind": "åpning",
+      "before": "Lyktene dempes. Kua, hesten, sauene og katten sitter helt stille."
+    },
+    {
+      "id": "0sq651b",
+      "n": 509,
+      "who": "jente",
+      "text": "Kom nærmere, alle sammen!",
+      "where": "Vinterforestillingen",
+      "kind": "åpning",
+      "before": "Mine damer og herrer, kuer og sauer!"
+    },
+    {
+      "id": "0coqktb",
+      "n": 510,
+      "who": "jente",
+      "text": "Nå skal dere få se noe helt ufattelig!",
+      "where": "Vinterforestillingen",
+      "kind": "åpning",
+      "before": "Kom nærmere, alle sammen!"
+    },
+    {
+      "id": "1jizyou",
+      "n": 511,
+      "who": "jente",
+      "text": "Her kommer det:",
+      "where": "Vinterforestillingen",
+      "kind": "før triksets navn",
+      "before": "Nå skal dere få se noe helt ufattelig!"
+    },
+    {
+      "id": "1qvo05w",
+      "n": 512,
+      "who": "jente",
+      "text": "Først:",
+      "where": "Vinterforestillingen",
+      "kind": "før triksets navn",
+      "before": "Her kommer det:"
+    },
+    {
+      "id": "00m48dk",
+      "n": 513,
+      "who": "forteller",
+      "text": "Dyra måper. Katten glemmer å vaske seg.",
+      "where": "Vinterforestillingen",
+      "kind": "samtale",
+      "before": "Først:"
+    },
+    {
+      "id": "04ftkm0",
+      "n": 514,
+      "who": "gutt",
+      "text": "Og nå:",
+      "where": "Vinterforestillingen",
+      "kind": "før triksets navn",
+      "before": "Dyra måper. Katten glemmer å vaske seg."
+    },
+    {
+      "id": "15f52oo",
+      "n": 515,
+      "who": "jente",
+      "text": "Til slutt det aller beste:",
+      "where": "Vinterforestillingen",
+      "kind": "før triksets navn",
+      "before": "Og nå:"
+    },
+    {
+      "id": "08vy518",
+      "n": 516,
+      "who": "jente",
+      "text": "Alle sammen:",
+      "where": "Vinterforestillingen",
+      "kind": "før trylleordet",
+      "before": "Til slutt det aller beste:"
+    },
+    {
+      "id": "1i8q65g",
+      "n": 517,
+      "who": "jente",
+      "text": "Hokus pokus!",
+      "where": "Vinterforestillingen og trikskortene",
+      "kind": "trylleord",
+      "before": "Alle sammen:"
+    },
+    {
+      "id": "09g7i70",
+      "n": 518,
+      "who": "jente",
+      "text": "Sim sala bim!",
+      "where": "Vinterforestillingen og trikskortene",
+      "kind": "trylleord",
+      "before": "Hokus pokus!"
+    },
+    {
+      "id": "0hvfo11",
+      "n": 519,
+      "who": "jente",
+      "text": "Snipp snapp snute!",
+      "where": "Vinterforestillingen og trikskortene",
+      "kind": "trylleord",
+      "before": "Sim sala bim!"
+    },
+    {
+      "id": "1vtzwt6",
+      "n": 520,
+      "who": "jente",
+      "text": "Snø og is og trylleri!",
+      "where": "Vinterforestillingen og trikskortene",
+      "kind": "trylleord",
+      "before": "Snipp snapp snute!"
+    },
+    {
+      "id": "1kwko4b",
+      "n": 521,
+      "who": "forteller",
+      "text": "Velg et tørkle og legg det i hatten.",
+      "where": "Hattetrikset",
+      "kind": "oppgave",
+      "before": "Snø og is og trylleri!"
+    },
+    {
+      "id": "1t9q8tt",
+      "n": 522,
+      "who": "forteller",
+      "text": "Tørkleet ligger i hatten. Si trylleordet:",
+      "where": "Hattetrikset",
+      "kind": "oppgave, før trylleordet",
+      "before": "Velg et tørkle og legg det i hatten."
+    },
+    {
+      "id": "1k6m593",
+      "n": 523,
+      "who": "forteller",
+      "text": "Kaninen er ikke i hatten! Trykk der du tror den gjemmer seg.",
+      "where": "Hattetrikset",
+      "kind": "oppgave",
+      "before": "Tørkleet ligger i hatten. Si trylleordet:"
+    },
+    {
+      "id": "1avyj15",
+      "n": 524,
+      "who": "nisse",
+      "text": "Takk for hjelpa! Nå har jeg tryllet for noen for første gang. Vil du vise noen et triks selv? Men husk: En tryllekunstner forteller aldri hvordan det gjøres. Nøkkelen til Vinterloftet er din.",
+      "where": "Hattetrikset",
+      "kind": "samtale",
+      "before": "Kaninen er ikke i hatten! Trykk der du tror den gjemmer seg."
+    },
+    {
+      "id": "00ymy5g",
+      "n": 525,
+      "who": "forteller",
+      "text": "Takk for i dag! Gården sover nå.",
+      "where": "Finalen",
+      "kind": "avslutning",
+      "before": "Takk for hjelpa! Nå har jeg tryllet for noen for første gang. Vil du vise noen et triks selv? Men husk: En tryllekunstner forteller aldri hvordan det gjøres. Nøkkelen til Vinterloftet er din."
+    }
+  ]
+}

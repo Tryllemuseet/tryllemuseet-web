@@ -329,7 +329,7 @@ export function buildVinter(jul: FarmSeason): FarmSeason {
         { who: 'jente', text: 'Nissen har begynt på en lue, men han rakk bare halve mønsteret.' },
         { who: 'nisse', text: 'Strikking er ikke min sterkeste side. Skjegget kommer stadig i veien.', choices: [
           { label: 'Jeg hjelper deg!', labelEn: 'I will help you!', who: 'nisse', reply: 'Takk, snille deg. Da slipper jeg å strikke skjegget fast i luen.', replyEn: 'Thank you, kind one. Then I will not knit my beard into the hat.' },
-          { label: 'Hva slags lue blir det?', labelEn: 'What kind of hat will it be?', who: 'jente', reply: 'En varm lue med røde og hvite ruter. Den må bli lik på begge sider!', replyEn: 'A warm hat with red and white squares. It must look the same on both sides!' },
+          { label: 'Hva slags lue blir det?', labelEn: 'What kind of hat will it be?', who: 'jente', reply: 'En varm lue med blå og hvite ruter. Den må bli lik på begge sider!', replyEn: 'A warm hat with blue and white squares. It must look the same on both sides!' },
         ] },
         { who: 'gutt',  text: 'Den andre halvdelen skal strikkes speilvendt, som om du holder et speil ved midten. Kan du strikke den?' },
       ],
@@ -661,7 +661,7 @@ export function buildVinter(jul: FarmSeason): FarmSeason {
           { label: 'Hvorfor danser han?', labelEn: 'Why does he dance?', who: 'gutt', reply: 'Han blir glad når noen er snille mot ham. Og når du teller riktig!', replyEn: 'He gets happy when people are kind to him. And when you count right!' },
         ] },
         { who: 'gutt',  text: 'Nissen har prøvd å telle hønene og eggene, men han mister alltid tellingen.' },
-        { who: 'nisse', text: 'En, to, tre ... og så glemmer jeg det igjen. Det er mange høner, vet du.' },
+        { who: 'nisse', text: 'Én, to, tre … og så glemmer jeg det igjen. Det er mange høner, vet du.' },
         { who: 'jente', text: 'Kan du hjelpe ham? Tell riktig, så danser Loco for deg.' },
       ],
       task: 'Se godt etter. Tell, og trykk på riktig tall.',
@@ -680,7 +680,7 @@ export function buildVinter(jul: FarmSeason): FarmSeason {
       traditionShort:
         'Om vinteren trenger fuglene og dyra ekstra varme og ekstra mat. Hønene legger færre egg når det er mørkt.',
       traditionLong:
-        'Høner liker lys og varme. Mange bønder satte på en lampe i hønsehuset om vinteren, så hønene ikke fryser.',
+        'Høner liker lys og varme. Mange bønder satte på en lampe i hønsehuset om vinteren, så hønene ikke frøs.',
       trickTitle: 'Pepperet som rømmer',
       trickEffect:
         'Pepper flyter på vannet i en tallerken. Du stikker fingeren i, og alt pepperet flykter mot kanten!',

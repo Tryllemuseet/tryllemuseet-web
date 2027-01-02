@@ -26,3 +26,11 @@ test('every line of the built-in season has a distinct id', async () => {
     m.execFile('node', [new URL('../../scripts/tryllegarden-audio.mjs', import.meta.url).pathname, 'list'], (e, so) => (e ? rej(e) : res({ stdout: so })))))
   assert.match(stdout, /\d+ lines/)
 })
+
+test('the winter list: fixed sentences still stand in the code, and ids are distinct', async () => {
+  const { FIXED, WINTER_PHRASES } = await import('../../scripts/tryllegarden-winter-lines.mjs')
+  const code = ['../src/pages/barn/tryllegarden.astro', '../src/scripts/tryllegarden/games.ts'].map(f => readFileSync(new URL(f, import.meta.url), 'utf8')).join('\n')
+  const gone = Object.values(FIXED).flat().map(l => l[1]).filter(text => !code.includes(text))
+  assert.deepEqual(gone, [])
+  for (const key of Object.values(WINTER_PHRASES).flat()) assert.ok(code.includes(`'${key}'`), key)
+})

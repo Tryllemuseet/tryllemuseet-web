@@ -45,7 +45,8 @@ export function createGames(ctx: GameCtx) {
         const left = items.length - found.size
         api.msg(left === 0
           ? t(`${L(item, 'label')}! Du fant alt!`, `${L(item, 'label')}! You found everything!`)
-          : t(`${L(item, 'label')}! ${left} igjen.`, `${L(item, 'label')}! ${left} to go.`))
+          : t(`${L(item, 'label')}! ${left} igjen.`, `${L(item, 'label')}! ${left} to go.`), true,
+          fx.play ? [`${L(item, 'label')}!`, left === 0 ? t('Du fant alt!', 'You found everything!') : t(`${left} igjen.`, `${left} to go.`)] : undefined)
         if (left === 0) api.done()
       }),
     )
@@ -59,7 +60,7 @@ export function createGames(ctx: GameCtx) {
         const next = items.find(i => !found.has(i.key))
         if (!next) return null
         const name = L(next, 'label')
-        if (step === 1) return t(`Du har ikke funnet ${name.toLowerCase()} ennå. Hvor kan det være?`, `You have not found the ${name.toLowerCase()} yet. Where could it be?`)
+        if (step === 1) return t(`Du har ikke funnet ${name.toLowerCase()} ennå. Hvor vil du lete?`, `You have not found the ${name.toLowerCase()} yet. Where will you look?`)
         const x = next.x ?? 50, y = next.y ?? 50
         const side = x < 34 ? t('til venstre', 'on the left') : x > 66 ? t('til høyre', 'on the right') : t('i midten', 'in the middle')
         const height = y < 40 ? t('oppe', 'high up') : y > 70 ? t('nede', 'low down') : ''
@@ -247,7 +248,8 @@ export function createGames(ctx: GameCtx) {
           <div class="tg-thread-row">${things.map((th, i) => `<span class="tg-end${i === goal ? ' is-goal' : ''}">${itemArt(th)}</span>`).join('')}</div>
         </div>`
       const goalLabel = L(things[goal], 'label')
-      api.msg(t(`Hvilken sløyfe har fletta som ender ved ${goalLabel}?`, `Which bow's braid ends at ${goalLabel}?`))
+      // The winter place is about threads, the Christmas one about braids.
+      api.msg(fx.play ? t(`Hvilken sløyfe har tråden som ender ved ${goalLabel}?`, `Which bow's thread ends at ${goalLabel}?`) : t(`Hvilken sløyfe har fletta som ender ved ${goalLabel}?`, `Which bow's braid ends at ${goalLabel}?`))
       locked = false
       board.querySelectorAll<HTMLButtonElement>('.tg-bow').forEach(btn =>
         btn.addEventListener('click', async () => {
@@ -256,17 +258,17 @@ export function createGames(ctx: GameCtx) {
           board.querySelectorAll('.tg-braid, .tg-bow').forEach(b => b.classList.remove('is-lit', 'is-hint'))
           board.querySelector(`.tg-braid[data-i="${i}"]`)!.classList.add('is-lit')
           if (ends[i] !== goal) {
-            api.miss(t(`Den fletta endte ved ${L(things[ends[i]], 'label')}. Prøv en gang til!`, `That braid ended at ${L(things[ends[i]], 'label')}. Try again!`))
+            api.miss(fx.play ? t(`Den tråden endte ved ${L(things[ends[i]], 'label')}. Prøv en gang til!`, `That thread ended at ${L(things[ends[i]], 'label')}. Try again!`) : t(`Den fletta endte ved ${L(things[ends[i]], 'label')}. Prøv en gang til!`, `That braid ended at ${L(things[ends[i]], 'label')}. Try again!`))
             return
           }
           locked = true
           round++
           if (round === rounds.length) {
-            api.msg(ph('riktigDuFulgteAlleFlettene'))
+            api.msg(fx.play ? t('Riktig! Du fulgte alle trådene.', 'Right! You followed every thread.') : ph('riktigDuFulgteAlleFlettene'))
             api.done()
             return
           }
-          api.msg(ph('riktigEnFletteTil'))
+          api.msg(fx.play ? t('Riktig! Én tråd til.', 'Right! One more thread.') : ph('riktigEnFletteTil'))
           await api.wait(1500)
           if (board.isConnected) newRound()
         }),
@@ -822,9 +824,9 @@ export function createGames(ctx: GameCtx) {
       if (selected >= 0 && !alive.has(selected)) selected = -1
       board.querySelector('#tg-mind-log')!.insertAdjacentHTML('beforeend', `<li class="${yes ? 'is-yes' : 'is-no'}">${esc(t(a.nb, a.en))} <strong>${yes ? t('Ja', 'Yes') : t('Nei', 'No')}</strong></li>`)
       refresh()
-      if (alive.size === 1) { selected = [...alive][0]; refresh(); api.msg(ph(yes ? 'janSierJa' : 'janSierNei'), false); return }
+      if (alive.size === 1) { selected = [...alive][0]; refresh(); api.msg(ph(yes ? 'janSierJa' : 'janSierNei')); return }
       if (left <= 0) { api.msg(ph('ingenSporsmalIgjen')); return }
-      api.msg(ph(yes ? 'janSierJa' : 'janSierNei'), false)
+      api.msg(ph(yes ? 'janSierJa' : 'janSierNei'))
     }
     async function guess() {
       if (over || selected < 0) return
@@ -1115,7 +1117,7 @@ export function createGames(ctx: GameCtx) {
           img.classList.add('is-counted')
           counted++
           img.insertAdjacentHTML('afterend', `<span class="tg-countnum" style="left:${img.style.left};top:${img.style.top}">${counted}</span>`)
-          api.msg(WORDS[counted - 1] ?? String(counted), false)
+          api.msg(WORDS[counted - 1] ?? String(counted))
         }))
       }
     }

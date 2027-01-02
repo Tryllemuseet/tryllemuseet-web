@@ -1,6 +1,6 @@
 # Replikker: jul (nb)
 
-Laget av `scripts/tryllegarden-audio.mjs list`. 279 replikker, 16076 tegn.
+Laget av `scripts/tryllegarden-audio.mjs list`. 255 replikker, 15266 tegn.
 Les teksten ordrett. `id` er filnavnet (se brief.md).
 
 | # | id | Hvem | Hvor | Type | Tekst |
@@ -237,50 +237,26 @@ Les teksten ordrett. `id` er filnavnet (se brief.md).
 | 230 | `1hrti40` | forteller | Minispill | tilbakemelding | Ikke den. Les ledetråden en gang til! |
 | 231 | `17yfcyc` | forteller | Minispill | tilbakemelding | Riktig! Du fant dem alle. |
 | 232 | `1iqimmt` | forteller | Minispill | tilbakemelding | Riktig! Her kommer en ny ledetråd. |
-| 233 | `1s9vgl4` | forteller | Minispill | tilbakemelding | Hvem kaster denne skyggen? |
-| 234 | `1pa2nv9` | forteller | Minispill | tilbakemelding | Riktig! Du kjente alle skyggene. |
-| 235 | `1vxbaca` | forteller | Minispill | tilbakemelding | Riktig! Her er en ny skygge. |
-| 236 | `1otuk0w` | forteller | Minispill | tilbakemelding | Ikke den. Se en gang til! |
-| 237 | `0g2b5kp` | forteller | Minispill | tilbakemelding | Hva hører ikke hjemme her? |
-| 238 | `1amlsho` | forteller | Minispill | tilbakemelding | Riktig! Den tingen hørte ikke hjemme her. |
-| 239 | `1tvwk72` | forteller | Minispill | tilbakemelding | Du fant alle som ikke hørte hjemme! |
-| 240 | `1sjksnb` | forteller | Minispill | tilbakemelding | Snu to kort om gangen. Finn de som er like. |
-| 241 | `0w1q2hw` | forteller | Minispill | tilbakemelding | Et par! |
-| 242 | `0rryr9o` | forteller | Minispill | tilbakemelding | Ikke like. Prøv igjen! |
-| 243 | `1wgs3v1` | forteller | Minispill | tilbakemelding | Du fant alle parene! |
-| 244 | `1adv511` | forteller | Minispill | tilbakemelding | Tegn den andre halvdelen speilvendt, som i et speil. |
-| 245 | `1cmplk9` | forteller | Minispill | tilbakemelding | Speilvendt, helt riktig! |
-| 246 | `1hqbrcm` | forteller | Minispill | tilbakemelding | Speilvendt, helt riktig! Nå en litt større. |
-| 247 | `015j6iz` | forteller | Minispill | tilbakemelding | Ikke helt. Se en gang til og tell sakte! |
-| 248 | `0h6z4m8` | forteller | Minispill | tilbakemelding | Riktig! Du telte alt. |
-| 249 | `17f9vx8` | forteller | Minispill | tilbakemelding | Riktig! Her kommer nye. |
-| 250 | `1cl9qo0` | forteller | Minispill | tilbakemelding | Finnes det en som er lengre? |
-| 251 | `0kjy2gd` | forteller | Minispill | tilbakemelding | Finnes det en som er kortere? |
-| 252 | `0v5abom` | forteller | Minispill | tilbakemelding | Finnes det et lengre skrujern? |
-| 253 | `145wnip` | forteller | Minispill | tilbakemelding | Finnes det et kortere skrujern? |
-| 254 | `1ue3alu` | forteller | Minispill | tilbakemelding | Finnes det et lengre lys? |
-| 255 | `04f0od7` | forteller | Minispill | tilbakemelding | Finnes det et kortere lys? |
-| 256 | `1qny6et` | forteller | Minispill | tilbakemelding | Alt henger på rekke! |
-| 257 | `0w2d0bj` | forteller | Minispill | tilbakemelding | Alle lysene står på rekke! |
-| 258 | `04dyirv` | forteller | Minispill | tilbakemelding | Riktig! En gang til. |
-| 259 | `0dzbyy2` | forteller | Minispill | tilbakemelding | Riktig! Nye lys. |
-| 260 | `01sy29l` | forteller | Kartet | tilbakemelding | Hvor skal vi gå? |
-| 261 | `0hrc7a3` | forteller | Kartet | tilbakemelding | Stjerna lyser på toppen! |
-| 262 | `07qs6iw` | forteller | Minispill | tilbakemelding | Snømannen er ferdig, med hatt og det hele! |
-| 263 | `11bv4h8` | forteller | Minispill | tilbakemelding | Nok steder er besøkt! Nå mangler bare hatten. |
-| 264 | `1hchq1t` | forteller | Minispill | tilbakemelding | Alle stedene er besøkt! Nå mangler bare hatten. |
-| 265 | `116k585` | forteller | Kartet | tilbakemelding | Nok pynt henger på treet! Nå mangler bare stjerna. |
-| 266 | `070j6o2` | forteller | Kartet | tilbakemelding | All pynten henger! Nå mangler bare stjerna. |
-| 267 | `17qre4q` | forteller | Minispill | tilbakemelding | Jan tenker på ett kort. Still spørsmål, så finner du det! |
-| 268 | `1ucxs7n` | forteller | Minispill | tilbakemelding | Jan sier: ja! |
-| 269 | `1pb6l1z` | forteller | Minispill | tilbakemelding | Jan sier: nei. |
-| 270 | `0lpuakr` | forteller | Minispill | tilbakemelding | Du har brukt opp spørsmålene. Gjett på ett av kortene som er igjen! |
-| 271 | `0e3y6h0` | forteller | Minispill | tilbakemelding | Trykk på et kort, og så på «Dette er kortet!» |
-| 272 | `0dov4e0` | forteller | Minispill | tilbakemelding | Riktig! Du leste Jans tanker! |
-| 273 | `15py6iw` | forteller | Minispill | tilbakemelding | Velkommen tilbake! Her er det alltid noe nytt å se hvis du ser nøye etter. |
-| 274 | `09s27dt` | forteller | Minispill | tilbakemelding | Nissen har vært her igjen. Han har flyttet litt på tingene! |
-| 275 | `0pmu68b` | forteller | Minispill | tilbakemelding | Én gang til? Du er blitt en ekte tryllekunstner! |
-| 276 | `1iu8nts` | forteller | Minispill | tilbakemelding | Flott! Det gikk enda bedre denne gangen. |
-| 277 | `1lqgcv1` | forteller | Minispill | tilbakemelding | Det gikk som en lek! |
-| 278 | `1icdeyj` | forteller | Minispill | tilbakemelding | Så flink du er! Nissen klapper i det skjulte. |
-| 279 | `08z3qnm` | forteller | Minispill | tilbakemelding | Jan tenker på et nytt kort. |
+| 233 | `015j6iz` | forteller | Minispill | tilbakemelding | Ikke helt. Se en gang til og tell sakte! |
+| 234 | `0h6z4m8` | forteller | Minispill | tilbakemelding | Riktig! Du telte alt. |
+| 235 | `17f9vx8` | forteller | Minispill | tilbakemelding | Riktig! Her kommer nye. |
+| 236 | `1cl9qo0` | forteller | Minispill | tilbakemelding | Finnes det en som er lengre? |
+| 237 | `0kjy2gd` | forteller | Minispill | tilbakemelding | Finnes det en som er kortere? |
+| 238 | `0v5abom` | forteller | Minispill | tilbakemelding | Finnes det et lengre skrujern? |
+| 239 | `145wnip` | forteller | Minispill | tilbakemelding | Finnes det et kortere skrujern? |
+| 240 | `1ue3alu` | forteller | Minispill | tilbakemelding | Finnes det et lengre lys? |
+| 241 | `04f0od7` | forteller | Minispill | tilbakemelding | Finnes det et kortere lys? |
+| 242 | `1qny6et` | forteller | Minispill | tilbakemelding | Alt henger på rekke! |
+| 243 | `0w2d0bj` | forteller | Minispill | tilbakemelding | Alle lysene står på rekke! |
+| 244 | `04dyirv` | forteller | Minispill | tilbakemelding | Riktig! En gang til. |
+| 245 | `0dzbyy2` | forteller | Minispill | tilbakemelding | Riktig! Nye lys. |
+| 246 | `01sy29l` | forteller | Kartet | tilbakemelding | Hvor skal vi gå? |
+| 247 | `0hrc7a3` | forteller | Kartet | tilbakemelding | Stjerna lyser på toppen! |
+| 248 | `116k585` | forteller | Kartet | tilbakemelding | Nok pynt henger på treet! Nå mangler bare stjerna. |
+| 249 | `070j6o2` | forteller | Kartet | tilbakemelding | All pynten henger! Nå mangler bare stjerna. |
+| 250 | `15py6iw` | forteller | Minispill | tilbakemelding | Velkommen tilbake! Her er det alltid noe nytt å se hvis du ser nøye etter. |
+| 251 | `09s27dt` | forteller | Minispill | tilbakemelding | Nissen har vært her igjen. Han har flyttet litt på tingene! |
+| 252 | `0pmu68b` | forteller | Minispill | tilbakemelding | Én gang til? Du er blitt en ekte tryllekunstner! |
+| 253 | `1iu8nts` | forteller | Minispill | tilbakemelding | Flott! Det gikk enda bedre denne gangen. |
+| 254 | `1lqgcv1` | forteller | Minispill | tilbakemelding | Det gikk som en lek! |
+| 255 | `1icdeyj` | forteller | Minispill | tilbakemelding | Så flink du er! Nissen klapper i det skjulte. |
