@@ -347,11 +347,11 @@ export function buildVinter(jul: FarmSeason): FarmSeason {
         'Å strikke er en gammel måte å lage varme klær på. Norske strikkemønstre er kjent over hele verden.',
       traditionLong:
         'Før i tida strikket folk det meste av klærne selv. Luer, votter og gensere holdt dem varme om vinteren. På Tryllegården kan du finne Strikkeloftet.',
-      trickTitle: 'Kortet du tenkte på',
+      trickTitle: 'Knuten som forsvinner',
       trickEffect:
-        'En venn tenker på ett av 21 kort, uten å si hvilket. Du spør bare hvilken bunke det ligger i, tre ganger, og så finner du kortet!',
-      trickAge: 9,
-      trickSlug: 'kortet-du-tenkte-pa',
+        'Du lager en knute på et garn og viser den fram. Så blåser du på knuten og drar i endene, og knuten er borte!',
+      trickAge: 7,
+      trickSlug: 'knuten-som-forsvinner',
     },
     // ── 6 Stabburet ────────────────────────────────────────────
     {
