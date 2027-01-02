@@ -3,7 +3,8 @@ export type Level = 'smanisse' | 'laerling' | 'mester'
 export type Who = 'jente' | 'gutt' | 'nisse' | 'forteller' | 'jan'
 export type Pose = 'hei' | 'peker' | 'overrasket' | 'jubler'
 export interface Choice { label: string; labelEn?: string; reply: string; replyEn?: string; who?: Who }
-export interface Line { who: Who; text: string; textEn?: string; pose?: Pose; choices?: Choice[] }
+/** `say`: what the voice says instead of `text`, in parts, when the sentence is put together from pieces that have a clip each. */
+export interface Line { say?: string[]; who: Who; text: string; textEn?: string; pose?: Pose; choices?: Choice[] }
 export interface Item {
   key: string; label: string; labelEn?: string; emoji?: string; imageUrl?: string
   x?: number; y?: number; from?: Level; order?: number; decoy?: boolean
@@ -50,5 +51,6 @@ export interface Data {
 export interface Crystal { strokes: { c: number; p: number[] }[] }
 export interface SeasonSave { done: Record<string, { smor: boolean; n?: number }>; hats: string[]; finale: boolean; fav?: string[]; tried?: string[]; practice?: string[]; snow?: string[]; crystals?: Crystal[] }
 export interface Store { level: Level | null; read: boolean | null; lang?: 'nb' | 'en'; seasons: Record<string, SeasonSave> }
-export interface GameApi { msg: (text: string, speakIt?: boolean) => void; miss: (text: string, speakIt?: boolean) => void; done: () => void; wait: (ms: number) => Promise<void> }
+/** `parts`: the same words as `text`, split where a recorded clip ends (see scripts/tryllegarden-winter-lines.mjs). */
+export interface GameApi { msg: (text: string, speakIt?: boolean, parts?: string[]) => void; miss: (text: string, speakIt?: boolean) => void; done: () => void; wait: (ms: number) => Promise<void> }
 export interface Game { reveal: () => void; /** Optional state-aware whisper for hint step 1 or 2 (winter only). */ hint?: (step: 1 | 2) => string | null }

@@ -87,3 +87,9 @@ export const PHRASES = {
 } as const satisfies Record<string, readonly [string, string]>
 
 export type PhraseKey = keyof typeof PHRASES
+
+/** Who says a phrase that stands in a child's speech bubble (all others: the narrator). */
+export const PHRASE_SPEAKER: Partial<Record<PhraseKey, 'jente' | 'gutt'>> = {
+  velkommenTilbake1: 'jente', velkommenTilbake2: 'gutt', velkommenTilbake3: 'jente',
+  flottIgjen1: 'gutt', flottIgjen2: 'jente', flottIgjen3: 'gutt',
+}

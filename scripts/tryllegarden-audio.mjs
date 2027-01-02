@@ -1,19 +1,22 @@
 #!/usr/bin/env node
 // Operations tool for the voice lines in "Tryllegården".
 //
-//   node scripts/tryllegarden-audio.mjs list [--lang=nb|en] [--season=jul]
-//       Writes docs/tryllegarden-lyd/replikker-<lang>.md and .json: every line
-//       the voices say, with id, speaker, context and the exact words.
+//   node scripts/tryllegarden-audio.mjs list [--lang=nb|en] [--season=jul|vinter]
+//       Writes docs/tryllegarden-lyd/replikker-<lang>.md and .json (winter:
+//       replikker-vinter-<lang>.*): every line the voices say, with id, speaker,
+//       context and the exact words, and -mangler.md/.csv with those not recorded.
+//       The winter list is Norwegian only.
 //   node scripts/tryllegarden-audio.mjs import <folder> [--variant=v1] [--pick=<id>:v2,<id>:v3] [--lang=nb]
 //       Copies <id>_<variant>.mp3 from a delivery folder to
 //       web/public/audio/tryllegarden/<lang>/<id>.mp3 (default variant v1,
-//       --pick overrides it per line), then runs build.
+//       --pick overrides it per line), then runs build. Takes lines of all seasons.
 //   node scripts/tryllegarden-audio.mjs build
 //       Scans web/public/audio/tryllegarden/<lang>/<id>.<ext>, writes
 //       manifest.json, and reports lines without a clip and clips whose line
 //       no longer exists.
 //
-// Reads the built-in season pack only. Lines edited in Studio get a new id and
+// Reads the built-in season packs only. The winter lines that stand in the
+// page's code are listed in tryllegarden-winter-lines.mjs. Lines edited in Studio get a new id and
 // therefore fall back to speech synthesis until they are recorded again.
 // See docs/tryllegarden-lyd/README.md.
 import { readdirSync, readFileSync, writeFileSync, mkdirSync, existsSync, copyFileSync } from 'node:fs'
@@ -22,6 +25,7 @@ import { dirname, join, extname } from 'node:path'
 import { BUILT_IN_SEASONS } from '../web/src/lib/tryllegardenSeason.ts'
 import { audioKey, audioText } from '../web/src/lib/tryllegardenAudio.ts'
 import { PHRASES } from '../web/src/lib/tryllegardenPhrases.ts'
+import { winterLines, WINTER_ONLY } from './tryllegarden-winter-lines.mjs'
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..')
 const AUDIO_DIR = join(root, 'web/public/audio/tryllegarden')
@@ -43,6 +47,11 @@ export function collectLines(season, lang) {
   const add = (who, text, where, kind, extra = {}) => {
     const t = audioText(text)
     if (t) out.push({ who, text: t, where, kind, ...extra })
+  }
+  if (season.features?.play) {
+    // The winter lines are Norwegian only so far (no English recording is planned).
+    if (lang === 'nb') winterLines(season, (who, text, where, kind, extra) => add(who, fill(text), fill(where), fill(kind), extra))
+    return finish(out, lang)
   }
   add('forteller', pick(season, 'intro'), 'Startsiden', 'intro')
   for (const p of season.places) {
@@ -80,9 +89,14 @@ export function collectLines(season, lang) {
   // Fixed sentences from the mini-games and the map (web/src/lib/tryllegardenPhrases.ts).
   const MAP_PHRASES = ['hvorVilDuGa', 'stjernaLyserPaToppen', 'nokPyntHengerPaTreet', 'allPyntenHengerNaMangler']
   for (const [key, [nb, en]] of Object.entries(PHRASES)) {
+    if (WINTER_ONLY.has(key)) continue
     add('forteller', lang === 'en' ? en : nb, MAP_PHRASES.includes(key) ? 'Kartet' : 'Minispill', 'tilbakemelding')
   }
-  // The same words said in several places need one clip only.
+  return finish(out, lang)
+}
+
+/** The same words said in several places need one clip only. */
+function finish(out, lang) {
   const seen = new Set()
   return out.filter(l => (seen.has(l.text) ? false : seen.add(l.text))).map((l, i, all) => ({
     id: audioKey(lang, l.text), n: i + 1, ...l, before: all[i - 1]?.text ?? '',
@@ -100,11 +114,14 @@ function checkUnique(lines) {
 const season = BUILT_IN_SEASONS[seasonKey]
 if (!season) { console.error(`No built-in season «${seasonKey}»`); process.exit(1) }
 const lines = collectLines(season, lang)
-checkUnique(lines)
+/** Lines of every built-in season: one manifest serves them all. */
+const everyLine = l => [...new Map(Object.values(BUILT_IN_SEASONS).flatMap(s => collectLines(s, l)).map(x => [`${x.id}|${x.text}`, x])).values()]
+checkUnique(everyLine(lang))
+const name = `replikker-${seasonKey === 'jul' ? '' : `${seasonKey}-`}${lang}`
 
 if (cmd === 'list') {
   mkdirSync(OUT_DIR, { recursive: true })
-  writeFileSync(join(OUT_DIR, `replikker-${lang}.json`), JSON.stringify({ season: seasonKey, lang, names: NAMES, lines }, null, 2) + '\n')
+  writeFileSync(join(OUT_DIR, `${name}.json`), JSON.stringify({ season: seasonKey, lang, names: NAMES, lines }, null, 2) + '\n')
   const esc = s => s.replace(/\|/g, '\\|')
   const md = [
     `# Replikker: ${seasonKey} (${lang})`,
@@ -117,11 +134,11 @@ if (cmd === 'list') {
     ...lines.map(l => `| ${l.n} | \`${l.id}\` | ${l.who} | ${esc(l.where)} | ${esc(l.kind)}${l.pose ? ` (${l.pose})` : ''} | ${esc(l.text)} |`),
     '',
   ].join('\n')
-  writeFileSync(join(OUT_DIR, `replikker-${lang}.md`), md)
+  writeFileSync(join(OUT_DIR, `${name}.md`), md)
   // The lines that have no clip yet: the list to send for recording.
   const have = existsSync(join(AUDIO_DIR, 'manifest.json')) ? JSON.parse(readFileSync(join(AUDIO_DIR, 'manifest.json'), 'utf8')).lines : {}
   const missing = lines.filter(l => !have[l.id])
-  writeFileSync(join(OUT_DIR, `replikker-${lang}-mangler.md`), [
+  writeFileSync(join(OUT_DIR, `${name}-mangler.md`), [
     `# Replikker uten innspilling: ${seasonKey} (${lang})`,
     '',
     `Laget av \`scripts/tryllegarden-audio.mjs list\`. ${missing.length} replikker, ${missing.reduce((n, l) => n + l.text.length, 0)} tegn. Samme brief og samme stemmer som før (se brief.md).`,
@@ -132,7 +149,12 @@ if (cmd === 'list') {
     ...missing.map((l, i) => `| ${i + 1} | \`${l.id}\` | ${l.who} | ${esc(l.where)} | ${esc(l.kind)}${l.pose ? ` (${l.pose})` : ''} | ${esc(l.text)} |`),
     '',
   ].join('\n'))
-  console.log(`${missing.length} lines without a clip -> replikker-${lang}-mangler.md`)
+  // The same list as a spreadsheet, sorted by voice: one speaker at a time is easiest to record.
+  const cell = s => `"${String(s ?? '').replace(/"/g, '""')}"`
+  const voices = ['forteller', 'nisse', 'jente', 'gutt', 'jan', 'snomann']
+  const byVoice = [...missing].sort((a, b) => voices.indexOf(a.who) - voices.indexOf(b.who) || a.n - b.n)
+  writeFileSync(join(OUT_DIR, `${name}-mangler.csv`), '\ufeff' + [['id', 'hvem', 'tekst', 'hvor', 'type', 'pose', 'replikken_foer'], ...byVoice.map(l => [l.id, l.who, l.text, l.where, l.kind, l.pose, l.before])].map(r => r.map(cell).join(';')).join('\r\n') + '\r\n')
+  console.log(`${missing.length} lines without a clip -> ${name}-mangler.md and .csv`)
   const byWho = {}
   for (const l of lines) { byWho[l.who] ??= { n: 0, c: 0 }; byWho[l.who].n++; byWho[l.who].c += l.text.length }
   console.log(`${lines.length} lines, ${lines.reduce((n, l) => n + l.text.length, 0)} characters`)
@@ -142,7 +164,7 @@ if (cmd === 'list') {
   if (!dir || !existsSync(dir)) { console.error('Usage: import <folder> [--variant=v1] [--pick=id:v2,...]'); process.exit(1) }
   const variant = opt.variant ?? 'v1'
   const picks = Object.fromEntries((opt.pick ?? '').split(',').filter(Boolean).map(x => x.split(':')))
-  const known = new Set(lines.map(l => l.id))
+  const known = new Set(everyLine(lang).map(l => l.id))
   const out = join(AUDIO_DIR, lang)
   mkdirSync(out, { recursive: true })
   const files = new Set(readdirSync(dir))
@@ -165,7 +187,7 @@ if (cmd === 'list') {
   for (const l of ['nb', 'en']) {
     const dir = join(AUDIO_DIR, l)
     if (!existsSync(dir)) continue
-    const ids = new Set(collectLines(season, l).map(x => x.id))
+    const ids = new Set(everyLine(l).map(x => x.id))
     for (const f of readdirSync(dir)) {
       if (!AUDIO_EXT.has(extname(f).toLowerCase())) continue
       const id = f.slice(0, f.length - extname(f).length)
@@ -175,11 +197,11 @@ if (cmd === 'list') {
   }
   writeFileSync(join(AUDIO_DIR, 'manifest.json'), JSON.stringify(manifest, null, 2) + '\n')
   const have = Object.keys(manifest.lines).length
-  console.log(`manifest.json: ${have} clips (${collectLines(season, 'nb').length} nb lines in the game)`)
-  const missing = collectLines(season, 'nb').filter(l => !manifest.lines[l.id])
+  console.log(`manifest.json: ${have} clips (${everyLine('nb').length} nb lines in the game)`)
+  const missing = everyLine('nb').filter(l => !manifest.lines[l.id])
   if (missing.length) console.log(`Missing (${missing.length}): ` + missing.slice(0, 8).map(l => `${l.id} «${l.text.slice(0, 30)}…»`).join('; ') + (missing.length > 8 ? ' …' : ''))
   if (stale.length) console.log(`Not used (the text has changed or the file is misnamed): ${stale.join(', ')}`)
 } else {
-  console.error('Usage: tryllegarden-audio.mjs list|build [--lang=nb|en] [--season=jul]')
+  console.error('Usage: tryllegarden-audio.mjs list|build [--lang=nb|en] [--season=jul|vinter]')
   process.exit(1)
 }
