@@ -405,7 +405,7 @@ export function buildVinter(jul: FarmSeason): FarmSeason {
         'Sylte, saft, tørket frukt og kornvarer ble lagret her. Maten måtte vare til våren, så ingenting fikk gå til spille.',
       trickTitle: 'Bananen som skjærer seg selv',
       trickEffect:
-        'En venn skreller en banan, og den faller ut av skallet i ferdige, jevne skiver. Du har bare skåret den i luften med en usynlig kniv!',
+        'En venn skreller en banan, og den faller ut av skallet i ferdige, jevne skiver. Du har bare skåret den i luften med en usynlig kniv! Øv på dette trikset sammen med en voksen.',
       trickAge: 7,
       trickSlug: 'bananen-som-skjaerer-seg-selv',
     },
@@ -823,7 +823,7 @@ export function buildVinter(jul: FarmSeason): FarmSeason {
       traditionShort:
         'Isen på dammen må være tykk nok før noen går ut på den. En voksen må alltid sjekke først.',
       traditionLong:
-        'Skøyter og ishockey er gamle vintersporter i Norge. Før kunne mange skøyte på islagte vann og fjorder hele vinteren.',
+        'Før kjøleskapet kom, skar voksne ut isblokker om vinteren. Blokkene ble lagret under sagflis i et ishus. Der holdt isen seg til langt ut på sommeren, og den ble brukt til å holde maten kald.',
       trickTitle: 'Isbiten i snora',
       trickEffect:
         'En isbit flyter i et glass vann. Du legger en snor over den, venter litt, og så løfter du isbiten opp i snora!',
