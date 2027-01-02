@@ -393,6 +393,9 @@ button.tg-shelf { cursor: pointer; }
 .tg-adults summary { cursor: pointer; font-weight: 700; color: var(--tg-accent2); padding: var(--space-1) 0; }
 .tg-adults ul { margin: var(--space-2) 0 0; padding-left: 1.2rem; display: grid; gap: var(--space-2); }
 .tg-loftpic { width: 100%; height: auto; display: block; border-radius: 16px; margin: var(--space-3) 0; box-shadow: var(--shadow-sm); }
+.tg-countitem--tap { pointer-events: auto; cursor: pointer; }
+.tg-countitem.is-counted { filter: drop-shadow(0 0 6px #ffd45a) brightness(1.1); }
+.tg-countnum { position: absolute; transform: translate(-50%, -50%); z-index: 2; pointer-events: none; background: #ffd45a; color: #2a2140; font-weight: 800; border-radius: 50%; min-width: 1.6em; height: 1.6em; display: grid; place-items: center; }
 .tg-countitem { position: absolute; transform: translate(-50%, -50%); height: auto; pointer-events: none; filter: drop-shadow(0 3px 3px rgba(0, 0, 0, .35)); }
 .tg-numbers { display: flex; flex-wrap: wrap; gap: var(--space-2); justify-content: center; margin-top: var(--space-3); }
 .tg-num { min-width: 56px; min-height: 56px; border-radius: 14px; border: 3px solid transparent; background: #fff; box-shadow: var(--shadow); font: 700 1.5rem var(--font-ui); color: var(--tg-accent); cursor: pointer; }
