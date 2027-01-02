@@ -642,7 +642,7 @@ export function buildVinter(jul: FarmSeason): FarmSeason {
     // ── 12 Fuglehuset ──────────────────────────────────────────
     {
       ...inherit(jul, 'honsehuset'),
-      nisseX: 50, nisseY: 66, nisseInScene: false, // the winter picture has no painted nisse: the game draws him here
+      nisseX: 89, nisseY: 30, nisseInScene: false, // on the shelf: the floor is where the eggs to count are
       title: 'Fuglehuset',
       pokes: [
         { x: 29, y: 14, r: 10, emoji: '✨', say: 'Lampa varmer hønene.', sayEn: 'The lamp keeps the hens warm.' },
