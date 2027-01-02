@@ -11,7 +11,7 @@ The *task* is the mini-game inside the game. The *trick* is what the child does 
 | Låven | Snøfnugget som blir helt | 9 | paper |
 | Stallen | Tankeleser-votten | 8 | 5 mittens |
 | Bakstehuset | Kjeksen som vet svaret | 8 | biscuit, note |
-| Stua | Kortet du tenkte på | 9 | 21 cards |
+| Stua | Knuten som forsvinner | 7 | yarn |
 | Stabburet | Bananen som skjærer seg selv | 7 | banana, needle |
 | Lyktestien | Kulene i papirkoppene | 8 | paper cups, foil |
 | Klokketårnet | Tommelen som faller av | 6 | none |
@@ -33,6 +33,7 @@ The *task* is the mini-game inside the game. The *trick* is what the child does 
 
 - `fargeskiftende-torkler`, `melkeforsvinning`, `ball-og-vase` (bought props)
 - `tryllekunstnerens-tre-regler` (not linked to a place)
+- `kortet-du-tenkte-pa` (was at Stua until 2 January 2027; replaced to have fewer card and mind-reading tricks)
 
 ## Not verified
 
